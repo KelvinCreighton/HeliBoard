@@ -25,6 +25,9 @@ import helium314.keyboard.latin.define.DecoderSpecificConstants.SHOULD_REMOVE_PR
 import helium314.keyboard.latin.dictionary.Dictionary
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
+import helium314.keyboard.latin.smartcorrect.Candidate
+import helium314.keyboard.latin.smartcorrect.SmartCorrect
+import helium314.keyboard.latin.smartcorrect.Verdict
 import helium314.keyboard.latin.utils.AutoCorrectionUtils
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.BackgroundGatheringCache
@@ -63,20 +66,20 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
 
     fun getSuggestedWords(wordComposer: WordComposer, textAtCursor: TextAtCursor?, ngramContext: NgramContext, keyboard: Keyboard,
                           settingsValuesForSuggestion: SettingsValuesForSuggestion, isCorrectionEnabled: Boolean,
-                          inputStyle: InputStyle, sequenceNumber: Int): SuggestedWords =
+                          inputStyle: InputStyle, sequenceNumber: Int, contextText: String = ""): SuggestedWords =
         if (wordComposer.isBatchMode) {
             getSuggestedWordsForBatchInput(wordComposer, ngramContext, keyboard, settingsValuesForSuggestion,
                 inputStyle, isCorrectionEnabled, sequenceNumber)
         } else {
             getSuggestedWordsForNonBatchInput(wordComposer, textAtCursor, ngramContext, keyboard, settingsValuesForSuggestion,
-                inputStyle, isCorrectionEnabled, sequenceNumber)
+                inputStyle, isCorrectionEnabled, sequenceNumber, contextText)
         }
 
     // Retrieves suggestions for non-batch input (typing, recorrection, predictions...)
     // and calls the callback function with the suggestions.
     private fun getSuggestedWordsForNonBatchInput(wordComposer: WordComposer, textAtCursor: TextAtCursor?, ngramContext: NgramContext, keyboard: Keyboard,
                       settingsValuesForSuggestion: SettingsValuesForSuggestion, inputStyleIfNotPrediction: InputStyle,
-                      isCorrectionEnabled: Boolean, sequenceNumber: Int): SuggestedWords {
+                      isCorrectionEnabled: Boolean, sequenceNumber: Int, contextText: String): SuggestedWords {
         val typedWordString = wordComposer.typedWord
         val resultsArePredictions = !wordComposer.isComposingWord
         val suggestionResults = if (typedWordString.isEmpty())
@@ -115,7 +118,28 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
         val firstOccurrenceOfTypedWordInSuggestions = SuggestedWordInfo.removeDupsAndTypedWord(capitalizedTypedWord, suggestionsContainer)
         makeFirstTwoSuggestionsNonEmoji(suggestionsContainer)
 
-        val (allowsToBeAutoCorrected, hasAutoCorrection) = shouldBeAutoCorrected(
+        // Smart layer: re-rank native candidates using error model, personal history, correction memory and LM
+        val smartResult = if (SmartCorrect.enabled && wordComposer.isComposingWord && typedWordString.isNotEmpty()
+            && suggestionsContainer.isNotEmpty() && !wordComposer.hasDigits()) {
+            try {
+                val cands = suggestionsContainer.filter { !it.isEmoji && it.kind != SuggestedWordInfo.KIND_TYPED }
+                    .map { Candidate(it.word, it.score, it.isKindOf(SuggestedWordInfo.KIND_WHITELIST)) }
+                SmartCorrect.evaluate(
+                    capitalizedTypedWord, typedWordFirstOccurrenceWordInfo != null, cands,
+                    SmartCorrect.prevWords(ngramContext), contextText
+                )
+            } catch (e: Exception) { Log.w(TAG, "smart correct failed", e); null }
+        } else null
+        if (smartResult != null) {
+            val rank = HashMap<String, Int>()
+            smartResult.ranked.forEachIndexed { i, c -> rank.putIfAbsent(c.word, i) }
+            // stable sort: ranked candidates first (in smart order), everything else (emoji etc.) keeps native order after
+            val sorted = suggestionsContainer.sortedBy { rank[it.word] ?: Int.MAX_VALUE }
+            suggestionsContainer.clear(); suggestionsContainer.addAll(sorted)
+            makeFirstTwoSuggestionsNonEmoji(suggestionsContainer)
+        }
+
+        val (allowsToBeAutoCorrected, nativeHasAutoCorrection) = shouldBeAutoCorrected(
             trailingSingleQuotesCount,
             capitalizedTypedWord,
             suggestionsContainer.firstOrNull(),
@@ -132,6 +156,19 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             firstOccurrenceOfTypedWordInSuggestions,
             typedWordFirstOccurrenceWordInfo
         )
+        val hasAutoCorrection = if (smartResult == null) nativeHasAutoCorrection else {
+            val best = suggestionsContainer.firstOrNull()
+            isCorrectionEnabled && smartResult.verdict == Verdict.CORRECT && best != null
+                && best.word.equals(smartResult.best.word, true)
+                && !wordComposer.isResumed && wordComposer.isComposingWord
+                && !(wordComposer.isMostlyCaps && !wordComposer.isAllUpperCase)
+                && mDictionaryFacilitator.hasAtLeastOneInitializedMainDictionary()
+                && (!typedWordString.contains('@') || best.word.contains('@'))
+                && (!typedWordString.contains('.') || best.word.contains('.'))
+                && isAllowedByAutoCorrectionWithSpaceFilter(best)
+        }
+        if (smartResult != null && DebugFlags.DEBUG_ENABLED)
+            Log.d(TAG, "smart: $typedWordString -> ${smartResult.best.word} ${smartResult.verdict} ${smartResult.debug}")
         val typedWordInfo = SuggestedWordInfo(typedWordString, "", SuggestedWordInfo.MAX_SCORE,
             SuggestedWordInfo.KIND_TYPED, typedWordFirstOccurrenceWordInfo?.sourceDict ?: Dictionary.DICTIONARY_USER_TYPED,
             SuggestedWordInfo.NOT_AN_INDEX , SuggestedWordInfo.NOT_A_CONFIDENCE)

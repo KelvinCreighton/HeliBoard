@@ -20,6 +20,20 @@ android {
             abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
         }
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        // local keystore for personal installs: tools/make_keystore.sh creates it (never committed)
+        create("smart") {
+            val ks = rootProject.file("../keystore/smart.jks")
+            if (ks.exists()) {
+                storeFile = ks
+                storePassword = System.getenv("SMART_KS_PASS") ?: "heliboard-smart"
+                keyAlias = "smart"
+                keyPassword = System.getenv("SMART_KS_PASS") ?: "heliboard-smart"
+            }
+        }
     }
 
     buildTypes {
@@ -28,6 +42,12 @@ android {
             isShrinkResources = false
             isDebuggable = false
             isJniDebuggable = false
+        }
+        create("smart") { // this fork: release build with smart autocorrect, installs next to normal HeliBoard
+            initWith(getByName("release"))
+            applicationIdSuffix = ".smart"
+            signingConfig = signingConfigs.getByName("smart")
+            matchingFallbacks += listOf("release")
         }
         create("nouserlib") { // same as release, but does not allow the user to provide a library
             isMinifyEnabled = true
@@ -84,6 +104,10 @@ android {
         }
     }
     ndkVersion = "28.0.13004108"
+
+    androidResources {
+        noCompress += "gguf"
+    }
 
     packaging {
         jniLibs {
@@ -144,4 +168,14 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.16.1")
     testImplementation("androidx.test:runner:1.7.0")
     testImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("junit:junit:4.13.2")
+}
+
+// instrumented tests (used for the autocorrect benchmark) are opt-in with AGP 9
+androidComponents {
+    beforeVariants(selector().withBuildType("debugNoMinify")) { variantBuilder ->
+        (variantBuilder as? com.android.build.api.variant.HasAndroidTestBuilder)?.androidTest?.enable = true
+    }
 }

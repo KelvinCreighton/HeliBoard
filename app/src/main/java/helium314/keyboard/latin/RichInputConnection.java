@@ -258,6 +258,16 @@ public final class RichInputConnection implements PrivateCommandPerformer {
      *
      * @return true if successful
      */
+    /** Tail of the already-committed text before the composing word (from our cache, no IPC). May be empty. */
+    public String getCachedTextBeforeComposing(final int maxChars) {
+        try {
+            final int len = mCommittedTextBeforeComposingText.length();
+            return mCommittedTextBeforeComposingText.substring(Math.max(0, len - maxChars));
+        } catch (RuntimeException e) { // cache modified concurrently
+            return "";
+        }
+    }
+
     private boolean reloadTextCache() {
         mCommittedTextBeforeComposingText.setLength(0);
         // Clearing composing text was not in original AOSP and OpenBoard, but why? should actually

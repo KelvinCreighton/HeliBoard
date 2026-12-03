@@ -54,6 +54,7 @@ import helium314.keyboard.latin.common.SuggestionSpanUtilsKt;
 import helium314.keyboard.latin.define.DebugFlags;
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsValues;
+import helium314.keyboard.latin.smartcorrect.SmartCorrect;
 import helium314.keyboard.latin.settings.SpacingAndPunctuations;
 import helium314.keyboard.latin.suggestions.PunctuationSuggestions;
 import helium314.keyboard.latin.suggestions.Suggest;
@@ -342,6 +343,17 @@ public final class InputLogic {
             return inputTransaction;
         }
 
+        if (smartLearningAllowed(settingsValues) && mWordComposer.isComposingWord() && !mWordComposer.isBatchMode()) {
+            final String typedBeforePick = mWordComposer.getTypedWord();
+            if (typedBeforePick.equalsIgnoreCase(suggestion)) {
+                // user insisted on the typed word although we proposed an autocorrection
+                if (suggestedWords.getWillAutoCorrect() && suggestedWords.size() > SuggestedWords.INDEX_OF_AUTO_CORRECTION) {
+                    SmartCorrect.INSTANCE.onKeptTyped(typedBeforePick, suggestedWords.getWord(SuggestedWords.INDEX_OF_AUTO_CORRECTION));
+                }
+            } else {
+                SmartCorrect.INSTANCE.onSuggestionPicked(typedBeforePick, suggestion);
+            }
+        }
         commitChosenWord(settingsValues, suggestion, suggestionInfo, LastComposedWord.COMMIT_TYPE_MANUAL_PICK, LastComposedWord.NOT_A_SEPARATOR);
         mConnection.endBatchEdit();
         // Don't allow cancellation of manual pick
@@ -1653,6 +1665,16 @@ public final class InputLogic {
         mConnection.setSelection(replacement.startPosition, replacement.endPosition());
     }
 
+    /**
+     * The smart autocorrect only learns where HeliBoard's own history learning would: not in incognito mode,
+     * not when personalised dictionaries are off, not in fields without suggestions (passwords etc.),
+     * and not on slow input connections.
+     */
+    private boolean smartLearningAllowed(final SettingsValues sv) {
+        return !sv.mIncognitoModeEnabled && sv.mUsePersonalizedDicts && sv.needsToLookupSuggestions()
+                && !mConnection.hasSlowInputConnection();
+    }
+
     private void performAdditionToUserHistoryDictionary(final SettingsValues settingsValues,
             final String suggestion, @NonNull final NgramContext ngramContext) {
         // For addition to user history we want suggestions (even if just for autocorrect) or a gestured word.
@@ -1912,6 +1934,13 @@ public final class InputLogic {
         mConnection.deleteTextBeforeCursor(deleteLength);
         if (!TextUtils.isEmpty(committedWord)) {
             unlearnWord(committedWordString, inputTransaction.getSettingsValues(), DictionaryFacilitator.UnlearnEvent.REVERT);
+            if (smartLearningAllowed(inputTransaction.getSettingsValues())
+                    && !committedWordString.equalsIgnoreCase(originallyTypedWord.toString())) {
+                // the user rejected an autocorrection: remember it so it does not happen again
+                SmartCorrect.INSTANCE.onReverted(mConnection.getNgramContextFromNthPreviousWord(
+                        inputTransaction.getSettingsValues().mSpacingAndPunctuations, 1),
+                        originallyTypedWord.toString(), committedWordString);
+            }
         }
         final String stringToCommit = originallyTypedWord +
                 (usePhantomSpace ? "" : separatorString);
@@ -2329,8 +2358,11 @@ public final class InputLogic {
      */
     private void commitCurrentAutoCorrection(SettingsValues settingsValues, String separator, LatinIME.UIHandler handler) {
         // Complete any pending suggestions query first
-        if (handler.hasPendingUpdateSuggestions()) {
+        final boolean neuralPending = SmartCorrect.INSTANCE.neuralPending();
+        if (handler.hasPendingUpdateSuggestions() || neuralPending) {
             handler.cancelUpdateSuggestionStrip();
+            // the language model result for this word may still be on its way: give it a moment (typically a few ms)
+            if (neuralPending) SmartCorrect.INSTANCE.awaitNeural(80);
             // To know the input style here, we should retrieve the in-flight "update suggestions"
             // message and read its arg1 member here. However, the Handler class does not let
             // us retrieve this message, so we can't do that. But in fact, we notice that
@@ -2347,6 +2379,7 @@ public final class InputLogic {
         boolean isBatchMode = mWordComposer.isBatchMode();
         commitChosenWord(settingsValues, stringToCommit, autoCorrectionOrNull, LastComposedWord.COMMIT_TYPE_DECIDED_WORD, separator);
         if (!typedWord.equals(stringToCommit)) {
+            if (smartLearningAllowed(settingsValues)) SmartCorrect.INSTANCE.onAutoCorrected(typedWord, stringToCommit);
             // This will make the correction flash for a short while as a visual clue
             // to the user that auto-correction happened. It has no other effect; in particular
             // note that this won't affect the text inside the text field AT ALL: it only makes
@@ -2417,6 +2450,7 @@ public final class InputLogic {
             startTimeMillis = SystemClock.elapsedRealtime();
         }
         // Add the word to the user history dictionary
+        if (smartLearningAllowed(settingsValues)) SmartCorrect.INSTANCE.onWordCommitted(ngramContext, chosenWord);
         performAdditionToUserHistoryDictionary(settingsValues, chosenWord, ngramContext);
         if (DebugFlags.DEBUG_ENABLED) {
             long runTimeMillis = SystemClock.elapsedRealtime() - startTimeMillis;
@@ -2518,7 +2552,8 @@ public final class InputLogic {
                     keyboard,
                     settingsValues.mSettingsValuesForSuggestion,
                     settingsValues.mAutoCorrectEnabled,
-                    inputStyle, sequenceNumber);
+                    inputStyle, sequenceNumber,
+                    mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS));
             callback.onGetSuggestedWords(suggestedWords);
         } catch (Exception e) {
             // better go without suggestions than have the keyboard crash

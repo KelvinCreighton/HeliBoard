@@ -23,6 +23,7 @@ import helium314.keyboard.latin.R
 import helium314.keyboard.latin.permissions.PermissionsUtil
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.ToolbarMode
@@ -63,6 +64,11 @@ fun TextCorrectionScreen(
         R.string.settings_category_correction,
         Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE,
         Settings.PREF_AUTO_CORRECTION,
+        SmartCorrect.PREF_ENABLED,
+        if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_AGGRESSIVENESS else null,
+        if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_NEURAL else null,
+        if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SettingsWithoutKey.SMART_CORRECT_STATUS else null,
+        if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SettingsWithoutKey.SMART_CORRECT_RESET else null,
         if (autocorrectEnabled) Settings.PREF_MORE_AUTO_CORRECTION else null,
         if (autocorrectEnabled) Settings.PREF_AUTOCORRECT_SHORTCUTS else null,
         if (autocorrectEnabled) Settings.PREF_AUTOCORRECT_CAPITALIZED_SUGGESTION else null,
@@ -120,6 +126,41 @@ fun createCorrectionSettings(context: Context) = listOf(
         R.string.autocorrect, R.string.auto_correction_summary
     ) {
         SwitchPreference(it, Defaults.PREF_AUTO_CORRECTION)
+    },
+    Setting(context, SmartCorrect.PREF_ENABLED, R.string.smart_correct, R.string.smart_correct_summary) {
+        SwitchPreference(it, true)
+    },
+    Setting(context, SmartCorrect.PREF_AGGRESSIVENESS, R.string.smart_correct_aggressiveness) { setting ->
+        SliderPreference(
+            name = setting.title,
+            key = setting.key,
+            default = 0.5f,
+            range = 0f..1f,
+            description = {
+                val text = when (it) {
+                    in 0f..0.30f -> "cautious: only corrects when very sure"
+                    in 0f..0.70f -> "balanced"
+                    else -> "eager: corrects more, may be wrong more often"
+                }
+                "${(it * 100).toInt()}% ($text)"
+            }
+        )
+    },
+    Setting(context, SmartCorrect.PREF_NEURAL, R.string.smart_correct_neural, R.string.smart_correct_neural_summary) {
+        SwitchPreference(it, true)
+    },
+    Setting(context, SettingsWithoutKey.SMART_CORRECT_STATUS, R.string.smart_correct_status) { setting ->
+        Preference(name = setting.title, description = SmartCorrect.status(), onClick = { })
+    },
+    Setting(context, SettingsWithoutKey.SMART_CORRECT_RESET, R.string.smart_correct_reset, R.string.smart_correct_reset_summary) { setting ->
+        var confirm by remember { mutableStateOf(false) }
+        Preference(name = setting.title, description = setting.description, onClick = { confirm = true })
+        if (confirm)
+            ConfirmationDialog(
+                onDismissRequest = { confirm = false },
+                onConfirmed = { SmartCorrect.resetAll() },
+                content = { Text(setting.title + "?") },
+            )
     },
     Setting(context, Settings.PREF_MORE_AUTO_CORRECTION,
         R.string.more_autocorrect, R.string.more_autocorrect_summary

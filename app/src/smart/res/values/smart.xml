@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <!-- own authorities and name so this build installs next to the regular HeliBoard -->
+    <string name="clipboard_provider_authority" translatable="false">helium314.keyboard.smart.clipprovider</string>
+    <string name="gesture_data_provider_authority" translatable="false">helium314.keyboard.smart.provider</string>
+    <string name="english_ime_name" translatable="false">HeliBoard Smart</string>
+    <string name="spell_checker_service_name" translatable="false">HeliBoard Smart Spell Checker</string>
+    <string name="ime_settings" translatable="false">HeliBoard Smart Settings</string>
+</resources>

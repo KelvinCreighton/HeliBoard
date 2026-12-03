@@ -1322,4 +1322,14 @@ New dictionary:
     <string name="gesture_data_swipe_o_scope">Tool for visualizing gesture data: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
 
     <!-- new strings should go above the section for gesture data gathering -->
+
+    <!-- Smart autocorrect (fork additions) -->
+    <string name="smart_correct" translatable="false">Smart autocorrect (on-device AI)</string>
+    <string name="smart_correct_summary" translatable="false">Ranks corrections using sentence context, your typing history, keyboard layout and what you reject or accept. Everything stays on your device.</string>
+    <string name="smart_correct_aggressiveness" translatable="false">Smart autocorrect eagerness</string>
+    <string name="smart_correct_neural" translatable="false">Use on-device language model</string>
+    <string name="smart_correct_neural_summary" translatable="false">Needs a model file (model.gguf). Understands context, e.g. there / their, form / from. Restart the keyboard after adding the file.</string>
+    <string name="smart_correct_reset" translatable="false">Forget learned corrections</string>
+    <string name="smart_correct_reset_summary" translatable="false">Deletes the words and corrections the smart autocorrect has learned from you</string>
+    <string name="smart_correct_status" translatable="false">Language model status</string>
 </resources>

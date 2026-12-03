@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- one big autocorrect-enabled text box, used to type on the real keyboard in end-to-end tests -->
+        <activity android:name="helium314.keyboard.benchmark.TypingActivity" android:exported="true"
+            android:windowSoftInputMode="stateAlwaysVisible|adjustResize" />
+    </application>
+</manifest>
