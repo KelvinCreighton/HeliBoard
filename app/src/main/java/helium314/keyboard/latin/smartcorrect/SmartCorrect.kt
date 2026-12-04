@@ -18,6 +18,8 @@ object SmartCorrect {
     const val PREF_ENABLED = "smart_correct_enabled"
     const val PREF_AGGRESSIVENESS = "smart_correct_aggressiveness"
     const val PREF_NEURAL = "smart_correct_neural"
+    const val PREF_PREVIOUS_WORD = "smart_correct_previous_word"
+    const val PREF_PREVIOUS_WORD_REVERT = "smart_correct_previous_word_revert"
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-io").apply { isDaemon = true } }
     private var prefs: SharedPreferences? = null
@@ -28,6 +30,7 @@ object SmartCorrect {
     val personal = PersonalNgram()
     val memory = CorrectionMemory()
     val corrector = SmartCorrector(personal, memory)
+    val replacements = Replacements()
 
     /** asks the keyboard to recompute the suggestion strip (set by LatinIME; called from a background thread) */
     @Volatile var refreshRequester: (() -> Unit)? = null
@@ -63,6 +66,7 @@ object SmartCorrect {
         modelHint = app.getExternalFilesDir(null)?.absolutePath?.plus("/model.gguf") ?: ""
         personal.load(File(dir, "ngram.tsv"))
         memory.load(File(dir, "corrections.tsv"))
+        replacements.load(File(dir, "replacements.tsv")) // not wiped by resetAll: the user wrote these
         initialized = true
         runCatching { NeuralLmLoader.tryLoad(app)?.let { neuralLm = it } }
             .onFailure { Log.w(TAG, "neural LM unavailable: $it") }
@@ -71,6 +75,36 @@ object SmartCorrect {
     val enabled: Boolean get() = initialized && (prefs?.getBoolean(PREF_ENABLED, true) ?: false)
     val aggressiveness: Double get() = (prefs?.getFloat(PREF_AGGRESSIVENESS, 0.5f) ?: 0.5f).toDouble()
     val neuralEnabled: Boolean get() = prefs?.getBoolean(PREF_NEURAL, true) ?: true
+
+    val previousWordEnabled: Boolean get() = enabled && neuralEnabled && (prefs?.getBoolean(PREF_PREVIOUS_WORD, true) ?: false)
+    val previousWordRevert: Boolean get() = prefs?.getBoolean(PREF_PREVIOUS_WORD_REVERT, false) ?: false
+
+    private val rechecker = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-prev").apply { isDaemon = true } }
+
+    /** calls [onFix] from a background thread if the word before the last one in [text] should change */
+    fun checkPreviousWord(text: String, onFix: (PreviousWord.Fix) -> Unit) {
+        val lm = neuralLm ?: return
+        rechecker.execute {
+            runCatching { PreviousWord.check(text, lm, memory)?.let(onFix) }
+                .onFailure { Log.w(TAG, "previous word check failed: $it") }
+        }
+    }
+
+    /** a previous-word fix was made: remember it and move the n-gram counts to the new word */
+    fun onPreviousWordFixed(prev: List<String>, fix: PreviousWord.Fix, learn: Boolean) {
+        if (!initialized || !learn) return
+        personal.unlearn(prev, fix.from)
+        personal.learn(prev, fix.to)
+        scheduleSave()
+    }
+
+    /** the user left the fix in place ([kept]) or put the old word back */
+    fun onPreviousWordOutcome(fix: PreviousWord.Fix, kept: Boolean) {
+        if (!initialized) return
+        if (kept) memory.onAccepted(PreviousWord.key(fix.from), fix.to)
+        else memory.onRejected(PreviousWord.key(fix.from), fix.to)
+        scheduleSave()
+    }
 
     /** test/benchmark hook: sees the raw inputs of every evaluation */
     @Volatile var captureHook: ((String, Boolean, List<Candidate>, List<String>) -> Unit)? = null

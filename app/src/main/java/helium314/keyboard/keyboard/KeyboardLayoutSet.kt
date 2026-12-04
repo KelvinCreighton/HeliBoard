@@ -18,7 +18,8 @@ import helium314.keyboard.latin.RichInputMethodManager.Companion.getInstance
 import helium314.keyboard.latin.RichInputMethodSubtype
 import helium314.keyboard.latin.RichInputMethodSubtype.Companion.emojiSubtype
 import helium314.keyboard.latin.RichInputMethodSubtype.Companion.noLanguageSubtype
-import helium314.keyboard.latin.dictionary.DictionaryInfoUtils.getLocalesWithEmojiDicts
+import helium314.keyboard.latin.dictionary.Dictionary
+import helium314.keyboard.latin.dictionary.DictionaryInfoUtils.getCachedDictForLocaleAndType
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValues
 import helium314.keyboard.latin.utils.InputTypeUtils
@@ -167,8 +168,9 @@ class KeyboardLayoutSet internal constructor(private val mContext: Context, priv
                 val builder = Builder(context, ei, null)
                 builder.params.mode = KeyboardMode.TEXT
                 val sv = Settings.getValues()
-                val dictLocales = getLocalesWithEmojiDicts(context)
-                builder.params.emojiSearchAvailable = sv.mLocale in dictLocales || sv.mSecondaryLocales.any { it in dictLocales }
+                // check the keyboard's language (not the system language), as the emoji search itself does
+                builder.params.emojiSearchAvailable = (listOf(getInstance().currentSubtype.locale) + sv.mSecondaryLocales)
+                    .any { getCachedDictForLocaleAndType(it, Dictionary.TYPE_EMOJI, context) != null }
                 val width = ResourceUtils.getKeyboardWidth(context, sv)
                 // actually the keyboard does not have full height, but at this point we use it to get correct key heights
                 val height = ResourceUtils.getKeyboardHeight(context.resources, sv)

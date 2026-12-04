@@ -33,6 +33,7 @@ import helium314.keyboard.event.HapticEvent
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
+import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.AudioAndHapticFeedbackManager
 import helium314.keyboard.latin.dictionary.Dictionary
 import helium314.keyboard.latin.R
@@ -240,6 +241,7 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
     }
 
     fun setSuggestions(suggestions: SuggestedWords, isRtlLanguage: Boolean) {
+        replaceView = null
         clear()
         setRtl(isRtlLanguage)
         suggestedWords = suggestions
@@ -338,6 +340,13 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
 
         // tag for word views is set in SuggestionStripLayoutHelper (setupWordViewsTextAndColor, layoutPunctuationSuggestions)
+        if (view === replaceView) {
+            replaceView = null
+            val from = replaceSource ?: return
+            SmartCorrect.replacements.begin(from)
+            KeyboardSwitcher.getInstance().showToast(context.getString(R.string.replace_with_hint, from), false)
+            return
+        }
         if (tag is Int) {
             if (tag >= suggestedWords.size) {
                 return
@@ -383,6 +392,14 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
 
     @SuppressLint("ClickableViewAccessibility") // no need for View#performClick, we only return false mostly anyway
     private fun onLongClickSuggestion(wordView: TextView): Boolean {
+        val typed = suggestedWords.typedWordInfo?.word
+        if (!typed.isNullOrEmpty() && wordView.text.toString().equals(typed, ignoreCase = true)) {
+            // long press on what was typed offers a custom replacement; the next tap on it starts one
+            replaceSource = typed
+            replaceView = wordView
+            wordView.text = context.getString(R.string.replace_with)
+            return true
+        }
         var showIcon = true
         if (wordView.tag is Int) {
             val index = wordView.tag as Int
@@ -424,6 +441,9 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
         }
         return showMoreSuggestions()
     }
+
+    private var replaceView: View? = null
+    private var replaceSource: String? = null
 
     private fun showMoreSuggestions(): Boolean {
         if (suggestedWords.size <= startIndexOfMoreSuggestions) {

@@ -10,6 +10,8 @@ import static helium314.keyboard.latin.common.SuggestionSpanUtilsKt.getTextWithS
 
 import android.graphics.Color;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.text.InputType;
 import android.text.SpannableString;
@@ -54,6 +56,7 @@ import helium314.keyboard.latin.common.SuggestionSpanUtilsKt;
 import helium314.keyboard.latin.define.DebugFlags;
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsValues;
+import helium314.keyboard.latin.smartcorrect.PreviousWord;
 import helium314.keyboard.latin.smartcorrect.SmartCorrect;
 import helium314.keyboard.latin.settings.SpacingAndPunctuations;
 import helium314.keyboard.latin.suggestions.PunctuationSuggestions;
@@ -306,6 +309,11 @@ public final class InputLogic {
             else
                 BackgroundGatheringCache.INSTANCE.onPickSuggestion(suggestionInfo, mWordComposer.getTypedWord());
         }
+
+        final kotlin.Pair<String, String> added = SmartCorrect.INSTANCE.getReplacements()
+                .complete(suggestion, System.currentTimeMillis());
+        if (added != null)
+            KeyboardSwitcher.getInstance().showToast(added.getFirst() + " \u2192 " + added.getSecond(), true);
 
         Event event = Event.createSuggestionPickedEvent(suggestionInfo);
         InputTransaction inputTransaction = new InputTransaction(settingsValues, event,
@@ -1135,6 +1143,85 @@ public final class InputLogic {
      * @param event The event to handle.
      * @param inputTransaction The transaction in progress.
      */
+    // previous-word correction: waiting to be applied, and the one just applied (for the optional revert)
+    private PreviousWord.Fix mPendingPreviousWordFix;
+    private PreviousWord.Fix mAppliedPreviousWordFix;
+    private int mAppliedPreviousWordCursor = -1;
+    private final Handler mPreviousWordHandler = new Handler(Looper.getMainLooper());
+
+    // fix whose fate (kept or undone by the user) is not yet known
+    private PreviousWord.Fix mUnjudgedPreviousWordFix;
+    private int mSpacesSincePreviousWordFix;
+
+    /** After two more words, see whether the user left the fix alone or typed the old words again. */
+    private void judgePreviousWordFix() {
+        final PreviousWord.Fix fix = mUnjudgedPreviousWordFix;
+        if (fix == null || !smartLearningAllowed(Settings.getValues())) return;
+        final String text = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS);
+        if (text.contains(fix.getBefore())) {
+            SmartCorrect.INSTANCE.onPreviousWordOutcome(fix, false);
+        } else if (++mSpacesSincePreviousWordFix < 2) {
+            return;
+        } else if (text.contains(fix.getAfter())) {
+            SmartCorrect.INSTANCE.onPreviousWordOutcome(fix, true);
+        }
+        mUnjudgedPreviousWordFix = null;
+    }
+
+    private void requestPreviousWordCheck() {
+        if (!SmartCorrect.INSTANCE.getPreviousWordEnabled()) return;
+        SmartCorrect.INSTANCE.checkPreviousWord(mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS),
+                fix -> {
+                    mPreviousWordHandler.post(() -> {
+                        mPendingPreviousWordFix = fix;
+                        applyPreviousWordFix();
+                    });
+                    return kotlin.Unit.INSTANCE;
+                });
+    }
+
+    /** Only edits while no word is being composed; otherwise it is retried after the next separator. */
+    private void applyPreviousWordFix() {
+        final PreviousWord.Fix fix = mPendingPreviousWordFix;
+        if (fix == null || mWordComposer.isComposingWord() || mConnection.hasSelection()) return;
+        final String text = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS);
+        final int start = text.lastIndexOf(fix.getBefore());
+        mPendingPreviousWordFix = null;
+        // at most one further word may have been typed meanwhile
+        if (start < 0 || text.substring(start + fix.getBefore().length()).trim().contains(" ")) return;
+        final String rest = text.substring(start + fix.getBefore().length());
+        replaceBeforeCursor(fix.getBefore() + rest, fix.getAfter() + rest);
+        mAppliedPreviousWordFix = new PreviousWord.Fix(fix.getBefore() + rest, fix.getAfter() + rest);
+        mAppliedPreviousWordCursor = mConnection.getExpectedSelectionEnd();
+        mUnjudgedPreviousWordFix = fix;
+        mSpacesSincePreviousWordFix = 0;
+        final String[] earlier = text.substring(0, start).trim().split("\\s+");
+        SmartCorrect.INSTANCE.onPreviousWordFixed(
+                java.util.Collections.singletonList(earlier[earlier.length - 1]), fix, smartLearningAllowed(Settings.getValues()));
+    }
+
+    private void replaceBeforeCursor(final String from, final String to) {
+        mConnection.beginBatchEdit();
+        mConnection.deleteTextBeforeCursor(from.length());
+        mConnection.commitText(to, 1);
+        mConnection.endBatchEdit();
+    }
+
+    private boolean revertPreviousWordFix() {
+        final PreviousWord.Fix fix = mAppliedPreviousWordFix;
+        mAppliedPreviousWordFix = null;
+        if (fix == null || !SmartCorrect.INSTANCE.getPreviousWordRevert() || mWordComposer.isComposingWord()
+                || mConnection.hasSelection() || mConnection.getExpectedSelectionEnd() != mAppliedPreviousWordCursor
+                || !mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS).endsWith(fix.getAfter()))
+            return false;
+        replaceBeforeCursor(fix.getAfter(), fix.getBefore());
+        if (mUnjudgedPreviousWordFix != null) {
+            SmartCorrect.INSTANCE.onPreviousWordOutcome(mUnjudgedPreviousWordFix, false);
+            mUnjudgedPreviousWordFix = null;
+        }
+        return true;
+    }
+
     private void handleSeparatorEvent(final Event event, final InputTransaction inputTransaction,
             final LatinIME.UIHandler handler) {
         final int codePoint = event.getCodePoint();
@@ -1252,6 +1339,14 @@ public final class InputLogic {
         }
 
         inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
+        if (Constants.CODE_SPACE == codePoint && settingsValues.mAutoCorrectEnabled) {
+            // posted, so that it runs after the batch edit of this key press has finished
+            mPreviousWordHandler.post(() -> {
+                judgePreviousWordFix();
+                applyPreviousWordFix();
+                requestPreviousWordCheck();
+            });
+        }
     }
 
     /**
@@ -1317,6 +1412,7 @@ public final class InputLogic {
             inputTransaction.setRequiresUpdateSuggestions();
             return;
         }
+        if (revertPreviousWordFix()) return;
         if (mLastComposedWord.canRevertCommit() && sv.mBackspaceRevertsAutocorrect) {
             String lastComposedWord = mLastComposedWord.mTypedWord;
             revertCommit(inputTransaction);

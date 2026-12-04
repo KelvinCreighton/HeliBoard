@@ -232,6 +232,17 @@ public final class EmojiPalettesView extends LinearLayout
         setMeasuredDimension(width, height);
     }
 
+    /**
+     * This view does not reliably receive the window insets (it is hidden when they are dispatched),
+     * so without this its bottom row ends up behind the navigation buttons.
+     */
+    private void applyNavigationBarPadding() {
+        final android.view.WindowInsets insets = getRootWindowInsets();
+        if (insets == null || Settings.getValues().mIsFloatingKeyboard) return;
+        setPadding(getPaddingLeft(), getPaddingTop(), getPaddingRight(), insets.getSystemWindowInsetBottom());
+        requestLayout();
+    }
+
     private void addTab(LinearLayout host, EmojiCategory.Category category) {
         final ImageView iconView = new ImageView(getContext());
         mColors.setBackground(iconView, ColorType.STRIP_BACKGROUND);
@@ -358,6 +369,7 @@ public final class EmojiPalettesView extends LinearLayout
 
     public void startEmojiPalettes(final KeyVisualAttributes keyVisualAttr,
                final EditorInfo editorInfo, final KeyboardActionListener keyboardActionListener) {
+        applyNavigationBarPadding();
         initialize();
 
         setupBottomRowKeyboard(editorInfo, keyboardActionListener);

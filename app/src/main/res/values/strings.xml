@@ -153,6 +153,15 @@
     <!-- Description for auto_correct_capitalized_suggestions -->
     <string name="auto_correct_capitalized_suggestions_description">After pressing shift to capitalize suggestions, auto-correct will trigger</string>
     <!-- Option to undo auto correction with backspace -->
+    <string name="smart_correct_previous_word">Correct the previous word</string>
+    <string name="smart_correct_previous_word_summary">Change words like its / it\'s once the following word is typed</string>
+    <string name="smart_correct_previous_word_revert">Backspace reverts previous-word correction</string>
+    <string name="replace_with">Replace…</string>
+    <string name="replace_with_hint">Type what should replace \"%s\", then tap it above the keys</string>
+    <string name="custom_replacements">Custom replacements</string>
+    <string name="custom_replacements_summary">Long-press a typed word above the keys to add one</string>
+    <string name="custom_replacements_empty">None yet</string>
+    <string name="custom_replacements_remove">Tap one to remove it</string>
     <string name="backspace_reverts_autocorrect">Backspace reverts autocorrect</string>
     <!-- Option to disable auto correction. -->
     <string name="auto_correction_threshold_mode_off">Off</string> <!-- todo: rename to generic_off or sth -->

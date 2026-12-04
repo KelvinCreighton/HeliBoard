@@ -54,6 +54,13 @@ class ShadowInputMethodManager2 : ShadowInputMethodManager() {
 
 @Implements(BinaryDictionaryUtils::class)
 object ShadowBinaryDictionaryUtils {
+    // reading a dictionary header needs the native library, which unit tests don't have
+    @Implementation
+    @JvmStatic
+    @Throws(java.io.IOException::class)
+    fun getHeader(file: java.io.File): helium314.keyboard.latin.makedict.DictionaryHeader? =
+        throw java.io.IOException("no native library")
+
     @Implementation
     @JvmStatic
     fun calcNormalizedScore(beforeString: String, afterString: String, score: Int): Float {

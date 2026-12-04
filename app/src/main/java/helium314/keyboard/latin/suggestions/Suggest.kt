@@ -26,6 +26,7 @@ import helium314.keyboard.latin.dictionary.Dictionary
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
 import helium314.keyboard.latin.smartcorrect.Candidate
+import helium314.keyboard.latin.smartcorrect.OneLetter
 import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.smartcorrect.Verdict
 import helium314.keyboard.latin.utils.AutoCorrectionUtils
@@ -156,7 +157,19 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             firstOccurrenceOfTypedWordInSuggestions,
             typedWordFirstOccurrenceWordInfo
         )
-        val hasAutoCorrection = if (smartResult == null) nativeHasAutoCorrection else {
+        val canForce = isCorrectionEnabled && wordComposer.isComposingWord && !wordComposer.isResumed
+        val replacement = if (canForce) SmartCorrect.replacements.get(capitalizedTypedWord) else null
+        val oneLetterFix = replacement ?: if (SmartCorrect.enabled && canForce)
+                OneLetter.fix(capitalizedTypedWord, mDictionaryFacilitator.mainLocale.language)
+                    ?.takeUnless { SmartCorrect.memory.isBlocked(capitalizedTypedWord, it) }
+            else null
+        if (oneLetterFix != null) {
+            suggestionsContainer.removeAll { it.word == oneLetterFix }
+            suggestionsContainer.add(0, SuggestedWordInfo(oneLetterFix, "", SuggestedWordInfo.MAX_SCORE - 1,
+                SuggestedWordInfo.KIND_CORRECTION, Dictionary.DICTIONARY_HARDCODED,
+                SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE))
+        }
+        val hasAutoCorrection = if (oneLetterFix != null) true else if (smartResult == null) nativeHasAutoCorrection else {
             val best = suggestionsContainer.firstOrNull()
             isCorrectionEnabled && smartResult.verdict == Verdict.CORRECT && best != null
                 && best.word.equals(smartResult.best.word, true)

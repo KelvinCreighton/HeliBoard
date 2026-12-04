@@ -145,6 +145,12 @@ class ClipboardHistoryView @JvmOverloads constructor(
             editorInfo: EditorInfo,
             keyboardActionListener: KeyboardActionListener
     ) {
+        // hidden when the window insets are dispatched, so apply the navigation bar padding here
+        val bottom = rootWindowInsets?.systemWindowInsetBottom
+        if (bottom != null && !Settings.getValues().mIsFloatingKeyboard) {
+            setPadding(paddingLeft, paddingTop, paddingRight, bottom)
+            requestLayout()
+        }
         clipboardHistoryManager = historyManager
         initialize()
         setupToolbarKeys()

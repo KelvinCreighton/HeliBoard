@@ -6,6 +6,14 @@ import android.content.Context
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -61,12 +69,14 @@ fun TextCorrectionScreen(
     val gestureEnabled = JniUtils.sHaveGestureLib && prefs.getBoolean(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
     val items = listOf(
         SettingsWithoutKey.EDIT_PERSONAL_DICTIONARY,
+        SettingsWithoutKey.CUSTOM_REPLACEMENTS,
         R.string.settings_category_correction,
         Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE,
         Settings.PREF_AUTO_CORRECTION,
         SmartCorrect.PREF_ENABLED,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_AGGRESSIVENESS else null,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_NEURAL else null,
+        if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_PREVIOUS_WORD else null,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SettingsWithoutKey.SMART_CORRECT_STATUS else null,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SettingsWithoutKey.SMART_CORRECT_RESET else null,
         if (autocorrectEnabled) Settings.PREF_MORE_AUTO_CORRECTION else null,
@@ -74,6 +84,7 @@ fun TextCorrectionScreen(
         if (autocorrectEnabled) Settings.PREF_AUTOCORRECT_CAPITALIZED_SUGGESTION else null,
         if (autocorrectEnabled) Settings.PREF_AUTO_CORRECT_CONFIDENCE else null,
         if (autocorrectEnabled) Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT else null,
+        if (autocorrectEnabled) SmartCorrect.PREF_PREVIOUS_WORD_REVERT else null,
         Settings.PREF_AUTO_CAP,
         R.string.settings_category_space,
         Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD,
@@ -117,6 +128,29 @@ fun createCorrectionSettings(context: Context) = listOf(
             onClick = { SettingsDestination.navigateTo(SettingsDestination.PersonalDictionaries) },
         ) { NextScreenIcon() }
     },
+    Setting(context, SettingsWithoutKey.CUSTOM_REPLACEMENTS, R.string.custom_replacements, R.string.custom_replacements_summary) { setting ->
+        var show by remember { mutableStateOf(false) }
+        Preference(name = setting.title, description = setting.description, onClick = { SmartCorrect.init(context); show = true })
+        if (show) {
+            var pairs by remember { mutableStateOf(SmartCorrect.replacements.all()) }
+            ConfirmationDialog(
+                onDismissRequest = { show = false },
+                onConfirmed = { },
+                content = {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        if (pairs.isEmpty()) Text(stringResource(R.string.custom_replacements_empty))
+                        else Text(stringResource(R.string.custom_replacements_remove))
+                        pairs.forEach { (from, to) ->
+                            Text("$from \u2192 $to", Modifier.fillMaxWidth().clickable {
+                                SmartCorrect.replacements.remove(from)
+                                pairs = SmartCorrect.replacements.all()
+                            }.padding(vertical = 12.dp))
+                        }
+                    }
+                },
+            )
+        }
+    },
     Setting(context, Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE,
         R.string.prefs_block_potentially_offensive_title, R.string.prefs_block_potentially_offensive_summary
     ) {
@@ -148,6 +182,12 @@ fun createCorrectionSettings(context: Context) = listOf(
     },
     Setting(context, SmartCorrect.PREF_NEURAL, R.string.smart_correct_neural, R.string.smart_correct_neural_summary) {
         SwitchPreference(it, true)
+    },
+    Setting(context, SmartCorrect.PREF_PREVIOUS_WORD, R.string.smart_correct_previous_word, R.string.smart_correct_previous_word_summary) {
+        SwitchPreference(it, true)
+    },
+    Setting(context, SmartCorrect.PREF_PREVIOUS_WORD_REVERT, R.string.smart_correct_previous_word_revert) {
+        SwitchPreference(it, false)
     },
     Setting(context, SettingsWithoutKey.SMART_CORRECT_STATUS, R.string.smart_correct_status) { setting ->
         Preference(name = setting.title, description = SmartCorrect.status(), onClick = { })
