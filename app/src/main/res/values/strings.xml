@@ -155,6 +155,7 @@
     <!-- Option to undo auto correction with backspace -->
     <string name="smart_correct_previous_word">Correct the previous word</string>
     <string name="smart_correct_previous_word_summary">Change words like its / it\'s once the following word is typed</string>
+    <string name="smart_correct_previous_word_count">Previous words to check</string>
     <string name="smart_correct_previous_word_revert">Backspace reverts previous-word correction</string>
     <string name="replace_with">Replace…</string>
     <string name="replace_with_hint">Type what should replace \"%s\", then tap it above the keys</string>

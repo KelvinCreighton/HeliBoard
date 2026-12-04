@@ -20,6 +20,14 @@ class PreviousWordTest {
         assertEquals("It's up ", PreviousWord.check("Its up ", lm)?.after)
     }
 
+    @Test fun looksFurtherBackWhenAsked() {
+        assertNull(PreviousWord.check("its up there now ", lm, count = 1))
+        val fix = PreviousWord.check("I think its up there now ", lm, count = 3)!!
+        assertEquals("its up there now ", fix.before)
+        assertEquals("it's up there now ", fix.after)
+        assertEquals("it's up. ", PreviousWord.check("its up. ", lm)?.after)
+    }
+
     @Test fun leavesOtherTextAlone() {
         assertNull(PreviousWord.check("it's up ", lm))
         assertNull(PreviousWord.check("the dog ", lm))

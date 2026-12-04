@@ -77,6 +77,8 @@ fun TextCorrectionScreen(
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_AGGRESSIVENESS else null,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_NEURAL else null,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SmartCorrect.PREF_PREVIOUS_WORD else null,
+        if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true) && prefs.getBoolean(SmartCorrect.PREF_PREVIOUS_WORD, true))
+            SmartCorrect.PREF_PREVIOUS_WORD_COUNT else null,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SettingsWithoutKey.SMART_CORRECT_STATUS else null,
         if (prefs.getBoolean(SmartCorrect.PREF_ENABLED, true)) SettingsWithoutKey.SMART_CORRECT_RESET else null,
         if (autocorrectEnabled) Settings.PREF_MORE_AUTO_CORRECTION else null,
@@ -185,6 +187,16 @@ fun createCorrectionSettings(context: Context) = listOf(
     },
     Setting(context, SmartCorrect.PREF_PREVIOUS_WORD, R.string.smart_correct_previous_word, R.string.smart_correct_previous_word_summary) {
         SwitchPreference(it, true)
+    },
+    Setting(context, SmartCorrect.PREF_PREVIOUS_WORD_COUNT, R.string.smart_correct_previous_word_count) { setting ->
+        SliderPreference(
+            name = setting.title,
+            key = setting.key,
+            default = SmartCorrect.DEFAULT_PREVIOUS_WORD_COUNT,
+            range = 1f..5f,
+            stepSize = 1,
+            description = { "$it" }
+        )
     },
     Setting(context, SmartCorrect.PREF_PREVIOUS_WORD_REVERT, R.string.smart_correct_previous_word_revert) {
         SwitchPreference(it, false)

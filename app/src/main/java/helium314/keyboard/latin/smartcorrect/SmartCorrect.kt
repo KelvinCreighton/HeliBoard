@@ -19,6 +19,8 @@ object SmartCorrect {
     const val PREF_AGGRESSIVENESS = "smart_correct_aggressiveness"
     const val PREF_NEURAL = "smart_correct_neural"
     const val PREF_PREVIOUS_WORD = "smart_correct_previous_word"
+    const val PREF_PREVIOUS_WORD_COUNT = "smart_correct_previous_word_count"
+    const val DEFAULT_PREVIOUS_WORD_COUNT = 3
     const val PREF_PREVIOUS_WORD_REVERT = "smart_correct_previous_word_revert"
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-io").apply { isDaemon = true } }
@@ -79,13 +81,20 @@ object SmartCorrect {
     val previousWordEnabled: Boolean get() = enabled && neuralEnabled && (prefs?.getBoolean(PREF_PREVIOUS_WORD, true) ?: false)
     val previousWordRevert: Boolean get() = prefs?.getBoolean(PREF_PREVIOUS_WORD_REVERT, false) ?: false
 
+    val previousWordCount: Int get() = prefs?.getInt(PREF_PREVIOUS_WORD_COUNT, DEFAULT_PREVIOUS_WORD_COUNT) ?: DEFAULT_PREVIOUS_WORD_COUNT
+    private val latestCheck = java.util.concurrent.atomic.AtomicInteger()
+
     private val rechecker = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-prev").apply { isDaemon = true } }
 
     /** calls [onFix] from a background thread if the word before the last one in [text] should change */
     fun checkPreviousWord(text: String, onFix: (PreviousWord.Fix) -> Unit) {
         val lm = neuralLm ?: return
+        val count = previousWordCount
+        val request = latestCheck.incrementAndGet()
         rechecker.execute {
-            runCatching { PreviousWord.check(text, lm, memory)?.let(onFix) }
+            // when checking several words, a newer request covers this one, so don't fall behind on old ones
+            if (count > 1 && request != latestCheck.get()) return@execute
+            runCatching { PreviousWord.check(text, lm, memory, count)?.let(onFix) }
                 .onFailure { Log.w(TAG, "previous word check failed: $it") }
         }
     }

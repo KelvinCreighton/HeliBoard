@@ -1187,8 +1187,8 @@ public final class InputLogic {
         final String text = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS);
         final int start = text.lastIndexOf(fix.getBefore());
         mPendingPreviousWordFix = null;
-        // at most one further word may have been typed meanwhile
-        if (start < 0 || text.substring(start + fix.getBefore().length()).trim().contains(" ")) return;
+        // a few further words may have been typed while the model was working
+        if (start < 0 || text.substring(start + fix.getBefore().length()).trim().split(" ").length > 3) return;
         final String rest = text.substring(start + fix.getBefore().length());
         replaceBeforeCursor(fix.getBefore() + rest, fix.getAfter() + rest);
         mAppliedPreviousWordFix = new PreviousWord.Fix(fix.getBefore() + rest, fix.getAfter() + rest);

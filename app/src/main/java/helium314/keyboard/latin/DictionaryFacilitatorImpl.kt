@@ -569,6 +569,12 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
                 if (word.length == 1 && info.sourceDict.mDictType == Dictionary.TYPE_EMOJI && !StringUtils.mightBeEmoji(word[0].code))
                     continue
 
+                // also catches emojis from an already loaded emoji dictionary and from typing history;
+                // emojis the user added to the personal dictionary themselves are kept
+                if (!Settings.getValues().mSuggestEmojis && dictType != Dictionary.TYPE_USER
+                    && (info.sourceDict.mDictType == Dictionary.TYPE_EMOJI || info.isEmoji))
+                    continue
+
                 suggestions.add(info)
             }
         }
