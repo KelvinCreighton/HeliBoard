@@ -26,6 +26,7 @@ import helium314.keyboard.latin.dictionary.Dictionary
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
 import helium314.keyboard.latin.smartcorrect.Candidate
+import helium314.keyboard.latin.smartcorrect.CasualWords
 import helium314.keyboard.latin.smartcorrect.OneLetter
 import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.smartcorrect.Verdict
@@ -157,7 +158,9 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             firstOccurrenceOfTypedWordInSuggestions,
             typedWordFirstOccurrenceWordInfo
         )
-        val canForce = isCorrectionEnabled && wordComposer.isComposingWord && !wordComposer.isResumed
+        // while the user types the word for a custom replacement, it must stay exactly as typed
+        val replacing = SmartCorrect.replacements.isPending()
+        val canForce = isCorrectionEnabled && wordComposer.isComposingWord && !wordComposer.isResumed && !replacing
         val replacement = if (canForce) SmartCorrect.replacements.get(capitalizedTypedWord) else null
         val oneLetterFix = replacement ?: if (SmartCorrect.enabled && canForce)
                 OneLetter.fix(capitalizedTypedWord, mDictionaryFacilitator.mainLocale.language)
@@ -169,7 +172,11 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
                 SuggestedWordInfo.KIND_CORRECTION, Dictionary.DICTIONARY_HARDCODED,
                 SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE))
         }
-        val hasAutoCorrection = if (oneLetterFix != null) true else if (smartResult == null) nativeHasAutoCorrection else {
+        // without the language model (switched off, still loading, or too slow for this word) the decoder decides
+        val hasAutoCorrection = if (replacing) false else if (oneLetterFix != null) true
+            else if (smartResult == null || !smartResult.lmUsed)
+                nativeHasAutoCorrection && !(smartResult != null && CasualWords.contains(capitalizedTypedWord))
+            else {
             val best = suggestionsContainer.firstOrNull()
             isCorrectionEnabled && smartResult.verdict == Verdict.CORRECT && best != null
                 && best.word.equals(smartResult.best.word, true)
@@ -211,6 +218,9 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             (hasAutoCorrection
                 || (Settings.getValues().mCenterSuggestionTextToEnter && !wordComposer.isResumed)
                 || typedWordWasCapitalized
+                // a word the dictionaries don't know is shown too, so it can be kept knowingly or made a replacement
+                || (SmartCorrect.enabled && typedWordFirstOccurrenceWordInfo == null && wordComposer.isComposingWord
+                    && !wordComposer.isResumed && !resultsArePredictions)
             ) && suggestionsList.size >= indexOfTypedWord && capitalizedTypedWord.isNotEmpty()) {
             if (typedWordFirstOccurrenceWordInfo != null) {
                 addDebugInfo(typedWordFirstOccurrenceWordInfo, capitalizedTypedWord)

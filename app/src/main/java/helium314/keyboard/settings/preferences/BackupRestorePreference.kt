@@ -22,6 +22,7 @@ import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.FileUtils
 import helium314.keyboard.latin.database.Database
 import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.utils.DeviceProtectedUtils
 import helium314.keyboard.latin.utils.ExecutorUtils
 import helium314.keyboard.latin.utils.LayoutUtilsCustom
@@ -98,6 +99,7 @@ fun BackupRestorePreference(setting: Setting) {
 private fun backupLauncher(onError: (String) -> Unit): ManagedActivityResultLauncher<Intent, ActivityResult> {
     val ctx = LocalContext.current
     return filePicker { uri ->
+        SmartCorrect.flush() // write what was learned so far, so the backup has it
         // zip all files matching the backup patterns
         // essentially this is the typed words information, and user-added dictionaries
         val filesDir = ctx.filesDir ?: return@filePicker
@@ -224,6 +226,7 @@ private fun restoreLauncher(onError: (String) -> Unit): ManagedActivityResultLau
                     throw Exception("nothing to restore in the given file")
 
                 Database.copyFromDb(restoredDb, ctx)
+                SmartCorrect.loadData()
                 filesDir2.deleteRecursively()
                 deviceProtectedFilesDir2.deleteRecursively()
                 if (Looper.myLooper() == null)
@@ -348,4 +351,5 @@ private val backupFilePatterns by lazy { listOf(
     "custom_font".toRegex(),
     "custom_emoji_font".toRegex(),
     "clipboard/.*".toRegex(),
+    "smartcorrect${File.separator}(ngram|corrections|replacements)\\.tsv".toRegex(), // smart autocorrect: learned data and own replacements
 ) }

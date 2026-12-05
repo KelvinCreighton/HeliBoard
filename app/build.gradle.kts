@@ -84,9 +84,17 @@ android {
                 variant.proguardFiles.add(project.layout.buildDirectory.file(project.buildFile.parent + "/dontoptimize.pro"))
                 variant.proguardFiles.add(project.layout.buildDirectory.file(project.buildFile.parent + "/proguard-rules.pro"))
             }
+            // the smart fork has its own version, so installed builds can be told apart (Settings > About)
+            val smartVersion = "1.0"
+            val smartVersionCode = 4310 // above every upstream 4.3 build, so it updates them
             variant.outputs.forEach { output ->
+                if (variant.buildType == "smart") {
+                    output.versionName.set("$smartVersion (based on HeliBoard ${defaultConfig.versionName})")
+                    output.versionCode.set(smartVersionCode)
+                }
                 if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
-                    output.outputFileName = "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
+                    output.outputFileName = if (variant.buildType == "smart") "HeliBoard-Smart_$smartVersion.apk"
+                        else "HeliBoard_${defaultConfig.versionName}-${variant.buildType}.apk"
                 }
             }
         }

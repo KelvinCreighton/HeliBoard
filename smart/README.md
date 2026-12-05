@@ -13,7 +13,33 @@ given the last ~160 characters. The correction is applied only if it beats the t
 Learning is disabled in incognito mode / when personalised dictionaries are off / in password fields.
 Everything is offline; the model is bundled in the APK. Installs beside normal HeliBoard (`helium314.keyboard.smart`).
 
-## Benchmarks (synthetic typos injected into held-out book text and SMS text; real decoder + same LM)
+## Fixing earlier words (1.0)
+After every space the last 1–5 words (setting "Words to recheck") are scored again, now with the words that came after
+them: same candidates as the autocorrect saw (plus confusables: its/it's, their/there/they're, your/you're, …), same
+scoring, plus the language model on the whole rest of the sentence. A word still as typed needs the same evidence an
+autocorrection would, minus a little for dictionary words (the right-hand context makes the model far more reliable);
+an unknown word that was kept on purpose gets no discount. Words picked by hand, slang (lol, tho, babe, …),
+mid-sentence names and ALL-CAPS are never touched. A change is highlighted like an autocorrection and learned like one.
+Backspace only undoes it if "Backspace undoes earlier-word fixes" is on (default off). Missing spaces
+("upthere" → "up there") are now corrected too.
+
+Held-out results (same synthetic method, `tools/revise_eval.py`, 3 words rechecked; before → after recheck):
+| | book text | SMS text |
+|---|---|---|
+| typos fixed | 81% → 89% | 75% → 83% |
+| real-word errors (their/there, form/from…) fixed | 55% → 92% | 34% → 80% |
+| missing apostrophe fixed | 68% → 91% | – |
+| correct words changed by the recheck | 0.0–0.5% | 0.8% clean, 2.3% confusables, 2.5% slang |
+
+## Other 1.0 changes
+* Custom replacements: long-press a typed word above the keys → Replace… (the word is cleared, type the replacement,
+  space), or manage them in Settings → Text correction → Custom replacements (add / remove).
+* Unknown typed words are always shown in the strip so they can be kept or turned into a replacement.
+* If the language model is too slow for a word, the normal HeliBoard autocorrect is used for it (instead of none).
+* Learned words, corrections and replacements are included in Settings → Backup.
+* The model is unpacked once to `noBackupFilesDir` and loaded in the background.
+
+## Benchmarks of the word being typed (synthetic typos injected into held-out book text and SMS text; real decoder + same LM)
 | | original HeliBoard | smart (held-out book) | smart (held-out SMS) |
 |---|---|---|---|
 | typos fixed | 64% | 79% | 70% |

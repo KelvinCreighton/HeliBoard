@@ -10,8 +10,11 @@ class ReplacementsTest {
     @Test fun addApplyRemove() {
         val r = Replacements()
         r.begin("tjo", 0)
-        assertNull(r.complete("tjo", 1))
-        assertEquals("tjo" to "tho", r.complete("tho", 2))
+        assertNull(r.complete("tjo", 1))          // the same word again ends the request
+        assertNull(r.complete("tho", 2))
+        r.begin("tjo", 0)
+        assertEquals("tjo" to "tho", r.complete("Tho", 2)) // capitalised at a sentence start: stored lower case
+        assertNull(r.complete("other", 3))         // only the next word
         assertEquals("tho", r.get("tjo"))
         assertEquals("Tho", r.get("Tjo"))
         r.remove("tjo")

@@ -58,7 +58,8 @@ class SuggestTest {
     }
 
     @BeforeTest fun reset() {
-        latinIME.prefs().edit { clear() }
+        // these tests check the stock suggestion logic; the smart layer is tested in SmartCorrectTest and below
+        latinIME.prefs().edit { clear(); putBoolean(helium314.keyboard.latin.smartcorrect.SmartCorrect.PREF_ENABLED, false) }
         currentTypingLocale = Locale.ENGLISH
         tapTypingSuggestions = suggestionResults(emptyList())
         glideTypingSuggestions = suggestionResults(emptyList())
@@ -280,6 +281,10 @@ class SuggestTest {
         tapTypingSuggestions = suggestionResults(listOf(suggestion("hello", 123, currentTypingLocale)))
         val results = getSuggestedWords(false, "henlo", CapsMode.OFF)
         assertEquals(listOf("henlo", "hello"), results.suggestedWordInfoList.map { it.word })
+        // with smart autocorrect an unknown typed word is also shown (index 0 is never shown in the strip)
+        latinIME.prefs().edit { putBoolean(helium314.keyboard.latin.smartcorrect.SmartCorrect.PREF_ENABLED, true) }
+        assertEquals(listOf("henlo", "henlo", "hello"),
+            getSuggestedWords(false, "henlo", CapsMode.OFF).suggestedWordInfoList.map { it.word })
 
         tapTypingSuggestions = suggestionResults(listOf(suggestion("hello", 123, currentTypingLocale)))
         val results2 = getSuggestedWords(false, "hello", CapsMode.OFF)

@@ -344,6 +344,8 @@ class SuggestionStripView(context: Context, attrs: AttributeSet?, defStyle: Int)
             replaceView = null
             val from = replaceSource ?: return
             SmartCorrect.replacements.begin(from)
+            // clear the word, so the user can type its replacement right away
+            listener.onCodeInput(KeyCode.DELETE_WORD, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
             KeyboardSwitcher.getInstance().showToast(context.getString(R.string.replace_with_hint, from), false)
             return
         }

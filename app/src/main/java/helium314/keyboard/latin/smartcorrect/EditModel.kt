@@ -29,6 +29,11 @@ object EditModel {
     const val COST_DOUBLE_LETTER = 0.45
     const val COST_APOSTROPHE = 0.25
     const val COST_TRANSPOSE = 0.5
+    /** a missing space between two words ("upthere") is one of the most common slips */
+    const val COST_MISSING_SPACE = 0.35
+    /** a bottom-row letter typed instead of the space bar ("upbthere") */
+    const val COST_LETTER_FOR_SPACE = 0.5
+    private const val NEAR_SPACE = "cvbnm"
 
     fun keyDistance(a: Char, b: Char): Double {
         val pa = keyPos[a.lowercaseChar()] ?: return 10.0
@@ -41,6 +46,7 @@ object EditModel {
     private fun subCost(typed: Char, intended: Char): Double {
         val t = typed.lowercaseChar(); val i = intended.lowercaseChar()
         if (t == i) return 0.0
+        if (i == ' ') return if (t in NEAR_SPACE) COST_LETTER_FOR_SPACE else COST_FAR_SUB
         if (isAdjacent(t, i)) return COST_ADJACENT_SUB
         if (t in VOWELS && i in VOWELS) return COST_VOWEL_SUB
         // letter vs. its accented form: nearly free (typed "cafe" for "café")
@@ -50,6 +56,7 @@ object EditModel {
 
     private fun insDelCost(c: Char, neighbour: Char?): Double = when {
         c == '\'' || c == '’' -> COST_APOSTROPHE
+        c == ' ' -> COST_MISSING_SPACE
         neighbour != null && neighbour.lowercaseChar() == c.lowercaseChar() -> COST_DOUBLE_LETTER
         else -> COST_INS_DEL
     }

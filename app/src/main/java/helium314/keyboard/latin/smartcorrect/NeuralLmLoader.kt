@@ -6,33 +6,37 @@ import helium314.keyboard.latin.utils.Log
 import java.io.File
 
 /**
- * Finds the language model file and loads it. Looked up in this order:
- *  1. <internal files>/smartcorrect/model.gguf
- *  2. <app external files dir>/model.gguf        (e.g. `adb push model.gguf /sdcard/Android/data/<package>/files/`)
- *  3. bundled asset `smartlm/model.gguf` (copied to 1. on first start)
+ * Finds the language model file and loads it (call from a background thread). Looked up in this order:
+ *  1. <app external files dir>/model.gguf   (to try another model: `adb push model.gguf /sdcard/Android/data/<package>/files/`)
+ *  2. the bundled asset `smartlm/model.gguf`, copied once per app version to the no-backup files dir, which a
+ *     settings backup / restore does not touch
  * No model => the keyboard works without the neural part.
  */
 object NeuralLmLoader {
     private const val TAG = "NeuralLmLoader"
 
     fun modelFile(context: Context): File? {
-        val internal = File(context.filesDir, "smartcorrect/model.gguf")
-        if (internal.exists() && internal.length() > 1_000_000) return internal
         context.getExternalFilesDir(null)?.let { val f = File(it, "model.gguf"); if (f.exists() && f.length() > 1_000_000) return f }
-        runCatching {
+        File(context.filesDir, "smartcorrect/model.gguf").delete() // where older versions kept it
+        val dir = File(context.noBackupFilesDir, "smartlm").apply { mkdirs() }
+        val file = File(dir, "model.gguf")
+        val stamp = File(dir, "model.version")
+        val version = runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime.toString()
+        }.getOrDefault("0")
+        if (file.exists() && file.length() > 1_000_000 && stamp.exists() && stamp.readText() == version) return file
+        return runCatching {
             context.assets.open("smartlm/model.gguf").use { input ->
-                internal.parentFile?.mkdirs()
-                val tmp = File(internal.path + ".tmp")
+                val tmp = File(dir, "model.gguf.tmp")
                 tmp.outputStream().use { input.copyTo(it, 1 shl 16) }
-                tmp.renameTo(internal)
+                if (!tmp.renameTo(file)) throw IllegalStateException("rename failed")
             }
-            if (internal.exists()) return internal
-        }
-        return null
+            stamp.writeText(version)
+            file
+        }.onFailure { Log.w(TAG, "no bundled model: $it") }.getOrNull()
     }
 
     fun tryLoad(context: Context): ContextLm? {
-        if (!SmartCorrect.neuralEnabled) return null
         val f = modelFile(context) ?: run { Log.i(TAG, "no model file found, running without neural LM"); return null }
         val t0 = System.currentTimeMillis()
         val lm = LlamaLm.load(f.absolutePath, threads = 4) ?: return null

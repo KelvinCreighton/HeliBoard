@@ -10,8 +10,27 @@ interface ContextLm {
     fun score(contextText: String, candidates: List<String>): DoubleArray?
 }
 
-/** [whitelisted]: the dictionary explicitly wants this correction (e.g. "im" -> "I'm") */
-class Candidate(val word: String, val nativeScore: Int, val whitelisted: Boolean = false)
+/**
+ * [whitelisted]: the dictionary explicitly wants this correction (e.g. "im" -> "I'm").
+ * [confusable]: a word people often type instead of this one (its / it's); spelling distance hardly matters.
+ */
+class Candidate(val word: String, val nativeScore: Int, val whitelisted: Boolean = false, val confusable: Boolean = false)
+
+/** Texting words that are meant as typed: never autocorrected (unless the user set up a replacement). */
+object CasualWords {
+    private val words = setOf(
+        "lol", "lmao", "lmfao", "rofl", "omg", "omw", "idk", "idc", "tbh", "btw", "brb", "imo", "imho", "ikr", "tho",
+        "thx", "thnx", "pls", "plz", "ur", "ya", "yea", "yeah", "yep", "yup", "nah", "nope", "gonna", "wanna", "gotta",
+        "kinda", "sorta", "dunno", "aight", "smh", "fr", "ngl", "rn", "ty", "np", "wyd", "hbu", "wbu", "lmk", "ttyl",
+        "bc", "cuz", "coz", "ok", "okay", "kk", "hmm", "hmmm", "haha", "hahaha", "hehe", "xd", "xoxo", "jk", "fyi",
+        "asap", "irl", "bff", "dm", "dms", "pm", "gf", "bf", "bday", "gn", "gm", "gg", "af", "tmr", "tmrw", "tmw",
+        "nvm", "obv", "ofc", "srsly", "sry", "bout", "ain't", "y'all", "yall", "mins", "hrs", "info", "pic", "pics",
+        "vid", "vids", "app", "apps", "convo", "fave", "fav", "abt", "w/", "wtf", "wth", "omfg", "istg", "icymi",
+        "tldr", "iirc", "afaik", "ily", "ilysm", "bruh", "bro", "sis", "fam", "lil", "ppl", "msg", "txt", "u", "r", "k",
+        "babe", "bae", "boo", "hun", "hon", "wat", "wats", "mayb", "fren", "hee", "heh", "amp", "nite", "luv", "cya",
+    )
+    fun contains(word: String) = word.lowercase() in words
+}
 
 class Weights(
     var native: Double = 0.4,
@@ -46,6 +65,8 @@ class Result(
     val margin: Double,
     /** the LM scores for this input are still being computed; a refresh will follow */
     val neuralPending: Boolean = false,
+    /** the language model took part. Without it the margins are too strict, so callers fall back to the decoder's decision */
+    val lmUsed: Boolean = false,
     val debug: String = "",
 )
 
@@ -69,7 +90,7 @@ class SmartCorrector(
      */
     fun evaluate(
         typed: String, typedKnown: Boolean, candidates: List<Candidate>, prev: List<String>, contextText: String,
-        aggressiveness: Double = 0.5,
+        aggressiveness: Double = 0.5, useNeural: Boolean = true,
     ): Result {
         val wp = weights
         // a dictionary entry that only differs in case (e.g. typed "andrew", dictionary "Andrew") means the word is known
@@ -81,32 +102,20 @@ class SmartCorrector(
         for (c in candidates) if (!c.word.equals(typed, ignoreCase = true) && top.none { it.word == c.word }) top.add(c)
         if (top.size > 10) top.subList(10, top.size).clear()
 
-        // everything except the LM
-        val base = DoubleArray(top.size)
-        for ((i, c) in top.withIndex()) {
-            val isTyped = c === typedCand
-            var t = 0.0
-            val rel = ln(max(c.nativeScore, 1).toDouble() / bestNative).coerceIn(-8.0, 0.0)
-            t += wp.native * if (isTyped) (if (known) 0.0 else -4.0) else rel           // decoder: spatial + frequency
-            if (!isTyped) t -= wp.edit * EditModel.cost(typed, c.word)                         // plausibility of this typo
-            personal.logProb(prev, c.word)?.let { t += wp.personal * it }                      // your own n-grams
-            if (!isTyped) t += wp.memory * memory.bias(typed, c.word)                          // accepted / rejected before
-            if (!isTyped) t += wp.nativeAbs * ln(max(c.nativeScore, 1).toDouble() / 3e5).coerceIn(-2.0, 2.0)
-            if (!isTyped && !known && c.word.contains('\'') && c.word.replace("'", "").equals(typed, ignoreCase = true)) t += wp.apostrophe
-            if (c.whitelisted) t += wp.whitelist                                               // dictionary-authored fix
-            base[i] = t
-        }
+        val base = baseScores(typed, known, top, prev, bestNative)
 
         // neural LM, only for the typed word + the most plausible alternatives
         val totals = base.copyOf()
         var pending = false
-        val scorer = neural
+        var lmUsed = false
+        val scorer = if (useNeural) neural else null
         if (scorer != null && top.size > 1) {
             val keep = top.indices.filter { it != 0 }.sortedByDescending { base[it] }.take(wp.lmCandidates)
             val idx = listOf(0) + keep
             val s = scorer.scores(contextText, idx.map { top[it].word })
             if (s == null) pending = scorer.isPending()
             else {
+                lmUsed = true
                 val mx = s.max(); val mn = s.min()
                 val lmRel = DoubleArray(top.size) { mn - wp.lmPrunedPenalty - mx }
                 idx.forEachIndexed { j, i -> lmRel[i] = s[j] - mx }
@@ -127,9 +136,41 @@ class SmartCorrector(
         val needed = (if (known || personalKnown) wp.marginKnown else wp.marginUnknown) + (0.5 - aggressiveness) * 2.0 +
             (if (looksLikeName) wp.marginName else 0.0)
         val blocked = best !== typedCand && memory.isBlocked(typed, best.word)
-        val verdict = if (best !== typedCand && margin >= needed && !blocked && typed.length > 1) Verdict.CORRECT else Verdict.KEEP
+        // texting words stay as typed, except for a fix the dictionary insists on (im -> I'm)
+        val casual = CasualWords.contains(typed) && !best.whitelisted
+        val verdict = if (best !== typedCand && margin >= needed && !blocked && !casual && typed.length > 1) Verdict.CORRECT else Verdict.KEEP
         val dbg = order.take(6).joinToString(" ") { String.format("%s=%.2f", top[it].word, totals[it]) }
-        return Result(ranked, best, verdict, margin, pending,
+        return Result(ranked, best, verdict, margin, pending, lmUsed,
             String.format("needed=%.2f margin=%.2f lm=%s %s", needed, margin, if (pending) "pending" else if (scorer != null) "yes" else "no", dbg))
+    }
+
+    /**
+     * Everything except the language model, for [top] (the typed word first). Also used to re-judge words
+     * that were already committed ([ContextReviser]), so both decide the same way.
+     */
+    fun baseScores(typed: String, known: Boolean, top: List<Candidate>, prev: List<String>, bestNative: Int): DoubleArray {
+        val wp = weights
+        return DoubleArray(top.size) { i ->
+            val c = top[i]
+            val isTyped = i == 0
+            var t = 0.0
+            val rel = ln(max(c.nativeScore, 1).toDouble() / bestNative).coerceIn(-8.0, 0.0)
+            t += wp.native * if (isTyped) (if (known) 0.0 else -4.0) else rel                // decoder: spatial + frequency
+            if (!isTyped) {
+                val edit = EditModel.cost(typed, c.word)
+                t -= wp.edit * (if (c.confusable) minOf(edit, CONFUSABLE_COST) else edit)       // plausibility of this typo
+            }
+            personal.logProb(prev, c.word)?.let { t += wp.personal * it }                       // your own n-grams
+            if (!isTyped) t += wp.memory * memory.bias(typed, c.word)                           // accepted / undone before
+            if (!isTyped) t += wp.nativeAbs * ln(max(c.nativeScore, 1).toDouble() / 3e5).coerceIn(-2.0, 2.0)
+            if (!isTyped && !known && c.word.contains('\'') && c.word.replace("'", "").equals(typed, ignoreCase = true)) t += wp.apostrophe
+            if (c.whitelisted) t += wp.whitelist                                                // dictionary-authored fix
+            t
+        }
+    }
+
+    companion object {
+        /** edit cost of swapping a word for one it is often confused with (its -> it's, then -> than) */
+        const val CONFUSABLE_COST = 0.3
     }
 }

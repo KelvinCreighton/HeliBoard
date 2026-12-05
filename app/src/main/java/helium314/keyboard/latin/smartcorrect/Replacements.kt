@@ -36,14 +36,19 @@ class Replacements {
     /** the user asked to replace [from]; the next word they tap completes the pair */
     @Synchronized fun begin(from: String, now: Long = System.currentTimeMillis()) { source = from; sourceSince = now }
 
-    /** returns the new pair if [picked] completes a pending request (which expires after two minutes) */
+    /** a replacement was started and is waiting for the word that should replace [source] */
+    @Synchronized fun isPending(now: Long = System.currentTimeMillis()): Boolean = source != null && now - sourceSince <= 120_000
+
+    @Synchronized fun cancel() { source = null }
+
+    /** returns the new pair if [picked] (the next word the user commits) completes a pending request (which expires after two minutes) */
     @Synchronized fun complete(picked: String, now: Long = System.currentTimeMillis()): Pair<String, String>? {
         val from = source ?: return null
-        if (now - sourceSince > 120_000) { source = null; return null }
-        if (from.equals(picked, true)) return null
-        source = null
-        add(from, picked.lowercase().takeIf { picked.drop(1).none(Char::isUpperCase) } ?: picked)
-        return from to picked
+        source = null // one word only: the next one completes it or ends it
+        if (now - sourceSince > 120_000 || from.equals(picked, true) || picked.isBlank()) return null
+        val to = picked.lowercase().takeIf { picked.drop(1).none(Char::isUpperCase) } ?: picked
+        add(from, to)
+        return from to to
     }
 
     private fun save() {

@@ -153,16 +153,27 @@
     <!-- Description for auto_correct_capitalized_suggestions -->
     <string name="auto_correct_capitalized_suggestions_description">After pressing shift to capitalize suggestions, auto-correct will trigger</string>
     <!-- Option to undo auto correction with backspace -->
-    <string name="smart_correct_previous_word">Correct the previous word</string>
-    <string name="smart_correct_previous_word_summary">Change words like its / it\'s once the following word is typed</string>
-    <string name="smart_correct_previous_word_count">Previous words to check</string>
-    <string name="smart_correct_previous_word_revert">Backspace reverts previous-word correction</string>
+    <string name="smart_correct_previous_word">Fix earlier words</string>
+    <string name="smart_correct_previous_word_summary">Keeps rechecking the last words as the sentence goes on, e.g. its up there → it\'s up there</string>
+    <string name="smart_correct_previous_word_count">Words to recheck</string>
+    <string name="smart_correct_previous_word_revert">Backspace undoes earlier-word fixes</string>
     <string name="replace_with">Replace…</string>
-    <string name="replace_with_hint">Type what should replace \"%s\", then tap it above the keys</string>
+    <string name="replace_with_hint">Now type what \"%s\" should become</string>
     <string name="custom_replacements">Custom replacements</string>
-    <string name="custom_replacements_summary">Long-press a typed word above the keys to add one</string>
-    <string name="custom_replacements_empty">None yet</string>
-    <string name="custom_replacements_remove">Tap one to remove it</string>
+    <string name="custom_replacements_summary">Your own fixes, e.g. tjo → tho. Add one here or long-press a typed word above the keys.</string>
+    <string name="custom_replacements_empty">No replacements yet.</string>
+    <string name="replacement_added">Replacement saved: %1$s → %2$s</string>
+    <string name="replacement_typed">Typed</string>
+    <string name="replacement_becomes">Becomes</string>
+    <string name="smart_correct_previous_word_revert_summary">Pressing backspace right after an earlier word was fixed puts it back</string>
+    <string name="smart_correct_cautious" translatable="false">Cautious: only when very sure</string>
+    <string name="smart_correct_balanced" translatable="false">Balanced</string>
+    <string name="smart_correct_eager" translatable="false">Eager: corrects more, sometimes wrongly</string>
+    <string name="smart_correct_reset_confirm" translatable="false">Forget everything the smart autocorrect learned from your typing?</string>
+    <plurals name="smart_correct_words">
+        <item quantity="one">The last word</item>
+        <item quantity="other">The last %d words</item>
+    </plurals>
     <string name="backspace_reverts_autocorrect">Backspace reverts autocorrect</string>
     <!-- Option to disable auto correction. -->
     <string name="auto_correction_threshold_mode_off">Off</string> <!-- todo: rename to generic_off or sth -->
@@ -1334,12 +1345,12 @@ New dictionary:
     <!-- new strings should go above the section for gesture data gathering -->
 
     <!-- Smart autocorrect (fork additions) -->
-    <string name="smart_correct" translatable="false">Smart autocorrect (on-device AI)</string>
-    <string name="smart_correct_summary" translatable="false">Ranks corrections using sentence context, your typing history, keyboard layout and what you reject or accept. Everything stays on your device.</string>
-    <string name="smart_correct_aggressiveness" translatable="false">Smart autocorrect eagerness</string>
-    <string name="smart_correct_neural" translatable="false">Use on-device language model</string>
-    <string name="smart_correct_neural_summary" translatable="false">Needs a model file (model.gguf). Understands context, e.g. there / their, form / from. Restart the keyboard after adding the file.</string>
+    <string name="smart_correct" translatable="false">Smart autocorrect</string>
+    <string name="smart_correct_summary" translatable="false">Uses the whole sentence and learns from the corrections you keep or undo. Everything stays on this device.</string>
+    <string name="smart_correct_aggressiveness" translatable="false">How eagerly to correct</string>
+    <string name="smart_correct_neural" translatable="false">Understand the sentence</string>
+    <string name="smart_correct_neural_summary" translatable="false">An on-device language model tells their / there and form / from apart. Turn off to save battery.</string>
     <string name="smart_correct_reset" translatable="false">Forget learned corrections</string>
-    <string name="smart_correct_reset_summary" translatable="false">Deletes the words and corrections the smart autocorrect has learned from you</string>
-    <string name="smart_correct_status" translatable="false">Language model status</string>
+    <string name="smart_correct_reset_summary" translatable="false">Forgets the words and corrections learned from your typing. Your replacements are kept.</string>
+    <string name="smart_correct_status" translatable="false">Status</string>
 </resources>
