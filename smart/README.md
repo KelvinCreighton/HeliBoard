@@ -1,6 +1,6 @@
 # HeliBoard Smart — a HeliBoard fork with context-aware, self-adapting autocorrect
 
-Fork of HeliBoard (GPL-3.0) in `src/`. The stock decoder still generates candidates; a new layer
+Fork of HeliBoard (GPL-3.0), still in development. The stock decoder still generates candidates; a new layer
 (`app/src/main/java/helium314/keyboard/latin/smartcorrect/`) decides which one wins and whether to auto-apply it.
 
 ## How it works
@@ -23,7 +23,7 @@ mid-sentence names and ALL-CAPS are never touched. A change is highlighted like 
 Backspace only undoes it if "Backspace undoes earlier-word fixes" is on (default off). Missing spaces
 ("upthere" → "up there") are now corrected too.
 
-Held-out results (same synthetic method, `tools/revise_eval.py`, 3 words rechecked; before → after recheck):
+Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words rechecked; before → after recheck):
 | | book text | SMS text |
 |---|---|---|
 | typos fixed | 81% → 89% | 75% → 83% |
@@ -47,7 +47,7 @@ Held-out results (same synthetic method, `tools/revise_eval.py`, 3 words recheck
 | correct words harmed | 0.5% | 0.1% | 4.6% (slang: u, ur, lol…) |
 | their/there-style real-word errors fixed | 0% | 49% | 30% |
 | missing-apostrophe (dont→don't) | 100% | 99% | – |
-Weights were tuned on separate train splits (`tools/tune2.py`). Real typing is different from synthetic typos —
+Weights were tuned on separate train splits (`smart/tools/tune2.py`). Real typing is different from synthetic typos —
 use the eagerness slider; personal learning adapts to you over time.
 
 ## Caveats
@@ -55,14 +55,33 @@ use the eagerness slider; personal learning adapts to you over time.
   Settings → Text correction shows the live average/worst. If it feels slow, switch the neural option off.
 * Slang/abbreviations in casual text are the weakest area (a kept-typed word is learned after use).
 * Upstream fix: `InputTest.kt` had a nullable compile error; fixed.
-* The APK is signed with a throwaway key (`keystore/`, not committed). Update only with the same key.
 
-## Build
-`tools/build_native_lm.sh` (libsmartlm for arm64/x86_64), put a GGUF at `app/src/main/assets/smartlm/model.gguf`,
-`./gradlew :app:assembleSmart`. Benchmarks: `tools/run_bench.sh`, `tools/tune2.py`. Tests: `SmartCorrectTest`.
+## Get it on your phone
+```
+git clone -b smart-autocorrect https://github.com/KelvinCreighton/HeliBoard.git
+cd HeliBoard
+./install.sh
+```
+You need: Linux or macOS (macOS is untested; on Windows try WSL), git, curl, a JDK 17 or newer, the Android SDK
+(Android Studio, or the command line tools with `ANDROID_HOME` set), about 15 GB of free disk space, and a phone with
+USB debugging on. The script installs missing SDK parts, downloads llama.cpp and the model, builds, and installs.
+Then enable and select the keyboard on the phone. `./install.sh --build-only` only builds
+`app/build/outputs/apk/smart/*.apk`, which you can also copy to the phone and open.
 
-## Rebuilding from a fresh clone
-* llama.cpp pinned at commit ee4671584cbb7da8a281e7ee846c61083fb63f58 (clone it to ../third_party_llama; see tools/build_native_lm.sh).
-* Model: SmolLM2-135M base, Q8_0 GGUF (HuggingFaceTB/SmolLM2-135M, converted) -> app/src/main/assets/smartlm/model.gguf (gitignored).
-* Signing key: create keystore/smart.jks (see signingConfigs in app/build.gradle.kts); never commit it.
-* Tuned weights live in Weights (SmartCorrector.kt); retune with tools/tune2.py after benchmarking.
+To update: `git pull && ./install.sh`.
+
+**Signing:** by default the APK is signed with your computer's debug key. Updates must be signed with the same key as the
+installed copy, so keep building on the same computer, or use your own key: `SMART_KEYSTORE=/path/key.jks`
+`SMART_KS_PASS=...` (key alias `smart`). A `../keystore/smart.jks` next to the checkout is picked up automatically.
+
+The sentence model needs a 64-bit device (arm64, or an x86_64 emulator); other devices get the keyboard without it.
+
+## Development
+* Tests: `./gradlew :app:testDebugUnitTest --tests "*SmartCorrectTest" --tests "*ContextReviserTest"` (some upstream tests fail).
+* Benchmarks: `smart/tools/build_native_lm.sh host` builds `lm_eval`; `run_bench.sh`, `lm_dump.py`, `tune2.py` and
+  `revise_eval.py` are in `smart/tools/`. Their data (corpora, dumps, scores) is not in the repository; put it in
+  `smart/out/` or point `SMART_OUT` at it.
+* Tuned weights are in `Weights` (SmartCorrector.kt).
+
+## Third party
+HeliBoard (GPL-3.0), llama.cpp (MIT), SmolLM2-135M by Hugging Face (Apache-2.0), GGUF conversion by QuantFactory.

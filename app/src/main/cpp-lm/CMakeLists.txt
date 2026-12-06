@@ -1,5 +1,5 @@
 # Builds libsmartlm.so = llama.cpp (static) + the keyboard's tiny LM scorer + JNI glue.
-# Not hooked into Gradle on purpose (the keyboard's own ndk-build stays untouched): see tools/build_native_lm.sh
+# Not hooked into Gradle on purpose (the keyboard's own ndk-build stays untouched): see smart/tools/build_native_lm.sh
 cmake_minimum_required(VERSION 3.22)
 project(smartlm C CXX)
 set(CMAKE_CXX_STANDARD 17)
@@ -12,8 +12,14 @@ set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
 set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
 set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
 add_subdirectory(${LLAMA_DIR} llama EXCLUDE_FROM_ALL)
+if(ANDROID)
 add_library(smartlm SHARED lm_scorer.cpp lm_jni.cpp)
 target_include_directories(smartlm PRIVATE ${LLAMA_DIR}/include ${LLAMA_DIR}/ggml/include)
 target_compile_options(smartlm PRIVATE -Wno-deprecated-declarations -O3)
 target_link_libraries(smartlm PRIVATE llama log)
 set_target_properties(smartlm PROPERTIES LINK_FLAGS "-Wl,--gc-sections -Wl,--exclude-libs,ALL")
+else() # host tool for the benchmarks
+add_executable(lm_eval lm_scorer.cpp lm_eval.cpp)
+target_include_directories(lm_eval PRIVATE ${LLAMA_DIR}/include ${LLAMA_DIR}/ggml/include)
+target_link_libraries(lm_eval PRIVATE llama)
+endif()

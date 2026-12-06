@@ -10,10 +10,13 @@ usage: revise_eval.py queries <dump> <corpus-kind big|sms> <corpus> <out.json> [
        revise_eval.py eval <cases.json> <lm-out.tsv> [grid]
 """
 UNK_OFFSET = 0.0
+import os
 import json, math, random, re, sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import tune
 from gen_cases import CONFUSABLE
+# benchmark data: smart/out, or wherever SMART_OUT points
+OUT = os.environ.get("SMART_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "out")
 
 GROUPS = [["its", "it's"], ["your", "you're"], ["were", "we're", "where"], ["their", "there", "they're"],
           ["lets", "let's"], ["then", "than"], ["to", "too"], ["ill", "i'll"], ["well", "we'll"], ["cant", "can't"],
@@ -102,7 +105,7 @@ CASUAL = set("lol lmao lmfao rofl omg omw idk idc tbh btw brb imo imho ikr tho t
 def commit_decisions(dump, lmjson):
     """what the current-word autocorrect commits today (current weights, texting words kept)"""
     import tune2
-    W2 = json.load(open("/root/remote_workspace/heliboard/out/best_weights.json"))
+    W2 = json.load(open(os.path.join(OUT, "best_weights.json")))
     d = tune2.build(dump, lmjson); best, corr, T = tune2.decide(d, W2)
     out = {}
     for ci, r in enumerate(d.rows):
@@ -184,7 +187,7 @@ def utility(res):
 if __name__ == "__main__":
     if sys.argv[1] == "queries": queries(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], int(sys.argv[6]), int(sys.argv[7]))
     else:
-        O = "/root/remote_workspace/heliboard/out/"
+        O = OUT + "/"
         dumps = {"train_big": ("v1_train", "lm135_train.json"), "test_big": ("v1_test", "lm135_test.json"),
                  "train_sms": ("sms0", "lm_135_sms0.json"), "test_sms": ("sms1", "lm_135_sms1.json")}
         cases = []

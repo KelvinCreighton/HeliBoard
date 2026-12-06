@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Type text on the emulator's real on-screen QWERTY keyboard by tapping keys. usage: type_ui.py "text"  (lowercase letters, space, backspace as '<')"""
-import subprocess, sys, time
-ADB = "/root/android-sdk/platform-tools/adb"
+import os, subprocess, sys, time
+ADB = os.path.join(os.environ.get("ANDROID_HOME", ""), "platform-tools", "adb") if os.environ.get("ANDROID_HOME") else "adb"
 S = 1.2  # screenshot (900 wide) -> device pixels
 rows = [("qwertyuiop", 45, 1410), ("asdfghjkl", 90, 1545), ("zxcvbnm", 180, 1678)]
 POS = {}

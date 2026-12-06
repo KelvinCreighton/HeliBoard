@@ -3,11 +3,11 @@
 # Installs the debugNoMinify app + androidTest apk on the running emulator/device, runs the decoder benchmark
 # (real native decoder + Suggest pipeline, smart layer off vs on) and pulls dump.jsonl / timing.txt.
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ADB=${ADB:-/root/android-sdk/platform-tools/adb}
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+ADB=${ADB:-${ANDROID_HOME:+$ANDROID_HOME/platform-tools/}adb}
 CASES=$1; OUT=$2; mkdir -p "$OUT"
 P=helium314.keyboard.debug
-APK=$ROOT/src/app/build/outputs/apk
+APK=$ROOT/app/build/outputs/apk
 $ADB install -r -t "$APK"/debugNoMinify/HeliBoard_*-debugNoMinify.apk >/dev/null
 $ADB install -r -t "$APK"/androidTest/debugNoMinify/app-debugNoMinify-androidTest.apk >/dev/null
 $ADB shell mkdir -p /sdcard/Android/data/$P/files

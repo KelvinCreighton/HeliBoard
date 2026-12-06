@@ -1,25 +1,50 @@
 #!/usr/bin/env bash
-# Builds libsmartlm.so (llama.cpp + scorer + JNI) for Android and drops it into app/src/main/jniLibs/<abi>/.
-# usage: tools/build_native_lm.sh [arm64-v8a] [x86_64]     (default: both)
+# Builds libsmartlm.so (llama.cpp + scorer + JNI) and puts it into app/src/main/jniLibs/<abi>/.
+# usage: smart/tools/build_native_lm.sh [arm64-v8a] [x86_64]   (default: both)
+#        smart/tools/build_native_lm.sh host                  (lm_eval for the benchmarks, on this computer)
+# Needs ANDROID_HOME (not for 'host'). llama.cpp is fetched automatically; set LLAMA_DIR to use your own checkout.
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-NDK=${ANDROID_NDK:-/root/android-sdk/ndk/28.0.13004108}
-CMAKE=${CMAKE:-cmake}
-LLAMA=${LLAMA_DIR:-$ROOT/third_party_llama}
-ABIS=("$@"); [ ${#ABIS[@]} -eq 0 ] && ABIS=(arm64-v8a x86_64)
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+LLAMA_COMMIT=ee4671584cbb7da8a281e7ee846c61083fb63f58
+LLAMA="${LLAMA_DIR:-$ROOT/smart/third_party/llama.cpp}"
+
+if [ -z "${LLAMA_DIR:-}" ] && [ "$(git -C "$LLAMA" rev-parse HEAD 2>/dev/null || true)" != "$LLAMA_COMMIT" -o ! -f "$LLAMA/CMakeLists.txt" ]; then
+  echo "fetching llama.cpp $LLAMA_COMMIT"
+  mkdir -p "$LLAMA"
+  [ -d "$LLAMA/.git" ] || git -C "$LLAMA" init -q
+  git -C "$LLAMA" fetch -q --depth 1 https://github.com/ggml-org/llama.cpp.git "$LLAMA_COMMIT"
+  git -C "$LLAMA" checkout -q --force "$LLAMA_COMMIT"
+fi
+
+if [ "${1:-}" = host ]; then
+  cmake -S "$ROOT/app/src/main/cpp-lm" -B "$ROOT/smart/build-host" -DCMAKE_BUILD_TYPE=Release -DLLAMA_DIR="$LLAMA"
+  cmake --build "$ROOT/smart/build-host" -j --target lm_eval
+  exit 0
+fi
+
+: "${ANDROID_HOME:?set ANDROID_HOME to your Android SDK}"
+NDK_VERSION="$(sed -n 's/.*ndkVersion = "\(.*\)".*/\1/p' "$ROOT/app/build.gradle.kts")"
+NDK="${ANDROID_NDK:-$ANDROID_HOME/ndk/$NDK_VERSION}"
+CMAKE_BIN="$ANDROID_HOME/cmake/3.22.1/bin"
+CMAKE="${CMAKE:-$CMAKE_BIN/cmake}"
+[ -x "$CMAKE" ] || CMAKE=cmake
+NINJA="$CMAKE_BIN/ninja"
+[ -x "$NINJA" ] || NINJA="$(command -v ninja)"
+
+ABIS=("$@"); [ $# -gt 0 ] || ABIS=(arm64-v8a x86_64)
 for ABI in "${ABIS[@]}"; do
-  B=$ROOT/build-native/$ABI; mkdir -p "$B"
-  EXTRA=()
+  B="$ROOT/smart/build-native/$ABI"
   case $ABI in
-    arm64-v8a) EXTRA+=(-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+i8mm+fp16) ;;   # Pixel 8a (Tensor G3) supports these
-    x86_64)    EXTRA+=(-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_BMI2=OFF) ;;  # emulator CPUs only expose AVX
+    arm64-v8a) EXTRA="-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+i8mm+fp16" ;;   # recent phones (Pixel 8 and similar)
+    x86_64)    EXTRA="-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_BMI2=OFF" ;;  # emulators
+    *) echo "unsupported ABI: $ABI" >&2; exit 1 ;;
   esac
-  $CMAKE -S "$ROOT/src/app/src/main/cpp-lm" -B "$B" -G Ninja \
-    -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=$ABI -DANDROID_PLATFORM=android-24 \
-    -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release -DLLAMA_DIR=$LLAMA "${EXTRA[@]}" -DCMAKE_ANDROID_ARCH_ABI=$ABI
-  $CMAKE --build "$B" -j8 --target smartlm
-  mkdir -p "$ROOT/src/app/src/main/jniLibs/$ABI"
-  cp "$B/libsmartlm.so" "$ROOT/src/app/src/main/jniLibs/$ABI/"
-  "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" "$ROOT/src/app/src/main/jniLibs/$ABI/libsmartlm.so" || true
-  ls -la "$ROOT/src/app/src/main/jniLibs/$ABI/libsmartlm.so"
+  # $EXTRA is deliberately split into separate options
+  "$CMAKE" -S "$ROOT/app/src/main/cpp-lm" -B "$B" -G Ninja -DCMAKE_MAKE_PROGRAM="$NINJA" \
+    -DCMAKE_TOOLCHAIN_FILE="$NDK/build/cmake/android.toolchain.cmake" -DANDROID_ABI="$ABI" -DANDROID_PLATFORM=android-24 \
+    -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release -DLLAMA_DIR="$LLAMA" -DCMAKE_ANDROID_ARCH_ABI="$ABI" $EXTRA
+  "$CMAKE" --build "$B" --target smartlm
+  mkdir -p "$ROOT/app/src/main/jniLibs/$ABI"
+  cp "$B/libsmartlm.so" "$ROOT/app/src/main/jniLibs/$ABI/"
+  for STRIP in "$NDK"/toolchains/llvm/prebuilt/*/bin/llvm-strip; do "$STRIP" "$ROOT/app/src/main/jniLibs/$ABI/libsmartlm.so"; done
 done

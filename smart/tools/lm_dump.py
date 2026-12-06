@@ -35,7 +35,7 @@ def main(dump, model, out, threads="4"):
         lines.append("\t".join([prefix] + p))
         ids.append(r["id"])
     t0 = time.time()
-    res = subprocess.run([os.environ.get("LM_EVAL", "/root/lm_eval_batched"), model, threads], input="\n".join(lines) + "\n", capture_output=True, text=True)
+    res = subprocess.run([os.environ.get("LM_EVAL", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "build-host", "lm_eval")), model, threads], input="\n".join(lines) + "\n", capture_output=True, text=True)
     print(res.stderr.strip(), f"wall={time.time()-t0:.1f}s", file=sys.stderr)
     scores = {}
     for i, l in zip(ids, res.stdout.split("\n")):

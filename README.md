@@ -1,3 +1,7 @@
+> **This is the HeliBoard Smart fork** (in development): HeliBoard with context-aware, self-adapting autocorrect.
+> Install with `git clone -b smart-autocorrect https://github.com/KelvinCreighton/HeliBoard.git && cd HeliBoard && ./install.sh`
+> — requirements and details in [smart/README.md](smart/README.md). The text below is the original HeliBoard README.
+
 # HeliBoard
 HeliBoard is a privacy-conscious and customizable open-source keyboard, based on AOSP / OpenBoard.
 Does not use internet permission, and thus is 100% offline.

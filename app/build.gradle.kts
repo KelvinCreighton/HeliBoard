@@ -24,14 +24,17 @@ android {
     }
 
     signingConfigs {
-        // local keystore for personal installs: tools/make_keystore.sh creates it (never committed)
+        // optional own key for the smart build: SMART_KEYSTORE, or ../keystore/smart.jks next to the checkout.
+        // Without one the build is signed with this computer's debug key.
         create("smart") {
-            val ks = rootProject.file("../keystore/smart.jks")
+            val ks = System.getenv("SMART_KEYSTORE")?.let { file(it) } ?: rootProject.file("../keystore/smart.jks")
             if (ks.exists()) {
                 storeFile = ks
                 storePassword = System.getenv("SMART_KS_PASS") ?: "heliboard-smart"
                 keyAlias = "smart"
                 keyPassword = System.getenv("SMART_KS_PASS") ?: "heliboard-smart"
+            } else if (System.getenv("SMART_KEYSTORE") != null) {
+                throw GradleException("SMART_KEYSTORE points to a missing file: $ks")
             }
         }
     }
@@ -46,7 +49,7 @@ android {
         create("smart") { // this fork: release build with smart autocorrect, installs next to normal HeliBoard
             initWith(getByName("release"))
             applicationIdSuffix = ".smart"
-            signingConfig = signingConfigs.getByName("smart")
+            signingConfig = signingConfigs.getByName(if (signingConfigs.getByName("smart").storeFile != null) "smart" else "debug")
             matchingFallbacks += listOf("release")
         }
         create("nouserlib") { // same as release, but does not allow the user to provide a library
@@ -185,5 +188,17 @@ dependencies {
 androidComponents {
     beforeVariants(selector().withBuildType("debugNoMinify")) { variantBuilder ->
         (variantBuilder as? com.android.build.api.variant.HasAndroidTestBuilder)?.androidTest?.enable = true
+    }
+}
+
+// HeliBoard Smart: never produce a smart APK that silently lacks the language model
+val smartLmFiles = listOf("assets/smartlm/model.gguf", "jniLibs/arm64-v8a/libsmartlm.so", "jniLibs/x86_64/libsmartlm.so")
+    .map { file("src/main/$it") }
+tasks.matching { it.name == "preSmartBuild" }.configureEach {
+    val required = smartLmFiles
+    doFirst {
+        val missing = required.filterNot { it.isFile }
+        if (missing.isNotEmpty())
+            throw GradleException("Missing language model files: ${missing.joinToString()}\nRun ./install.sh --build-only (see smart/README.md)")
     }
 }
