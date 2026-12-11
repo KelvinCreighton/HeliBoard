@@ -26,6 +26,7 @@ import helium314.keyboard.settings.screens.GestureTypingScreen
 import helium314.keyboard.settings.screens.LanguageScreen
 import helium314.keyboard.settings.screens.MainSettingsScreen
 import helium314.keyboard.settings.screens.PersonalDictionariesScreen
+import helium314.keyboard.settings.screens.SmartModelScreen
 import helium314.keyboard.settings.screens.PersonalDictionaryScreen
 import helium314.keyboard.settings.screens.PreferencesScreen
 import helium314.keyboard.settings.screens.SecondaryLayoutScreen
@@ -118,6 +119,9 @@ fun SettingsNavHost(
                 locale = locale
             )
         }
+        composable(SettingsDestination.SmartModel) {
+            SmartModelScreen(onClickBack = ::goBack)
+        }
         composable(SettingsDestination.PersonalDictionaries) {
             PersonalDictionariesScreen(onClickBack = ::goBack)
         }
@@ -159,6 +163,7 @@ object SettingsDestination {
     const val Colors = "colors/"
     const val ColorsNight = "colors_night/"
     const val PersonalDictionaries = "personal_dictionaries"
+    const val SmartModel = "smart_model"
     const val PersonalDictionary = "personal_dictionary/"
     const val Languages = "languages"
     const val Subtype = "subtype/"

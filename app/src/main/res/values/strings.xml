@@ -156,16 +156,6 @@
     <string name="smart_correct_previous_word">Fix earlier words</string>
     <string name="smart_correct_previous_word_summary">Keeps rechecking the last words as the sentence goes on, e.g. its up there → it\'s up there</string>
     <string name="smart_correct_previous_word_count">Words to recheck</string>
-    <string name="smart_correct_previous_word_revert">Backspace undoes earlier-word fixes</string>
-    <string name="replace_with">Replace…</string>
-    <string name="replace_with_hint">Now type what \"%s\" should become</string>
-    <string name="custom_replacements">Custom replacements</string>
-    <string name="custom_replacements_summary">Your own fixes, e.g. tjo → tho. Add one here or long-press a typed word above the keys.</string>
-    <string name="custom_replacements_empty">No replacements yet.</string>
-    <string name="replacement_added">Replacement saved: %1$s → %2$s</string>
-    <string name="replacement_typed">Typed</string>
-    <string name="replacement_becomes">Becomes</string>
-    <string name="smart_correct_previous_word_revert_summary">Pressing backspace right after an earlier word was fixed puts it back</string>
     <string name="smart_correct_cautious" translatable="false">Cautious: only when very sure</string>
     <string name="smart_correct_balanced" translatable="false">Balanced</string>
     <string name="smart_correct_eager" translatable="false">Eager: corrects more, sometimes wrongly</string>
@@ -175,6 +165,7 @@
         <item quantity="other">The last %d words</item>
     </plurals>
     <string name="backspace_reverts_autocorrect">Backspace reverts autocorrect</string>
+    <string name="backspace_reverts_autocorrect_summary">Pressing backspace right after a correction puts back what you typed, including fixes to earlier words</string>
     <!-- Option to disable auto correction. -->
     <string name="auto_correction_threshold_mode_off">Off</string> <!-- todo: rename to generic_off or sth -->
     <!-- Option to suggest auto correction suggestions modestly. Auto-corrects only to a word which has small edit distance from typed word. -->
@@ -1351,6 +1342,48 @@ New dictionary:
     <string name="smart_correct_neural" translatable="false">Understand the sentence</string>
     <string name="smart_correct_neural_summary" translatable="false">An on-device language model tells their / there and form / from apart. Turn off to save battery.</string>
     <string name="smart_correct_reset" translatable="false">Forget learned corrections</string>
-    <string name="smart_correct_reset_summary" translatable="false">Forgets the words and corrections learned from your typing. Your replacements are kept.</string>
-    <string name="smart_correct_status" translatable="false">Status</string>
+    <string name="smart_correct_reset_summary" translatable="false">Forgets the words and corrections learned from your typing.</string>
+    <string name="smart_correct_status" translatable="false">Status and learned words</string>
+    <string name="smart_model_title" translatable="false">Language model</string>
+    <string name="smart_model_words" translatable="false">Learned words (%d)</string>
+    <string name="smart_model_corrections" translatable="false">Remembered corrections (%d)</string>
+    <string name="smart_model_no_words" translatable="false">Nothing learned yet. Words are learned as you type.</string>
+    <string name="smart_model_no_corrections" translatable="false">None yet. Corrections you keep, undo or pick by hand show up here.</string>
+    <string name="smart_model_nothing_found" translatable="false">Nothing found.</string>
+    <string name="smart_model_correction_detail" translatable="false">kept %1$d · undone %2$d · picked by hand %3$d</string>
+    <string name="smart_model_add_word" translatable="false">Add word</string>
+    <string name="smart_model_add_word_description" translatable="false">Autocorrect will treat it as one of your words and leave it alone.</string>
+    <string name="smart_model_delete_word" translatable="false">Forget \"%s\"? It is also removed from the keyboard\'s typing history.</string>
+    <string name="smart_model_delete_correction" translatable="false">Forget the correction %1$s → %2$s? Whether you kept or undid it no longer counts.</string>
+    <string name="smart_model_label_model" translatable="false">Language model</string>
+    <string name="smart_model_label_speed" translatable="false">Speed</string>
+    <string name="smart_model_speed" translatable="false">%1$d ms on average, slowest %2$d ms (%3$d checks)</string>
+    <string name="smart_model_label_learning" translatable="false">Learning from your typing</string>
+    <string name="smart_model_learning_active" translatable="false">Active</string>
+    <string name="smart_model_learning_soon" translatable="false">Starts after about 20 words</string>
+    <string name="smart_model_label_words" translatable="false">Words learned</string>
+    <string name="smart_model_label_sequences" translatable="false">Word pairs and triples</string>
+    <string name="smart_model_label_corrections" translatable="false">Corrections remembered</string>
+    <string name="smart_model_state_off" translatable="false">Off</string>
+    <string name="smart_model_state_failed" translatable="false">Could not be loaded</string>
+    <string name="smart_model_state_ready" translatable="false">Ready</string>
+    <string name="smart_model_state_loading" translatable="false">Loading…</string>
+    <string name="smart_model_state_waiting" translatable="false">Loads when you type</string>
+    <string name="smart_model_sort" translatable="false">Sort: %s</string>
+    <string name="smart_model_sort_most" translatable="false">Most written</string>
+    <string name="smart_model_sort_least" translatable="false">Least written</string>
+    <string name="smart_model_sort_az" translatable="false">A → Z</string>
+    <string name="smart_model_sort_za" translatable="false">Z → A</string>
+    <string name="smart_model_save" translatable="false">Save learned words to file</string>
+    <string name="smart_model_load" translatable="false">Load learned words from file</string>
+    <string name="smart_model_saved" translatable="false">Saved. Copy the file to your other device and load it there.</string>
+    <string name="smart_model_save_failed" translatable="false">Could not save: %s</string>
+    <string name="smart_model_load_confirm" translatable="false">Replace everything learned on this device (words and corrections) with the file? Save first if you want to keep what is here.</string>
+    <string name="smart_model_load_confirm_button" translatable="false">Replace</string>
+    <string name="smart_model_loaded" translatable="false">Loaded. The keyboard uses the learned words from the file now.</string>
+    <string name="smart_model_load_failed" translatable="false">That file is not a saved learned-words file. Nothing was changed.</string>
+    <plurals name="smart_model_written" translatable="false">
+        <item quantity="one">written %d time</item>
+        <item quantity="other">written %d times</item>
+    </plurals>
 </resources>

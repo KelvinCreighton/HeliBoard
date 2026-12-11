@@ -20,6 +20,18 @@ class CorrectionMemory {
 
     @Synchronized fun stat(typed: String, corrected: String): Stat? = stats[key(typed, corrected)]
 
+    class Entry(val typed: String, val corrected: String, val accepted: Int, val rejected: Int, val picked: Int)
+
+    /** everything remembered, most used first */
+    @Synchronized fun all(): List<Entry> = stats.map { (k, s) ->
+        val (t, c) = k.split('\t', limit = 2).let { it[0] to it.getOrElse(1) { "" } }
+        Entry(t, c, s.accepted, s.rejected, s.picked)
+    }.sortedByDescending { it.accepted + it.rejected + it.picked }
+
+    @Synchronized fun size() = stats.size
+
+    @Synchronized fun remove(typed: String, corrected: String) { if (stats.remove(key(typed, corrected)) != null) dirty = true }
+
     @Synchronized fun onAccepted(typed: String, corrected: String) { stats.getOrPut(key(typed, corrected)) { Stat() }.accepted++; dirty = true }
 
     /** user pressed backspace right after we corrected [typed] to [corrected] */

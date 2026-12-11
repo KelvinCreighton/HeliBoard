@@ -4,6 +4,8 @@ package helium314.keyboard.latin.smartcorrect
 import android.content.Context
 import android.content.SharedPreferences
 import helium314.keyboard.latin.NgramContext
+import helium314.keyboard.latin.settings.Defaults
+import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.prefs
 import java.io.File
@@ -23,7 +25,6 @@ object SmartCorrect {
     const val PREF_REVISE = "smart_correct_previous_word"
     const val PREF_REVISE_COUNT = "smart_correct_previous_word_count"
     const val DEFAULT_REVISE_COUNT = 3
-    const val PREF_REVISE_UNDO = "smart_correct_previous_word_revert"
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-io").apply { isDaemon = true } }
     private var prefs: SharedPreferences? = null
@@ -36,9 +37,11 @@ object SmartCorrect {
     val personal = PersonalNgram()
     val memory = CorrectionMemory()
     val corrector = SmartCorrector(personal, memory)
-    val replacements = Replacements()
     /** the last committed words, for revising them as the sentence goes on (main thread) */
     val recent = RecentWords()
+
+    /** removes a word from the keyboard's own typing history too (set by LatinIME, which owns the dictionaries) */
+    @Volatile var decoderForget: ((String) -> Unit)? = null
 
     /** asks the keyboard to recompute the suggestion strip (set by LatinIME; called from a background thread) */
     @Volatile var refreshRequester: (() -> Unit)? = null
@@ -83,13 +86,13 @@ object SmartCorrect {
         ensureModel()
     }
 
-    /** (re)reads what was learned and the user's replacements, e.g. after restoring a backup */
+    /** (re)reads what was learned, e.g. after restoring a backup */
     @Synchronized fun loadData() {
         val d = dir ?: return
         personal.clear(); memory.clear()
         personal.load(File(d, "ngram.tsv"))
         memory.load(File(d, "corrections.tsv"))
-        replacements.load(File(d, "replacements.tsv")) // not wiped by resetAll: the user wrote these
+        File(d, "replacements.tsv").delete() // left over from the removed custom replacements feature
     }
 
     /** loads the language model in the background if it is switched on and not loaded yet; never blocks */
@@ -112,7 +115,11 @@ object SmartCorrect {
     private val useNeural: Boolean get() = neuralEnabled.also { if (it) ensureModel() }
 
     val reviseEnabled: Boolean get() = enabled && neuralEnabled && (prefs?.getBoolean(PREF_REVISE, true) ?: false)
-    val reviseUndo: Boolean get() = prefs?.getBoolean(PREF_REVISE_UNDO, false) ?: false
+    /** a letter that came out as the symbol next to it ("co.e") is fixed like a typo, whenever the language model is on */
+    val symbolFixEnabled: Boolean get() = enabled && neuralEnabled
+    /** one switch for both: backspace undoes an autocorrection and an earlier-word fix */
+    val reviseUndo: Boolean get() = prefs?.getBoolean(Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT,
+        Defaults.PREF_BACKSPACE_REVERTS_AUTOCORRECT) ?: Defaults.PREF_BACKSPACE_REVERTS_AUTOCORRECT
     val reviseCount: Int get() = prefs?.getInt(PREF_REVISE_COUNT, DEFAULT_REVISE_COUNT) ?: DEFAULT_REVISE_COUNT
 
     private val latestReview = AtomicInteger()
@@ -122,10 +129,12 @@ object SmartCorrect {
      * Re-judges the last words in [text] (which ends with a space) in the background; calls [onRevision] from that
      * thread if one should change. A newer request supersedes this one, and the current word always has priority.
      */
-    fun reviseRecent(text: String, records: List<WordRecord>, onRevision: (Revision) -> Unit) {
+    fun reviseRecent(text: String, records: List<WordRecord>, symbols: SymbolFix?, onRevision: (Revision) -> Unit) {
         if (!useNeural) return
         val lm = neuralLm ?: return
-        val count = reviseCount
+        // without earlier-word fixes only words with a symbol in them are looked at
+        val count = if (reviseEnabled) reviseCount else 0
+        if (count == 0 && symbols == null) return
         val aggr = aggressiveness
         val request = latestReview.incrementAndGet()
         reviewer.execute {
@@ -137,7 +146,7 @@ object SmartCorrect {
                     && System.currentTimeMillis() < deadline) corrector.neural?.await(50)
                 request != latestReview.get() || System.currentTimeMillis() >= deadline
             }
-            runCatching { ContextReviser.review(text, records, lm, corrector, count, aggr, stop)?.let(onRevision) }
+            runCatching { ContextReviser.review(text, records, lm, corrector, count, aggr, stop, symbols)?.let(onRevision) }
                 .onFailure { Log.w(TAG, "revision failed: $it") }
         }
     }
@@ -146,14 +155,54 @@ object SmartCorrect {
     fun onRevised(prev: List<String>, r: Revision, learn: Boolean) {
         if (!initialized || !learn) return
         personal.unlearn(prev, r.from)
+        // a word with a symbol in it was committed in parts ("co", "e"), each learned as a word: take those back
+        if (ContextReviser.innerSymbols(r.from).isNotEmpty()) {
+            var before = prev
+            for (part in r.from.split(Regex("[^\\p{L}'’-]+")).filter { it.isNotEmpty() }) {
+                personal.unlearn(before, part)
+                before = listOf(part)
+            }
+        }
         personal.learn(prev, r.to)
         scheduleSave()
     }
 
-    /** the user left the revision in place ([kept]) or put the old word back. Shared with ordinary autocorrect. */
-    fun onRevisionOutcome(r: Revision, kept: Boolean) {
+    /**
+     * The symbols of a fix like "co.e" -> "come" and the letters they became ("." -> "m"), so that what is learned
+     * about a symbol counts for every word.
+     */
+    private fun symbolSlips(r: Revision): List<Pair<String, String>> {
+        // an apostrophe that was added on top ("tha5s" -> "that's") is not part of the slip
+        val to = if (r.to.length == r.typed.length + 1 && !r.typed.contains('\'')) r.to.replaceFirst("'", "") else r.to
+        if (r.typed.length != to.length) return emptyList()
+        return ContextReviser.innerSymbols(r.typed).mapNotNull { p ->
+            val l = to[p]
+            if (l.isLetter() || l == '\'') r.typed[p].toString() to l.lowercaseChar().toString() else null
+        }
+    }
+
+    /** the user left the revision in place. Shared with ordinary autocorrect. */
+    fun onRevisionKept(r: Revision) {
         if (!initialized) return
-        if (kept) memory.onAccepted(r.typed, r.to) else memory.onRejected(r.typed, r.to)
+        memory.onAccepted(r.typed, r.to)
+        symbolSlips(r).forEach { (s, l) -> memory.onAccepted(s, l) }
+        scheduleSave()
+    }
+
+    /**
+     * The user did not want the revision: they undid it with backspace, or went back and wrote the word again
+     * ([restoredWord] is what they wrote, or null when backspace put the old word back). The change is remembered
+     * as rejected, so neither the word being typed nor an earlier word gets it again, and the word counts that
+     * [onRevised] moved are moved back: what the user wrote is their own word.
+     */
+    fun onRevisionRejected(r: Revision, restoredWord: String?) {
+        if (!initialized) return
+        memory.onRejected(r.typed, r.to)
+        if (!r.from.equals(r.typed, true)) memory.onRejected(r.from, r.to)
+        symbolSlips(r).forEach { (s, l) -> memory.onRejected(s, l) }
+        personal.unlearn(r.prev, r.to)
+        // a word committed by the user is learned when it is committed; one put back by backspace is learned here
+        if (restoredWord == null) personal.learn(r.prev, r.from)
         scheduleSave()
     }
 
@@ -162,8 +211,16 @@ object SmartCorrect {
 
     const val CONTEXT_CHARS = 160
 
+    // the last word evaluated and whether a dictionary knows it, so that the record of the committed word agrees
+    @Volatile private var lastTyped: String? = null
+    @Volatile private var lastTypedKnown = true
+
+    /** whether a dictionary knew [typed] when it was evaluated, else [fallback] */
+    fun typedKnown(typed: String, fallback: Boolean): Boolean = if (typed == lastTyped) lastTypedKnown else fallback
+
     fun evaluate(typed: String, typedKnown: Boolean, candidates: List<Candidate>, prev: List<String>, contextText: String = ""): Result {
         captureHook?.invoke(typed, typedKnown, candidates, prev)
+        lastTypedKnown = typedKnown; lastTyped = typed
         return corrector.evaluate(typed, typedKnown, candidates, prev, tidyContext(contextText), aggressiveness, useNeural)
     }
 
@@ -223,6 +280,102 @@ object SmartCorrect {
         val d = dir ?: return
         runCatching { d.mkdirs(); personal.save(File(d, "ngram.tsv")); memory.save(File(d, "corrections.tsv")) }
             .onFailure { Log.w(TAG, "saving failed: $it") }
+    }
+
+    // ---- the language model screen in the settings ---------------------------------------------------
+
+    class Stats(
+        val wordsLearned: Int, val sequences: Int, val wordsTyped: Float, val personalActive: Boolean,
+        val corrections: Int, val neuralOn: Boolean, val modelLoaded: Boolean, val modelLoading: Boolean,
+        val modelFailed: Boolean, val checks: Int, val avgMs: Double, val maxMs: Long, val modelName: String?,
+    )
+
+    fun stats(context: Context): Stats {
+        init(context)
+        val sc = corrector.neural
+        return Stats(personal.vocabularySize(), personal.sequenceCount(), personal.totalCount(),
+            personal.totalCount() >= personal.activeFrom, memory.size(), neuralEnabled, neuralLm != null, loading,
+            loadFailed, sc?.calls ?: 0, sc?.avgMs ?: 0.0, sc?.maxMs ?: 0L, NeuralLmLoader.loadedName)
+    }
+
+    /** the words learned from the user's typing, most frequent first, with how often they were written */
+    fun learnedWords(context: Context): List<Pair<String, Float>> { init(context); return personal.words() }
+
+    /** forgets a word learned by mistake, here and in the keyboard's typing history */
+    fun forgetWord(word: String) {
+        personal.removeWord(word)
+        runCatching { decoderForget?.invoke(word) }
+        flushSoon()
+    }
+
+    /** teaches a word by hand: from now on it counts as one of the user's words */
+    fun addWord(context: Context, word: String) {
+        init(context)
+        val w = word.trim()
+        if (w.isEmpty() || w.contains(' ')) return
+        val missing = SmartCorrector.USER_WORD_COUNT + 1f - personal.unigram(w)
+        if (missing > 0f) personal.learn(emptyList(), w, missing)
+        flushSoon()
+    }
+
+    /** the corrections remembered (accepted, undone, picked by hand), most used first */
+    fun corrections(context: Context): List<CorrectionMemory.Entry> { init(context); return memory.all() }
+
+    fun forgetCorrection(typed: String, corrected: String) { memory.remove(typed, corrected); flushSoon() }
+
+    private fun flushSoon() { io.execute { flush() } }
+
+    private val dataFiles = listOf("ngram.tsv", "corrections.tsv")
+
+    /** writes what was learned (words and corrections) as a zip file, to move it to another device */
+    fun exportLearned(context: Context, out: java.io.OutputStream) {
+        init(context)
+        io.submit {
+            flush()
+            val d = dir ?: return@submit
+            java.util.zip.ZipOutputStream(out).use { zip ->
+                for (name in dataFiles) {
+                    val f = File(d, name)
+                    if (!f.exists()) continue
+                    zip.putNextEntry(java.util.zip.ZipEntry(name))
+                    f.inputStream().use { it.copyTo(zip) }
+                    zip.closeEntry()
+                }
+            }
+        }.get()
+    }
+
+    /**
+     * Replaces what was learned on this device with a file from [exportLearned]. Returns false, and changes nothing,
+     * if the file is not such a file.
+     */
+    fun importLearned(context: Context, input: java.io.InputStream): Boolean {
+        init(context)
+        val found = HashMap<String, ByteArray>()
+        runCatching {
+            java.util.zip.ZipInputStream(input).use { zip ->
+                while (true) {
+                    val e = zip.nextEntry ?: break
+                    if (!e.isDirectory && e.name in dataFiles) found[e.name] = zip.readBytes()
+                }
+            }
+        }
+        val ngram = found["ngram.tsv"]
+        if (found.isEmpty() || (ngram != null && !String(ngram, Charsets.UTF_8).startsWith("v1\t"))) return false
+        return io.submit<Boolean> {
+            val d = dir ?: return@submit false
+            d.mkdirs()
+            for (name in dataFiles) {
+                val f = File(d, name)
+                val bytes = found[name]
+                if (bytes == null) { f.delete(); continue }
+                val tmp = File(d, "$name.tmp")
+                tmp.writeBytes(bytes)
+                tmp.renameTo(f)
+            }
+            loadData()
+            true
+        }.get()
     }
 
     /** wipe everything learned (settings button) */

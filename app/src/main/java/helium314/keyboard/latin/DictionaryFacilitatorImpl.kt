@@ -600,6 +600,21 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
 
     private fun isBlacklisted(word: String): Boolean = dictionaryGroups.any { it.isBlacklisted(word) }
 
+    override fun isInDictionaryBesidesHistory(word: String): Boolean {
+        val types = DictionaryFacilitator.ALL_DICTIONARY_TYPES.filter { it != Dictionary.TYPE_USER_HISTORY }.toTypedArray()
+        return dictionaryGroups.any { isValidWord(word, types, it) || isValidWord(word.lowercase(it.locale), types, it) }
+    }
+
+    override fun removeFromUserHistory(word: String) {
+        for (dictionaryGroup in dictionaryGroups) {
+            val history = dictionaryGroup.getSubDict(Dictionary.TYPE_USER_HISTORY) ?: continue
+            history.removeUnigramEntryDynamically(word)
+            // a suggestion may be shown capitalised (sentence start) while it was learned in lower case
+            val lower = word.lowercase(dictionaryGroup.locale)
+            if (lower != word) history.removeUnigramEntryDynamically(lower)
+        }
+    }
+
     override fun removeWord(word: String) {
         for (dictionaryGroup in dictionaryGroups) {
             dictionaryGroup.removeWord(word)

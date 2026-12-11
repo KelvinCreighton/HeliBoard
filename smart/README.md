@@ -20,7 +20,7 @@ scoring, plus the language model on the whole rest of the sentence. A word still
 autocorrection would, minus a little for dictionary words (the right-hand context makes the model far more reliable);
 an unknown word that was kept on purpose gets no discount. Words picked by hand, slang (lol, tho, babe, …),
 mid-sentence names and ALL-CAPS are never touched. A change is highlighted like an autocorrection and learned like one.
-Backspace only undoes it if "Backspace undoes earlier-word fixes" is on (default off). Missing spaces
+Backspace right after a fix undoes it if "Backspace reverts autocorrect" is on (one switch for both). Missing spaces
 ("upthere" → "up there") are now corrected too.
 
 Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words rechecked; before → after recheck):
@@ -31,12 +31,32 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
 | missing apostrophe fixed | 68% → 91% | – |
 | correct words changed by the recheck | 0.0–0.5% | 0.8% clean, 2.3% confusables, 2.5% slang |
 
+## Learned words (after 1.0)
+* The word being typed and the earlier words use one rule (`SmartCorrector.requiredMargin`, `isKnown`, `isUserWord`).
+  A word the dictionary doesn't know but you wrote at least twice is one of your words: it is not scored as a likely
+  typo and needs the full "unknown word" margin to be replaced. The earlier-word check gives its right-hand-context
+  discount only to dictionary words that aren't your own, and to commonly confused pairs.
+* A word that only the keyboard's typing history knows no longer counts as a dictionary word.
+* Undoing an earlier-word fix (backspace, or going back and writing the word differently) is remembered as a rejected
+  correction, and the word counts the fix moved are moved back.
+* Settings → Text correction → Status and learned words: language model state and speed, learned words and
+  remembered corrections, with search, delete, "Add word", and in the menu: save / load learned words as a zip
+  (`ngram.tsv` + `corrections.tsv`; loading replaces what is on the device) and "Forget everything".
+* The bin on a long-pressed suggestion only unlearns the word (language model + typing history), it never blocks it.
+* Symbols inside a word ("co.e", "h3llo", "tha5s") are fixed like typos (`ContextReviser.symbolFix`, also for earlier
+  words): each symbol may become any letter, an apostrophe, or nothing, plus a missing apostrophe on top; only real
+  words (dictionary or the user's) are candidates. Keys next to the symbol on the keyboard on screen (`KeyNeighbors`,
+  read from the layout, incl. long-press characters) start out cheaper; what is kept or undone for a symbol in any word
+  (stored as corrections like ". → m") moves every letter from there. Needs "Understand the sentence".
+* Punctuation no longer autocorrects at once: "mo." waits. A space or Enter (or the send action) right after makes
+  the correction ("mo. " → "most. "); letters after it ("mo.ent") drop it, and the part after the symbol is not
+  autocorrected on its own, so the whole word is judged. The model name shown in the settings comes from
+  `assets/smartlm/model.name`, written by `smart/tools/fetch_model.sh`.
+
 ## Other 1.0 changes
-* Custom replacements: long-press a typed word above the keys → Replace… (the word is cleared, type the replacement,
-  space), or manage them in Settings → Text correction → Custom replacements (add / remove).
 * Unknown typed words are always shown in the strip so they can be kept or turned into a replacement.
 * If the language model is too slow for a word, the normal HeliBoard autocorrect is used for it (instead of none).
-* Learned words, corrections and replacements are included in Settings → Backup.
+* Learned words and corrections are included in Settings → Backup.
 * The model is unpacked once to `noBackupFilesDir` and loaded in the background.
 
 ## Benchmarks of the word being typed (synthetic typos injected into held-out book text and SMS text; real decoder + same LM)

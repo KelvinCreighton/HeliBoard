@@ -59,6 +59,8 @@ import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsValues;
 import helium314.keyboard.latin.smartcorrect.Candidate;
 import helium314.keyboard.latin.smartcorrect.Revision;
+import helium314.keyboard.latin.smartcorrect.KeyNeighbors;
+import helium314.keyboard.latin.smartcorrect.SymbolFix;
 import helium314.keyboard.latin.smartcorrect.WordRecord;
 import helium314.keyboard.latin.smartcorrect.SmartCorrect;
 import helium314.keyboard.latin.settings.SpacingAndPunctuations;
@@ -183,10 +185,11 @@ public final class InputLogic {
         mSuggestedWords = SuggestedWords.getEmptyInstance();
         // a new text field: nothing typed before belongs to us, and unfinished smart actions are dropped
         SmartCorrect.INSTANCE.getRecent().clear();
-        SmartCorrect.INSTANCE.getReplacements().cancel();
         mPendingRevision = null;
         mAppliedRevision = null;
         mUnjudgedRevision = null;
+        mRecentRevisions.clear();
+        mDeferredCorrection = null;
         // In some cases (e.g. after rotation of the device, or when scrolling the text before bringing up keyboard)
         // editorInfo.initialSelStart is not the actual cursor position, so we try using some heuristics to find the correct position.
         mConnection.tryFixIncorrectCursorPosition();
@@ -781,6 +784,7 @@ public final class InputLogic {
                 break;
             case KeyCode.SHIFT_ENTER:
                 // todo: try using sendDownUpKeyEventWithMetaState() and remove the key code maybe
+                applyDeferredCorrectionNow();
                 final Event tmpEvent = Event.createSoftwareKeypressEvent(Constants.CODE_ENTER,
                         keyCode, 0, event.getX(), event.getY(), event.isKeyRepeat());
                 handleNonSpecialCharacterEvent(tmpEvent, inputTransaction, handler);
@@ -933,6 +937,9 @@ public final class InputLogic {
     private void handleNonFunctionalEvent(final Event event, final InputTransaction inputTransaction, final LatinIME.UIHandler handler) {
         inputTransaction.setDidAffectContents();
         if (event.getCodePoint() == Constants.CODE_ENTER) {
+            // a correction that waited for the end of the word ("mo." -> "most.") is made before the line ends or
+            // the text is sent
+            applyDeferredCorrectionNow();
             final EditorInfo editorInfo = getCurrentInputEditorInfo();
             final int imeOptionsActionId = InputTypeUtils.getImeOptionsActionIdFromEditorInfo(editorInfo);
             if (InputTypeUtils.IME_ACTION_CUSTOM_LABEL == imeOptionsActionId) {
@@ -1157,11 +1164,34 @@ public final class InputLogic {
     // revision whose fate (kept, or undone by the user) is not known yet
     private Revision mUnjudgedRevision;
     private int mSpacesSinceRevision;
+    // the last revisions made in this text field and where the revised word starts, so that going back and writing
+    // that word differently later is noticed as the user rejecting the revision
+    private static final int MAX_RECENT_REVISIONS = 8;
+    private final ArrayList<Revision> mRecentRevisions = new ArrayList<>();
+    private final ArrayList<Integer> mRecentRevisionStarts = new ArrayList<>();
 
     /** Revisions only where autocorrect itself is allowed: never in passwords, URLs, code or fields without suggestions. */
     private boolean revisionsAllowed(final SettingsValues sv) {
         return sv.mAutoCorrectEnabled && sv.needsToLookupSuggestions() && !sv.mInputAttributes.mIsPasswordField
-                && SmartCorrect.INSTANCE.getReviseEnabled();
+                && (SmartCorrect.INSTANCE.getReviseEnabled() || SmartCorrect.INSTANCE.getSymbolFixEnabled());
+    }
+
+    // which letters a symbol on the current keyboard may have been meant as; built again when the keyboard changes
+    private Keyboard mSymbolFixKeyboard;
+    private SymbolFix mSymbolFix;
+
+    private SymbolFix symbolFix() {
+        if (!SmartCorrect.INSTANCE.getSymbolFixEnabled()) return null;
+        final Keyboard keyboard = KeyboardSwitcher.getInstance().getKeyboard();
+        if (keyboard == null) return null;
+        if (keyboard != mSymbolFixKeyboard) {
+            mSymbolFixKeyboard = keyboard;
+            mSymbolFix = new SymbolFix(KeyNeighbors.Companion.from(keyboard), word ->
+                    mDictionaryFacilitator.isValidSpellingWord(word)
+                    || mDictionaryFacilitator.isValidSpellingWord(word.toLowerCase(mDictionaryFacilitator.getMainLocale()))
+                    || SmartCorrect.INSTANCE.getCorrector().isUserWord(word));
+        }
+        return mSymbolFix;
     }
 
     /** remembers what was typed and what else was possible for the word being committed, so it can be revised later */
@@ -1173,7 +1203,7 @@ public final class InputLogic {
         final ArrayList<Candidate> candidates = new ArrayList<>();
         boolean known = true;
         if (!batch && sw.getTypedWordInfo() != null && typed.equals(sw.getTypedWordInfo().getWord())) {
-            known = sw.getTypedWordValid();
+            known = SmartCorrect.INSTANCE.typedKnown(typed, sw.getTypedWordValid());
             for (final SuggestedWordInfo info : sw.getSuggestedWordInfoList()) {
                 if (info.isKindOf(SuggestedWordInfo.KIND_TYPED) || info.isEmoji()) continue;
                 candidates.add(new Candidate(info.getWord(), info.getScore(), info.isKindOf(SuggestedWordInfo.KIND_WHITELIST), false));
@@ -1189,11 +1219,12 @@ public final class InputLogic {
         if (r == null || !smartLearningAllowed(Settings.getValues())) return;
         final String text = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS);
         if (text.contains(r.getBefore())) {
-            SmartCorrect.INSTANCE.onRevisionOutcome(r, false);
+            SmartCorrect.INSTANCE.onRevisionRejected(r, r.getFrom());
+            forgetRecentRevision(r);
         } else if (++mSpacesSinceRevision < 2) {
             return;
         } else if (text.contains(r.getAfter())) {
-            SmartCorrect.INSTANCE.onRevisionOutcome(r, true);
+            SmartCorrect.INSTANCE.onRevisionKept(r);
         }
         mUnjudgedRevision = null;
     }
@@ -1201,7 +1232,7 @@ public final class InputLogic {
     private void requestRevision(final SettingsValues sv) {
         if (!revisionsAllowed(sv)) return;
         SmartCorrect.INSTANCE.reviseRecent(mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS),
-                SmartCorrect.INSTANCE.getRecent().snapshot(),
+                SmartCorrect.INSTANCE.getRecent().snapshot(), symbolFix(),
                 r -> {
                     mRevisionHandler.post(() -> {
                         mPendingRevision = r;
@@ -1226,15 +1257,19 @@ public final class InputLogic {
         // the same short highlight an autocorrection gets, so the change is noticed
         mConnection.commitCorrection(new CorrectionInfo(mConnection.getExpectedSelectionEnd()
                 - (r.getAfter() + rest).length(), r.getFrom(), r.getTo()));
-        mAppliedRevision = new Revision(r.getBefore() + rest, r.getAfter() + rest, r.getTyped(), r.getFrom(), r.getTo());
+        mAppliedRevision = new Revision(r.getBefore() + rest, r.getAfter() + rest, r.getTyped(), r.getFrom(), r.getTo(), r.getPrev());
         mAppliedRevisionCursor = mConnection.getExpectedSelectionEnd();
+        mRecentRevisions.add(r);
+        mRecentRevisionStarts.add(mAppliedRevisionCursor - (r.getAfter() + rest).length());
+        if (mRecentRevisions.size() > MAX_RECENT_REVISIONS) { mRecentRevisions.remove(0); mRecentRevisionStarts.remove(0); }
         mUnjudgedRevision = r;
         mSpacesSinceRevision = 0;
         // a revised word is settled: it is not revised again
         SmartCorrect.INSTANCE.getRecent().replace(r.getFrom(),
                 new WordRecord(r.getTyped(), r.getTo(), java.util.Collections.emptyList(), true, true));
         final String[] earlier = text.substring(0, start).trim().split("\\s+");
-        SmartCorrect.INSTANCE.onRevised(java.util.Collections.singletonList(earlier[earlier.length - 1]), r,
+        SmartCorrect.INSTANCE.onRevised(r.getPrev().isEmpty()
+                ? java.util.Collections.singletonList(earlier[earlier.length - 1]) : r.getPrev(), r,
                 smartLearningAllowed(Settings.getValues()));
     }
 
@@ -1256,11 +1291,43 @@ public final class InputLogic {
         replaceBeforeCursor(r.getAfter(), r.getBefore());
         SmartCorrect.INSTANCE.getRecent().replace(r.getTo(),
                 new WordRecord(r.getTyped(), r.getFrom(), java.util.Collections.emptyList(), true, true));
-        if (mUnjudgedRevision != null) {
-            SmartCorrect.INSTANCE.onRevisionOutcome(mUnjudgedRevision, false);
-            mUnjudgedRevision = null;
-        }
+        if (smartLearningAllowed(Settings.getValues())) SmartCorrect.INSTANCE.onRevisionRejected(r, null);
+        mUnjudgedRevision = null;
+        forgetRecentRevision(r);
         return true;
+    }
+
+    private void forgetRecentRevision(final Revision r) {
+        for (int i = mRecentRevisions.size() - 1; i >= 0; i--) {
+            final Revision t = mRecentRevisions.get(i);
+            if (t == r || (t.getTo().equals(r.getTo()) && t.getFrom().equals(r.getFrom()) && t.getTyped().equals(r.getTyped()))) {
+                mRecentRevisions.remove(i);
+                mRecentRevisionStarts.remove(i);
+                return;
+            }
+        }
+    }
+
+    /**
+     * [word] was just committed and ends at the cursor. If it sits where an earlier revision put its word, and it is
+     * not that word, the user went back and wrote it differently: the revision was wrong, and what they wrote is
+     * what they want. It is then learned like any undone correction and left alone from now on.
+     */
+    private void checkRevisionRewritten(final String word) {
+        if (mRecentRevisions.isEmpty()) return;
+        final int start = mConnection.getExpectedSelectionEnd() - word.length();
+        for (int i = mRecentRevisions.size() - 1; i >= 0; i--) {
+            if (mRecentRevisionStarts.get(i) != start) continue;
+            final Revision r = mRecentRevisions.remove(i);
+            mRecentRevisionStarts.remove(i);
+            if (word.equalsIgnoreCase(r.getTo())) return; // written the same way again: nothing to learn
+            if (mUnjudgedRevision == r) mUnjudgedRevision = null;
+            if (mAppliedRevision != null && mAppliedRevision.getTo().equals(r.getTo())) mAppliedRevision = null;
+            if (smartLearningAllowed(Settings.getValues())) SmartCorrect.INSTANCE.onRevisionRejected(r, word);
+            SmartCorrect.INSTANCE.getRecent().replace(word,
+                    new WordRecord(r.getTyped(), word, java.util.Collections.emptyList(), true, true));
+            return;
+        }
     }
 
     private void handleSeparatorEvent(final Event event, final InputTransaction inputTransaction,
@@ -1286,7 +1353,10 @@ public final class InputLogic {
             if (settingsValues.mAutoCorrectEnabled && ! isInlineEmojiSearchAction()) {
                 final String separator = shouldAvoidSendingCode ? LastComposedWord.NOT_A_SEPARATOR
                         : StringUtils.newSingleCodePointString(codePoint);
-                commitCurrentAutoCorrection(settingsValues, separator, handler);
+                // punctuation inside a word ("mo.ent") is often a missed letter: the decision waits for what comes next
+                final boolean defer = !Character.isWhitespace(codePoint) && !shouldAvoidSendingCode
+                        && revisionsAllowed(settingsValues);
+                commitCurrentAutoCorrection(settingsValues, separator, handler, defer);
                 inputTransaction.setDidAutoCorrect();
             } else {
                 commitTyped(settingsValues, StringUtils.newSingleCodePointString(codePoint));
@@ -1384,10 +1454,51 @@ public final class InputLogic {
             // posted, so that it runs after the batch edit of this key press has finished
             mRevisionHandler.post(() -> {
                 judgeRevision();
+                queueDeferredCorrection();
                 applyRevision();
                 requestRevision(Settings.getValues());
             });
         }
+    }
+
+    /**
+     * An autocorrection that was due when punctuation ended a word ("mo" -> "most" on "."). It is made only if a space
+     * follows right away ("mo. "); if letters follow ("mo.ent") the whole word is judged instead (see SymbolFix).
+     */
+    private Revision mDeferredCorrection;
+
+    /** Enter right after the punctuation: the correction that waited is made now, before the new line or action */
+    private void applyDeferredCorrectionNow() {
+        final Revision d = mDeferredCorrection;
+        mDeferredCorrection = null;
+        if (d == null || mWordComposer.isComposingWord() || !revisionsAllowed(Settings.getValues())) return;
+        if (!mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS).endsWith(d.getBefore())) return;
+        mPendingRevision = d;
+        applyRevision();
+    }
+
+    /** a space was typed: if it came right after the punctuation, the correction that waited is made now */
+    private void queueDeferredCorrection() {
+        final Revision d = mDeferredCorrection;
+        mDeferredCorrection = null;
+        if (d == null || mWordComposer.isComposingWord()) return;
+        final String text = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS);
+        if (!text.endsWith(d.getBefore() + " ")) return;
+        // made like an earlier-word fix: highlighted, undone by backspace, learned when kept or undone
+        mPendingRevision = new Revision(d.getBefore() + " ", d.getAfter() + " ", d.getTyped(), d.getFrom(), d.getTo(),
+                d.getPrev());
+    }
+
+    /**
+     * The word being typed is glued to the one before it by a symbol ("ent" in "mo.ent"): it is only part of a word,
+     * so it is not corrected on its own; the whole word is judged when it is finished (see SymbolFix).
+     */
+    private boolean isGluedToPreviousWord() {
+        final String before = mConnection.getCachedTextBeforeComposing(2);
+        if (before.length() < 2) return false;
+        final char symbol = before.charAt(1);
+        return Character.isLetter(before.charAt(0)) && !Character.isLetter(symbol) && !Character.isWhitespace(symbol)
+                && symbol != '\'' && symbol != '’' && symbol != '-';
     }
 
     /**
@@ -2497,6 +2608,12 @@ public final class InputLogic {
      * @param separator the separator that's causing the commit to happen.
      */
     private void commitCurrentAutoCorrection(SettingsValues settingsValues, String separator, LatinIME.UIHandler handler) {
+        commitCurrentAutoCorrection(settingsValues, separator, handler, false);
+    }
+
+    /** [deferToSpace]: the separator is punctuation; an autocorrection is only remembered, see mDeferredCorrection */
+    private void commitCurrentAutoCorrection(SettingsValues settingsValues, String separator, LatinIME.UIHandler handler,
+                                             boolean deferToSpace) {
         // Complete any pending suggestions query first
         final boolean neuralPending = SmartCorrect.INSTANCE.neuralPending();
         if (handler.hasPendingUpdateSuggestions() || neuralPending) {
@@ -2515,6 +2632,18 @@ public final class InputLogic {
         }
         SuggestedWordInfo autoCorrectionOrNull = mWordComposer.getAutoCorrectionOrNull();
         String typedWord = mWordComposer.getTypedWord();
+        mDeferredCorrection = null;
+        final boolean smartWord = revisionsAllowed(settingsValues) && !mWordComposer.isBatchMode();
+        if (smartWord && autoCorrectionOrNull != null && isGluedToPreviousWord())
+            autoCorrectionOrNull = null; // part of a word like "mo.ent": judged as a whole later
+        if (smartWord && deferToSpace && autoCorrectionOrNull != null && !typedWord.equals(autoCorrectionOrNull.getWord())) {
+            final String[] earlier = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS).trim().split("\\s+");
+            final java.util.List<String> prev = new ArrayList<>();
+            for (int i = Math.max(0, earlier.length - 2); i < earlier.length; i++) if (!earlier[i].isEmpty()) prev.add(earlier[i]);
+            mDeferredCorrection = new Revision(typedWord + separator, autoCorrectionOrNull.getWord() + separator,
+                    typedWord, typedWord, autoCorrectionOrNull.getWord(), prev);
+            autoCorrectionOrNull = null;
+        }
         String stringToCommit = (autoCorrectionOrNull != null) ? autoCorrectionOrNull.getWord() : typedWord;
         boolean isBatchMode = mWordComposer.isBatchMode();
         commitChosenWord(settingsValues, stringToCommit, autoCorrectionOrNull, LastComposedWord.COMMIT_TYPE_DECIDED_WORD, separator);
@@ -2590,14 +2719,7 @@ public final class InputLogic {
             startTimeMillis = SystemClock.elapsedRealtime();
         }
         recordCommittedWord(chosenWord, commitType);
-        if (mWordComposer.isComposingWord()) {
-            // finishes a custom replacement the user started from the suggestion strip ("tjo" -> what they typed now)
-            final kotlin.Pair<String, String> added = SmartCorrect.INSTANCE.getReplacements()
-                    .complete(chosenWord, System.currentTimeMillis());
-            if (added != null)
-                KeyboardSwitcher.getInstance().showToast(mLatinIME.getString(R.string.replacement_added,
-                        added.getFirst(), added.getSecond()), true);
-        }
+        checkRevisionRewritten(chosenWord);
         // Add the word to the user history dictionary
         if (smartLearningAllowed(settingsValues)) SmartCorrect.INSTANCE.onWordCommitted(ngramContext, chosenWord);
         performAdditionToUserHistoryDictionary(settingsValues, chosenWord, ngramContext);

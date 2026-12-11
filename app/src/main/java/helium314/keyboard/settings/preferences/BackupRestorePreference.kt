@@ -351,5 +351,5 @@ private val backupFilePatterns by lazy { listOf(
     "custom_font".toRegex(),
     "custom_emoji_font".toRegex(),
     "clipboard/.*".toRegex(),
-    "smartcorrect${File.separator}(ngram|corrections|replacements)\\.tsv".toRegex(), // smart autocorrect: learned data and own replacements
+    "smartcorrect${File.separator}(ngram|corrections)\\.tsv".toRegex(), // smart autocorrect: learned data
 ) }

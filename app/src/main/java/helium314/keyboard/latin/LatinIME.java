@@ -493,6 +493,10 @@ public class LatinIME extends InputMethodService implements
             return kotlin.Unit.INSTANCE;
         });
         SmartCorrect.INSTANCE.init(this);
+        SmartCorrect.INSTANCE.setDecoderForget(word -> {
+            mDictionaryFacilitator.removeFromUserHistory(word);
+            return kotlin.Unit.INSTANCE;
+        });
         KeyboardIconsSet.Companion.getInstance().loadIcons(this);
         mRichImm = RichInputMethodManager.getInstance();
         AudioAndHapticFeedbackManager.init(this);
@@ -1418,7 +1422,10 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void removeSuggestion(final String word) {
-        mDictionaryFacilitator.removeWord(word);
+        // unlearn only, the same as deleting it under Text correction > Status and learned words: it is removed from
+        // what the language model learned and from the typing history, but never blocked, so a dictionary word stays
+        // a dictionary word
+        SmartCorrect.INSTANCE.forgetWord(word);
     }
 
     @Override

@@ -16,7 +16,7 @@ interface ContextLm {
  */
 class Candidate(val word: String, val nativeScore: Int, val whitelisted: Boolean = false, val confusable: Boolean = false)
 
-/** Texting words that are meant as typed: never autocorrected (unless the user set up a replacement). */
+/** Texting words that are meant as typed: never autocorrected. */
 object CasualWords {
     private val words = setOf(
         "lol", "lmao", "lmfao", "rofl", "omg", "omw", "idk", "idc", "tbh", "btw", "brb", "imo", "imho", "ikr", "tho",
@@ -45,7 +45,7 @@ class Weights(
     var apostrophe: Double = 3.0,
     /** nats of evidence required to replace a word that is not in any dictionary */
     var marginUnknown: Double = 4.0,
-    /** nats of evidence required to replace a word that is a valid word / user's own word */
+    /** nats of evidence required to replace a dictionary word */
     var marginKnown: Double = 2.5,
     /** extra evidence needed to change a capitalised word in mid-sentence (probably a name) */
     var marginName: Double = 2.0,
@@ -129,12 +129,10 @@ class SmartCorrector(
         val best = top[bestIdx]
         val margin = totals[bestIdx] - totals[0] // index 0 is the typed word
 
-        val personalKnown = personal.unigram(typed) >= 2f
         // an upper-case start in the middle of a sentence is probably a name: be careful with it
         val looksLikeName = typed.length > 1 && typed[0].isUpperCase() && typed.drop(1).none { it.isUpperCase() } &&
             prev.lastOrNull() != PersonalNgram.BOS && prev.isNotEmpty()
-        val needed = (if (known || personalKnown) wp.marginKnown else wp.marginUnknown) + (0.5 - aggressiveness) * 2.0 +
-            (if (looksLikeName) wp.marginName else 0.0)
+        val needed = requiredMargin(typed, known, aggressiveness) + (if (looksLikeName) wp.marginName else 0.0)
         val blocked = best !== typedCand && memory.isBlocked(typed, best.word)
         // texting words stay as typed, except for a fix the dictionary insists on (im -> I'm)
         val casual = CasualWords.contains(typed) && !best.whitelisted
@@ -144,18 +142,38 @@ class SmartCorrector(
             String.format("needed=%.2f margin=%.2f lm=%s %s", needed, margin, if (pending) "pending" else if (scorer != null) "yes" else "no", dbg))
     }
 
+    /** true when the decoder knows [typed]: it is a dictionary word, or a candidate that only differs in case */
+    fun isKnown(typed: String, typedKnown: Boolean, candidates: List<Candidate>) =
+        typedKnown || candidates.any { it.word.equals(typed, ignoreCase = true) }
+
+    /** the user has written [typed] themselves, as typed, often enough that it counts as one of their words */
+    fun isUserWord(typed: String) = personal.unigram(typed) >= USER_WORD_COUNT
+
+    /**
+     * How much better (nats) an alternative must score before a word that is still as typed gets replaced.
+     * The same rule for the word being typed and for earlier words ([ContextReviser]), so both respect the same
+     * dictionary and the same words learned from the user.
+     * A word the dictionary doesn't know but the user keeps writing (slang, names, their own spellings) is protected
+     * at least as well as a word nobody knows: the full [Weights.marginUnknown], and [baseScores] doesn't count it
+     * as a likely typo. A misspelling that gets corrected is never learned, so only words the user kept end up here.
+     */
+    fun requiredMargin(typed: String, known: Boolean, aggressiveness: Double): Double =
+        (if (known) weights.marginKnown else weights.marginUnknown) + (0.5 - aggressiveness) * 2.0
+
     /**
      * Everything except the language model, for [top] (the typed word first). Also used to re-judge words
      * that were already committed ([ContextReviser]), so both decide the same way.
      */
     fun baseScores(typed: String, known: Boolean, top: List<Candidate>, prev: List<String>, bestNative: Int): DoubleArray {
         val wp = weights
+        // the user's own words are no more likely to be typos than dictionary words
+        val own = known || isUserWord(typed)
         return DoubleArray(top.size) { i ->
             val c = top[i]
             val isTyped = i == 0
             var t = 0.0
             val rel = ln(max(c.nativeScore, 1).toDouble() / bestNative).coerceIn(-8.0, 0.0)
-            t += wp.native * if (isTyped) (if (known) 0.0 else -4.0) else rel                // decoder: spatial + frequency
+            t += wp.native * if (isTyped) (if (own) 0.0 else -4.0) else rel                // decoder: spatial + frequency
             if (!isTyped) {
                 val edit = EditModel.cost(typed, c.word)
                 t -= wp.edit * (if (c.confusable) minOf(edit, CONFUSABLE_COST) else edit)       // plausibility of this typo
@@ -163,7 +181,7 @@ class SmartCorrector(
             personal.logProb(prev, c.word)?.let { t += wp.personal * it }                       // your own n-grams
             if (!isTyped) t += wp.memory * memory.bias(typed, c.word)                           // accepted / undone before
             if (!isTyped) t += wp.nativeAbs * ln(max(c.nativeScore, 1).toDouble() / 3e5).coerceIn(-2.0, 2.0)
-            if (!isTyped && !known && c.word.contains('\'') && c.word.replace("'", "").equals(typed, ignoreCase = true)) t += wp.apostrophe
+            if (!isTyped && !own && c.word.contains('\'') && c.word.replace("'", "").equals(typed, ignoreCase = true)) t += wp.apostrophe
             if (c.whitelisted) t += wp.whitelist                                                // dictionary-authored fix
             t
         }
@@ -172,5 +190,7 @@ class SmartCorrector(
     companion object {
         /** edit cost of swapping a word for one it is often confused with (its -> it's, then -> than) */
         const val CONFUSABLE_COST = 0.3
+        /** how often a word must have been written as is before it counts as the user's own word */
+        const val USER_WORD_COUNT = 2f
     }
 }

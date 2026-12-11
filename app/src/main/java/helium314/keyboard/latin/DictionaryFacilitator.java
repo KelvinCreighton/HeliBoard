@@ -100,6 +100,12 @@ public interface DictionaryFacilitator {
     /** removes the word from all editable dictionaries, and adds it to a blacklist in case it's in a read-only dictionary */
     void removeWord(String word);
 
+    /** forgets the word in the typing history only (never blacklists it) */
+    default void removeFromUserHistory(String word) { }
+
+    /** the word is in a real dictionary (main, personal, contacts...), not only in the typing history */
+    default boolean isInDictionaryBesidesHistory(String word) { return true; }
+
     void closeDictionaries();
 
     /** main dictionaries are loaded asynchronously after resetDictionaries */

@@ -14,6 +14,8 @@ import java.io.File
  */
 object NeuralLmLoader {
     private const val TAG = "NeuralLmLoader"
+    /** the name of the model that was loaded, for the settings; null until one is loaded */
+    @Volatile var loadedName: String? = null; private set
 
     fun modelFile(context: Context): File? {
         context.getExternalFilesDir(null)?.let { val f = File(it, "model.gguf"); if (f.exists() && f.length() > 1_000_000) return f }
@@ -41,6 +43,10 @@ object NeuralLmLoader {
         val t0 = System.currentTimeMillis()
         val lm = LlamaLm.load(f.absolutePath, threads = 4) ?: return null
         Log.i(TAG, "loaded ${f.name} in ${System.currentTimeMillis() - t0} ms")
+        // the bundled model's name comes with it (smart/tools/fetch_model.sh); a model put on the device by hand is "own"
+        val bundled = f.parentFile?.name == "smartlm"
+        loadedName = if (bundled) runCatching { context.assets.open("smartlm/model.name").use { String(it.readBytes()).trim() } }
+            .getOrNull()?.takeIf { it.isNotEmpty() } else "Own model (${f.name})"
         return lm
     }
 }

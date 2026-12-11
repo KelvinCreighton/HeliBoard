@@ -33,7 +33,6 @@ import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import androidx.compose.ui.res.pluralStringResource
-import helium314.keyboard.settings.dialogs.ReplacementsDialog
 import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.ToolbarMode
@@ -74,7 +73,6 @@ fun TextCorrectionScreen(
     val reviseEnabled = smartEnabled && neuralEnabled && autocorrectEnabled && prefs.getBoolean(SmartCorrect.PREF_REVISE, true)
     val items = listOf(
         SettingsWithoutKey.EDIT_PERSONAL_DICTIONARY,
-        SettingsWithoutKey.CUSTOM_REPLACEMENTS,
         R.string.settings_category_correction,
         Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE,
         Settings.PREF_AUTO_CORRECTION,
@@ -84,13 +82,11 @@ fun TextCorrectionScreen(
         if (smartEnabled && neuralEnabled && autocorrectEnabled) SmartCorrect.PREF_REVISE else null,
         if (reviseEnabled) SmartCorrect.PREF_REVISE_COUNT else null,
         if (smartEnabled) SettingsWithoutKey.SMART_CORRECT_STATUS else null,
-        if (smartEnabled) SettingsWithoutKey.SMART_CORRECT_RESET else null,
         if (autocorrectEnabled) Settings.PREF_MORE_AUTO_CORRECTION else null,
         if (autocorrectEnabled) Settings.PREF_AUTOCORRECT_SHORTCUTS else null,
         if (autocorrectEnabled) Settings.PREF_AUTOCORRECT_CAPITALIZED_SUGGESTION else null,
         if (autocorrectEnabled) Settings.PREF_AUTO_CORRECT_CONFIDENCE else null,
         if (autocorrectEnabled) Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT else null,
-        if (reviseEnabled) SmartCorrect.PREF_REVISE_UNDO else null,
         Settings.PREF_AUTO_CAP,
         R.string.settings_category_space,
         Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD,
@@ -134,11 +130,6 @@ fun createCorrectionSettings(context: Context) = listOf(
             onClick = { SettingsDestination.navigateTo(SettingsDestination.PersonalDictionaries) },
         ) { NextScreenIcon() }
     },
-    Setting(context, SettingsWithoutKey.CUSTOM_REPLACEMENTS, R.string.custom_replacements, R.string.custom_replacements_summary) { setting ->
-        var show by remember { mutableStateOf(false) }
-        Preference(name = setting.title, description = setting.description, onClick = { SmartCorrect.init(context); show = true })
-        if (show) ReplacementsDialog(onDismissRequest = { show = false })
-    },
     Setting(context, SmartCorrect.PREF_ENABLED, R.string.smart_correct, R.string.smart_correct_summary) {
         SwitchPreference(it, true)
     },
@@ -173,11 +164,9 @@ fun createCorrectionSettings(context: Context) = listOf(
             description = { pluralStringResource(R.plurals.smart_correct_words, it, it) }
         )
     },
-    Setting(context, SmartCorrect.PREF_REVISE_UNDO, R.string.smart_correct_previous_word_revert, R.string.smart_correct_previous_word_revert_summary) {
-        SwitchPreference(it, false)
-    },
     Setting(context, SettingsWithoutKey.SMART_CORRECT_STATUS, R.string.smart_correct_status) { setting ->
-        Preference(name = setting.title, description = SmartCorrect.status(context), onClick = { })
+        Preference(name = setting.title, description = SmartCorrect.status(context),
+            onClick = { SettingsDestination.navigateTo(SettingsDestination.SmartModel) }) { NextScreenIcon() }
     },
     Setting(context, SettingsWithoutKey.SMART_CORRECT_RESET, R.string.smart_correct_reset, R.string.smart_correct_reset_summary) { setting ->
         var confirm by remember { mutableStateOf(false) }
@@ -220,7 +209,7 @@ fun createCorrectionSettings(context: Context) = listOf(
             }
         )
     },
-    Setting(context, Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT, R.string.backspace_reverts_autocorrect) {
+    Setting(context, Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT, R.string.backspace_reverts_autocorrect, R.string.backspace_reverts_autocorrect_summary) {
         SwitchPreference(it, Defaults.PREF_BACKSPACE_REVERTS_AUTOCORRECT)
     },
     Setting(context, Settings.PREF_AUTO_CAP,

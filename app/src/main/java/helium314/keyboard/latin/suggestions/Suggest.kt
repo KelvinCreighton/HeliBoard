@@ -126,8 +126,13 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             try {
                 val cands = suggestionsContainer.filter { !it.isEmoji && it.kind != SuggestedWordInfo.KIND_TYPED }
                     .map { Candidate(it.word, it.score, it.isKindOf(SuggestedWordInfo.KIND_WHITELIST)) }
+                // a word only the typing history knows is not a dictionary word: it is the user's word, or a typo
+                // that slipped through, and the smart layer judges it by what it learned itself
+                val typedInfo = typedWordFirstOccurrenceWordInfo
+                val typedKnown = typedInfo != null && (typedInfo.sourceDict.mDictType != Dictionary.TYPE_USER_HISTORY
+                        || mDictionaryFacilitator.isInDictionaryBesidesHistory(capitalizedTypedWord))
                 SmartCorrect.evaluate(
-                    capitalizedTypedWord, typedWordFirstOccurrenceWordInfo != null, cands,
+                    capitalizedTypedWord, typedKnown, cands,
                     SmartCorrect.prevWords(ngramContext), contextText
                 )
             } catch (e: Exception) { Log.w(TAG, "smart correct failed", e); null }
@@ -158,11 +163,8 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             firstOccurrenceOfTypedWordInSuggestions,
             typedWordFirstOccurrenceWordInfo
         )
-        // while the user types the word for a custom replacement, it must stay exactly as typed
-        val replacing = SmartCorrect.replacements.isPending()
-        val canForce = isCorrectionEnabled && wordComposer.isComposingWord && !wordComposer.isResumed && !replacing
-        val replacement = if (canForce) SmartCorrect.replacements.get(capitalizedTypedWord) else null
-        val oneLetterFix = replacement ?: if (SmartCorrect.enabled && canForce)
+        val canForce = isCorrectionEnabled && wordComposer.isComposingWord && !wordComposer.isResumed
+        val oneLetterFix = if (SmartCorrect.enabled && canForce)
                 OneLetter.fix(capitalizedTypedWord, mDictionaryFacilitator.mainLocale.language)
                     ?.takeUnless { SmartCorrect.memory.isBlocked(capitalizedTypedWord, it) }
             else null
@@ -173,7 +175,7 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
                 SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE))
         }
         // without the language model (switched off, still loading, or too slow for this word) the decoder decides
-        val hasAutoCorrection = if (replacing) false else if (oneLetterFix != null) true
+        val hasAutoCorrection = if (oneLetterFix != null) true
             else if (smartResult == null || !smartResult.lmUsed)
                 nativeHasAutoCorrection && !(smartResult != null && CasualWords.contains(capitalizedTypedWord))
             else {
@@ -218,7 +220,7 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
             (hasAutoCorrection
                 || (Settings.getValues().mCenterSuggestionTextToEnter && !wordComposer.isResumed)
                 || typedWordWasCapitalized
-                // a word the dictionaries don't know is shown too, so it can be kept knowingly or made a replacement
+                // a word the dictionaries don't know is shown too, so it can be kept knowingly
                 || (SmartCorrect.enabled && typedWordFirstOccurrenceWordInfo == null && wordComposer.isComposingWord
                     && !wordComposer.isResumed && !resultsArePredictions)
             ) && suggestionsList.size >= indexOfTypedWord && capitalizedTypedWord.isNotEmpty()) {
