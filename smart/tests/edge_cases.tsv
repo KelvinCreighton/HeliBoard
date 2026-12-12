@@ -1,6 +1,7 @@
 # Edge cases for the whole smart autocorrect (word being typed + earlier words), typed character by character.
 # columns: what is typed <TAB> what the text must be afterwards <TAB> group <TAB> setup (optional)
 # setup: learn:word*N,... (the user wrote the word N times before)    rev:N (words to recheck, default 3)
+#        off:some_text (typed before with symbol fixes switched off, "_" for a space; may repeat)
 # "\n" is Enter, "\b" is backspace.
 #
 # --- confused words, fixed once the next words make it clear
@@ -98,3 +99,101 @@ I think its fine \b\b\b\b\bgoing to rain 	I think it's going to rain 	backspace
 I think its fine. 	I think it's fine. 	no-space-end
 I think its fine\n 	I think it's fine\n 	no-space-end
 your the best! 	You're the best! 	no-space-end
+# --- the same confused word twice in a sentence (reported: "But its best is not its best")
+But its best is not its best 	But its best is not its best 	repeat
+its going to be its own thing 	It's going to be its own thing 	repeat
+the dog lost its ball and its sad 	The dog lost its ball and it's sad 	repeat
+their going to their house 	They're going to their house 	repeat
+your sure your bag is here 	You're sure your bag is here 	repeat
+there car is over there 	Their car is over there 	repeat
+# --- a confused word before words that fit both
+its best to wait and see 	It's best to wait and see 	ambiguous
+the company did its best today 	The company did its best today 	ambiguous
+its own fault really 	Its own fault really 	ambiguous
+its time to go home 	It's time to go home 	ambiguous
+its okay I guess 	It's okay I guess 	ambiguous
+its not that bad 	It's not that bad 	ambiguous
+the team and its fans cheered 	The team and its fans cheered 	ambiguous
+your welcome to join us 	You're welcome to join us 	ambiguous
+I like your style a lot 	I like your style a lot 	ambiguous
+then I went to bed 	Then I went to bed 	ambiguous
+it was bigger then I thought 	It was bigger than I thought 	ambiguous
+there is a problem here 	There is a problem here 	ambiguous
+# --- a symbol at the start of a word (reported: "The .oment it can")
+The .oment it can wait 	The moment it can wait 	leading-symbol
+I need .ore time today 	I need more time today 	leading-symbol
+we saw a ,ebra at the zoo 	We saw a zebra at the zoo 	leading-symbol
+.aybe we can go 	Maybe we can go 	leading-symbol
+# --- symbols at the start of a word on purpose: must stay
+I code in .NET at work 	I code in .NET at work 	leading-deliberate
+apples ,and pears 	Apples ,and pears 	leading-deliberate
+go to the .com site 	Go to the .com site 	leading-deliberate
+loving this #tbt photo 	Loving this #tbt photo 	leading-deliberate
+ask @mike about it 	Ask @mike about it 	leading-deliberate
+she came 2nd in the race 	She came 2nd in the race 	leading-deliberate
+it costs $5 now 	It costs $5 now 	leading-deliberate
+well...maybe not 	Well...maybe not 	leading-deliberate
+# --- symbols in other places
+I am going hom. 	I am going home. 	trailing
+see you at hom! 	See you at home! 	trailing
+where is the dog? 	Where is the dog? 	trailing
+I will co.e. 	I will come. 	symbol-then-punct
+it was a mo.ent, really 	It was a moment, really 	symbol-then-comma
+WHAT A MO.ENT 	WHAT A MOMENT 	symbol-caps
+# --- missing apostrophes
+youre right about that 	You're right about that 	apostrophe
+theyre not coming today 	They're not coming today 	apostrophe
+I couldnt find it 	I couldn't find it 	apostrophe
+it isnt fair 	It isn't fair 	apostrophe
+im so tired 	I'm so tired 	apostrophe
+ive been there before 	I've been there before 	apostrophe
+# --- must stay as written
+the the cat sat 	The the cat sat 	keep
+a well-known e-mail app 	A well-known e-mail app 	keep
+I said its name twice 	I said its name twice 	keep
+he lets me drive 	He lets me drive 	keep
+I'd rather not 	I'd rather not 	keep
+we'll see 	We'll see 	keep
+# --- typed in capitals: fixed like normal text, abbreviations among normal words stay
+HELLO WROLD HOW ARE YOU 	HELLO WORLD HOW ARE YOU 	caps-typo
+SEE YOU TOMMOROW 	SEE YOU TOMORROW 	caps-typo
+I CANT WAIT 	I CAN'T WAIT 	caps-apostrophe
+DONT DO THAT 	DON'T DO THAT 	caps-apostrophe
+I THINK ITS GOING TO RAIN 	I THINK IT'S GOING TO RAIN 	caps-earlier
+THEIR GOING HOME NOW 	THEY'RE GOING HOME NOW 	caps-earlier
+ITS GOING TO RAIN 	IT'S GOING TO RAIN 	caps-earlier
+IT WAS BIGGER THEN I THOUGHT 	IT WAS BIGGER THAN I THOUGHT 	caps-earlier
+THE DOG WAGGED ITS TAIL 	THE DOG WAGGED ITS TAIL 	caps-keep
+WHAT A MO.ENT 	WHAT A MOMENT 	caps-symbol
+THE .OMENT IT CAN WAIT 	THE MOMENT IT CAN WAIT 	caps-symbol
+I WILL CO.E TOMORROW 	I WILL COME TOMORROW 	caps-symbol
+I MEAN IT. HOLD ON 	I MEAN IT. HOLD ON 	caps-keep
+OMG LOL 	OMG LOL 	caps-keep
+I bought a USB cable 	I bought a USB cable 	acronym
+the NASA lauch was cool 	The NASA launch was cool 	acronym
+I work at IBM now 	I work at IBM now 	acronym
+send it ASAP please 	Send it ASAP please 	acronym
+its an FYI 	It's an FYI 	acronym
+I THINK its going to rain 	I THINK it's going to rain 	caps-mixed
+hello WROLD 	Hello WORLD 	caps-mixed
+I'M HAPPY 	I'M HAPPY 	caps-keep
+Hello WORLD 	Hello WORLD 	caps-keep
+see you tommorow 	See you tomorrow 	caps-compare
+its going to rain 	It's going to rain 	caps-compare
+# --- a real word the dictionary lists as a typo of another (hum -> him): the sentence decides
+with an incessant hum of voices the crowd advanced 	With an incessant hum of voices the crowd advanced 	whitelist-word
+the low hum of the fridge 	The low hum of the fridge 	whitelist-word
+I saw hum yesterday 	I saw him yesterday 	whitelist-word
+I told hum to wait 	I told him to wait 	whitelist-word
+it was nice nut I left 	It was nice but I left 	whitelist-word
+I ate a nut 	I ate a nut 	whitelist-word
+I cam do it 	I can do it 	whitelist-word
+he hid the key 	He hid the key 	whitelist-word
+we had some goo on it 	We had some goo on it 	whitelist-word
+# --- a word right before punctuation: judged with the punctuation (a dictionary word by the earlier-word check)
+I'm awake oh. what's up 	I'm awake oh. What's up 	known-before-punct
+that's the way you should stay oh. 	That's the way you should stay oh. 	known-before-punct
+see you tomorow. 	See you tomorrow. 	unknown-before-punct
+I like it to. 	I like it too. 	known-before-punct
+I went form the store. 	I went from the store. 	known-before-punct
+is it ture? 	Is it true? 	unknown-before-punct

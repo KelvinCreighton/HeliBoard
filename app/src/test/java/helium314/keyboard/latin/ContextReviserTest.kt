@@ -13,6 +13,7 @@ import helium314.keyboard.latin.smartcorrect.WordRecord
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class ContextReviserTest {
     /** a language model that likes the given words a lot more than anything else */
@@ -44,6 +45,30 @@ class ContextReviserTest {
 
     @Test fun neverTouchesTheWordJustTyped() {
         assertNull(review("I think its ", prefers("it's")))
+    }
+
+    @Test fun judgesTheWordJustTypedIfTheModelHadNoTimeForIt() {
+        val sure = object : ContextLm {
+            override fun score(contextText: String, candidates: List<String>) =
+                DoubleArray(candidates.size) { if (candidates[it].startsWith("tomorrow")) -1.0 else -14.0 }
+        }
+        val cands = listOf(Candidate("tomorrow", 400_000), Candidate("to morrow", 100_000))
+        val see = WordRecord("see", "see", emptyList(), true, false)
+        val you = WordRecord("you", "you", emptyList(), true, false)
+        // judged while typing: left as it was decided
+        assertNull(review("see you tommorow ", sure, records = listOf(see, you, WordRecord("tommorow", "tommorow", cands, false, false))))
+        // the model was still busy when it was committed: judged now
+        val late = WordRecord("tommorow", "tommorow", cands, false, false, false)
+        assertEquals("tomorrow ", review("see you tommorow ", sure, records = listOf(see, you, late))?.after)
+    }
+
+    @Test fun withEarlierWordsOffOnlyTheWordJustFinishedIsLookedAtForSymbols() {
+        val lm = prefers("it's", "tomorrow")
+        // nothing before the last word, and not the last word either, even when it would be judged otherwise
+        assertNull(review("I think its up ", lm, count = 0))
+        assertNull(review("I think its.", lm, count = 0))
+        val late = WordRecord("tommorow", "tommorow", listOf(Candidate("tomorrow", 400_000)), false, false, false)
+        assertNull(review("see you tommorow ", lm, count = 0, records = listOf(late)))
     }
 
     @Test fun leavesOtherTextAlone() {
@@ -317,5 +342,19 @@ class ContextReviserTest {
         assertEquals(listOf("went", "home"), ContextReviser.prevWords("Hi! I went home, "))
         assertEquals(listOf("<s>"), ContextReviser.prevWords(""))
         assertEquals(listOf("<s>"), ContextReviser.prevWords("ok\n"))
+    }
+
+    @Test fun aSymbolAtTheStartOfAWordMayBeALetter() {
+        // ".oment": the "m" key missed; one symbol, then letters only
+        assertEquals(listOf(0), ContextReviser.symbolPositions(".oment"))
+        assertEquals(listOf(0), ContextReviser.symbolPositions(",ebra"))
+        // opening quotes and brackets belong there, and so do symbols before numbers or several symbols
+        assertTrue(ContextReviser.symbolPositions("\"moment").isEmpty())
+        assertTrue(ContextReviser.symbolPositions("(moment").isEmpty())
+        assertTrue(ContextReviser.symbolPositions("$5").isEmpty())
+        assertTrue(ContextReviser.symbolPositions("...maybe").isEmpty())
+        assertTrue(ContextReviser.symbolPositions(".o").isEmpty())
+        // inside a word as before
+        assertEquals(listOf(2), ContextReviser.symbolPositions("co.e"))
     }
 }

@@ -30,6 +30,7 @@ class SmartScenarioTest {
     fun sim(setup: String): TypingSim {
         val personal = PersonalNgram()
         var rev = 3
+        val pre = ArrayList<String>()
         for (part in setup.split(' ').filter { it.isNotEmpty() }) {
             when {
                 part.startsWith("learn:") -> part.removePrefix("learn:").split(',').forEach { w ->
@@ -37,9 +38,13 @@ class SmartScenarioTest {
                     repeat(n) { personal.learn(emptyList(), word) }
                 }
                 part.startsWith("rev:") -> rev = part.removePrefix("rev:").toInt()
+                // typed before, with symbol fixes switched off ('_' for a space), learning as usual
+                part.startsWith("off:") -> pre += part.removePrefix("off:").replace('_', ' ')
             }
         }
-        return TypingSim(RealLm.lm!!, RealLm.dict, personal, CorrectionMemory(), reviseCount = rev)
+        val memory = CorrectionMemory()
+        for (t in pre) TypingSim(RealLm.lm!!, RealLm.dict, personal, memory, reviseCount = rev, symbolsOn = false).type(t)
+        return TypingSim(RealLm.lm!!, RealLm.dict, personal, memory, reviseCount = rev)
     }
 
     @Test fun edgeCases() {

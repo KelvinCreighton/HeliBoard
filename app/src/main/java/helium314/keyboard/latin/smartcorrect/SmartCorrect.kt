@@ -24,6 +24,7 @@ object SmartCorrect {
     // the keys keep their old names, so settings survive the update
     const val PREF_REVISE = "smart_correct_previous_word"
     const val PREF_REVISE_COUNT = "smart_correct_previous_word_count"
+    const val PREF_SYMBOL_FIX = "smart_correct_symbol_fix"
     const val DEFAULT_REVISE_COUNT = 3
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-io").apply { isDaemon = true } }
@@ -83,7 +84,26 @@ object SmartCorrect {
         dir = File(app.filesDir, "smartcorrect").apply { mkdirs() }
         loadData()
         initialized = true
+        prefs?.registerOnSharedPreferenceChangeListener(prefListener)
         ensureModel()
+    }
+
+    /** the switches take effect right away: a model that is switched off is unloaded, and nothing more is judged */
+    private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key != PREF_NEURAL && key != PREF_ENABLED && key != PREF_REVISE && key != PREF_SYMBOL_FIX) return@OnSharedPreferenceChangeListener
+        latestReview.incrementAndGet() // a check waiting to run is dropped
+        if (modelWanted) ensureModel() else unloadModel()
+    }
+
+    /** the model is used only with smart autocorrect and its language model both switched on */
+    private val modelWanted: Boolean get() = neuralEnabled && (prefs?.getBoolean(PREF_ENABLED, true) ?: false)
+
+    /** frees the language model (memory, and no thread computes anything anymore) */
+    private fun unloadModel() {
+        val lm = neuralLm ?: return
+        neuralLm = null // stops the scorer
+        io.execute { (lm as? LlamaLm)?.close() } // waits for a computation still running, then frees
+        Log.i(TAG, "language model unloaded")
     }
 
     /** (re)reads what was learned, e.g. after restoring a backup */
@@ -98,11 +118,11 @@ object SmartCorrect {
     /** loads the language model in the background if it is switched on and not loaded yet; never blocks */
     fun ensureModel() {
         val app = appContext ?: return
-        if (!neuralEnabled || neuralLm != null || loading || loadFailed) return
+        if (!modelWanted || neuralLm != null || loading || loadFailed) return
         loading = true
         io.execute {
             runCatching { NeuralLmLoader.tryLoad(app) }
-                .onSuccess { if (it != null) neuralLm = it else loadFailed = true }
+                .onSuccess { if (it == null) loadFailed = true else if (modelWanted) neuralLm = it else (it as? LlamaLm)?.close() }
                 .onFailure { loadFailed = true; Log.w(TAG, "neural LM unavailable: $it") }
             loading = false
             refreshRequester?.invoke()
@@ -112,11 +132,11 @@ object SmartCorrect {
     val enabled: Boolean get() = initialized && (prefs?.getBoolean(PREF_ENABLED, true) ?: false)
     val aggressiveness: Double get() = (prefs?.getFloat(PREF_AGGRESSIVENESS, 0.5f) ?: 0.5f).toDouble()
     val neuralEnabled: Boolean get() = prefs?.getBoolean(PREF_NEURAL, true) ?: true
-    private val useNeural: Boolean get() = neuralEnabled.also { if (it) ensureModel() }
+    private val useNeural: Boolean get() = modelWanted.also { if (it) ensureModel() }
 
     val reviseEnabled: Boolean get() = enabled && neuralEnabled && (prefs?.getBoolean(PREF_REVISE, true) ?: false)
-    /** a letter that came out as the symbol next to it ("co.e") is fixed like a typo, whenever the language model is on */
-    val symbolFixEnabled: Boolean get() = enabled && neuralEnabled
+    /** a letter that came out as the symbol next to it ("co.e") is fixed like a typo (needs the language model; a setting) */
+    val symbolFixEnabled: Boolean get() = enabled && neuralEnabled && (prefs?.getBoolean(PREF_SYMBOL_FIX, true) ?: false)
     /** one switch for both: backspace undoes an autocorrection and an earlier-word fix */
     val reviseUndo: Boolean get() = prefs?.getBoolean(Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT,
         Defaults.PREF_BACKSPACE_REVERTS_AUTOCORRECT) ?: Defaults.PREF_BACKSPACE_REVERTS_AUTOCORRECT
@@ -156,7 +176,7 @@ object SmartCorrect {
         if (!initialized || !learn) return
         personal.unlearn(prev, r.from)
         // a word with a symbol in it was committed in parts ("co", "e"), each learned as a word: take those back
-        if (ContextReviser.innerSymbols(r.from).isNotEmpty()) {
+        if (ContextReviser.symbolPositions(r.from).isNotEmpty()) {
             var before = prev
             for (part in r.from.split(Regex("[^\\p{L}'’-]+")).filter { it.isNotEmpty() }) {
                 personal.unlearn(before, part)
@@ -175,7 +195,7 @@ object SmartCorrect {
         // an apostrophe that was added on top ("tha5s" -> "that's") is not part of the slip
         val to = if (r.to.length == r.typed.length + 1 && !r.typed.contains('\'')) r.to.replaceFirst("'", "") else r.to
         if (r.typed.length != to.length) return emptyList()
-        return ContextReviser.innerSymbols(r.typed).mapNotNull { p ->
+        return ContextReviser.symbolPositions(r.typed).mapNotNull { p ->
             val l = to[p]
             if (l.isLetter() || l == '\'') r.typed[p].toString() to l.lowercaseChar().toString() else null
         }
@@ -220,11 +240,15 @@ object SmartCorrect {
 
     /** whether a dictionary knew [typed] when it was evaluated, else [fallback] */
     fun typedKnown(typed: String, fallback: Boolean): Boolean = if (typed == lastTyped) lastTypedKnown else fallback
+    @Volatile private var lastJudged = true
+    /** whether the language model had its say on [typed] as it was typed (the last evaluation of that word) */
+    fun typedJudged(typed: String): Boolean = typed != lastTyped || lastJudged
 
     fun evaluate(typed: String, typedKnown: Boolean, candidates: List<Candidate>, prev: List<String>, contextText: String = ""): Result {
         captureHook?.invoke(typed, typedKnown, candidates, prev)
         lastTypedKnown = typedKnown; lastTyped = typed
         return corrector.evaluate(typed, typedKnown, candidates, prev, tidyContext(contextText), aggressiveness, useNeural)
+            .also { lastJudged = it.lmUsed || !useNeural }
     }
 
     /** last words of the text before the cursor, starting at a word boundary, so the LM never sees a cut-off word */

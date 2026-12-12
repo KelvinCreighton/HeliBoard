@@ -185,7 +185,9 @@ class SmartCorrector(
             if (!isTyped) t += wp.memory * memory.bias(typed, c.word)                           // accepted / undone before
             if (!isTyped) t += wp.nativeAbs * ln(max(c.nativeScore, 1).toDouble() / 3e5).coerceIn(-2.0, 2.0)
             if (!isTyped && !own && c.word.contains('\'') && c.word.replace("'", "").equals(typed, ignoreCase = true)) t += wp.apostrophe
-            if (c.whitelisted) t += wp.whitelist                                                // dictionary-authored fix
+            // dictionary-authored fix; for a typed word that is a word itself ("hum" -> "him", "nut" -> "but") only a hint:
+            // the sentence decides ("the low hum of the fridge")
+            if (c.whitelisted) t += if (own) minOf(wp.whitelist, WHITELIST_FOR_WORD) else wp.whitelist
             t
         }
     }
@@ -193,6 +195,8 @@ class SmartCorrector(
     companion object {
         /** edit cost of swapping a word for one it is often confused with (its -> it's, then -> than) */
         const val CONFUSABLE_COST = 0.3
+        /** what a dictionary-authored fix counts (nats) when the typed word is a word too */
+        const val WHITELIST_FOR_WORD = 1.5
         /** how often a word must have been written as is before it counts as the user's own word */
         const val USER_WORD_COUNT = 2f
     }

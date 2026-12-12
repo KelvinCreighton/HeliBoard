@@ -27,3 +27,11 @@ class NeighborProbe {
         println("NEIGH , -> " + qwertyNeighbors.of(',').joinToString { "${it.letter}:%.2f".format(it.distance) })
     }
 }
+
+/** writes the test classpath (SMART_CLASSPATH=file), to run these tests on another computer without Gradle */
+class ClasspathDump {
+    @Test fun dump() {
+        val f = System.getenv("SMART_CLASSPATH") ?: return
+        java.io.File(f).writeText(System.getProperty("java.class.path"))
+    }
+}

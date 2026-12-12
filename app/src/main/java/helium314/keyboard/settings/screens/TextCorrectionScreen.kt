@@ -81,6 +81,7 @@ fun TextCorrectionScreen(
         if (smartEnabled) SmartCorrect.PREF_NEURAL else null,
         if (smartEnabled && neuralEnabled && autocorrectEnabled) SmartCorrect.PREF_REVISE else null,
         if (reviseEnabled) SmartCorrect.PREF_REVISE_COUNT else null,
+        if (smartEnabled && neuralEnabled && autocorrectEnabled) SmartCorrect.PREF_SYMBOL_FIX else null,
         if (smartEnabled) SettingsWithoutKey.SMART_CORRECT_STATUS else null,
         if (autocorrectEnabled) Settings.PREF_MORE_AUTO_CORRECTION else null,
         if (autocorrectEnabled) Settings.PREF_AUTOCORRECT_SHORTCUTS else null,
@@ -152,6 +153,9 @@ fun createCorrectionSettings(context: Context) = listOf(
         SwitchPreference(it, true)
     },
     Setting(context, SmartCorrect.PREF_REVISE, R.string.smart_correct_previous_word, R.string.smart_correct_previous_word_summary) {
+        SwitchPreference(it, true)
+    },
+    Setting(context, SmartCorrect.PREF_SYMBOL_FIX, R.string.smart_correct_symbol_fix, R.string.smart_correct_symbol_fix_summary) {
         SwitchPreference(it, true)
     },
     Setting(context, SmartCorrect.PREF_REVISE_COUNT, R.string.smart_correct_previous_word_count) { setting ->

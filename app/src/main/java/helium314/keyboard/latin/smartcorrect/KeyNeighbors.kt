@@ -19,6 +19,8 @@ class KeyNeighbors(keys: List<KeyInfo>) {
     class Neighbor(val letter: Char, val distance: Double)
 
     private val map: Map<Char, List<Neighbor>>
+    /** symbols that are keys of their own on this keyboard (not only on a long press) */
+    val shown: Set<Char> = keys.filter { !it.char.isLetter() && !it.char.isWhitespace() }.map { it.char }.toSet()
     /** every letter on the keyboard, lower case */
     val letters: Set<Char> = keys.filter { it.char.isLetter() }.map { it.char.lowercaseChar() }.toSet()
 

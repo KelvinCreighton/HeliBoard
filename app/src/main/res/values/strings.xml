@@ -156,6 +156,8 @@
     <string name="smart_correct_previous_word">Fix earlier words</string>
     <string name="smart_correct_previous_word_summary">Keeps rechecking the last words as the sentence goes on, e.g. its up there → it\'s up there</string>
     <string name="smart_correct_previous_word_count">Words to recheck</string>
+    <string name="smart_correct_symbol_fix">Fix symbols typed for letters</string>
+    <string name="smart_correct_symbol_fix_summary">A symbol hit instead of a letter is corrected like a typo, e.g. mo.ent → moment, tha5s → that\'s. Punctuation waits for the space to see if the word goes on</string>
     <string name="smart_correct_cautious" translatable="false">Cautious: only when very sure</string>
     <string name="smart_correct_balanced" translatable="false">Balanced</string>
     <string name="smart_correct_eager" translatable="false">Eager: corrects more, sometimes wrongly</string>

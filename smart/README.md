@@ -54,7 +54,7 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
   `assets/smartlm/model.name`, written by `smart/tools/fetch_model.sh`.
 
 ## Edge-case checks (after 1.0)
-Checked end to end with the real model: `smart/tests/edge_cases.tsv` (86 cases typed character by character
+Checked end to end with the real model: `smart/tests/edge_cases.tsv` (86 cases at first typed character by character
 through the whole pipeline), real book and SMS text (clean, one confused word swapped, one typo), and the real
 keyboard on an emulator (`smart/tools/e2e.py`, `smart/tests/e2e_cases.tsv`). Fixed:
 * **A send in a chat app poisoned learning.** A word typed where an earlier fix had been (same position in the field)
@@ -86,6 +86,37 @@ Run them: `smart/tools/build_native_lm.sh host` (builds `libsmartlm.so` for this
 `SMART_LM_LIB=smart/build-host SMART_LM_MODEL=<model.gguf> SMART_WORDLIST=<main_en_US.combined> ./gradlew
 :app:testDebugUnitTest --tests "*SmartScenarioTest"` (report in `app/build/smart-report/`). Add `SMART_BOOK` /
 `SMART_SMS` for `CorpusEval`, `SMART_GAPS=1` for `ConfusableGaps`. Without these variables the tests are skipped.
+
+## Edge-case checks, round 2
+174 edge cases now (168 pass), 18 on the emulator, corpus at 300 sentences each (book: 97% of confused words and
+91% of typos fixed, 2 clean words of 4096 changed, both rare names; SMS: 86% / 74%). Fixed:
+* **"But its best is not its best" -> "But it's best…"**: a word with one word after it, checked again later, now
+  needs more evidence (`EARLY`) — "its best" is a tie, "its best is not" is clear. Another "its" later in the sentence
+  no longer cuts the words the model sees.
+* **A symbol at the start of a word ("The .oment", ",ebra")** is fixed like one inside a word. Only a key shown on the
+  layout, and only before letters; before a dictionary word the fix must beat reading it as punctuation (",and"
+  stays, ".ore" -> "more"); "#tbt", "@mike", "$5", "2nd", ".NET", "...maybe" stay. At a sentence start it gets the capital.
+* **Setting "Fix symbols typed for letters"** (Text correction) switches symbol fixes off; then punctuation no longer
+  waits for the space and glued words are autocorrected as usual.
+* **Typed in capitals**: earlier words are fixed when the whole sentence is in capitals (caps lock: "I THINK ITS
+  GOING" -> "IT'S"); a word in capitals among normal words (USB, ASAP) stays. The language model reads capitals badly,
+  so it gets them in lower case (`CapsFold`), with a capital where a sentence starts.
+* **A real word the dictionary lists as a typo of another** ("hum" -> "him", "nut" -> "but", 35 such hints in en_US)
+  counts only as a hint (`WHITELIST_FOR_WORD`): "the low hum of the fridge" stays, "I saw hum yesterday" is fixed.
+* **The word right before punctuation** is judged with the punctuation: a dictionary word by the earlier-word check
+  ("stay oh." stays, "like it to." -> "too."), a misspelling as before.
+* **A word the model had no time for while typing** (slow phone, long word, model still loading) is judged at the space.
+* **Switches mean off**: with "Understand the sentence" off the model is unloaded at once (214 -> 62 MB on the
+  emulator) and nothing calls it; it is not loaded at all while smart autocorrect is off. With "Fix earlier words" off
+  only the word just finished is looked at, and only for symbols. A pending check is dropped when a switch changes.
+Known misses (the model does not want them): "its okay I guess", "its best to wait", "the dog lost its ball and its
+sad", "its an FYI"; "give me a mo." -> "most."; and with the test word list "I am going hom." (the real decoder ranks
+"home" higher).
+
+Faster runs on another computer (e.g. one with AVX2): `smart/tools/remote_test.sh <host> SmartScenarioTest
+SMART_CASES=...` builds nothing there but `libsmartlm.so` (see the script) and copies the test classes over. On the
+emulator, `E2E_KEY_DELAY=0.6` types slower when the host has no AVX2 (otherwise the model falls behind and the
+decoder decides alone). Force-stopping the keyboard makes Android switch to another keyboard: run `ime set` again.
 
 ## Other 1.0 changes
 * Unknown typed words are always shown in the strip so they can be kept or turned into a replacement.

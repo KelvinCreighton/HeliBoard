@@ -255,12 +255,16 @@ class TypingSim(
         val prev = sentencePrev()
         val ctx = SmartCorrect.tidyContext(text.toString().takeLast(SmartCorrect.CONTEXT_CHARS))
         val res = corrector.evaluate(typed, known, cands, prev, ctx, aggressiveness, true)
+        ContextReviser.debug?.invoke("type $typed: ${res.verdict} best=${res.best.word} lm=${res.lmUsed} " +
+            cands.take(6).joinToString(" ") { it.word } + " :: " + res.debug)
         // like Suggest: never with digits, never for a mostly upper-case word
         val mostlyCaps = typed.count { it.isUpperCase() } > 1 && !typed.all { !it.isLetter() || it.isUpperCase() }
         var auto: String? = if (res.verdict == Verdict.CORRECT && res.lmUsed && typed.length > 1
             && typed.none { it.isDigit() } && !mostlyCaps) res.best.word else null
-        if (auto != null && glued()) auto = null
+        if (auto != null && symbolsOn && glued()) auto = null // like InputLogic: only with symbol fixes on
         deferred = null
+        // like InputLogic: a dictionary word before punctuation is left to the earlier-word check, which sees it
+        if (auto != null && ContextReviser.endsWord(sep.code) && reviseCount > 0 && corrector.isKnown(typed, known, cands)) auto = null
         if (auto != null && !sep.isWhitespace() && symbolsOn) {
             deferred = Revision(typed + sep, auto + sep, typed, typed, auto, prev)
             auto = null

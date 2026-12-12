@@ -1228,7 +1228,7 @@ public final class InputLogic {
             }
         }
         SmartCorrect.INSTANCE.getRecent().add(new WordRecord(typed, chosenWord, candidates, known,
-                commitType == LastComposedWord.COMMIT_TYPE_MANUAL_PICK));
+                commitType == LastComposedWord.COMMIT_TYPE_MANUAL_PICK, batch || SmartCorrect.INSTANCE.typedJudged(typed)));
     }
 
     /** After two more words, see whether the user left the revision alone or typed the old word again. */
@@ -1389,7 +1389,7 @@ public final class InputLogic {
                         : StringUtils.newSingleCodePointString(codePoint);
                 // punctuation inside a word ("mo.ent") is often a missed letter: the decision waits for what comes next
                 final boolean defer = !Character.isWhitespace(codePoint) && !shouldAvoidSendingCode
-                        && revisionsAllowed(settingsValues);
+                        && revisionsAllowed(settingsValues) && SmartCorrect.INSTANCE.getSymbolFixEnabled();
                 commitCurrentAutoCorrection(settingsValues, separator, handler, defer);
                 inputTransaction.setDidAutoCorrect();
             } else {
@@ -2677,8 +2677,16 @@ public final class InputLogic {
         String typedWord = mWordComposer.getTypedWord();
         mDeferredCorrection = null;
         final boolean smartWord = revisionsAllowed(settingsValues) && !mWordComposer.isBatchMode();
-        if (smartWord && autoCorrectionOrNull != null && isGluedToPreviousWord())
+        if (smartWord && autoCorrectionOrNull != null && SmartCorrect.INSTANCE.getSymbolFixEnabled() && isGluedToPreviousWord())
             autoCorrectionOrNull = null; // part of a word like "mo.ent": judged as a whole later
+        // a dictionary word with punctuation after it ("stay oh."): the earlier-word check judges it right away with the
+        // punctuation, which the decision made while typing did not see; only a misspelling waits for the space
+        if (smartWord && SmartCorrect.INSTANCE.getReviseEnabled() && separator.length() > 0
+                && ContextReviser.endsWord(separator.codePointAt(0))
+                && autoCorrectionOrNull != null && mSuggestedWords.getTypedWordInfo() != null
+                && typedWord.equals(mSuggestedWords.getTypedWordInfo().getWord())
+                && SmartCorrect.INSTANCE.typedKnown(typedWord, mSuggestedWords.getTypedWordValid()))
+            autoCorrectionOrNull = null;
         if (smartWord && deferToSpace && autoCorrectionOrNull != null && !typedWord.equals(autoCorrectionOrNull.getWord())) {
             final java.util.List<String> prev = ContextReviser.INSTANCE.prevWords(
                     mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS));

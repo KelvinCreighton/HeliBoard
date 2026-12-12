@@ -65,7 +65,7 @@ class NeuralScorer(
 
     private fun compute(k: String, context: String, words: List<String>): DoubleArray? {
         val t0 = System.nanoTime()
-        val r = runCatching { lm.score(context, words) }.getOrNull()
+        val r = runCatching { CapsFold.score(lm, context, words) }.getOrNull()
         lastDurationMs = (System.nanoTime() - t0) / 1_000_000
         calls++; avgMs += (lastDurationMs - avgMs) / minOf(calls, 50); if (lastDurationMs > maxMs) maxMs = lastDurationMs
         if (r != null) synchronized(lock) { cache[k] = r }

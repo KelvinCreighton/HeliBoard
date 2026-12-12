@@ -2,13 +2,15 @@
 package helium314.keyboard.latin.smartcorrect
 
 /** A committed word as the keyboard saw it: what was typed, what went into the text, and what else was possible. */
-class WordRecord(
+class WordRecord @JvmOverloads constructor(
     val typed: String,
     val committed: String,
     val candidates: List<Candidate>,
     val typedKnown: Boolean,
     /** the user decided this word (picked it, undid a correction, or it was already revised): leave it alone */
     val locked: Boolean,
+    /** the language model judged it as it was typed (false: it was too slow, or not loaded yet) */
+    val judged: Boolean = true,
 )
 
 /** The last few committed words, newest last. Main thread only; reviews get a copy. */
@@ -98,6 +100,8 @@ object ContextReviser {
 
     /** how many symbols one word may have for [SymbolFix] to look at it: more is a web address, code or a smiley */
     private const val MAX_SYMBOLS = 2
+    /** extra evidence needed with 0 or 1 words after the word when it will be judged again later */
+    private val EARLY = doubleArrayOf(0.0, 1.5)
     /** extra evidence (nats) to change a word of up to three letters that was left as typed */
     private const val SHORT_WORD = 2.0
     /** how much what was kept or undone for a confused pair in other phrases counts */
@@ -122,6 +126,16 @@ object ContextReviser {
         if (first < 0) return emptyList()
         return (first + 1 until last).filter { !isWordChar(word[it]) && !word[it].isWhitespace() }
     }
+
+    /**
+     * A symbol right at the start of a word, before letters only: ".oment" (the "m" key missed). Not an opening
+     * quote or bracket, and only one symbol.
+     */
+    fun leadingSymbol(word: String): Boolean = word.length >= 3 && !isWordChar(word[0]) && !word[0].isWhitespace() &&
+        word[0] !in LEAD && word[1].isLetter() && word.drop(1).all { isWordChar(it) }
+
+    /** the symbols in [word] that may be letters that came out wrong: inside it, or [leadingSymbol] */
+    fun symbolPositions(word: String): List<Int> = if (leadingSymbol(word)) listOf(0) else innerSymbols(word)
 
     /** the parts of [word] that are words on their own, as the keyboard committed them before and after a symbol */
     private fun segments(word: String): List<IntRange> {
@@ -158,8 +172,19 @@ object ContextReviser {
     }
 
     /** "Its" -> "It's"; a word that is always capitalised ("I'll") keeps its form */
-    internal fun matchCase(model: String, word: String): String =
-        if (model.firstOrNull()?.isUpperCase() == true) word.replaceFirstChar { it.uppercaseChar() } else word
+    internal fun matchCase(model: String, word: String): String = when {
+        CapsFold.isCaps(model) -> word.uppercase() // typed in capitals: "ITS" -> "IT'S"
+        model.firstOrNull()?.isUpperCase() == true -> word.replaceFirstChar { it.uppercaseChar() }
+        else -> word
+    }
+
+    /** the words around [pos] in its sentence are typed in capitals (at least two other words, none in lower case) */
+    private fun capsSentence(text: String, pos: Int): Boolean {
+        val from = text.lastIndexOfAny(charArrayOf('.', '!', '?', '\n'), pos - 1) + 1
+        val words = wordRegex.findAll(text.substring(from)).map { it.value }.filter { it.count { c -> c.isLetter() } > 1 }
+            .toList()
+        return words.size >= 3 && words.all { CapsFold.isCaps(it) }
+    }
 
     private class Token(val start: Int, val word: String)
 
@@ -215,6 +240,12 @@ object ContextReviser {
             // records of words that were deleted again (backspace, then something else typed) are skipped
             val found = (r downTo maxOf(0, r - MAX_STALE)).firstOrNull { records[it].committed == w }
             if (found != null) { recordOf[i] = records[found]; r = found - 1; continue }
+            if (leadingSymbol(w)) {
+                // ".moment": the symbol went in on its own, then the letters were typed (and maybe autocorrected)
+                val f = (r downTo maxOf(0, r - MAX_STALE)).firstOrNull { records[it].committed == w.substring(1) }
+                if (f != null) { typedOf[i] = w[0] + records[f].typed; r = f - 1 }
+                continue
+            }
             val segs = segments(w)
             if (innerSymbols(w).isEmpty() || segs.size < 2) continue // not typed here (pasted?): no record
             val typedSegs = segs.map { w.substring(it.first, it.last + 1) }.toMutableList()
@@ -232,17 +263,30 @@ object ContextReviser {
         val wp = corrector.weights
         var best: Revision? = null
         var bestExcess = 0.0
+        // the sentence is over: no more words will come that could tell
+        val sentenceDone = end == '\n' || end in ".!?"
         for (i in toks.lastIndex downTo 0) {
             if (shouldStop()) return best
             val tok = toks[i]
             val word = tok.word
-            if (symbols != null && innerSymbols(word).isNotEmpty()) {
+            // a word with few words after it will be judged again with more, unless this is its last time: until
+            // then a change needs more evidence ("But its best" is a tie, "But its best is not" is clear)
+            val wordsAfter = toks.lastIndex - i
+            val lastTime = sentenceDone || toks.size - i > n
+            val wait = if (lastTime) 0.0 else EARLY.getOrElse(wordsAfter) { 0.0 }
+            if (symbols != null && symbolPositions(typedOf[i] ?: word).isNotEmpty()) {
                 // a word that drops out of the words looked at next time is decided now, even if it is a close call
-                val fix = symbolFix(text, tok, typedOf[i] ?: word, lm, corrector, aggressiveness, symbols, last = toks.size - i > n)
+                val fix = symbolFix(text, tok, typedOf[i] ?: word, lm, corrector, aggressiveness, symbols, last = lastTime)
                 if (fix != null && (best == null || fix.second > bestExcess)) { best = fix.first; bestExcess = fix.second }
                 continue
             }
-            if (i == toks.lastIndex) continue // the word just typed was judged as it was typed
+            // fixing earlier words is switched off: only the word just finished was looked at, for symbols
+            if (n == 0) continue
+            // the word just typed was judged as it was typed, but not with the punctuation after it: "going hom." is
+            // surely "home", "going hom" may become "going on"
+            // (a word the model had no time for while typing is judged now, like the earlier ones)
+            if (i == toks.lastIndex && text.substring(tok.start + word.length).isBlank() && recordOf[i]?.judged != false)
+                continue
             if (!wordRegex.matches(word)) continue
             val rec = recordOf[i]
             if (rec?.locked == true) continue
@@ -254,7 +298,9 @@ object ContextReviser {
             if (rec == null && confusables.isEmpty()) continue
             // a capitalised word in mid-sentence is probably a name, and shouting is deliberate
             if (confusables.isEmpty() && word[0].isUpperCase() && !sentenceStart(text, tok.start)) continue
-            if (word.length > 1 && word.all { !it.isLetter() || it.isUpperCase() }) continue
+            // a word in capitals among normal words is an abbreviation (USB, FYI) or shouting; when the whole sentence is
+            // in capitals (caps lock), it is a word like any other
+            if (CapsFold.isCaps(word) && !capsSentence(text, tok.start)) continue
 
             val recCands = rec?.candidates?.filter { !it.word.contains(' ') && wordRegex.matches(it.word) } ?: emptyList()
             val bestNative = maxOf(recCands.maxOfOrNull { it.nativeScore } ?: 300_000, 1)
@@ -284,15 +330,17 @@ object ContextReviser {
             if (confusables.isNotEmpty()) {
                 // the model likes to repeat a word: another word of the same group in the sentence pulls this one
                 // towards it ("Who's coming and whose car" -> "Whose"), so the words from there on are left out
-                val lowerGroup = confusables.map { it.lowercase() } + typed.lowercase() + word.lowercase()
-                val m = wordRegex.findAll(rest).firstOrNull { it.value.lowercase() in lowerGroup }
+                // (another "its" after "its" only pulls towards leaving it, which is safe, and it helps: "But its best
+                // is not its best")
+                val others = (confusables.map { it.lowercase() } + typed.lowercase()).toSet() - word.lowercase()
+                val m = wordRegex.findAll(rest).firstOrNull { it.value.lowercase() in others }
                 if (m != null) rest = rest.substring(0, m.range.first).trimEnd()
                 // the same just before it in the sentence: "Who's coming and whose car" must not become "who's car"
                 val sentence = left.substring(left.indexOfLast { it in ".!?\n" } + 1)
                 if (sentence.split(' ').takeLast(6).any { w -> w.trim { !it.isLetter() && it != '\'' && it != '’' }
-                        .lowercase() in lowerGroup }) continue
+                        .lowercase() in others }) continue
             }
-            val lms = lm.score(SmartCorrect.tidyContext(left), idx.map { pool[it].word + rest }) ?: continue
+            val lms = CapsFold.score(lm, SmartCorrect.tidyContext(left), idx.map { pool[it].word + rest }) ?: continue
             val mx = lms.max()
             val total = DoubleArray(idx.size) { base[idx[it]] + lmWeight * (lms[it] - mx) }
             val curJ = idx.indexOf(cur)
@@ -311,7 +359,7 @@ object ContextReviser {
                 fun conf(k: Int) = lms[k] + wp.personal * (corrector.personal.logProb(prev, pool[idx[k]].word) ?: 0.0) +
                     (if (idx[k] == 0) 0.0 else confusionMemory(corrector.memory, typed, pool[idx[k]].word, next))
                 j = inGroup.filter { it != curJ }.maxByOrNull { conf(it) } ?: continue
-                excess = conf(j) - conf(curJ) - (confusableMargin + eagerness)
+                excess = conf(j) - conf(curJ) - (confusableMargin + eagerness + wait)
             } else {
                 if (j == curJ) continue
                 // replacing one dictionary word with a different one needs as much evidence as while typing ("if"
@@ -319,7 +367,7 @@ object ContextReviser {
                 // a short word left as typed is often an abbreviation the model doesn't know ("sch", "rdy", "yo")
                 val need = if (cur == 0) corrector.requiredMargin(typed, known, aggressiveness) +
                     (if (typed.length <= 3) SHORT_WORD else 0.0) else eagerness + between
-                excess = total[j] - total[curJ] - need
+                excess = total[j] - total[curJ] - need - wait
             }
             val winner = pool[idx[j]]
             debug?.invoke("$word -> ${winner.word}: excess %.2f ".format(excess) +
@@ -359,15 +407,24 @@ object ContextReviser {
         fix: SymbolFix, last: Boolean = true,
     ): Pair<Revision, Double>? {
         val word = tok.word
-        val pos = innerSymbols(typed)
+        val pos = symbolPositions(typed)
         if (pos.isEmpty() || pos.size > MAX_SYMBOLS || typed.count { it.isLetter() } < 2) return null
+        // a symbol before a word may be punctuation there (",and" with the space missing, ".NET"): then the fix
+        // must beat that word too ("I need .ore time" -> "more", but ",and" stays), and the symbol can't just go
+        val leading = pos == listOf(0)
+        val rest0 = if (leading && fix.isWord(typed.substring(1))) word.substring(1) else null
+        // and only a key that is on the keyboard next to the letters, or one the user has been fixed for before:
+        // "2nd", "#tbt", "@mike" or "$5k" are written like that on purpose
+        if (leading && typed[0] !in fix.neighbors.shown &&
+            fix.neighbors.letters.none { corrector.memory.bias(typed[0].toString(), it.toString()) > 0.0 }) return null
         val wp = corrector.weights
         val memory = corrector.memory
         // for every symbol: what it may have been meant as, with the cost of that slip
         class Option(val text: String, val cost: Double)
         val options = pos.map { p ->
             val s = typed[p]
-            val upper = typed.getOrNull(p - 1)?.isUpperCase() == true && typed.getOrNull(p + 1)?.isUpperCase() == true
+            val upper = if (p == 0) typed.getOrNull(1)?.isUpperCase() == true && typed.getOrNull(2)?.isUpperCase() == true
+                else typed.getOrNull(p - 1)?.isUpperCase() == true && typed.getOrNull(p + 1)?.isUpperCase() == true
             // any letter may have been meant: a key next to the symbol starts out more likely, and what was kept or
             // undone for this symbol before (in any word) moves every letter up or down from there
             val near = fix.neighbors.of(s).associate { it.letter to it.distance }
@@ -375,10 +432,11 @@ object ContextReviser {
                 val slip = near[l]?.let { EditModel.COST_ADJACENT_SUB + maxOf(0.0, it - 1.0) * 0.9 } ?: EditModel.COST_FAR_SUB
                 val letter = if (upper) l.uppercaseChar() else l
                 Option(letter.toString(), wp.edit * slip - PATTERN_WEIGHT * memory.bias(s.toString(), l.toString()))
-            } + Option("", wp.edit * EditModel.COST_INS_DEL) +
+            } + if (p == 0) emptyList() else listOf(Option("", wp.edit * EditModel.COST_INS_DEL),
                 // an apostrophe is a symbol that belongs in words: it may have been meant ("don5t")
-                Option("'", wp.edit * EditModel.COST_FAR_SUB - PATTERN_WEIGHT * memory.bias(s.toString(), "'"))
+                Option("'", wp.edit * EditModel.COST_FAR_SUB - PATTERN_WEIGHT * memory.bias(s.toString(), "'")))
         }
+        val startOfSentence = sentenceStart(text, tok.start)
         val cands = HashMap<String, Double>()
         fun add(c: String, cost: Double) {
             if (!c.equals(typed, true) && cost < (cands[c] ?: Double.MAX_VALUE) && fix.isWord(c)) cands[c] = cost
@@ -386,7 +444,13 @@ object ContextReviser {
         val apostrophe = wp.edit * EditModel.COST_APOSTROPHE
         fun build(k: Int, sb: String, cost: Double) {
             if (k == pos.size) {
-                val c = sb + typed.substring(pos.last() + 1)
+                var c = sb + typed.substring(pos.last() + 1)
+                // ".Oment" at the start of a sentence: the capital goes to the front ("Moment")
+                if (leading && c.length > 2 && c[1].isUpperCase() && c[2].isLowerCase())
+                    c = c[0].uppercaseChar() + c[1].lowercaseChar().toString() + c.substring(2)
+                // ".aybe" at the start of a sentence: the shift went to the symbol
+                else if (leading && startOfSentence && c[0].isLowerCase() && c.drop(1).none { it.isUpperCase() })
+                    c = c[0].uppercaseChar() + c.substring(1)
                 if (fix.isWord(c)) add(c, cost)
                 // a missing apostrophe on top ("tha5s" -> "thats" -> "that's"), like autocorrect adds it elsewhere
                 else if (pos.size == 1 && !c.contains('\''))
@@ -411,9 +475,15 @@ object ContextReviser {
             }
         }
         val rest = text.substring(tok.start + word.length).trimEnd()
-        val lms = lm.score(SmartCorrect.tidyContext(left), (listOf(word) + words).map { it + rest }) ?: return null
+        // the symbol as punctuation with the space in the wrong place (", and"): the other way to read it
+        val sep = rest0?.let { "${word[0]} $it" }
+        val lms = CapsFold.score(lm, SmartCorrect.tidyContext(left), (listOf(word) + words + listOfNotNull(sep)).map { it + rest })
+            ?: return null
         val mx = lms.max()
         val total = DoubleArray(base.size) { base[it] + lmWeight * (lms[it] - mx) }
+        val asWord = if (sep != null) wp.personal * (corrector.personal.logProb(prev, rest0!!) ?: 0.0) +
+            lmWeight * (lms.last() - mx) else Double.NEGATIVE_INFINITY
+        if (asWord > total[0]) total[0] = asWord
         val j = total.indices.maxBy { total[it] }
         debug?.invoke("symbol $typed: " + total.indices.joinToString(" ") { k ->
             "%s=%.2f(base %.2f lm %.2f)".format(if (k == 0) word else words[k - 1], total[k], base[k], lms[k] - mx) })
