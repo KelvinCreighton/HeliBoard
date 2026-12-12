@@ -53,6 +53,40 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
   autocorrected on its own, so the whole word is judged. The model name shown in the settings comes from
   `assets/smartlm/model.name`, written by `smart/tools/fetch_model.sh`.
 
+## Edge-case checks (after 1.0)
+Checked end to end with the real model: `smart/tests/edge_cases.tsv` (86 cases typed character by character
+through the whole pipeline), real book and SMS text (clean, one confused word swapped, one typo), and the real
+keyboard on an emulator (`smart/tools/e2e.py`, `smart/tests/e2e_cases.tsv`). Fixed:
+* **A send in a chat app poisoned learning.** A word typed where an earlier fix had been (same position in the field)
+  counted as "the user rewrote the fix", so the first words of the next message marked good fixes as rejected and
+  blocked them. Now the text before the word must be the same, and the first word of an empty field starts afresh.
+* **One undo blocked a confused pair everywhere.** Undoing "its" -> "it's" in "its tail" stopped every later "its going"
+  fix. Kept / undone is now remembered per phrase (with the next word); elsewhere it only counts a little.
+* Confused pairs (its/it's, your/you're, then/than…) are decided by the language model on the words around them
+  (`ContextReviser.confusableMargin`, 1.5 nats, measured: 95% of swapped words fixed in book text, no clean word
+  harmed). Before, they needed about 5 nats, so short sentences ("I think its going to rain") were rarely fixed.
+* Apostrophes are added but not taken away for pairs like thats/that's, ill/I'll, cant/can't.
+* A word of the same pair elsewhere in the sentence no longer pulls the word towards it ("Who's coming and whose car").
+* While typing, a dictionary word is not swapped for its confused partner ("I want to go too" stayed "to"); the
+  earlier-word check decides with the next words. A dictionary fix like "lets" -> "let's" can now be undone by it.
+* A dictionary word is replaced by a different one only with the evidence autocorrect needs ("Bring" -> "Being",
+  "if" -> "of" happened); one-letter words are left alone; 2–3 letter words left as typed need more (sch, rdy, yo).
+* Learned words (not in the dictionary) are never changed by the earlier-word check, also at a sentence start
+  ("lowk" -> "look" happened there).
+* Earlier words are also checked when a message ends with punctuation or Enter ("I think its fine.").
+* Words after an opening quote or bracket are checked; records of deleted words no longer hide the others; the
+  previous words used for learning stop at the sentence start.
+* A symbol fix waits for more words when two fixes are close ("I.ll get" -> "Ill"; now "I'll").
+* An autocorrection that waited for the space ("mo." -> "most.") can still be judged again later.
+Known: "he lets us in" stays "let's" when "Let's" begins the sentence (the same-pair guard); the model is small and
+some calls stay close.
+
+Run them: `smart/tools/build_native_lm.sh host` (builds `libsmartlm.so` for this computer too), get
+`main_en_US.combined` (aosp-dictionaries, wordlists/), then
+`SMART_LM_LIB=smart/build-host SMART_LM_MODEL=<model.gguf> SMART_WORDLIST=<main_en_US.combined> ./gradlew
+:app:testDebugUnitTest --tests "*SmartScenarioTest"` (report in `app/build/smart-report/`). Add `SMART_BOOK` /
+`SMART_SMS` for `CorpusEval`, `SMART_GAPS=1` for `ConfusableGaps`. Without these variables the tests are skipped.
+
 ## Other 1.0 changes
 * Unknown typed words are always shown in the strip so they can be kept or turned into a replacement.
 * If the language model is too slow for a word, the normal HeliBoard autocorrect is used for it (instead of none).

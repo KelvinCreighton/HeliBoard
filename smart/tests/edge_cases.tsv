@@ -1,0 +1,100 @@
+# Edge cases for the whole smart autocorrect (word being typed + earlier words), typed character by character.
+# columns: what is typed <TAB> what the text must be afterwards <TAB> group <TAB> setup (optional)
+# setup: learn:word*N,... (the user wrote the word N times before)    rev:N (words to recheck, default 3)
+# "\n" is Enter, "\b" is backspace.
+#
+# --- confused words, fixed once the next words make it clear
+I think its going to rain today 	I think it's going to rain today 	confusable
+Its going to be fine 	It's going to be fine 	confusable
+the dog wagged it's tail all day 	The dog wagged its tail all day 	confusable
+your going to love this 	You're going to love this 	confusable
+I would rather go then stay here 	I would rather go than stay here 	confusable
+they left there bags at home 	They left their bags at home 	confusable
+were going to the park later 	We're going to the park later 	confusable
+I could of been there 	I could of been there 	keep-grammar
+lets go to the beach 	Let's go to the beach 	confusable
+I dont know what to do 	I don't know what to do 	apostrophe
+she doesnt want to come 	She doesn't want to come 	apostrophe
+# --- typos in an earlier word that the next words explain
+I saw thr three dogs outside 	I saw the three dogs outside 	typo
+can you hepl me with this 	Can you help me with this 	typo
+we should mett up tomorrow 	We should meet up tomorrow 	typo
+# --- correct text that must stay as it is
+I think it's going to rain today 	I think it's going to rain today 	clean
+The dog wagged its tail 	The dog wagged its tail 	clean
+They're over there with their friends 	They're over there with their friends 	clean
+I know you're right about your plan 	I know you're right about your plan 	clean
+We were where we wanted to be 	We were where we wanted to be 	clean
+It's more than I expected and then some 	It's more than I expected and then some 	clean
+I want to go too 	I want to go too 	clean
+He knew the new rules 	He knew the new rules 	clean
+I'll see you there 	I'll see you there 	clean
+The whole hole was dug by noon 	The whole hole was dug by noon 	clean
+Who's coming and whose car is it 	Who's coming and whose car is it 	clean
+Let's see if he lets us in 	Let's see if he lets us in 	clean
+I need some peace and a piece of cake 	I need some peace and a piece of cake 	clean
+# --- slang, names, the user's own words
+lol that was so funny tho 	Lol that was so funny tho 	slang
+ngl that was kinda fire 	Ngl that was kinda fire 	slang
+lowk that was fun 	Lowk that was fun 	learned	learn:lowk*3
+it was lowk the best day 	It was lowk the best day 	learned	learn:lowk*3
+I met Zane at the mall 	I met Zane at the mall 	name
+I met zane at the mall 	I met zane at the mall 	learned	learn:zane*3
+talk to Kaelyn about it 	Talk to Kaelyn about it 	name
+we went to Tnx for lunch 	We went to Tnx for lunch 	name
+GOOD MORNING EVERYONE 	GOOD MORNING EVERYONE 	caps
+# --- a letter that came out as a symbol
+just a mo.ent please 	Just a moment please 	symbol
+I will co.e home 	I will come home 	symbol
+and tha5s when it happened 	And that's when it happened 	symbol
+h3llo there 	Hello there 	symbol
+I don5t know 	I don't know 	symbol
+give me a mo. 	Give me a most. 	symbol-deferred
+see you at ho.e later 	See you at home later 	symbol
+# --- symbols in words on purpose: must stay
+see you at 5 p.m. tonight 	See you at 5 p.m. Tonight 	deliberate
+it starts at 9 a.m. sharp 	It starts at 9 a.m. Sharp 	deliberate
+some fruits, e.g. apples 	Some fruits, e.g. Apples 	deliberate
+that is, i.e. the end 	That is, i.e. The end 	deliberate
+coffee w/o sugar please 	Coffee w/o sugar please 	deliberate
+you and/or me 	You and/or me 	deliberate
+what the f*ck was that 	What the f*ck was that 	deliberate
+oh sh*t I forgot 	Oh sh*t I forgot 	deliberate
+see you l8r ok 	See you l8r ok 	deliberate
+a p2p network 	A p2p network 	deliberate
+our b2b sales 	Our b2b sales 	deliberate
+she has a Ph.D. in math 	She has a Ph.D. In math 	deliberate
+the U.S. economy 	The U.S. Economy 	deliberate
+I work at AT&T now 	I work at AT&T now 	deliberate
+we had a Q&A session 	We had a Q&A session 	deliberate
+I love R&B music 	I love R&B music 	deliberate
+mail john@gmail.com today 	Mail john@gmail.com today 	deliberate
+go to google.com now 	Go to google.com now 	deliberate
+I use node.js daily 	I use node.js daily 	deliberate
+open 24/7 every day 	Open 24/7 every day 	deliberate
+he/she will decide 	He/she will decide 	deliberate
+it was o.k. I guess 	It was o.k. I guess 	deliberate
+St.Louis is nice 	St.Louis is nice 	deliberate
+my k8s cluster died 	My k8s cluster died 	deliberate
+the w3c spec says 	The w3c spec says 	deliberate
+yes.no maybe 	Yes.no maybe 	deliberate
+hi,how are you 	Hi,how are you 	deliberate
+I was like...wow 	I was like...wow 	deliberate
+# --- punctuation, quotes and brackets around words
+he said "its fine" and left 	He said "it's fine" and left 	punct
+(its fine) I said 	(it's fine) I said 	punct
+well, its fine, I guess 	Well, it's fine, I guess 	punct
+its fine. I guess so 	It's fine. I guess so 	punct
+Its raining! Bring an umbrella 	It's raining! Bring an umbrella 	punct
+I dont know.\nits fine 	I don't know.\nIt's fine 	newline
+I think its\ngoing 	I think its\nGoing 	newline
+# --- the keyboard's state after editing
+I think its goinf\bg to rain 	I think it's going to rain 	backspace
+the dog ate it\bts food 	The dog ate its food 	backspace
+we should mett rel \b\b\b\bup tomorrow 	We should meet up tomorrow 	backspace
+I saw thr dogs \b\b\b\b\bthree dogs 	I saw the three dogs 	backspace
+I think its fine \b\b\b\b\bgoing to rain 	I think it's going to rain 	backspace
+# --- the message ends without a space after the last word
+I think its fine. 	I think it's fine. 	no-space-end
+I think its fine\n 	I think it's fine\n 	no-space-end
+your the best! 	You're the best! 	no-space-end

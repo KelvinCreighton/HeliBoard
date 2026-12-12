@@ -110,7 +110,12 @@ class SmartCorrectTest {
                 DoubleArray(candidates.size) { if (candidates[it] == "from") -3.0 else -12.0 }
         }
         val r = corrector(lm).evaluate("form", true, cands("from" to 800000, "farm" to 100000), listOf("letter"), "a letter")
-        assertEquals("from", r.best.word); assertEquals(Verdict.CORRECT, r.verdict)
+        assertEquals("from", r.best.word)
+        // a word that is often confused with the other waits for the words after it (the earlier-word check decides
+        // then), so a right "too" at the end of "I want to go too" is not turned into "to" before anything follows
+        assertEquals(Verdict.KEEP, r.verdict)
+        val r2 = corrector(lm).evaluate("frm", false, cands("from" to 800000, "farm" to 100000), listOf("letter"), "a letter")
+        assertEquals("from", r2.best.word); assertEquals(Verdict.CORRECT, r2.verdict)
     }
 
     @Test fun neuralLmDoesNotOverrideCorrectValidWord() {

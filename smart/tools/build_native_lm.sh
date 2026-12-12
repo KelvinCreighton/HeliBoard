@@ -19,6 +19,7 @@ fi
 if [ "${1:-}" = host ]; then
   cmake -S "$ROOT/app/src/main/cpp-lm" -B "$ROOT/smart/build-host" -DCMAKE_BUILD_TYPE=Release -DLLAMA_DIR="$LLAMA"
   cmake --build "$ROOT/smart/build-host" -j --target lm_eval
+  cmake --build "$ROOT/smart/build-host" -j --target smartlm || echo "no JNI found: libsmartlm for JVM tests not built"
   exit 0
 fi
 

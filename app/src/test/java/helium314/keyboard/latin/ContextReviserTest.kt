@@ -73,9 +73,15 @@ class ContextReviserTest {
         val picked = WordRecord("its", "its", emptyList(), true, true)
         val up = WordRecord("up", "up", emptyList(), true, false)
         assertNull(review("its up ", prefers("it's"), records = listOf(picked, up)))
-        // undone twice: blocked
-        val memory = CorrectionMemory().apply { onRejected("its", "it's"); onRejected("its", "it's") }
+        // undone in this phrase: not again here
+        val memory = CorrectionMemory().apply { onRejected("its up", "it's up") }
         assertNull(review("its up ", prefers("it's"), memory = memory))
+        // undone in another sentence ("its tail"): which one is right depends on the sentence, so it is still fixed
+        val elsewhere = CorrectionMemory().apply { onRejected("its", "it's"); onRejected("its tail", "it's tail") }
+        assertEquals("it's up ", review("its up ", prefers("it's"), memory = elsewhere)?.after)
+        // and learning a revision stores the phrase
+        assertEquals("its up" to "it's up", ContextReviser.phrasePair(
+            helium314.keyboard.latin.smartcorrect.Revision("its up ", "it's up ", "its", "its", "it's")))
     }
 
     @Test fun leavesNamesAndShoutingAlone() {
@@ -214,5 +220,102 @@ class ContextReviserTest {
         val r = ContextReviser.review("and tha5s when ", emptyList(), sure("that's"), corrector(), 3, symbols = symbols)!!
         assertEquals("tha5s when ", r.before)
         assertEquals("that's when ", r.after)
+    }
+
+    // ---- edge cases found with the real model (smart/tests/edge_cases.tsv)
+
+    @Test fun looksInsideQuotesAndBrackets() {
+        val lm = prefers("it's")
+        assertEquals("it's fine\" and ", review("he said \"its fine\" and ", lm)?.after)
+        assertEquals("it's fine) I ", review("(its fine) I ", lm)?.after)
+        // a quote before a sentence start: still the start of a sentence
+        val rec = WordRecord("Teh", "Teh", listOf(Candidate("The", 900_000)), false, false)
+        assertEquals("The dog was ", ContextReviser.review("Hi. \"Teh dog was ", listOf(rec, rec("dog"), rec("was")),
+            sure("The"), corrector(), 3)?.after)
+    }
+
+    @Test fun recordsOfDeletedWordsDontHideTheOthers() {
+        // "rel" was typed and deleted again; "mett" before it still has its record and gets fixed
+        val mett = WordRecord("mett", "mett", listOf(Candidate("meet", 900_000)), false, false)
+        val r = ContextReviser.review("we should mett up tomorrow ", listOf(rec("we"), rec("should"), mett, rec("rel"),
+            rec("up"), rec("tomorrow")), sure("meet"), corrector(), 3)
+        assertEquals("meet up tomorrow ", r?.after)
+    }
+
+    @Test fun ownWordsStayAtTheStartOfASentenceToo() {
+        val personal = PersonalNgram().apply { repeat(3) { learn(emptyList(), "lowk") } }
+        val rec = WordRecord("Lowk", "Lowk", listOf(Candidate("Look", 900_000)), false, false)
+        assertNull(ContextReviser.review("Lowk that was ", listOf(rec, rec("that"), rec("was")), sure("Look"),
+            SmartCorrector(personal, CorrectionMemory()), 3))
+        // a word typed once is not one of the user's words yet
+        assertEquals("Look that was ", ContextReviser.review("Lowk that was ", listOf(rec, rec("that"), rec("was")),
+            sure("Look"), corrector(), 3)?.after)
+    }
+
+    @Test fun singleLettersStay() {
+        val c = WordRecord("c", "c", listOf(Candidate("a", 900_000)), true, false)
+        assertNull(ContextReviser.review("it is c not ", listOf(rec("it"), rec("is"), c, rec("not")), sure("a"), corrector(), 3))
+    }
+
+    @Test fun aDictionaryWordNeedsAsMuchEvidenceAsWhileTyping() {
+        // "if" -> "of": both dictionary words, not a pair people mix up: a mild preference is not enough
+        val iff = WordRecord("if", "if", listOf(Candidate("of", 900_000)), true, false)
+        val mild = object : ContextLm {
+            override fun score(contextText: String, candidates: List<String>) =
+                DoubleArray(candidates.size) { if (candidates[it].startsWith("of ")) -1.0 else -6.0 }
+        }
+        assertNull(ContextReviser.review("that if the ", listOf(rec("that"), iff, rec("the")), mild, corrector(), 3))
+    }
+
+    @Test fun apostrophesAreAddedButNotTakenAway() {
+        assertEquals("that's it ", review("thats it ", prefers("that's"))?.after)
+        assertNull(review("that's it ", prefers("thats")))
+        assertNull(review("I'll go ", prefers("ill")))
+        assertEquals("I'll go ", review("ill go ", prefers("I'll"))?.after)
+        // a pair both ways
+        assertEquals("its tail ", review("it's tail ", prefers("its"))?.after)
+    }
+
+    @Test fun aDictionaryFixOfAConfusedWordCanBeUndoneByTheSentence() {
+        // the dictionary turned "lets" into "let's" while it was typed; "he lets us in" says otherwise
+        val rec = WordRecord("lets", "let's", listOf(Candidate("let's", 1_500_000, whitelisted = true)), true, false)
+        val r = ContextReviser.review("he let's us ", listOf(rec("he"), rec, rec("us")), prefers("lets"), corrector(), 3)
+        assertEquals("lets us ", r?.after)
+    }
+
+    @Test fun anotherWordOfTheSamePairDoesntPullThisOne() {
+        // the model only likes "whose" because "whose" comes later in the sentence
+        val copycat = object : ContextLm {
+            override fun score(contextText: String, candidates: List<String>) = DoubleArray(candidates.size) {
+                if (candidates[it].contains("whose") && candidates[it].startsWith("Whose")) -1.0 else -8.0 }
+        }
+        assertNull(review("Who's coming and whose ", copycat))
+        // in another sentence it doesn't count
+        assertEquals("it's fine ", review("It's late. its fine ", prefers("it's"))?.after)
+    }
+
+    @Test fun aMessageEndingWithPunctuationOrEnterIsJudgedToo() {
+        val lm = prefers("it's")
+        assertEquals("it's fine.", review("its fine.", lm)?.after)
+        assertEquals("it's fine!", review("its fine!", lm)?.after)
+        assertEquals("it's fine\n", review("its fine\n", lm)?.after)
+        assertNull(review("its fine", lm)) // still typing
+        assert(ContextReviser.endsWord('.'.code) && ContextReviser.endsWord(','.code) && !ContextReviser.endsWord('a'.code))
+    }
+
+    @Test fun anAutocorrectionThatWaitedForTheSpaceCanStillBeJudged() {
+        val recent = helium314.keyboard.latin.smartcorrect.RecentWords()
+        recent.add(WordRecord("mo", "mo", listOf(Candidate("most", 900_000)), false, false))
+        recent.recommit("mo", "most")
+        val r = recent.snapshot().last()
+        assertEquals("most", r.committed); assertEquals("mo", r.typed)
+        assert(!r.locked && r.candidates.isNotEmpty())
+    }
+
+    @Test fun previousWordsAreTheOnesTheKeyboardLearns() {
+        assertEquals(listOf("<s>"), ContextReviser.prevWords("I went home. "))
+        assertEquals(listOf("went", "home"), ContextReviser.prevWords("Hi! I went home, "))
+        assertEquals(listOf("<s>"), ContextReviser.prevWords(""))
+        assertEquals(listOf("<s>"), ContextReviser.prevWords("ok\n"))
     }
 }

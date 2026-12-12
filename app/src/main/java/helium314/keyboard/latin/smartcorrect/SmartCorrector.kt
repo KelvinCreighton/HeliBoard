@@ -136,7 +136,10 @@ class SmartCorrector(
         val blocked = best !== typedCand && memory.isBlocked(typed, best.word)
         // texting words stay as typed, except for a fix the dictionary insists on (im -> I'm)
         val casual = CasualWords.contains(typed) && !best.whitelisted
-        val verdict = if (best !== typedCand && margin >= needed && !blocked && !casual && typed.length > 1) Verdict.CORRECT else Verdict.KEEP
+        // a dictionary word is not swapped for one it is often confused with (too -> to) before the words after it
+        // are known: the earlier-word check decides that with them (a dictionary-authored fix like ill -> I'll stays)
+        val confusedPair = known && !best.whitelisted && ContextReviser.alternatives(typed).any { it.equals(best.word, true) }
+        val verdict = if (best !== typedCand && margin >= needed && !blocked && !casual && !confusedPair && typed.length > 1) Verdict.CORRECT else Verdict.KEEP
         val dbg = order.take(6).joinToString(" ") { String.format("%s=%.2f", top[it].word, totals[it]) }
         return Result(ranked, best, verdict, margin, pending, lmUsed,
             String.format("needed=%.2f margin=%.2f lm=%s %s", needed, margin, if (pending) "pending" else if (scorer != null) "yes" else "no", dbg))

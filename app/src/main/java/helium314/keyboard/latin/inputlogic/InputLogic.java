@@ -58,6 +58,7 @@ import helium314.keyboard.latin.define.DebugFlags;
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsValues;
 import helium314.keyboard.latin.smartcorrect.Candidate;
+import helium314.keyboard.latin.smartcorrect.ContextReviser;
 import helium314.keyboard.latin.smartcorrect.Revision;
 import helium314.keyboard.latin.smartcorrect.KeyNeighbors;
 import helium314.keyboard.latin.smartcorrect.SymbolFix;
@@ -189,6 +190,7 @@ public final class InputLogic {
         mAppliedRevision = null;
         mUnjudgedRevision = null;
         mRecentRevisions.clear();
+        mRecentRevisionPrefixes.clear();
         mDeferredCorrection = null;
         // In some cases (e.g. after rotation of the device, or when scrolling the text before bringing up keyboard)
         // editorInfo.initialSelStart is not the actual cursor position, so we try using some heuristics to find the correct position.
@@ -1157,6 +1159,8 @@ public final class InputLogic {
     // Revisions of words already in the text (ContextReviser): waiting to be applied, and the one just applied
     // (only for the optional "backspace undoes" setting)
     private Revision mPendingRevision;
+    // the pending revision is an autocorrection that waited for the space ("mo." -> "most."), not an earlier-word fix
+    private boolean mPendingRevisionDeferred;
     private Revision mAppliedRevision;
     private int mAppliedRevisionCursor = -1;
     private final Handler mRevisionHandler = new Handler(Looper.getMainLooper());
@@ -1169,6 +1173,9 @@ public final class InputLogic {
     private static final int MAX_RECENT_REVISIONS = 8;
     private final ArrayList<Revision> mRecentRevisions = new ArrayList<>();
     private final ArrayList<Integer> mRecentRevisionStarts = new ArrayList<>();
+    // and the text just before each of them, so that a new message in an emptied field isn't taken for a rewrite
+    private final ArrayList<String> mRecentRevisionPrefixes = new ArrayList<>();
+    private static final int REVISION_PREFIX_CHARS = 24;
 
     /** Revisions only where autocorrect itself is allowed: never in passwords, URLs, code or fields without suggestions. */
     private boolean revisionsAllowed(final SettingsValues sv) {
@@ -1197,6 +1204,17 @@ public final class InputLogic {
     /** remembers what was typed and what else was possible for the word being committed, so it can be revised later */
     private void recordCommittedWord(final String chosenWord, final int commitType) {
         if (!mWordComposer.isComposingWord()) return;
+        // the first word of an empty field (a chat app empties it when the message is sent): what came before is
+        // another text, so its words and revisions are not this text's
+        if (mConnection.getExpectedSelectionEnd() == chosenWord.length()
+                && mConnection.getCachedTextBeforeComposing(chosenWord.length() + 1).equals(chosenWord)) {
+            SmartCorrect.INSTANCE.getRecent().clear();
+            mRecentRevisions.clear();
+            mRecentRevisionStarts.clear();
+            mRecentRevisionPrefixes.clear();
+            mUnjudgedRevision = null;
+            mAppliedRevision = null;
+        }
         final boolean batch = mWordComposer.isBatchMode();
         final String typed = batch ? chosenWord : mWordComposer.getTypedWord();
         final SuggestedWords sw = mSuggestedWords;
@@ -1236,6 +1254,7 @@ public final class InputLogic {
                 r -> {
                     mRevisionHandler.post(() -> {
                         mPendingRevision = r;
+                        mPendingRevisionDeferred = false;
                         applyRevision();
                     });
                     return kotlin.Unit.INSTANCE;
@@ -1261,12 +1280,19 @@ public final class InputLogic {
         mAppliedRevisionCursor = mConnection.getExpectedSelectionEnd();
         mRecentRevisions.add(r);
         mRecentRevisionStarts.add(mAppliedRevisionCursor - (r.getAfter() + rest).length());
-        if (mRecentRevisions.size() > MAX_RECENT_REVISIONS) { mRecentRevisions.remove(0); mRecentRevisionStarts.remove(0); }
+        final String before = text.substring(0, start);
+        mRecentRevisionPrefixes.add(before.substring(Math.max(0, before.length() - REVISION_PREFIX_CHARS)));
+        if (mRecentRevisions.size() > MAX_RECENT_REVISIONS) {
+            mRecentRevisions.remove(0); mRecentRevisionStarts.remove(0); mRecentRevisionPrefixes.remove(0);
+        }
         mUnjudgedRevision = r;
         mSpacesSinceRevision = 0;
-        // a revised word is settled: it is not revised again
-        SmartCorrect.INSTANCE.getRecent().replace(r.getFrom(),
+        // a revised word is settled: it is not revised again. An autocorrection that only waited for the space is
+        // an autocorrection like any other: it may be judged again once the next words are there
+        if (mPendingRevisionDeferred) SmartCorrect.INSTANCE.getRecent().recommit(r.getFrom(), r.getTo());
+        else SmartCorrect.INSTANCE.getRecent().replace(r.getFrom(),
                 new WordRecord(r.getTyped(), r.getTo(), java.util.Collections.emptyList(), true, true));
+        mPendingRevisionDeferred = false;
         final String[] earlier = text.substring(0, start).trim().split("\\s+");
         SmartCorrect.INSTANCE.onRevised(r.getPrev().isEmpty()
                 ? java.util.Collections.singletonList(earlier[earlier.length - 1]) : r.getPrev(), r,
@@ -1303,6 +1329,7 @@ public final class InputLogic {
             if (t == r || (t.getTo().equals(r.getTo()) && t.getFrom().equals(r.getFrom()) && t.getTyped().equals(r.getTyped()))) {
                 mRecentRevisions.remove(i);
                 mRecentRevisionStarts.remove(i);
+                mRecentRevisionPrefixes.remove(i);
                 return;
             }
         }
@@ -1316,10 +1343,17 @@ public final class InputLogic {
     private void checkRevisionRewritten(final String word) {
         if (mRecentRevisions.isEmpty()) return;
         final int start = mConnection.getExpectedSelectionEnd() - word.length();
+        final String text = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS);
+        if (!text.endsWith(word)) return;
+        final String before = text.substring(0, text.length() - word.length());
+        final String prefix = before.substring(Math.max(0, before.length() - REVISION_PREFIX_CHARS));
         for (int i = mRecentRevisions.size() - 1; i >= 0; i--) {
             if (mRecentRevisionStarts.get(i) != start) continue;
+            // the same place, but different text before it: another message in a field that was emptied (sent)
+            if (!mRecentRevisionPrefixes.get(i).equals(prefix)) continue;
             final Revision r = mRecentRevisions.remove(i);
             mRecentRevisionStarts.remove(i);
+            mRecentRevisionPrefixes.remove(i);
             if (word.equalsIgnoreCase(r.getTo())) return; // written the same way again: nothing to learn
             if (mUnjudgedRevision == r) mUnjudgedRevision = null;
             if (mAppliedRevision != null && mAppliedRevision.getTo().equals(r.getTo())) mAppliedRevision = null;
@@ -1458,6 +1492,13 @@ public final class InputLogic {
                 applyRevision();
                 requestRevision(Settings.getValues());
             });
+        } else if ((Constants.CODE_ENTER == codePoint || wasComposingWord && ContextReviser.endsWord(codePoint))
+                && revisionsAllowed(settingsValues)) {
+            // a message often ends without a space ("I think its fine." or Enter): the earlier words are judged then
+            mRevisionHandler.post(() -> {
+                applyRevision();
+                requestRevision(Settings.getValues());
+            });
         }
     }
 
@@ -1474,6 +1515,7 @@ public final class InputLogic {
         if (d == null || mWordComposer.isComposingWord() || !revisionsAllowed(Settings.getValues())) return;
         if (!mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS).endsWith(d.getBefore())) return;
         mPendingRevision = d;
+        mPendingRevisionDeferred = true;
         applyRevision();
     }
 
@@ -1487,6 +1529,7 @@ public final class InputLogic {
         // made like an earlier-word fix: highlighted, undone by backspace, learned when kept or undone
         mPendingRevision = new Revision(d.getBefore() + " ", d.getAfter() + " ", d.getTyped(), d.getFrom(), d.getTo(),
                 d.getPrev());
+        mPendingRevisionDeferred = true;
     }
 
     /**
@@ -2637,9 +2680,8 @@ public final class InputLogic {
         if (smartWord && autoCorrectionOrNull != null && isGluedToPreviousWord())
             autoCorrectionOrNull = null; // part of a word like "mo.ent": judged as a whole later
         if (smartWord && deferToSpace && autoCorrectionOrNull != null && !typedWord.equals(autoCorrectionOrNull.getWord())) {
-            final String[] earlier = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS).trim().split("\\s+");
-            final java.util.List<String> prev = new ArrayList<>();
-            for (int i = Math.max(0, earlier.length - 2); i < earlier.length; i++) if (!earlier[i].isEmpty()) prev.add(earlier[i]);
+            final java.util.List<String> prev = ContextReviser.INSTANCE.prevWords(
+                    mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS));
             mDeferredCorrection = new Revision(typedWord + separator, autoCorrectionOrNull.getWord() + separator,
                     typedWord, typedWord, autoCorrectionOrNull.getWord(), prev);
             autoCorrectionOrNull = null;

@@ -185,6 +185,7 @@ object SmartCorrect {
     fun onRevisionKept(r: Revision) {
         if (!initialized) return
         memory.onAccepted(r.typed, r.to)
+        ContextReviser.phrasePair(r)?.let { (a, b) -> memory.onAccepted(a, b) }
         symbolSlips(r).forEach { (s, l) -> memory.onAccepted(s, l) }
         scheduleSave()
     }
@@ -199,6 +200,8 @@ object SmartCorrect {
         if (!initialized) return
         memory.onRejected(r.typed, r.to)
         if (!r.from.equals(r.typed, true)) memory.onRejected(r.from, r.to)
+        // a confused pair (its / it's) is undone for this phrase; elsewhere that only counts a little
+        ContextReviser.phrasePair(r)?.let { (a, b) -> memory.onRejected(a, b) }
         symbolSlips(r).forEach { (s, l) -> memory.onRejected(s, l) }
         personal.unlearn(r.prev, r.to)
         // a word committed by the user is learned when it is committed; one put back by backspace is learned here

@@ -17,6 +17,14 @@ class RecentWords(private val max: Int = 8) {
     fun add(r: WordRecord) { list.add(r); if (list.size > max) list.removeAt(0) }
     fun clear() = list.clear()
     fun snapshot(): List<WordRecord> = ArrayList(list)
+    /**
+     * The newest record of [from] now says [to] went into the text, and is otherwise kept: for an autocorrection that
+     * was made a little later (it waited for the space after "mo."), which may be judged again like any other.
+     */
+    fun recommit(from: String, to: String) {
+        val i = list.indexOfLast { it.committed == from }
+        if (i >= 0) list[i].let { list[i] = WordRecord(it.typed, to, it.candidates, it.typedKnown, it.locked) }
+    }
     /** replace the newest record whose committed word is [committed] (after a revision or an undo) */
     fun replace(committed: String, r: WordRecord) {
         val i = list.indexOfLast { it.committed == committed }
@@ -47,41 +55,60 @@ object ContextReviser {
     /** weight of the language model, which here also sees the words after the one being judged */
     @Volatile var lmWeight = 0.5
     /**
-     * A word that is still as typed needs the same evidence as an autocorrection of it would
-     * ([SmartCorrector.requiredMargin]), plus this offset: negative, because the words after it make the language
-     * model much more reliable. Only for a dictionary word that is not one of the user's own words, or for a commonly
-     * confused word (its / it's). A word the user has written themselves (slang, names, their own spellings) keeps
-     * exactly the protection it gets while it is being typed.
+     * How much more likely (nats, language model on the words around it) the other one of two commonly confused
+     * words (its / it's) must be. Measured on real text (ConfusableGaps, CorpusEval in the tests): from 1.5 nats
+     * almost no word that was used right gets changed, and nearly all swapped ones are fixed. Other words that are still as typed
+     * need what an autocorrection of them would ([SmartCorrector.requiredMargin]). A word of the user's own that
+     * no dictionary knows (slang, names, their spellings) is never changed here.
      */
-    @Volatile var offset = -1.0
+    @Volatile var confusableMargin = 1.5
     /** evidence needed to switch from one correction to another (or back to what was typed) */
     @Volatile var between = 1.5
+    /** tests and benchmarks: told how each word was judged */
+    @Volatile var debug: ((String) -> Unit)? = null
     private const val LM_CANDIDATES = 4
-    private const val TRAIL = ".,!?;:\"”)"
+    /** how many records of deleted words may lie between two words that are still in the text */
+    private const val MAX_STALE = 3
+    private const val TRAIL = ".,!?;:\"”’)]}…"
+    /** opening quotes and brackets: the word inside is still a word ("its fine" in quotes) */
+    private const val LEAD = "\"“‘([{¿¡"
 
     // words that are easy to mix up; each is a candidate for the others even when the decoder did not offer it
     private val groups = listOf(
         listOf("its", "it's"), listOf("your", "you're"), listOf("were", "we're", "where"),
         listOf("their", "there", "they're"), listOf("lets", "let's"), listOf("then", "than"), listOf("to", "too"),
-        listOf("ill", "I'll"), listOf("well", "we'll"), listOf("cant", "can't"), listOf("wont", "won't"),
-        listOf("whose", "who's"), listOf("loose", "lose"), listOf("id", "I'd"), listOf("form", "from"),
+        listOf("whose", "who's"), listOf("loose", "lose"), listOf("form", "from"),
         listOf("quiet", "quite"), listOf("hear", "here"), listOf("affect", "effect"), listOf("accept", "except"),
         listOf("weather", "whether"), listOf("whole", "hole"), listOf("peace", "piece"), listOf("threw", "through"),
-        listOf("passed", "past"), listOf("hes", "he's"), listOf("shes", "she's"), listOf("thats", "that's"),
-        listOf("whats", "what's"), listOf("wed", "we'd"), listOf("shell", "she'll"), listOf("hell", "he'll"),
-        listOf("of", "off"), listOf("witch", "which"), listOf("breath", "breathe"), listOf("advice", "advise"),
-        listOf("know", "now"), listOf("write", "right"), listOf("new", "knew"), listOf("lead", "led"),
-        listOf("principal", "principle"),
+        listOf("passed", "past"), listOf("of", "off"), listOf("witch", "which"), listOf("breath", "breathe"),
+        listOf("advice", "advise"), listOf("know", "now"), listOf("write", "right"), listOf("new", "knew"),
+        listOf("lead", "led"), listOf("principal", "principle"),
     )
-    private val alt: Map<String, List<String>> = buildMap {
-        for (g in groups) for (w in g) put(w.lowercase(), g.filter { it != w })
+    // only the first becomes the second: a missing apostrophe is a slip, but nobody who typed "I'll" meant "ill"
+    private val oneWay = listOf(
+        "ill" to "I'll", "well" to "we'll", "cant" to "can't", "wont" to "won't", "id" to "I'd", "hes" to "he's",
+        "shes" to "she's", "thats" to "that's", "whats" to "what's", "wed" to "we'd", "shell" to "she'll",
+        "hell" to "he'll",
+    )
+    private val alt: Map<String, List<String>> = buildMap<String, MutableList<String>> {
+        for (g in groups) for (w in g) getOrPut(w.lowercase()) { ArrayList() }.addAll(g.filter { it != w })
+        for ((from, to) in oneWay) getOrPut(from) { ArrayList() }.add(to)
     }
     private val wordRegex = Regex("[\\p{L}]+(?:['’][\\p{L}]+)*")
 
     /** how many symbols one word may have for [SymbolFix] to look at it: more is a web address, code or a smiley */
     private const val MAX_SYMBOLS = 2
+    /** extra evidence (nats) to change a word of up to three letters that was left as typed */
+    private const val SHORT_WORD = 2.0
+    /** how much what was kept or undone for a confused pair in other phrases counts */
+    private const val PAIR_ELSEWHERE = 0.25
+    /** two fixes of a symbol closer than this (nats) wait for more words */
+    private const val CLOSE_CALL = 1.5
     /** weight of what was learned about a symbol in general (". -> m" kept or undone, whatever the word) */
     private const val PATTERN_WEIGHT = 0.5
+
+    /** punctuation that ends a word and lets the words before it be judged, like a space does */
+    @JvmStatic fun endsWord(codePoint: Int) = codePoint < 0x10000 && codePoint.toChar() in TRAIL && codePoint.toChar() != '"'
 
     private fun isWordChar(c: Char) = c.isLetter() || c == '\'' || c == '’' || c == '-'
 
@@ -111,6 +138,25 @@ object ContextReviser {
     /** the words [word] is easily confused with, in its capitalisation */
     fun alternatives(word: String): List<String> = alt[word.lowercase()]?.map { matchCase(word, it) } ?: emptyList()
 
+    /** true if people often write [a] when they mean [b] (its / it's) */
+    fun confusedPair(a: String, b: String) = alternatives(a).any { it.equals(b, ignoreCase = true) }
+
+    /**
+     * Which of two confused words is right depends on the sentence, so what the user kept or undid is remembered
+     * with the word after it ("its tail" -> "it's tail" undone says nothing about "its going"). Elsewhere it only
+     * counts a little.
+     */
+    private fun confusionMemory(memory: CorrectionMemory, typed: String, to: String, next: String?): Double =
+        (next?.let { memory.bias("$typed $it", "$to $it") } ?: 0.0) + PAIR_ELSEWHERE * memory.bias(typed, to)
+
+    /** for learning: the phrase form of a revision of a confused word ("its going" -> "it's going"), or null */
+    fun phrasePair(r: Revision): Pair<String, String>? {
+        if (!confusedPair(r.typed, r.to) && !confusedPair(r.from, r.to)) return null
+        if (!r.before.startsWith(r.from)) return null
+        val next = wordRegex.find(r.before.substring(r.from.length))?.value ?: return null
+        return "${r.typed} $next" to "${r.to} $next"
+    }
+
     /** "Its" -> "It's"; a word that is always capitalised ("I'll") keeps its form */
     internal fun matchCase(model: String, word: String): String =
         if (model.firstOrNull()?.isUpperCase() == true) word.replaceFirstChar { it.uppercaseChar() } else word
@@ -129,7 +175,8 @@ object ContextReviser {
             if (stop) start = nl + 1
             if (start >= end) break
             val raw = text.substring(start, end)
-            out.add(0, Token(start, raw.trimEnd { it in TRAIL }))
+            val lead = raw.indexOfFirst { it !in LEAD }.let { if (it < 0) raw.length else it }
+            out.add(0, Token(start + lead, raw.substring(lead).trimEnd { it in TRAIL }))
             if (stop || start == 0) break
             end = start - 1
         }
@@ -137,12 +184,13 @@ object ContextReviser {
     }
 
     private fun sentenceStart(text: String, pos: Int): Boolean {
-        val before = text.substring(0, pos).trimEnd()
+        val before = text.substring(0, pos).trimEnd { it.isWhitespace() && it != '\n' || it in LEAD }
         return before.isEmpty() || before.last() in ".!?\n"
     }
 
     /**
-     * [text] is everything before the cursor and ends with the space typed after the last word. [records] are the
+     * [text] is everything before the cursor and ends with what finished the last word: a space, a new line, or
+     * punctuation (then that is the end of the last word; "its fine." is judged like "its fine "). [records] are the
      * recently committed words, newest last. Judges up to [count] words before the last one (0: none), and with
      * [symbols] also words with a symbol in them ("co.e"), the last one included; returns the most convincing change,
      * or null. [shouldStop] is checked between language model calls.
@@ -151,9 +199,11 @@ object ContextReviser {
         text: String, records: List<WordRecord>, lm: ContextLm, corrector: SmartCorrector, count: Int,
         aggressiveness: Double = 0.5, shouldStop: () -> Boolean = { false }, symbols: SymbolFix? = null,
     ): Revision? {
-        if (!text.endsWith(' ') || text.endsWith("  ")) return null
+        // the last word must be finished: by a space, a new line, or punctuation right after it ("its fine.")
+        val end = text.lastOrNull() ?: return null
+        if (text.endsWith("  ") || end != ' ' && end != '\n' && end !in TRAIL) return null
         val n = count.coerceIn(0, MAX_WORDS)
-        val toks = tokens(text, n + 1)
+        val toks = tokens(if (end == ' ' || end == '\n') text else "$text ", n + 1)
         if (toks.isEmpty()) return null
         // records belong to the newest tokens, as long as the text still says what was committed
         val recordOf = arrayOfNulls<WordRecord>(toks.size)
@@ -162,14 +212,16 @@ object ContextReviser {
         var r = records.lastIndex
         for (i in toks.indices.reversed()) {
             val w = toks[i].word
-            if (r >= 0 && records[r].committed == w) { recordOf[i] = records[r--]; continue }
+            // records of words that were deleted again (backspace, then something else typed) are skipped
+            val found = (r downTo maxOf(0, r - MAX_STALE)).firstOrNull { records[it].committed == w }
+            if (found != null) { recordOf[i] = records[found]; r = found - 1; continue }
             val segs = segments(w)
-            if (innerSymbols(w).isEmpty() || segs.size < 2) break
+            if (innerSymbols(w).isEmpty() || segs.size < 2) continue // not typed here (pasted?): no record
             val typedSegs = segs.map { w.substring(it.first, it.last + 1) }.toMutableList()
             var k = segs.lastIndex
             var rr = r
             while (k >= 0 && rr >= 0 && records[rr].committed == typedSegs[k]) typedSegs[k--] = records[rr--].typed
-            if (k >= 0) break
+            if (k >= 0) continue
             r = rr
             val sb = StringBuilder()
             var at = 0
@@ -177,6 +229,7 @@ object ContextReviser {
             typedOf[i] = sb.append(w, at, w.length).toString()
         }
         val eagerness = (0.5 - aggressiveness) * 2.0
+        val wp = corrector.weights
         var best: Revision? = null
         var bestExcess = 0.0
         for (i in toks.lastIndex downTo 0) {
@@ -184,7 +237,8 @@ object ContextReviser {
             val tok = toks[i]
             val word = tok.word
             if (symbols != null && innerSymbols(word).isNotEmpty()) {
-                val fix = symbolFix(text, tok, typedOf[i] ?: word, lm, corrector, aggressiveness, symbols)
+                // a word that drops out of the words looked at next time is decided now, even if it is a close call
+                val fix = symbolFix(text, tok, typedOf[i] ?: word, lm, corrector, aggressiveness, symbols, last = toks.size - i > n)
                 if (fix != null && (best == null || fix.second > bestExcess)) { best = fix.first; bestExcess = fix.second }
                 continue
             }
@@ -194,6 +248,8 @@ object ContextReviser {
             if (rec?.locked == true) continue
             val typed = rec?.typed?.takeIf { wordRegex.matches(it) } ?: word
             if (CasualWords.contains(typed) || CasualWords.contains(word)) continue // lol stays lol
+            // one letter is never autocorrected while typing ("c" or "x" are meant), so not afterwards either
+            if (typed.length < 2 && alternatives(typed).isEmpty()) continue
             val confusables = (alternatives(word) + alternatives(typed)).distinctBy { it.lowercase() }
             if (rec == null && confusables.isEmpty()) continue
             // a capitalised word in mid-sentence is probably a name, and shouting is deliberate
@@ -212,29 +268,66 @@ object ContextReviser {
             if (pool.size < 2) continue
 
             val left = text.substring(0, tok.start)
-            val prev = left.trim().split(' ').filter { it.isNotEmpty() }.takeLast(2).ifEmpty { listOf(PersonalNgram.BOS) }
+            val prev = prevWords(left)
             // known the same way as for the word being typed, so both decide alike
             val known = corrector.isKnown(typed, rec?.typedKnown ?: true, recCands)
+            // a word of the user's own that the dictionary doesn't know (slang, names, their spellings) stays as they
+            // wrote it: the words after it make the model surer of a dictionary word, not of what the user meant
+            if (cur == 0 && !known && corrector.isUserWord(typed)) continue
             val base = corrector.baseScores(typed, known, pool, prev, bestNative)
             val keep = pool.indices.filter { it == 0 || it == cur || pool[it].confusable }.toMutableSet()
             keep += pool.indices.filter { it !in keep }.sortedByDescending { base[it] }.take(LM_CANDIDATES)
             val idx = keep.sorted()
-            val rest = text.substring(tok.start + word.length).trimEnd()
+            var rest = text.substring(tok.start + word.length).trimEnd()
+            // the word after it: what is remembered about a confused pair is remembered for this phrase
+            val next = wordRegex.find(rest)?.value
+            if (confusables.isNotEmpty()) {
+                // the model likes to repeat a word: another word of the same group in the sentence pulls this one
+                // towards it ("Who's coming and whose car" -> "Whose"), so the words from there on are left out
+                val lowerGroup = confusables.map { it.lowercase() } + typed.lowercase() + word.lowercase()
+                val m = wordRegex.findAll(rest).firstOrNull { it.value.lowercase() in lowerGroup }
+                if (m != null) rest = rest.substring(0, m.range.first).trimEnd()
+                // the same just before it in the sentence: "Who's coming and whose car" must not become "who's car"
+                val sentence = left.substring(left.indexOfLast { it in ".!?\n" } + 1)
+                if (sentence.split(' ').takeLast(6).any { w -> w.trim { !it.isLetter() && it != '\'' && it != '’' }
+                        .lowercase() in lowerGroup }) continue
+            }
             val lms = lm.score(SmartCorrect.tidyContext(left), idx.map { pool[it].word + rest }) ?: continue
             val mx = lms.max()
             val total = DoubleArray(idx.size) { base[idx[it]] + lmWeight * (lms[it] - mx) }
-            val j = total.indices.maxBy { total[it] }
-            val winner = pool[idx[j]]
             val curJ = idx.indexOf(cur)
-            if (idx[j] == cur || curJ < 0) continue
-            val need = if (cur == 0) {
-                val userWord = corrector.isUserWord(typed)
-                val discount = winner.confusable || (known && !userWord)
-                corrector.requiredMargin(typed, known, aggressiveness) + if (discount) offset else 0.0
-            } else eagerness + between
-            val excess = total[j] - total[curJ] - need
+            if (curJ < 0) continue
+            var j = total.indices.maxBy { total[it] }
+            var excess: Double
+            // the word in the text and the words it is easily confused with (what was typed counts as one of them)
+            val group = confusables.map { it.lowercase() }.toSet() + typed.lowercase()
+            val inGroup = idx.indices.filter { pool[idx[it]].word.lowercase() in group }
+            val confusion = confusables.isNotEmpty() && word.lowercase() in group &&
+                (j in inGroup || j == curJ)
+            if (confusion) {
+                // two real words that people mix up (or a dictionary fix like "lets" -> "let's"): spelling and the
+                // decoder say nothing about which was meant, the sentence does. Decided by the language model on
+                // the words around it, and the user's habits.
+                fun conf(k: Int) = lms[k] + wp.personal * (corrector.personal.logProb(prev, pool[idx[k]].word) ?: 0.0) +
+                    (if (idx[k] == 0) 0.0 else confusionMemory(corrector.memory, typed, pool[idx[k]].word, next))
+                j = inGroup.filter { it != curJ }.maxByOrNull { conf(it) } ?: continue
+                excess = conf(j) - conf(curJ) - (confusableMargin + eagerness)
+            } else {
+                if (j == curJ) continue
+                // replacing one dictionary word with a different one needs as much evidence as while typing ("if"
+                // -> "of" and "Bring" -> "Being" looked right to the model, wrongly)
+                // a short word left as typed is often an abbreviation the model doesn't know ("sch", "rdy", "yo")
+                val need = if (cur == 0) corrector.requiredMargin(typed, known, aggressiveness) +
+                    (if (typed.length <= 3) SHORT_WORD else 0.0) else eagerness + between
+                excess = total[j] - total[curJ] - need
+            }
+            val winner = pool[idx[j]]
+            debug?.invoke("$word -> ${winner.word}: excess %.2f ".format(excess) +
+                idx.indices.joinToString(" ") { "%s=%.2f(base %.2f lm %.2f)".format(pool[idx[it]].word, total[it], base[idx[it]], lms[it] - mx) })
             if (excess < 0 || excess <= bestExcess && best != null) continue
-            if (corrector.memory.isBlocked(typed, winner.word)) continue
+            // undone in this phrase before (a confused pair), or undone at all (anything else): not again
+            if (if (confusion) next != null && corrector.memory.isBlocked("$typed $next", "${winner.word} $next")
+                else corrector.memory.isBlocked(typed, winner.word)) continue
             val to = matchCase(word, winner.word)
             bestExcess = excess
             best = Revision(text.substring(tok.start), to + text.substring(tok.start + word.length), typed, word, to, prev)
@@ -242,8 +335,16 @@ object ContextReviser {
         return best
     }
 
-    private fun prevWords(left: String) =
-        left.trim().split(' ').filter { it.isNotEmpty() }.takeLast(2).ifEmpty { listOf(PersonalNgram.BOS) }
+    /**
+     * The (at most two) words before a word, as the keyboard learns them: only in the same sentence, without
+     * punctuation, and the sentence start marker at the start of a sentence.
+     */
+    fun prevWords(left: String): List<String> {
+        val cut = left.indexOfLast { it in ".!?\n" }
+        val words = left.substring(cut + 1).split(nonWord).filter { w -> w.any { it.isLetter() } }
+        return if (words.isEmpty()) listOf(PersonalNgram.BOS) else words.takeLast(2)
+    }
+    private val nonWord = Regex("[^\\p{L}\\p{N}'’-]+")
 
     /**
      * A word with a symbol in it, like "co.e": the symbol may be a slip onto the key next to the letter that was
@@ -255,7 +356,7 @@ object ContextReviser {
      */
     private fun symbolFix(
         text: String, tok: Token, typed: String, lm: ContextLm, corrector: SmartCorrector, aggressiveness: Double,
-        fix: SymbolFix,
+        fix: SymbolFix, last: Boolean = true,
     ): Pair<Revision, Double>? {
         val word = tok.word
         val pos = innerSymbols(typed)
@@ -314,7 +415,12 @@ object ContextReviser {
         val mx = lms.max()
         val total = DoubleArray(base.size) { base[it] + lmWeight * (lms[it] - mx) }
         val j = total.indices.maxBy { total[it] }
+        debug?.invoke("symbol $typed: " + total.indices.joinToString(" ") { k ->
+            "%s=%.2f(base %.2f lm %.2f)".format(if (k == 0) word else words[k - 1], total[k], base[k], lms[k] - mx) })
         if (j == 0) return null
+        // two fixes almost as good ("I.ll" -> "Ill" or "I'll"): the next words will tell, if there will be a next time
+        val second = total.indices.filter { it != 0 && it != j }.maxOfOrNull { total[it] }
+        if (!last && second != null && total[j] - second < CLOSE_CALL) return null
         val to = words[j - 1]
         if (memory.isBlocked(typed, to)) return null
         val excess = total[j] - total[0] - corrector.requiredMargin(typed, false, aggressiveness)

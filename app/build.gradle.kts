@@ -130,6 +130,12 @@ android {
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
+            all { test ->
+                // tests with the real language model (helium314.keyboard.latin.smart): libsmartlm.so built for this
+                // computer by smart/tools/build_native_lm.sh host; skipped when it is not there
+                System.getenv("SMART_LM_LIB")?.let { test.systemProperty("java.library.path", it) }
+                test.maxHeapSize = "3g"
+            }
         }
     }
 
