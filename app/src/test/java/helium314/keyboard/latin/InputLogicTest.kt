@@ -27,6 +27,8 @@ import helium314.keyboard.latin.dictionary.Dictionary
 import helium314.keyboard.latin.inputlogic.InputLogic
 import helium314.keyboard.latin.inputlogic.SpaceState
 import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.shortcuts.TextShortcut
+import helium314.keyboard.latin.shortcuts.TextShortcuts
 import helium314.keyboard.latin.suggestions.SuggestedWords
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo
 import helium314.keyboard.latin.utils.ScriptUtils
@@ -737,6 +739,113 @@ class InputLogicTest {
         latinIME.prefs().edit { clear() }
 
         setText("") // (re)sets selection and composing word
+    }
+
+    // ------- text shortcuts ---------
+
+    private fun setShortcuts(vararg shortcuts: Pair<String, String>) = shortcuts.forEach {
+        TextShortcuts.change(latinIME.prefs(), null, TextShortcut(it.first, it.second))
+    }
+
+    // without the checks of input, as the text changes
+    private fun type(text: String) = text.forEach {
+        latinIME.onEvent(Event.createEventForCodePointFromUnknownSource(it.code))
+        handleMessages()
+        checkConnectionConsistency()
+    }
+
+    private val autocorrectText = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_AUTO_CORRECT
+
+    @Test fun `shortcut is written out when the word ends`() {
+        setShortcuts("qx" to "quick example")
+        for (inputType in listOf(InputType.TYPE_CLASS_TEXT, autocorrectText, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)) {
+            setInputType(inputType)
+            for ((typed, expected) in listOf(
+                "qx " to "quick example ", "Qx " to "quick example ", "a qx, b" to "a quick example, b", "(qx) " to "(quick example) ",
+                "qx! " to "quick example! ", "qxa " to "qxa ", "aqx " to "aqx ", "a@qx " to "a@qx ", "qx@a " to "qx@a ", "qx" to "qx",
+                "qx qx " to "quick example quick example ",
+            )) {
+                setText("")
+                type(typed)
+                assertEquals(expected, text, "$typed, input type $inputType")
+            }
+        }
+        assertEquals(false, lastAddedWord.contains("example"))
+
+        setText("")
+        type("qx")
+        functionalKeyPress(KeyCode.SHIFT_ENTER)
+        assertEquals("quick example\n", text)
+    }
+
+    @Test fun `shortcut may contain digits and symbols`() {
+        setShortcuts("@@" to "someone@example.org", ";m" to "mail", "2d" to "two days", "a1" to "first")
+        for ((typed, expected) in listOf("@@ " to "someone@example.org ", "x ;m " to "x mail ", "2d " to "two days ", "a1 " to "first ", "12d " to "12d ")) {
+            setText("")
+            type(typed)
+            assertEquals(expected, text, typed)
+        }
+    }
+
+    @Test fun `shortcut is not used in password fields`() {
+        setShortcuts("qx" to "quick example")
+        setInputType(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        type("qx ")
+        assertEquals("qx ", text)
+    }
+
+    @Test fun `backspace undoes shortcut and it stays undone`() {
+        setShortcuts("qx" to "quick example")
+        for (inputType in listOf(InputType.TYPE_CLASS_TEXT, autocorrectText, InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)) {
+            setInputType(inputType)
+            setText("")
+            type("a qx ")
+            assertEquals("a quick example ", text)
+            functionalKeyPress(KeyCode.DELETE)
+            assertEquals("a qx", text)
+            type(" ")
+            assertEquals("a qx ", text)
+            type("qx ")
+            assertEquals("a qx quick example ", text)
+        }
+    }
+
+    @Test fun `undone shortcut works again in the next text`() {
+        setShortcuts("qx" to "quick example", "@@" to "someone@example.org")
+        for (shortcut in listOf("qx" to "quick example ", "@@" to "someone@example.org ")) {
+            setText("")
+            type(shortcut.first + " ")
+            functionalKeyPress(KeyCode.DELETE)
+            type(" ")
+            assertEquals(shortcut.first + " ", text)
+            setText("")
+            type(shortcut.first + " ")
+            assertEquals(shortcut.second, text)
+        }
+    }
+
+    @Test fun `corrected typo in shortcut still works`() {
+        setShortcuts("qx" to "quick example")
+        type("qz")
+        functionalKeyPress(KeyCode.DELETE)
+        type("x ")
+        assertEquals("quick example ", text)
+    }
+
+    @Test fun `pick shortcut or typed word from suggestions`() {
+        setShortcuts("qx" to "quick example")
+        type("qx")
+        latinIME.pickSuggestionManually(SuggestedWordInfo("quick example", "", 0, SuggestedWordInfo.KIND_SHORTCUT, Dictionary.DICTIONARY_USER_SHORTCUT, 0, 0))
+        checkConnectionConsistency()
+        assertEquals("quick example", text)
+        type("b")
+        assertEquals("quick example b", text)
+
+        setText("")
+        type("qx")
+        pickSuggestion("qx")
+        type(" ")
+        assertEquals("qx ", text)
     }
 
     private fun chainInput(text: String) = text.forEach { input(it.code) }

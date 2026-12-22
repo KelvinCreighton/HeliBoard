@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package helium314.keyboard.settings
+
+import androidx.core.content.edit
+import androidx.test.core.app.ApplicationProvider
+import helium314.keyboard.latin.App
+import helium314.keyboard.latin.AudioAndHapticFeedbackManager
+import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.smartcorrect.SmartCorrect
+import helium314.keyboard.latin.utils.prefs
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** Keeps the settings easy to find when some are added: see [SettingsMap] for how to do that. */
+@RunWith(RobolectricTestRunner::class)
+class SettingsMapTest {
+    private val context = ApplicationProvider.getApplicationContext<App>()
+    private val container by lazy { SettingsContainer(context) }
+
+    @BeforeTest fun setUp() {
+        AudioAndHapticFeedbackManager.init(context)
+        context.prefs().edit { clear() }
+    }
+
+    // that no setting has two places is checked by SettingsMap itself
+    @Test fun `every setting has a place, and every place a setting`() {
+        val placed = SettingsMap.allPlaces.map { it.item.key }.toSet()
+        assertEquals(emptySet(), container.keys - placed, "settings without a place in SettingsMap")
+        assertEquals(emptySet(), placed - container.keys, "places without a setting: create it in a create...Settings function")
+    }
+
+    @Test fun `pages stay short`() {
+        SettingsMap.pages.forEach { page ->
+            val common = page.groups.sumOf { it.items.size }
+            assertTrue(common <= 18, "page ${page.id} has $common settings: move rarely needed ones to 'more', or make a new page")
+            page.allGroups.forEach { assertTrue(it.items.isNotEmpty(), "empty group in ${page.id}") }
+        }
+        assertTrue(SettingsMap.pages.count { it.parent == null } <= 9, "too many pages on the main screen")
+    }
+
+    @Test fun `no two settings have the same name`() {
+        // the layouts are called like what they are for, and have their own page
+        val same = container.keys.filter { SettingsMap.place(it)?.page?.id != SettingsMap.LAYOUTS }.groupBy { container[it]!!.title.lowercase() }.filter { it.value.size > 1 }
+        assertEquals(emptyMap(), same)
+    }
+
+    @Test fun `what a setting needs exists and comes before it`() {
+        val order = SettingsMap.allPlaces.map { it.item.key }
+        SettingsMap.allPlaces.forEach { place ->
+            place.item.needs.forEach { need ->
+                val other = assertNotNull(SettingsMap.place(need.key), "${place.item.key} needs ${need.key}, which has no place")
+                if (other.page == place.page)
+                    assertTrue(order.indexOf(need.key) < order.indexOf(place.item.key), "${need.key} has to come before ${place.item.key}")
+            }
+        }
+    }
+
+    @Test fun `sub pages have a parent page`() =
+        SettingsMap.pages.forEach { page -> page.parent?.let { assertNotNull(SettingsMap.page(it)) } }
+
+    @Test fun `settings are shown when what they need is switched on`() {
+        val revise = SettingsMap.place(SmartCorrect.PREF_REVISE)!!.item
+        assertNull(revise.firstUnmetNeed(context.prefs()))
+        context.prefs().edit { putBoolean(SmartCorrect.PREF_NEURAL, false) }
+        assertEquals(SmartCorrect.PREF_NEURAL, revise.firstUnmetNeed(context.prefs())?.key)
+        context.prefs().edit { putBoolean(Settings.PREF_AUTO_CORRECTION, false) }
+        assertEquals(Settings.PREF_AUTO_CORRECTION, revise.firstUnmetNeed(context.prefs())?.key)
+    }
+
+    @Test fun `search finds settings by everyday words`() {
+        fun top(query: String, n: Int = 3) = container.filter(query).take(n).map { it.key }
+        fun check(query: String, key: String, n: Int = 3) = assertTrue(key in top(query, n), "$query: ${top(query, 8)}")
+        listOf("autocorrect", "auto-correct", "Auto correct").forEach { check(it, Settings.PREF_AUTO_CORRECTION, 1) }
+        check("number row", Settings.PREF_SHOW_NUMBER_ROW, 1)
+        check("click", Settings.PREF_SOUND_ON)
+        check("dark", Settings.PREF_THEME_DAY_NIGHT)
+        check("glide", Settings.PREF_GESTURE_INPUT)
+        check("swear", Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE)
+        check("ai", SmartCorrect.PREF_ENABLED)
+        check("bigger", Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX)
+        check("keyboard height", Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX, 1)
+        check("backup", SettingsWithoutKey.BACKUP_RESTORE, 1)
+        check("spacebar cursor", Settings.PREF_SPACE_HORIZONTAL_SWIPE)
+        check("long press time", Settings.PREF_KEY_LONGPRESS_TIMEOUT)
+        assertEquals(emptyList(), top("xyzzy"))
+    }
+
+    @Test fun `every setting is found by its name`() = container.keys.forEach { key ->
+        val setting = container[key]!!
+        if (SettingsMap.place(key)!!.item.available(context))
+            assertTrue(key in container.filter(setting.title).take(2).map { it.key }, setting.title)
+    }
+}

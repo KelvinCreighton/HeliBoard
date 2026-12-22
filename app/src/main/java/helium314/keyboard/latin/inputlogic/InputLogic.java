@@ -63,6 +63,8 @@ import helium314.keyboard.latin.smartcorrect.Revision;
 import helium314.keyboard.latin.smartcorrect.KeyNeighbors;
 import helium314.keyboard.latin.smartcorrect.SymbolFix;
 import helium314.keyboard.latin.smartcorrect.WordRecord;
+import helium314.keyboard.latin.shortcuts.ShortcutMatch;
+import helium314.keyboard.latin.shortcuts.TextShortcuts;
 import helium314.keyboard.latin.smartcorrect.SmartCorrect;
 import helium314.keyboard.latin.settings.SpacingAndPunctuations;
 import helium314.keyboard.latin.suggestions.PunctuationSuggestions;
@@ -139,6 +141,11 @@ public final class InputLogic {
     private long mDoubleSpacePeriodCountdownStart;
 
     private boolean mJustRevertedACommit = false;
+    // the last word, if it was a text shortcut that was written out
+    private LastComposedWord mExpandedShortcut;
+    // a text shortcut the user wants to keep as typed, and where it starts
+    private String mKeptShortcut;
+    private int mKeptShortcutStart;
 
     private long mCursorMoveExpectedUntil = 0L;
 
@@ -331,6 +338,20 @@ public final class InputLogic {
         // for the sequence of language switching.
         inputTransaction.setDidAffectContents();
         mConnection.beginBatchEdit();
+        final ShortcutMatch shortcut = findShortcut(settingsValues);
+        if (shortcut != null && TextShortcuts.isShortcut(suggestionInfo)) {
+            expandShortcut(settingsValues, shortcut, LastComposedWord.NOT_A_SEPARATOR);
+            mConnection.endBatchEdit();
+            mLastComposedWord.deactivate();
+            mJustRevertedACommit = false;
+            if (settingsValues.mAutospaceAfterSuggestion)
+                mSpaceState = SpaceState.PHANTOM;
+            inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
+            handler.postUpdateSuggestionStrip(InputStyle.NONE);
+            return inputTransaction;
+        }
+        final boolean keepShortcut = shortcut != null && suggestion.equalsIgnoreCase(mWordComposer.getTypedWord());
+        if (keepShortcut) keepShortcut(shortcut.getTyped(), mConnection.getExpectedSelectionEnd() - shortcut.getTyped().length());
         if (SpaceState.PHANTOM == mSpaceState && suggestion.length() > 0
                 // In the batch input mode, a manually picked suggested word should just replace
                 // the current batch input text and there is no need for a phantom space.
@@ -360,7 +381,7 @@ public final class InputLogic {
             return inputTransaction;
         }
 
-        if (smartLearningAllowed(settingsValues) && mWordComposer.isComposingWord() && !mWordComposer.isBatchMode()) {
+        if (!keepShortcut && smartLearningAllowed(settingsValues) && mWordComposer.isComposingWord() && !mWordComposer.isBatchMode()) {
             final String typedBeforePick = mWordComposer.getTypedWord();
             if (typedBeforePick.equalsIgnoreCase(suggestion)) {
                 // user insisted on the typed word although we proposed an autocorrection
@@ -574,7 +595,7 @@ public final class InputLogic {
                 // We also need to unlearn the original word that is now being corrected.
                 unlearnWord(mWordComposer.getTypedWord(), settingsValues, DictionaryFacilitator.UnlearnEvent.BACKSPACE);
                 resetEntireInputState(mConnection.getExpectedSelectionStart(), mConnection.getExpectedSelectionEnd(), true);
-            } else if (mWordComposer.isSingleLetter() && ! isInlineEmojiSearchAction()) {
+            } else if ((mWordComposer.isSingleLetter() || findShortcut(settingsValues) != null) && ! isInlineEmojiSearchAction()) {
                 // We auto-correct the previous (typed, not gestured) string iff it's one character
                 // long. The reason for this is, even in the middle of gesture typing, you'll still
                 // tap one-letter words and you want them auto-corrected (typically, "i" in English
@@ -1045,6 +1066,7 @@ public final class InputLogic {
      */
     private void handleNonSeparatorEvent(final Event event, final SettingsValues settingsValues,
             final InputTransaction inputTransaction) {
+        forgetKeptShortcutIfRewritten();
         final int codePoint = event.getCodePoint();
         // TODO: refactor this method to stop flipping isComposingWord around all the time, and
         // make it shorter (possibly cut into several pieces). Also factor
@@ -1376,6 +1398,7 @@ public final class InputLogic {
 
     private void handleSeparatorEvent(final Event event, final InputTransaction inputTransaction,
             final LatinIME.UIHandler handler) {
+        forgetKeptShortcutIfRewritten();
         final int codePoint = event.getCodePoint();
         final SettingsValues settingsValues = inputTransaction.getSettingsValues();
         final boolean wasComposingWord = mWordComposer.isComposingWord();
@@ -1392,8 +1415,14 @@ public final class InputLogic {
             resetEntireInputState(mConnection.getExpectedSelectionStart(),
                     mConnection.getExpectedSelectionEnd(), true /* clearSuggestionStrip */);
         }
+        final ShortcutMatch shortcut = findShortcut(settingsValues);
         // isComposingWord() may have changed since we stored wasComposing
-        if (mWordComposer.isComposingWord()) {
+        if (shortcut != null && TextShortcuts.isEndedBy(StringUtils.newSingleCodePointString(codePoint))) {
+            handler.cancelUpdateSuggestionStrip();
+            expandShortcut(settingsValues, shortcut, shouldAvoidSendingCode ? LastComposedWord.NOT_A_SEPARATOR
+                    : StringUtils.newSingleCodePointString(codePoint));
+            inputTransaction.setDidAutoCorrect();
+        } else if (mWordComposer.isComposingWord()) {
             if (settingsValues.mAutoCorrectEnabled && ! isInlineEmojiSearchAction()) {
                 final String separator = shouldAvoidSendingCode ? LastComposedWord.NOT_A_SEPARATOR
                         : StringUtils.newSingleCodePointString(codePoint);
@@ -2234,7 +2263,9 @@ public final class InputLogic {
             }
         }
         mConnection.deleteTextBeforeCursor(deleteLength);
-        if (!TextUtils.isEmpty(committedWord)) {
+        if (mLastComposedWord == mExpandedShortcut) {
+            keepShortcut(originallyTypedWord.toString(), mConnection.getExpectedSelectionEnd());
+        } else if (!TextUtils.isEmpty(committedWord)) {
             unlearnWord(committedWordString, inputTransaction.getSettingsValues(), DictionaryFacilitator.UnlearnEvent.REVERT);
             if (smartLearningAllowed(inputTransaction.getSettingsValues())
                     && !committedWordString.equalsIgnoreCase(originallyTypedWord.toString())) {
@@ -2673,6 +2704,13 @@ public final class InputLogic {
     /** [deferToSpace]: the separator is punctuation; an autocorrection is only remembered, see mDeferredCorrection */
     private void commitCurrentAutoCorrection(SettingsValues settingsValues, String separator, LatinIME.UIHandler handler,
                                              boolean deferToSpace) {
+        final ShortcutMatch shortcut = findShortcut(settingsValues);
+        if (shortcut != null) {
+            handler.cancelUpdateSuggestionStrip();
+            if (TextShortcuts.isEndedBy(separator)) expandShortcut(settingsValues, shortcut, separator);
+            else commitTyped(settingsValues, separator);
+            return;
+        }
         // Complete any pending suggestions query first
         final boolean neuralPending = SmartCorrect.INSTANCE.neuralPending();
         if (handler.hasPendingUpdateSuggestions() || neuralPending) {
@@ -2731,6 +2769,59 @@ public final class InputLogic {
         } else {
             StatsUtils.onWordCommitUserTyped(stringToCommit, isBatchMode);
         }
+    }
+
+    /** The text shortcut just before the cursor, null if there is none, or if the user wants to keep it as typed. */
+    @Nullable
+    private ShortcutMatch findShortcut(final SettingsValues settingsValues) {
+        final TextShortcuts shortcuts = settingsValues.mTextShortcuts;
+        if (shortcuts.isEmpty() || settingsValues.mInputAttributes.mIsPasswordField
+                || (settingsValues.mInputAttributes.mInputType & InputType.TYPE_MASK_CLASS) != InputType.TYPE_CLASS_TEXT
+                || mWordComposer.isBatchMode() || mWordComposer.isCursorFrontOrMiddleOfComposingWord()
+                || mConnection.hasSelection() || isInlineEmojiSearchAction())
+            return null;
+        String text = mConnection.getCachedTextBeforeComposing(shortcuts.getLookBack());
+        if (mWordComposer.isComposingWord()) text += mWordComposer.getTypedWord();
+        final ShortcutMatch match = shortcuts.find(text);
+        if (match == null || (match.getTyped().equals(mKeptShortcut)
+                && mConnection.getExpectedSelectionEnd() - match.getTyped().length() == mKeptShortcutStart))
+            return null;
+        return match;
+    }
+
+    private void keepShortcut(final String typed, final int start) {
+        mKeptShortcut = typed;
+        mKeptShortcutStart = start;
+    }
+
+    /** To be called before a character is added: when it is inside or before the kept shortcut, that is not there any more,
+     *  e.g. because the message was sent, or because this is another text field. */
+    private void forgetKeptShortcutIfRewritten() {
+        if (mKeptShortcut != null && mConnection.getExpectedSelectionEnd() < mKeptShortcutStart + mKeptShortcut.length())
+            mKeptShortcut = null;
+    }
+
+    /** Replaces the shortcut before the cursor by its text. Unlike for other words, nothing is learned from it. */
+    private void expandShortcut(final SettingsValues settingsValues, final ShortcutMatch shortcut, final String separator) {
+        final boolean composing = mWordComposer.isComposingWord();
+        final NgramContext ngramContext = mConnection.getNgramContextFromNthPreviousWord(
+                settingsValues.mSpacingAndPunctuations, composing ? 2 : 1);
+        if (!composing || !mWordComposer.getTypedWord().equals(shortcut.getTyped())) {
+            // not (only) the composing word, e.g. because the shortcut contains symbols
+            if (composing) mConnection.finishComposingText();
+            mConnection.deleteTextBeforeCursor(shortcut.getTyped().length());
+        }
+        mConnection.commitText(shortcut.getText(), 1);
+        resetComposingState(true /* alsoResetLastComposedWord */);
+        // allows undoing it with backspace
+        mLastComposedWord = new LastComposedWord(new ArrayList<>(), null, shortcut.getTyped(), shortcut.getText(),
+                separator, ngramContext, CapsMode.OFF);
+        mExpandedShortcut = mLastComposedWord;
+        mKeptShortcut = null;
+        // later corrections must not touch the text
+        SmartCorrect.INSTANCE.getRecent().clear();
+        mDeferredCorrection = null;
+        mPendingRevision = null;
     }
 
     /**
@@ -2891,6 +2982,8 @@ public final class InputLogic {
                     settingsValues.mAutoCorrectEnabled,
                     inputStyle, sequenceNumber,
                     mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS));
+            final ShortcutMatch shortcut = mWordComposer.isComposingWord() ? findShortcut(settingsValues) : null;
+            if (shortcut != null) suggestedWords = TextShortcuts.addToSuggestions(suggestedWords, shortcut);
             callback.onGetSuggestedWords(suggestedWords);
         } catch (Exception e) {
             // better go without suggestions than have the keyboard crash

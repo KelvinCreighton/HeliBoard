@@ -15,11 +15,11 @@
     <!-- Title for the spell checking service settings screen. The app name should not be translated. -->
     <string name="android_spell_checker_settings">HeliBoard Spell Checker Settings</string>
     <!-- Option to provide vibrate/haptic feedback on keypress -->
-    <string name="vibrate_on_keypress">Vibrate on keypress</string>
+    <string name="vibrate_on_keypress">Vibration</string>
     <!-- Option to provide vibrate/haptic feedback on keypress even in do not disturb mode -->
-    <string name="vibrate_in_dnd_mode">Vibrate in do not disturb mode</string>
+    <string name="vibrate_in_dnd_mode">Vibrate in Do Not Disturb too</string>
     <!-- Option to play back sound on keypress in soft keyboard -->
-    <string name="sound_on_keypress">Sound on keypress</string>
+    <string name="sound_on_keypress">Sound</string>
     <!-- Option to suggest emojis -->
     <string name="suggest_emojis">Suggest emojis</string>
     <!-- Description for option to suggest emojis -->
@@ -31,11 +31,11 @@
     <!-- Warning text for when enabling inline emoji search with no emoji dictionary. The %s will be replaced by dictionary_link_text. -->
     <string name="emoji_dictionary_required">An emoji dictionary is required for this feature to work. Dictionaries in .dict format can be downloaded %s.</string>
     <!-- Option to show emoji descriptions on long press -->
-    <string name="show_emoji_descriptions">Show emoji description on long press</string>
+    <string name="show_emoji_descriptions">Show the emoji’s name on long press</string>
     <!-- Option to control whether or not to show a popup with a larger font on each key press. -->
-    <string name="popup_on_keypress">Popup on keypress</string>
+    <string name="popup_on_keypress">Enlarge the pressed letter</string>
     <!-- Option whether the keyboard can be hidden by swiping down on the toolbar -->
-    <string name="toolbar_swipe_down_to_hide">Hide keyboard by swipe</string>
+    <string name="toolbar_swipe_down_to_hide">Swipe down to hide the keyboard</string>
     <!-- Description for toolbar_swipe_down_to_hide -->
     <string name="toolbar_swipe_down_to_hide_summary">Swipe down on the toolbar to close the keyboard</string>
     <!-- Settings screen title for preferences-->
@@ -65,9 +65,9 @@
     <!-- Settings category title for Appearance & Layout/Misc -->
     <string name="settings_category_miscellaneous">Miscellaneous</string>
     <!-- Option for enabling or disabling the split keyboard layout in portrait mode.-->
-    <string name="enable_split_keyboard">Enable split keyboard</string>
+    <string name="enable_split_keyboard">Split keyboard</string>
     <!-- Option for setting distance for split keyboard in portrait mode -->
-    <string name="split_spacer_scale">Split distance</string>
+    <string name="split_spacer_scale">Space between the halves</string>
     <!-- Option name for including other IMEs in the language key switch list -->
     <string name="language_switch_key_switch_input_method">Switch to other input methods</string>
     <!-- Option name for switching language / subtype only -->
@@ -75,13 +75,13 @@
     <!-- Option name for switching language / subtype and input method -->
     <string name="language_switch_key_switch_both">Switch both</string>
     <!-- Option to show language switch key -->
-    <string name="show_language_switch_key">Language switch key</string>
+    <string name="show_language_switch_key">Show language key</string>
     <!-- Option for setting whether language switch key should switch internal layouts only, or also to other keyboards -->
-    <string name="language_switch_key_behavior">Language switch key behavior</string>
+    <string name="language_switch_key_behavior">What the language key does</string>
     <!-- Option to show shortcut key to emoji palettes -->
-    <string name="show_emoji_key">Emoji key</string>
+    <string name="show_emoji_key">Show emoji key</string>
     <!-- Option to show shortcut key to d-pad -->
-    <string name="show_dpad_key">D-pad key</string>
+    <string name="show_dpad_key">Show arrow keys button</string>
     <!-- Units abbreviation for the duration (milliseconds) -->
     <string name="abbreviation_unit_milliseconds">%s ms</string>
     <!-- Units abbreviation for the duration (minutes) -->
@@ -91,67 +91,67 @@
     <!-- The text that represents an unlimited delay -->
     <string name="settings_no_limit">No limit</string>
     <!-- Option name for enabling or disabling the use of names of people in Contacts for suggestion and correction -->
-    <string name="use_contacts_dict">Look up contact names</string>
+    <string name="use_contacts_dict">Know names from your contacts</string>
     <!-- Description for option enabling or disabling the use of names of people in Contacts for suggestion and correction -->
-    <string name="use_contacts_dict_summary">Use names from Contacts for suggestions and corrections</string>
+    <string name="use_contacts_dict_summary">Suggest them and don’t correct them</string>
     <!-- Option name for enabling or disabling the use of installed app names for suggestion and correction -->
-    <string name="use_apps_dict">Look up app names</string>
+    <string name="use_apps_dict">Know names of your apps</string>
     <!-- Description for option enabling or disabling the use of installed app names for suggestion and correction -->
-    <string name="use_apps_dict_summary">Use names of installed apps for suggestions and corrections</string>
+    <string name="use_apps_dict_summary">Suggest them and don’t correct them</string>
     <!-- Option name for enabling the use by the keyboards of sent/received messages, e-mail and typing history to improve suggestion accuracy -->
-    <string name="use_personalized_dicts">Personalized suggestions</string>
+    <string name="use_personalized_dicts">Learn from your typing</string>
     <!-- Dialog message informing that dictionaries will be deleted on changing the setting -->
     <string name="disable_personalized_dicts_message">Warning: Disabling this setting will clear learned data</string>
     <!-- Option name for adding learned words to personal dictionary -->
-    <string name="add_to_personal_dictionary">Add words to personal dictionary</string>
+    <string name="add_to_personal_dictionary">Add learned words to the personal dictionary</string>
     <!-- Description for option to add learned words to system-wide user dictionary -->
-    <string name="add_to_personal_dictionary_summary">Use device personal dictionary to store learned words</string>
+    <string name="add_to_personal_dictionary_summary">Other apps and keyboards on this phone can use them too</string>
     <!-- Option name for enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space -->
-    <string name="use_double_space_period">Double-space period</string>
+    <string name="use_double_space_period">Double space for a period</string>
     <!-- Description for option enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space -->
-    <string name="use_double_space_period_summary">Double tap on spacebar inserts a period followed by a space</string>
+    <string name="use_double_space_period_summary">Tap space twice to type a period and a space</string>
     <!-- Option to enable auto capitalization of sentences -->
-    <string name="auto_cap">Auto-capitalization</string>
+    <string name="auto_cap">Capitalize sentences</string>
     <!-- Description for option to enable auto capitalization of sentences -->
-    <string name="auto_cap_summary">Capitalize the first word of each sentence</string>
+    <string name="auto_cap_summary">Start each sentence with a capital letter</string>
     <!-- Option to edit personal dictionary.-->
     <string name="edit_personal_dictionary">Personal dictionary</string>
     <!-- Name of the main dictionary, as opposed to auxiliary dictionaries (medical/entertainment/sports...) -->
     <string name="main_dictionary">Main dictionary</string>
     <!-- Option to enable showing suggestions -->
-    <string name="prefs_show_suggestions">Show correction suggestions</string>
+    <string name="prefs_show_suggestions">Show suggestions</string>
     <!-- Description for show suggestions -->
-    <string name="prefs_show_suggestions_summary">Display suggested words while typing</string>
+    <string name="prefs_show_suggestions_summary">Show suggested words above the keyboard while you type</string>
     <!-- Option to override app flag to not show suggestions -->
-    <string name="prefs_always_show_suggestions">Always show suggestions</string>
+    <string name="prefs_always_show_suggestions">Show suggestions in every app</string>
     <!-- Description for override app flag to not show suggestions -->
-    <string name="prefs_always_show_suggestions_summary">Ignore other apps’ request to disable suggestions (may cause issues)</string>
+    <string name="prefs_always_show_suggestions_summary">Even if the app asks for none. This can cause problems in some apps.</string>
     <!-- Option to not override the above flags for InputType.WEB_EDIT_TEXT -->
-    <string name="prefs_always_show_suggestions_except_web_text">Don’t always show suggestions for web edit fields</string>
+    <string name="prefs_always_show_suggestions_except_web_text">Except on web pages</string>
     <!-- Description for prefs_always_show_suggestions_except_web_text -->
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Web edit fields (mostly found in browsers) are a very common cause for issues with the always show suggestions setting</string>
+    <string name="prefs_always_show_suggestions_except_web_text_summary">Web pages are where this most often causes problems</string>
     <!-- Option to block potentially offensive words to be shown -->
     <string name="prefs_block_potentially_offensive_title">Block offensive words</string>
     <!-- Summary for option to block potentially offensive words to be shown -->
     <string name="prefs_block_potentially_offensive_summary">Do not suggest potentially offensive words</string>
     <!-- Option to enable auto correction -->
-    <string name="autocorrect">Auto-correction</string>
+    <string name="autocorrect">Autocorrect</string>
     <!-- Description for auto correction -->
     <string name="auto_correction_summary">Spacebar and punctuation automatically correct mistyped words</string>
     <!-- Option to enable auto correction for many fields that do not request auto correction -->
-    <string name="more_autocorrect">More auto-correction</string>
+    <string name="more_autocorrect">Autocorrect in more places</string>
     <!-- Description for more_autocorrect -->
-    <string name="more_autocorrect_summary">Auto-correct even when not explicitly requested by the input field</string>
+    <string name="more_autocorrect_summary">Also correct in text fields that don’t ask for it</string>
     <!-- Option to change the confidence level of the auto correction -->
-    <string name="auto_correction_confidence">Auto-correction confidence</string>
+    <string name="auto_correction_confidence">How readily basic autocorrect corrects</string>
     <!-- Option to enable auto correction for shortcuts (will correct shortcut to the actual word) -->
-    <string name="auto_correct_shortcuts">Auto-correct shortcuts</string>
+    <string name="auto_correct_shortcuts">Expand shortcuts</string>
     <!-- Description for auto_correct_shortcuts -->
-    <string name="auto_correct_shortcuts_summary">When enabled shortcuts might be expanded by autocorrect</string>
+    <string name="auto_correct_shortcuts_summary">Autocorrect can replace the shortcuts from your personal dictionary</string>
     <!-- Option to enable auto correction for for capitalized suggestions (by pressing shift) -->
-    <string name="auto_correct_capitalized_suggestions">Auto-correct capitalized suggestions</string>
+    <string name="auto_correct_capitalized_suggestions">Keep capitals chosen with shift</string>
     <!-- Description for auto_correct_capitalized_suggestions -->
-    <string name="auto_correct_capitalized_suggestions_description">After pressing shift to capitalize suggestions, auto-correct will trigger</string>
+    <string name="auto_correct_capitalized_suggestions_description">If you press shift to capitalize the suggestions, autocorrect uses the capitalized word</string>
     <!-- Option to undo auto correction with backspace -->
     <string name="smart_correct_previous_word">Fix earlier words</string>
     <string name="smart_correct_previous_word_summary">Keeps rechecking the last words as the sentence goes on, e.g. its up there → it\'s up there</string>
@@ -166,8 +166,8 @@
         <item quantity="one">The last word</item>
         <item quantity="other">The last %d words</item>
     </plurals>
-    <string name="backspace_reverts_autocorrect">Backspace reverts autocorrect</string>
-    <string name="backspace_reverts_autocorrect_summary">Pressing backspace right after a correction puts back what you typed, including fixes to earlier words</string>
+    <string name="backspace_reverts_autocorrect">Undo a correction with delete</string>
+    <string name="backspace_reverts_autocorrect_summary">Pressing delete right after a correction brings back what you typed, including fixes to earlier words</string>
     <!-- Option to disable auto correction. -->
     <string name="auto_correction_threshold_mode_off">Off</string> <!-- todo: rename to generic_off or sth -->
     <!-- Option to suggest auto correction suggestions modestly. Auto-corrects only to a word which has small edit distance from typed word. -->
@@ -177,59 +177,59 @@
     <!-- Option to suggest auto correction suggestions very aggressively. Auto-corrects to a word which has even large edit distance from typed word. -->
     <string name="auto_correction_threshold_mode_very_aggressive">Very aggressive</string>
     <!-- Option to show the text to be entered as the middle middle suggestion -->
-    <string name="center_suggestion_text_to_enter">Always use middle suggestion</string>
+    <string name="center_suggestion_text_to_enter">Always use the middle suggestion</string>
     <!-- Description for the center text to enter setting -->
-    <string name="center_suggestion_text_to_enter_summary">On pressing space or punctuation, the middle suggestion will be entered</string>
+    <string name="center_suggestion_text_to_enter_summary">Space or punctuation types the suggestion in the middle</string>
     <!-- Option to enable using next word suggestions. After the user types a space, with this option on, the keyboard will try to predict the next word. -->
-    <string name="bigram_prediction">Next-word suggestions</string>
+    <string name="bigram_prediction">Suggest the next word</string>
     <!-- Description for "next word suggestion" option. This displays suggestions even when there is no input, based on the previous word. -->
-    <string name="bigram_prediction_summary">Use the previous word in making suggestions</string>
+    <string name="bigram_prediction_summary">Use the words before to guess what comes next</string>
     <!-- Option to enable using punctuation suggestions. -->
-    <string name="suggest_punctuation">Punctuation suggestions</string>
+    <string name="suggest_punctuation">Suggest punctuation</string>
     <!-- Description for "suggest_punctuation" option. -->
-    <string name="suggest_punctuation_summary">Show punctuation when no other suggestions are available</string>
+    <string name="suggest_punctuation_summary">Show punctuation marks when there are no words to suggest</string>
     <!-- Option to customize punctuation suggestions. -->
-    <string name="custom_punctuation_suggestions">Set punctuation suggestions</string>
+    <string name="custom_punctuation_suggestions">Which punctuation to suggest</string>
     <!-- Option to enable the suggestion of clipboard content. -->
-    <string name="suggest_clipboard_content">Suggest clipboard content</string>
+    <string name="suggest_clipboard_content">Suggest what you just copied</string>
     <!-- Description for the "suggest clipboard content" option. This makes the primary clipboard content visible in the suggestion strip view. -->
-    <string name="suggest_clipboard_content_summary">Show recently copied clipboard content as a suggestion</string>
+    <string name="suggest_clipboard_content_summary">Show it above the keyboard, ready to paste</string>
     <!-- Option to enable gesture input. The user can input a word by tracing the letters of a word without releasing the finger from the screen.-->
-    <string name="gesture_input">Enable gesture typing</string>
+    <string name="gesture_input">Swipe typing</string>
     <!-- Description for "gesture_input" option. The user can input a word by tracing the letters of a word without releasing the finger from the screen.-->
-    <string name="gesture_input_summary">Input a word by sliding through the letters</string>
+    <string name="gesture_input_summary">Type a word by sliding through its letters</string>
     <!-- Option to enable gesture trail preview. The user can see a trail of the gesture during gesture input.-->
-    <string name="gesture_preview_trail">Show gesture trail</string>
+    <string name="gesture_preview_trail">Show the line you draw</string>
     <!-- Option to enable gesture floating text preview. The user can see a suggested word floating above the keyboard during a gesture input.-->
-    <string name="gesture_floating_preview_static">Floating preview</string>
+    <string name="gesture_floating_preview_static">Show the word while swiping</string>
     <!-- Description for "gesture_floating_preview_static" option. The user can see a suggested word floating above the keyboard during a gesture input.-->
-    <string name="gesture_floating_preview_static_summary">See the suggested word while gesturing</string>
+    <string name="gesture_floating_preview_static_summary">See the guessed word above your finger</string>
     <!-- Option to enable gesture dynamic floating preview. The user can see a suggested word floating above the moving finger during a gesture input.-->
-    <string name="gesture_floating_preview_text">Dynamic floating preview</string>
+    <string name="gesture_floating_preview_text">Word follows your finger</string>
     <!-- Description for "gesture_floating_preview_text" option. The user can see a suggested word floating above the moving finger during a gesture input.-->
-    <string name="gesture_floating_preview_dynamic_summary">Move the preview during a gesture</string>
+    <string name="gesture_floating_preview_dynamic_summary">Move the shown word along while you swipe</string>
     <!-- Option to enable space aware gesture input. The user can input multiple words by gliding through the space key during a gesture input.-->
-    <string name="gesture_space_aware">Phrase gesture</string>
+    <string name="gesture_space_aware">Several words in one swipe</string>
     <!-- Description for "gesture_space_aware" option. The user can input multiple words by gliding through the space key during a gesture input.-->
-    <string name="gesture_space_aware_summary">Input spaces during gestures by gliding to the space key</string>
+    <string name="gesture_space_aware_summary">Slide over the space bar between words</string>
     <!-- Title of the setting to adjust the fast-typing gesture cooldown-->
-    <string name="gesture_fast_typing_cooldown">Rapid typing cooldown</string>
+    <string name="gesture_fast_typing_cooldown">Ignore swipes right after tapping</string>
     <!-- The text that represents no cooldown-->
     <string name="gesture_fast_typing_cooldown_instant">Always start instantly</string>
     <!-- Title of the setting to adjust the gesture trail fadeout duration-->
-    <string name="gesture_trail_fadeout_duration">Gesture trail lifespan</string>
+    <string name="gesture_trail_fadeout_duration">How long the line stays visible</string>
     <!-- Preferences item for enabling clipboard history -->
-    <string name="enable_clipboard_history">Enable clipboard history</string>
+    <string name="enable_clipboard_history">Remember copied texts</string>
     <!-- Description for enabling/disabling clipboard history mentioning that if disabled, clipboard content is pasted -->
-    <string name="enable_clipboard_history_summary">If disabled, clipboard key will paste clipboard content if any</string>
+    <string name="enable_clipboard_history_summary">If off, the clipboard key pastes the last copied text</string>
     <!-- Preferences item for controlling clipboard history retention time -->
-    <string name="clipboard_history_retention_time">History retention time</string>
+    <string name="clipboard_history_retention_time">Keep copied texts for</string>
     <!-- Preferences item for showing pinned clipboard items first -->
-    <string name="clipboard_history_pinned_first">Show pinned items on top</string>
+    <string name="clipboard_history_pinned_first">Pinned texts on top</string>
     <!-- Preferences item for extending the clipboard history to files (images or others) -->
-    <string name="clipboard_history_files">Add images and other files to clipboard history</string>
+    <string name="clipboard_history_files">Remember images and files too</string>
     <!-- Preferences item for selecting maximum combined size of clipboard history files -->
-    <string name="clipboard_history_max_file_size">Clipboard size limit</string>
+    <string name="clipboard_history_max_file_size">Space for images and files</string>
     <!-- Description, used for non-image clipboard files -->
     <string name="item_description">Description: %s</string>
     <!-- Type, used for non-image clipboard files -->
@@ -237,7 +237,7 @@
     <!-- Units abbreviation for size (megabytes) -->
     <string name="abbreviation_unit_mb">%s MB</string>
     <!-- Preferences item for enabling swipe deletion -->
-    <string name="delete_swipe">Delete swipe</string>
+    <string name="delete_swipe">Swipe on the delete key</string>
     <!-- Description for "delete_swipe" option. -->
     <string name="delete_swipe_summary">Perform a swipe from the delete key to select and remove bigger portions of text at once</string>
     <!-- "delete_swipe" option to delete letters by swiping. -->
@@ -259,7 +259,7 @@
     <!-- Message when backup is restored successfully -->
     <string name="backup_restored">Backup restored</string>
     <!-- Preferences item for format for timestamp keycode -->
-    <string name="timestamp_format_title">Format for timestamp key</string>
+    <string name="timestamp_format_title">Date and time format of the timestamp key</string>
     <!-- Message in preferences how to get timestamp key -->
     <string name="timestamp_description">You can add the timestamp key using a custom layout with \'timestamp\' key, or key code -10043</string>
     <!-- Preferences item for choosing secondary language -->
@@ -280,21 +280,21 @@
     <!-- Button text for deleting gesture library -->
     <string name="load_gesture_library_button_delete">Delete library</string>
     <!-- Preferences item for inserting space after punctuation -->
-    <string name="autospace_after_punctuation">Autospace after punctuation</string>
+    <string name="autospace_after_punctuation">Space after punctuation</string>
     <!-- Description for "autospace_after_punctuation" setting -->
-    <string name="autospace_after_punctuation_summary">Automatically insert space after punctuation when typing a new word</string>
+    <string name="autospace_after_punctuation_summary">Add a space when you start a new word after punctuation</string>
     <!-- Preferences item for inserting space after manualle picking a suggestion -->
-    <string name="autospace_after_suggestion">Autospace after picking a suggestion</string>
+    <string name="autospace_after_suggestion">Space after picking a suggestion</string>
     <!-- Preferences item for inserting space before entering a word using gesture typing -->
-    <string name="autospace_before_gesture_typing">Autospace before gesture typing a word</string>
+    <string name="autospace_before_gesture_typing">Space before a swiped word</string>
     <!-- Preferences item for inserting space after entering a word using gesture typing -->
-    <string name="autospace_after_gesture_typing">Autospace after gesture typing a word</string>
+    <string name="autospace_after_gesture_typing">Space after a swiped word</string>
     <!-- Preferences item for avoiding automatic space insertion by pressing shift -->
-    <string name="shift_removes_autospace">No autospace when pressing shift</string>
+    <string name="shift_removes_autospace">Shift cancels the automatic space</string>
     <!-- Description for "autospace_after_punctuation" setting -->
-    <string name="shift_removes_autospace_summary">Shift removes pending autospace</string>
+    <string name="shift_removes_autospace_summary">Press shift if you don’t want the space that would be added</string>
     <!-- Preferences item for showing popup keys in long-press popup -->
-    <string name="show_popup_keys_title">Show more letters with diacritics in popup</string>
+    <string name="show_popup_keys_title">Accented letters on long press</string>
     <!-- Option for showing only letters defined in the current language file in long-press popup -->
     <string name="show_popup_keys_normal">Show variants defined in keyboard languages</string>
     <!-- Option for showing letters common in foreign word (previous default in many language files) -->
@@ -304,13 +304,13 @@
     <!-- Option for showing letters defined in any locale -->
     <string name="show_popup_keys_all">Add all available variants</string>
     <!-- Preferences item for enabling URL detection -->
-    <string name="url_detection_title">URL detection</string>
+    <string name="url_detection_title">Recognize web addresses</string>
     <!-- Description for "url_detection_title" option. -->
-    <string name="url_detection_summary">Try to detect URLs and similar as a single word</string>
+    <string name="url_detection_summary">Treat addresses like example.com as one word</string>
     <!-- Preferences item for disabling word learning -->
-    <string name="incognito">Force incognito mode</string>
+    <string name="incognito">Incognito mode</string>
     <!-- Description for "prefs_force_incognito_mode" option. -->
-    <string name="prefs_force_incognito_mode_summary">Disable learning of new words</string>
+    <string name="prefs_force_incognito_mode_summary">Never learn anything from what you type</string>
     <!-- Content description for "popup keys" suggestions view -->
     <string name="more_keys_strip_description">More keys</string>
     <!-- Title for input language & layout selection screen -->
@@ -318,35 +318,35 @@
     <!-- Title of the setting to enable number row -->
     <string name="number_row">Number row</string>
     <!-- Description of the settings to enable number row -->
-    <string name="number_row_summary">Always show number row</string>
+    <string name="number_row_summary">Always show 1 to 0 above the letters</string>
     <!-- Title of the setting to replace the top row in symbols layout with number row -->
-    <string name="number_row_in_symbols">Show number row in symbols view</string>
+    <string name="number_row_in_symbols">Number row on the symbols page</string>
     <!-- Title of the setting to localize number row -->
-    <string name="localized_number_row">Localize number row</string>
+    <string name="localized_number_row">Local digits in number row</string>
     <!-- Description of the settings to localize number row -->
-    <string name="localized_number_row_summary">Prefer localized over latin numbers</string>
+    <string name="localized_number_row_summary">Use the digits of your language instead of 1 2 3</string>
     <!-- Title of the setting to enable number row hints -->
-    <string name="number_row_hints">Show hints on number row</string>
+    <string name="number_row_hints">Show long-press symbols on the number row</string>
     <!-- Title of the setting to switch the number row to symbols when shift is pressed -->
     <string name="number_row_shift_symbols">Shift changes numbers to symbols</string>
     <!-- Description of the setting to switch the number row to symbols when shift is pressed -->
     <string name="number_row_shift_symbols_summary">Show !@#$%^&amp;*() on the number row while shift or caps lock is on</string>
     <!-- Title of the setting to save subtype per app -->
-    <string name="save_subtype_per_app">Remember language per app</string>
+    <string name="save_subtype_per_app">Remember language for each app</string>
     <!-- Title of the setting to show key hints -->
-    <string name="show_hints">Show key hints</string>
+    <string name="show_hints">Show long-press symbols on keys</string>
     <!-- Description of the settings to show hints -->
-    <string name="show_hints_summary">Show long-press hints</string>
+    <string name="show_hints_summary">Small characters in the corner show what a long press types</string>
     <!-- Preferences item to set popup key order and select hints source -->
     <string name="popup_order_and_hint_source">Popup key order and hints source</string>
     <!-- Title of the setting to select key hints source -->
-    <string name="hint_source">Select hint source</string>
+    <string name="hint_source">Which symbol to show in the corner</string>
     <!-- Title of the setting to set popup key order -->
-    <string name="popup_order">Select popup key order</string>
+    <string name="popup_order">Order of the long-press characters</string>
     <!-- Title of the setting to show TLD popup keys -->
-    <string name="show_tld_popup_keys">Show TLD popup keys</string>
+    <string name="show_tld_popup_keys">.com and others on the period key</string>
     <!-- Description of the setting to show TLD popup keys -->
-    <string name="show_tld_popup_keys_summary">Replace period key popups with top level domains when typing URLs and email addresses</string>
+    <string name="show_tld_popup_keys_summary">When typing web or email addresses, hold the period key for endings like .com</string>
     <!-- Names of the popup key classes -->
     <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Number row</string>
     <string name="popup_keys_language" translatable="false" tools:keep="@string/popup_keys_language">@string/subtype_locale</string>
@@ -354,7 +354,7 @@
     <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Layout</string>
     <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symbols</string>
     <!-- Title of the setting to set the toolbar mode -->
-    <string name="toolbar_mode">Toolbar mode</string>
+    <string name="toolbar_mode">What the toolbar shows</string>
     <!-- Option to set the toolbar mode to show an expandable toolbar -->
     <string name="toolbar_mode_expandable" tools:keep="@string/toolbar_mode_expandable">Toolbar keys and suggestions</string>
     <!-- Option to set the toolbar mode to show the toolbar keys only -->
@@ -364,9 +364,9 @@
     <!-- Option to set the toolbar mode to hidden -->
     <string name="toolbar_mode_hidden" tools:keep="@string/toolbar_mode_hidden">Hidden</string>
     <!-- Option to hide clipboard and emoji toolbars when main toolbar is hidden -->
-    <string name="toolbar_hiding_global">Hide clipboard and emoji toolbars too</string>
+    <string name="toolbar_hiding_global">Hide it for clipboard and emoji too</string>
     <!-- Title of the setting to set toolbar keys -->
-    <string name="toolbar_keys">Select toolbar keys</string>
+    <string name="toolbar_keys">Toolbar buttons</string>
     <!-- Names of the toolbar keys-->
     <string name="paste" tools:keep="@string/paste" translatable="false">@android:string/paste</string>
     <string name="copy" tools:keep="@string/copy" translatable="false">@android:string/copy</string>
@@ -399,57 +399,57 @@
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="floating" tools:keep="@string/floating">Floating Keyboard</string>
     <!-- Title of the setting to set clipboard toolbar keys -->
-    <string name="clipboard_toolbar_keys">Select clipboard toolbar keys</string>
+    <string name="clipboard_toolbar_keys">Buttons in the clipboard view</string>
     <!-- Title of the setting to set pinned toolbar keys -->
-    <string name="pinned_toolbar_keys">Select pinned toolbar keys</string>
+    <string name="pinned_toolbar_keys">Buttons that are always visible</string>
     <!-- Title of the setting to quick-pin toolbar keys -->
-    <string name="quick_pin_toolbar_keys">Pin toolbar key on long press</string>
+    <string name="quick_pin_toolbar_keys">Hold a button to keep it visible</string>
     <!-- Description of the setting to quick-pin toolbar keys -->
-    <string name="quick_pin_toolbar_keys_summary">This will disable other long press actions for toolbar keys that are not pinned</string>
+    <string name="quick_pin_toolbar_keys_summary">Buttons that aren’t always visible lose their other long-press action</string>
     <!-- Title of the setting to show "..." as hints for more functionality on long-press -->
-    <string name="show_popup_hints">Show functional hints</string>
+    <string name="show_popup_hints">Mark special keys with a long press</string>
     <!-- Description of the show_popup_hints setting -->
-    <string name="show_popup_hints_summary">Show hint if long-pressing a functional key opens a popup</string>
+    <string name="show_popup_hints_summary">Show a mark on keys like shift or symbols if holding them opens a popup</string>
     <!-- Option to remove popup keys that already exist on the base keyboard -->
-    <string name="remove_redundant_popups">Remove redundant popups</string>
+    <string name="remove_redundant_popups">Hide duplicate long-press characters</string>
     <!-- Description of the remove_redundant_popups setting -->
-    <string name="remove_redundant_popups_summary">Suppress popup keys that are already present on the base layout</string>
+    <string name="remove_redundant_popups_summary">Leave out characters that already have their own key</string>
     <!-- Title of the setting enabling long press on space key to change IME -->
-    <string name="prefs_long_press_keyboard_to_change_lang">Change input method with space key</string>
+    <string name="prefs_long_press_keyboard_to_change_lang">Hold space to switch keyboard</string>
     <!-- Description of the settings to change IME indicating long press triggers change. -->
-    <string name="prefs_long_press_keyboard_to_change_lang_summary">Long pressing space key will prompt input method selection menu</string>
+    <string name="prefs_long_press_keyboard_to_change_lang_summary">Holding the space bar lets you pick another keyboard</string>
     <!-- Title of the setting enabling long press on symbols key to switch to numpad -->
-    <string name="prefs_long_press_symbol_for_numpad">Long press symbols key for numpad</string>
+    <string name="prefs_long_press_symbol_for_numpad">Hold the symbols key for the number pad</string>
     <!-- Title of the setting for reduced distance between keys, todo: not used any more -->
     <string name="prefs_narrow_key_gaps">Narrow key gaps</string>
     <!-- Title of the setting for setting distance between keys -->
-    <string name="prefs_key_gap_scale">Key gap scale</string>
+    <string name="prefs_key_gap_scale">Space between keys</string>
     <!-- Title of the setting for setting keyboard height -->
-    <string name="prefs_keyboard_height_scale">Keyboard height scale</string>
+    <string name="prefs_keyboard_height_scale">Keyboard height</string>
     <!-- Title of the setting for setting bottom padding height -->
-    <string name="prefs_bottom_padding_scale">Bottom padding scale</string>
+    <string name="prefs_bottom_padding_scale">Space below the keyboard</string>
     <!-- Title of the setting for setting height of the bottom row -->
-    <string name="prefs_bottom_row_scale">Bottom row scale</string>
+    <string name="prefs_bottom_row_scale">Bottom row height</string>
     <!-- Title of the setting for setting side padding -->
-    <string name="prefs_side_padding_scale">Side padding scale</string>
+    <string name="prefs_side_padding_scale">Space at the sides</string>
     <!-- Title of the setting for adjusting font size on the keyboard -->
-    <string name="prefs_font_scale">Keyboard font scale</string>
+    <string name="prefs_font_scale">Text size on keys</string>
     <!-- Title of the setting for adjusting font size of the long-press hints -->
-    <string name="prefs_hint_font_scale">Key hint font scale</string>
+    <string name="prefs_hint_font_scale">Text size of the corner hints</string>
     <!-- Title of the setting for adjusting font size in emoji view -->
-    <string name="prefs_emoji_font_scale">Emoji view font scale</string>
+    <string name="prefs_emoji_font_scale">Emoji size</string>
     <!-- Title of the setting for adjusting emoji key size to fit emoji size in emoji view -->
-    <string name="prefs_emoji_key_fit">Scale emoji key size with font size</string>
+    <string name="prefs_emoji_key_fit">Fit emoji keys to the emoji size</string>
     <!-- Title of the setting for setting default emoji skin tone -->
-    <string name="prefs_emoji_skin_tone">Default emoji skin tone</string>
+    <string name="prefs_emoji_skin_tone">Emoji skin tone</string>
     <!-- Name of the neutral / yellow skin tone -->
     <string name="prefs_emoji_skin_tone_neutral">Neutral</string>
     <!-- Title of the setting for customizing space bar text -->
-    <string name="prefs_space_bar_text">Custom text on space bar</string>
+    <string name="prefs_space_bar_text">Text on the space bar</string>
     <!-- Title of the setting for adding / removing custom font file -->
-    <string name="custom_font">Set custom font from file</string>
+    <string name="custom_font">Use your own font</string>
     <!-- Title of the setting for adding / removing custom font file used only for emojis -->
-    <string name="custom_emoji_font">Set custom emoji font from file</string>
+    <string name="custom_emoji_font">Use your own emoji font</string>
     <!-- Message when clearing recent emojis by long pressing the recents tab icon -->
     <string name="recent_emojis_cleared">Cleared recent emojis</string>
     <!-- Description for English (UK) keyboard subtype
@@ -544,7 +544,7 @@ language, hence "No language". -->
     <!-- Text hint for editing layout -->
     <string name="edit_layout">Tap to edit raw layout</string>
     <!-- Settings screen title for secondary layouts (functional keys, symbols, numpad, ...) -->
-    <string name="settings_screen_secondary_layouts">Secondary layouts</string>
+    <string name="settings_screen_secondary_layouts">Symbol and number layouts</string>
     <!-- Name for functional keys layout -->
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Functional keys</string>
     <!-- Name for functional keys layout for tablets -->
@@ -586,13 +586,13 @@ language, hence "No language". -->
     <!-- Name for bottom row layout with action key in clipboard view -->
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Clipboard bottom row with action key</string>
     <!-- Title for customizing background image -->
-    <string name="customize_background_image">Set background image</string>
+    <string name="customize_background_image">Background image</string>
     <!-- Title for customizing background image in landscape mode -->
-    <string name="customize_background_image_landscape">Set background image (landscape)</string>
+    <string name="customize_background_image_landscape">Background image (landscape)</string>
     <!-- Description for customize_background_image_landscape -->
-    <string name="summary_customize_background_image_landscape">If not set, portrait image will be used</string>
+    <string name="summary_customize_background_image_landscape">If you don’t set one, the normal background image is used</string>
     <!-- Title for customizing currencies -->
-    <string name="customize_currencies">Customize currencies</string>
+    <string name="customize_currencies">Currency symbols</string>
     <!-- Info for customizing currencies -->
     <string name="customize_currencies_detail">Set main and up to 6 secondary currency symbols, separated with space</string>
     <!-- Title setting / dialog for selecting when to switch to main keyboard -->
@@ -612,19 +612,19 @@ language, hence "No language". -->
     <!-- Button for selecting night -->
     <string name="day_or_night_night">Night</string>
     <!-- Title of the setting for keypress vibration duration -->
-    <string name="prefs_keypress_vibration_duration_settings">Keypress vibration duration</string>
+    <string name="prefs_keypress_vibration_duration_settings">Vibration length</string>
     <!-- Title of the setting for keypress sound volume -->
-    <string name="prefs_keypress_sound_volume_settings">Keypress sound volume</string>
+    <string name="prefs_keypress_sound_volume_settings">Sound volume</string>
     <!-- Title of the setting for key long press delay -->
-    <string name="prefs_key_longpress_timeout_settings">Key long press delay</string>
+    <string name="prefs_key_longpress_timeout_settings">How long to hold for a long press</string>
     <!-- Title of the setting for overriding Android SDK level for showing emojis -->
-    <string name="prefs_key_emoji_max_sdk">Override Emoji version</string>
+    <string name="prefs_key_emoji_max_sdk">Emoji set (Android version)</string>
     <!-- Title of the setting for enabling Emoji palette triggered by the Alt key on physical keyboards -->
-    <string name="prefs_enable_emoji_alt_physical_key">Emoji for physical keyboard</string>
+    <string name="prefs_enable_emoji_alt_physical_key">Alt key opens emojis</string>
     <!-- Description of the settings for enabling Emoji palette triggered by the Alt key on physical keyboards -->
-    <string name="prefs_enable_emoji_alt_physical_key_summary">Physical Alt key shows the emoji palette</string>
+    <string name="prefs_enable_emoji_alt_physical_key_summary">Pressing Alt on the physical keyboard shows the emojis</string>
     <!-- Title of the setting for enabling hardware keyboard support -->
-    <string name="prefs_enable_hardware_keyboard">Hardware keyboard support</string>
+    <string name="prefs_enable_hardware_keyboard">Autocorrect and suggestions for physical keyboards</string>
     <!-- Title of the button to revert to the default value of the device in the settings dialog. Preferably 10 characters or less. -->
     <string name="button_default">Default</string>
     <!-- Title of the setup wizard welcome screen. %s is the application name. -->
@@ -726,7 +726,7 @@ New dictionary:
     <!-- User dictionary settings. Text button to add a word -->
     <string name="user_dict_add_word_button">Add a word</string>
     <!-- Option for choosing theme style -->
-    <string name="theme_style">Style</string>
+    <string name="theme_style">Key style</string>
     <!-- Option for choosing icon style (same options as theme_style) -->
     <string name="icon_style">Icon style</string>
     <!-- Style name for Rounded style -->
@@ -738,11 +738,11 @@ New dictionary:
     <!-- Option for choosing whether we use a theme that provides borders to keys -->
     <string name="key_borders">Key borders</string>
     <!-- Option for choosing whether the shift icon should be accent-colored in shift and caps lock modes -->
-    <string name="accent_shifted_icon">Accented shift icon</string>
+    <string name="accent_shifted_icon">Highlight shift key when active</string>
     <!-- Option for choosing auto day/night theme switch -->
-    <string name="day_night_mode">Auto day/night mode</string>
+    <string name="day_night_mode">Follow dark mode</string>
     <!-- Description for "day_night_mode" option. -->
-    <string name="day_night_mode_summary">Appearance will follow system settings</string>
+    <string name="day_night_mode_summary">Use the night colors when your phone is in dark mode</string>
     <!-- Option for setting navbar to follow keyboard color -->
     <string name="theme_navbar">Color navigation bar</string>
     <!-- Theme name for light theme -->
@@ -883,13 +883,13 @@ New dictionary:
 \n\t• The file is located in /data/user_de/0/package_id/shared_prefs/ though this may depend on the device and Android version. &lt;br&gt; &lt;br&gt;
 \n&lt;i&gt;&lt;b&gt;Debug mode / debug APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt;
 \n► Long-press a suggestion to show the source dictionary. &lt;br&gt; &lt;br&gt;
-\n► When using debug APK, you can find Debug Settings within the Advanced Preferences,though the usefulness is limited except for dumping dictionaries into the log. &lt;br&gt;
-\n\t• For a release APK, you need to tap the version in &lt;i&gt;About&lt;/i&gt; several times, then you can find debug settings in &lt;i&gt;Advanced Preferences&lt;/i&gt;. &lt;br&gt;
+\n► When using debug APK, you can find Debug Settings in Backup &amp;amp; about, More options, though the usefulness is limited except for dumping dictionaries into the log. &lt;br&gt;
+\n\t• For a release APK, you need to tap the version in &lt;i&gt;About&lt;/i&gt; several times, then you can find debug settings on the same page in &lt;i&gt;More options&lt;/i&gt;. &lt;br&gt;
 \n\t• When enabling &lt;i&gt;Show suggestion infos&lt;/i&gt;, suggestions will have some tiny numbers on top showing some internal score and source dictionary. &lt;br&gt; &lt;br&gt;
 \n► In the event of an application crash, you will be prompted whether you want the crash logs when you open the Settings. &lt;br&gt; &lt;br&gt;
 \n► When using multilingual typing, space bar will show an confidence value used for determining the currently used language. &lt;br&gt; &lt;br&gt;
 \n► Suggestions will have some tiny numbers on top showing some internal score and source dictionary (can be disabled).</string>
-    <string name="use_personalized_dicts_summary">Learn from your communications and typed data to improve suggestions</string>
+    <string name="use_personalized_dicts_summary">Remember the words you use, for better suggestions</string>
     <!-- Label for soft enter key when it performs GO action.  Must be short to fit on key. 5 chars or less is preferable. -->
     <string name="label_go_key">Go</string>
     <!-- Label for soft enter key when it performs NEXT action.  Must be short to fit on key. 5 chars or less is preferable. -->
@@ -939,9 +939,9 @@ New dictionary:
     <!-- Label for bin (delete) key, currently used only for showing the icon name -->
     <string name="label_bin" tools:keep="@string/label_bin">Bin</string>
     <!-- Title of the setting for horizontal spacebar swipe gesture -->
-    <string name="show_horizontal_space_swipe">Horizontal spacebar swipe gesture</string>
+    <string name="show_horizontal_space_swipe">Swipe sideways on the space bar</string>
     <!-- Title of the setting for vertical spacebar swipe gesture -->
-    <string name="show_vertical_space_swipe">Vertical spacebar swipe gesture</string>
+    <string name="show_vertical_space_swipe">Swipe up or down on the space bar</string>
     <!-- Option for no action when (currently only used for swiping the spacebar) -->
     <string name="action_none">None</string>
     <!-- Option to move the cursor when swiping the spacebar -->
@@ -955,23 +955,23 @@ New dictionary:
     <!-- Option to use touchpad when swiping the spacebar -->
     <string name="space_swipe_touchpad_mode_entry">Touchpad mode</string>
     <!-- Option to adjust spacebar-touchpad sensitivity -->
-    <string name="touchpad_sensitivity">Touchpad sensitivity</string>
+    <string name="touchpad_sensitivity">Touchpad speed</string>
     <!-- Option to enable or disable automatic scrolling when the cursor reaches the keyboard edges -->
-    <string name="touchpad_edge_scroll">Touchpad edge scrolling</string>
+    <string name="touchpad_edge_scroll">Keep moving at the edge</string>
     <!-- Description for the touchpad edge scrolling option -->
-    <string name="touchpad_edge_scroll_description">Automatically scroll when sliding to the edge of the keyboard</string>
+    <string name="touchpad_edge_scroll_description">The cursor keeps moving while your finger is at the edge of the keyboard</string>
     <!-- Title of the setting for variable toolbar direction -->
-    <string name="var_toolbar_direction">Variable toolbar direction</string>
+    <string name="var_toolbar_direction">Flip for right-to-left languages</string>
     <!-- Description of the variable toolbar direction setting -->
-    <string name="var_toolbar_direction_summary">Reverse direction when a right-to-left keyboard subtype is selected</string>
+    <string name="var_toolbar_direction_summary">Reverse the toolbar when you type in a right-to-left language</string>
     <!-- Title of the setting for showing toolbar only when a hardware keyboard is connected -->
-    <string name="toolbar_only_with_hw_keyboard">Show only toolbar with physical keyboard</string>
+    <string name="toolbar_only_with_hw_keyboard">Show only the toolbar</string>
     <!-- Description of the setting for showing toolbar only when a hardware keyboard is connected -->
-    <string name="toolbar_only_with_hw_keyboard_summary">You still need to enable showing virtual keyboard in system settings</string>
+    <string name="toolbar_only_with_hw_keyboard_summary">While a physical keyboard is connected. The on-screen keyboard must also be allowed in your phone’s settings.</string>
     <!-- Title of the settings for adjusting the language swipe gesture distance -->
-    <string name="prefs_language_swipe_distance">Switch language swipe distance</string>
+    <string name="prefs_language_swipe_distance">Swipe distance to switch language</string>
     <!-- Title of the setting to customize toolbar key codes -->
-    <string name="customize_toolbar_key_codes">Customize toolbar key codes</string>
+    <string name="customize_toolbar_key_codes">Change what the buttons do</string>
     <!-- Confirmation message when resetting all custom toolbar key codes -->
     <string name="customize_toolbar_key_code_reset_message">Really clear all customized key codes?</string>
     <!-- Text for showing / setting key code -->
@@ -979,17 +979,17 @@ New dictionary:
     <!-- Text for showing / setting long press code -->
     <string name="long_press_code">Long press code</string>
     <!-- Title of the setting for showing the toolbar automatically -->
-    <string name="auto_show_toolbar">Auto show toolbar</string>
+    <string name="auto_show_toolbar">Open automatically</string>
     <!-- Description of the setting for showing the toolbar automatically -->
-    <string name="auto_show_toolbar_summary">Show the toolbar if input starts or text is selected</string>
+    <string name="auto_show_toolbar_summary">Open the toolbar when you start typing or select text</string>
     <!-- Title of the setting for hiding the toolbar automatically -->
-    <string name="auto_hide_toolbar">Auto hide toolbar</string>
+    <string name="auto_hide_toolbar">Close automatically</string>
     <!-- Description of the setting for hiding the toolbar automatically -->
-    <string name="auto_hide_toolbar_summary">Hide the toolbar when suggestions become available</string>
+    <string name="auto_hide_toolbar_summary">Close the toolbar when there are suggestions</string>
     <!-- Toast message shown when content is copied to the clipboard -->
     <string name="toast_msg_clipboard_copy">Content copied</string>
     <!-- Title of the setting to customize icons for keyboard and toolbar keys -->
-    <string name="customize_icons">Customize icons</string>
+    <string name="customize_icons">Change icons</string>
     <!-- Confirmation message when resetting all custom icons -->
     <string name="customize_icons_reset_message">Really reset all customized icons?</string>
     <!-- Confirmation message when deleting a something (currently used for custom colors) -->
@@ -1009,9 +1009,9 @@ New dictionary:
     <!-- Button to show later -->
     <string name="ask_later">Ask me later</string>
     <!-- Switch to toggle suggestions when using the spell checker -->
-    <string name="spell_check_suggestions">Show spellchecker suggestions</string>
+    <string name="spell_check_suggestions">Suggestions for underlined words</string>
     <!-- Description for toggling suggestions when using the spell checker -->
-    <string name="spell_check_suggestions_summary">Show suggestions when selecting a word with red underline. Requires setting app as default spell checker.</string>
+    <string name="spell_check_suggestions_summary">Tap a word underlined in red to see suggestions. Needs this app as spell checker in your phone’s settings.</string>
 
 
     <!-- gesture data gathering, new strings for normal use should go above -->
@@ -1349,7 +1349,7 @@ New dictionary:
     <string name="smart_correct_neural_summary" translatable="false">An on-device language model tells their / there and form / from apart. Turn off to save battery.</string>
     <string name="smart_correct_reset" translatable="false">Forget learned corrections</string>
     <string name="smart_correct_reset_summary" translatable="false">Forgets the words and corrections learned from your typing.</string>
-    <string name="smart_correct_status" translatable="false">Status and learned words</string>
+    <string name="smart_correct_status" translatable="false">Learned words and AI status</string>
     <string name="smart_model_title" translatable="false">Language model</string>
     <string name="smart_model_words" translatable="false">Learned words (%d)</string>
     <string name="smart_model_corrections" translatable="false">Remembered corrections (%d)</string>
@@ -1392,4 +1392,77 @@ New dictionary:
         <item quantity="one">written %d time</item>
         <item quantity="other">written %d times</item>
     </plurals>
+
+    <!-- Settings: pages, groups and search, see SettingsMap.kt -->
+    <string name="settings_search">Search settings</string>
+    <string name="settings_search_nothing">Nothing found. Try another word.</string>
+    <string name="settings_try_keyboard">Try your keyboard here</string>
+    <string name="settings_more_options">More options</string>
+    <string name="settings_fewer_options">Fewer options</string>
+    <string name="settings_more_options_summary">Rarely needed settings</string>
+    <string name="settings_needs_on">Only works with “%s” turned on. Tap to go there.</string>
+    <string name="settings_needs_other">Only works with another choice for “%s”. Tap to go there.</string>
+    <string name="settings_page_languages">Languages &amp; layouts</string>
+    <string name="settings_page_languages_summary">Languages, layouts, switching</string>
+    <string name="settings_page_look">Look &amp; size</string>
+    <string name="settings_page_look_summary">Theme, keyboard size, fonts, emoji</string>
+    <string name="settings_page_keys">Keys</string>
+    <string name="settings_page_keys_summary">Number row, vibration, long press</string>
+    <string name="settings_page_correction">Autocorrect &amp; suggestions</string>
+    <string name="settings_page_correction_summary">Typos, suggestions, spaces, capitals</string>
+    <string name="settings_page_swiping">Swiping</string>
+    <string name="settings_page_swiping_summary">Swipe typing, space bar, delete key</string>
+    <string name="settings_page_toolbar">Toolbar &amp; clipboard</string>
+    <string name="settings_page_toolbar_summary">Buttons above the keys, copied texts</string>
+    <string name="settings_page_words">Your words &amp; privacy</string>
+    <string name="settings_page_words_summary">Learned words, dictionaries, incognito</string>
+    <string name="settings_page_system">Backup &amp; about</string>
+    <string name="settings_page_system_summary">Backup, physical keyboard, help</string>
+    <string name="settings_group_languages">Languages and layouts</string>
+    <string name="settings_group_switching">Switching language</string>
+    <string name="settings_group_special_characters">Special characters</string>
+    <string name="settings_group_layouts">Layouts</string>
+    <string name="settings_group_size">Size and shape</string>
+    <string name="settings_group_text_emoji">Text and emoji</string>
+    <string name="settings_group_extra_keys">Extra keys</string>
+    <string name="settings_group_key_press">When you press a key</string>
+    <string name="settings_group_long_press">Long press</string>
+    <string name="settings_group_back_to_letters">Going back to the letters</string>
+    <string name="settings_group_special_keys">Special keys</string>
+    <string name="settings_group_autocorrect">Autocorrect</string>
+    <string name="settings_group_spaces_capitals">Spaces and capitals</string>
+    <string name="settings_group_swipe_typing">Swipe typing</string>
+    <string name="settings_group_space_bar">Space bar</string>
+    <string name="settings_group_delete_key">Delete key</string>
+    <string name="settings_group_clipboard">Clipboard</string>
+    <string name="settings_group_your_words">Your words</string>
+    <string name="settings_group_learning">Learning and privacy</string>
+    <string name="settings_group_backup">Backup</string>
+    <string name="settings_group_physical_keyboard">Physical keyboard</string>
+    <string name="settings_group_help">Help</string>
+    <string name="settings_group_about">About this app</string>
+    <string name="settings_group_troubleshooting">Troubleshooting</string>
+    <string name="settings_navbar_summary">Give the system’s navigation bar the color of the keyboard</string>
+    <string name="settings_languages">Languages</string>
+    <string name="settings_languages_summary">Choose languages and their key layouts</string>
+    <string name="settings_layouts_summary">Change the symbol, number and emoji pages</string>
+    <string name="settings_dictionaries_summary">Word lists for each language, add more</string>
+    <string name="settings_abc_after_symbols">After a symbol</string>
+    <string name="settings_abc_after_symbols_summary">Go back to the letters when you press space or enter after a symbol</string>
+    <string name="settings_abc_after_numpad">After the number pad</string>
+    <string name="settings_abc_after_numpad_summary">Go back to the letters when you press space or enter after a number</string>
+    <string name="settings_abc_after_emoji">After an emoji</string>
+    <string name="settings_abc_after_emoji_summary">Go back to the letters when you pick an emoji</string>
+    <string name="settings_abc_after_clip">After pasting from the clipboard</string>
+    <string name="settings_abc_after_clip_summary">Go back to the letters when you pick a copied text</string>
+    <string name="text_shortcuts">Text shortcuts</string>
+    <string name="text_shortcuts_summary">Type a short word, get a longer text</string>
+    <string name="text_shortcuts_empty">No shortcuts yet. Add one, then type it and press space: the keyboard writes out the text. Press backspace right after to undo.</string>
+    <string name="text_shortcuts_add">Add shortcut</string>
+    <string name="text_shortcuts_edit">Edit shortcut</string>
+    <string name="text_shortcuts_shortcut">Shortcut</string>
+    <string name="text_shortcuts_text">Writes out</string>
+    <string name="text_shortcuts_no_spaces">The shortcut can’t contain spaces</string>
+    <string name="text_shortcuts_exists">You already have this shortcut</string>
+    <string name="text_shortcuts_delete">Delete the shortcut “%s”?</string>
 </resources>

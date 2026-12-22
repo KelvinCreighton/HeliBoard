@@ -10,29 +10,25 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.settings.getTransitionAnimationScale
-import helium314.keyboard.settings.screens.AboutScreen
-import helium314.keyboard.settings.screens.AdvancedSettingsScreen
-import helium314.keyboard.settings.screens.AppearanceScreen
 import helium314.keyboard.settings.screens.ColorsScreen
 import helium314.keyboard.settings.screens.DebugScreen
 import helium314.keyboard.settings.screens.DictionaryScreen
-import helium314.keyboard.settings.screens.GestureTypingScreen
 import helium314.keyboard.settings.screens.LanguageScreen
 import helium314.keyboard.settings.screens.MainSettingsScreen
 import helium314.keyboard.settings.screens.PersonalDictionariesScreen
 import helium314.keyboard.settings.screens.SmartModelScreen
+import helium314.keyboard.settings.screens.TextShortcutsScreen
 import helium314.keyboard.settings.screens.PersonalDictionaryScreen
-import helium314.keyboard.settings.screens.PreferencesScreen
-import helium314.keyboard.settings.screens.SecondaryLayoutScreen
+import helium314.keyboard.settings.screens.SettingsPageScreen
 import helium314.keyboard.settings.screens.SubtypeScreen
-import helium314.keyboard.settings.screens.TextCorrectionScreen
-import helium314.keyboard.settings.screens.ToolbarScreen
 import helium314.keyboard.settings.screens.gesturedata.GestureDataScreen
 import helium314.keyboard.settings.screens.gesturedata.ReviewScreen
 import kotlinx.coroutines.CoroutineScope
@@ -68,34 +64,18 @@ fun SettingsNavHost(
     ) {
         composable(SettingsDestination.Settings) {
             MainSettingsScreen(
-                onClickAbout = { navController.navigate(SettingsDestination.About) },
-                onClickTextCorrection = { navController.navigate(SettingsDestination.TextCorrection) },
-                onClickPreferences = { navController.navigate(SettingsDestination.Preferences) },
-                onClickToolbar = { navController.navigate(SettingsDestination.Toolbar) },
-                onClickGestureTyping = { navController.navigate(SettingsDestination.GestureTyping) },
+                onClickPage = { navController.navigate(SettingsDestination.Page + it) },
                 onClickDataGathering = { navController.navigate(SettingsDestination.DataGathering) },
-                onClickAdvanced = { navController.navigate(SettingsDestination.Advanced) },
-                onClickAppearance = { navController.navigate(SettingsDestination.Appearance) },
-                onClickLanguage = { navController.navigate(SettingsDestination.Languages) },
-                onClickLayouts = { navController.navigate(SettingsDestination.Layouts) },
-                onClickDictionaries = { navController.navigate(SettingsDestination.Dictionaries) },
                 onClickBack = ::goBack,
             )
         }
-        composable(SettingsDestination.About) {
-            AboutScreen(onClickBack = ::goBack)
-        }
-        composable(SettingsDestination.TextCorrection) {
-            TextCorrectionScreen(onClickBack = ::goBack)
-        }
-        composable(SettingsDestination.Preferences) {
-            PreferencesScreen(onClickBack = ::goBack)
-        }
-        composable(SettingsDestination.Toolbar) {
-            ToolbarScreen(onClickBack = ::goBack)
-        }
-        composable(SettingsDestination.GestureTyping) {
-            GestureTypingScreen(onClickBack = ::goBack)
+        composable(
+            SettingsDestination.Page + "{page}?show={show}",
+            arguments = listOf(navArgument("show") { type = NavType.StringType; nullable = true })
+        ) {
+            val page = SettingsMap.page(it.arguments?.getString("page").orEmpty())
+            if (page != null)
+                SettingsPageScreen(page, it.arguments?.getString("show"), onClickBack = ::goBack)
         }
         composable(SettingsDestination.DataGathering) {
             GestureDataScreen(onClickBack = ::goBack)
@@ -103,14 +83,8 @@ fun SettingsNavHost(
         composable(SettingsDestination.DataReview) {
             ReviewScreen(onClickBack = ::goBack)
         }
-        composable(SettingsDestination.Advanced) {
-            AdvancedSettingsScreen(onClickBack = ::goBack)
-        }
         composable(SettingsDestination.Debug) {
             DebugScreen(onClickBack = ::goBack)
-        }
-        composable(SettingsDestination.Appearance) {
-            AppearanceScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.PersonalDictionary + "{locale}") {
             val locale = it.arguments?.getString("locale")?.takeIf { loc -> loc.isNotBlank() }?.constructLocale()
@@ -118,6 +92,9 @@ fun SettingsNavHost(
                 onClickBack = ::goBack,
                 locale = locale
             )
+        }
+        composable(SettingsDestination.TextShortcuts) {
+            TextShortcutsScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.SmartModel) {
             SmartModelScreen(onClickBack = ::goBack)
@@ -130,9 +107,6 @@ fun SettingsNavHost(
         }
         composable(SettingsDestination.Dictionaries) {
             DictionaryScreen(onClickBack = ::goBack)
-        }
-        composable(SettingsDestination.Layouts) {
-            SecondaryLayoutScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.Colors + "{theme}") {
             ColorsScreen(isNight = false, theme = it.arguments?.getString("theme"), onClickBack = ::goBack)
@@ -150,24 +124,19 @@ fun SettingsNavHost(
 
 object SettingsDestination {
     const val Settings = "settings"
-    const val About = "about"
-    const val TextCorrection = "text_correction"
-    const val Preferences = "preferences"
-    const val Toolbar = "toolbar"
-    const val GestureTyping = "gesture_typing"
+    /** followed by the id of a page in [SettingsMap] */
+    const val Page = "page/"
     const val DataGathering = "data_gathering" // remove when data gathering phase is done (end of 2026 latest)
     const val DataReview = "data_review" // remove when data gathering phase is done (end of 2026 latest)
-    const val Advanced = "advanced"
     const val Debug = "debug"
-    const val Appearance = "appearance"
     const val Colors = "colors/"
     const val ColorsNight = "colors_night/"
     const val PersonalDictionaries = "personal_dictionaries"
+    const val TextShortcuts = "text_shortcuts"
     const val SmartModel = "smart_model"
     const val PersonalDictionary = "personal_dictionary/"
     const val Languages = "languages"
     const val Subtype = "subtype/"
-    const val Layouts = "layouts"
     const val Dictionaries = "dictionaries"
     val navTarget = MutableStateFlow(Settings)
 

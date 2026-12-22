@@ -15,9 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -52,61 +53,24 @@ import helium314.keyboard.latin.R
 import helium314.keyboard.latin.utils.BackButton
 import helium314.keyboard.latin.utils.CloseIcon
 import helium314.keyboard.latin.utils.SearchIcon
-import helium314.keyboard.settings.preferences.PreferenceCategory
+import helium314.keyboard.settings.screens.SettingSearchResult
 
+/** a screen with search for all settings */
 @Composable
 fun SearchSettingsScreen(
     onClickBack: () -> Unit,
     title: String,
-    settings: List<Any?>,
-    content: @Composable (ColumnScope.() -> Unit)? = null // overrides settings if not null
+    searchAlwaysVisible: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit
 ) {
     SearchScreen(
         onClickBack = onClickBack,
         title = { Text(title) },
-        content = {
-            if (content != null) content()
-            else {
-                Scaffold(
-                    contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
-                ) { innerPadding ->
-                    Column(
-                        Modifier.verticalScroll(rememberScrollState()).then(Modifier.padding(innerPadding))
-                    ) {
-                        settings.forEach {
-                            if (it is Int) {
-                                PreferenceCategory(stringResource(it))
-                            } else {
-                                // this only animates appearing prefs
-                                // a solution would be using a list(visible to key)
-                                AnimatedVisibility(visible = it != null) {
-                                    if (it != null)
-                                        SettingsActivity.settingsContainer[it]?.Preference()
-                                }
-                            }
-                        }
-                    }
-                    // lazyColumn has janky scroll for a while (not sure why compose gets smoother after a while)
-                    // maybe related to unnecessary recompositions? but even for just displaying text it's there
-                    // didn't manage to improve things with @Immutable list wrapper and other lazy list hints
-                    // so for now: just use "normal" Column
-                    //  even though it takes up to ~50% longer to load it's much better UX
-                    //  and the missing appear animations could be added
-    //                LazyColumn {
-    //                    items(prefs.filterNotNull(), key = { it }) {
-    //                        Box(Modifier.animateItem()) {
-    //                            if (it is Int)
-    //                                PreferenceCategory(stringResource(it))
-    //                            else
-    //                                SettingsActivity.settingsContainer[it]!!.Preference()
-    //                        }
-    //                    }
-    //                }
-                }
-            }
-        },
+        content = content,
         filteredItems = { SettingsActivity.settingsContainer.filter(it) },
-        itemContent = { it.Preference() }
+        itemContent = { SettingSearchResult(it) },
+        searchHint = stringResource(R.string.settings_search),
+        searchAlwaysVisible = searchAlwaysVisible,
     )
 }
 
@@ -119,6 +83,8 @@ fun <T: Any?> SearchScreen(
     itemContent: @Composable (T) -> Unit,
     icon: @Composable (() -> Unit)? = null,
     menu: List<Pair<String, () -> Unit>>? = null,
+    searchHint: String? = null,
+    searchAlwaysVisible: Boolean = false, // otherwise there is a button for it
     content: @Composable (ColumnScope.() -> Unit)? = null,
 ) {
     // searchText and showSearch should have the same remember or rememberSaveable
@@ -139,7 +105,7 @@ fun <T: Any?> SearchScreen(
                 else onClickBack()
             }
             Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = if (searchAlwaysVisible) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainer,
             ) {
                 Column {
                     TopAppBar(
@@ -152,7 +118,8 @@ fun <T: Any?> SearchScreen(
                             }
                         },
                         actions = {
-                            if (icon == null)
+                            if (searchAlwaysVisible) Unit
+                            else if (icon == null)
                                 IconButton(onClick = { setShowSearch(!showSearch) }) { SearchIcon() }
                             else
                                 icon()
@@ -177,14 +144,22 @@ fun <T: Any?> SearchScreen(
                         },
                     )
                     ExpandableSearchField(
-                        expanded = showSearch,
+                        expanded = showSearch || searchAlwaysVisible,
+                        requestFocus = !searchAlwaysVisible,
+                        hint = searchHint,
                         onDismiss = { setShowSearch(false) },
                         search = searchText,
                         onSearchChange = { searchText = it },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        colors = TextFieldDefaults.colors(
+                            .padding(horizontal = if (searchAlwaysVisible) 12.dp else 16.dp, vertical = 8.dp),
+                        shape = if (searchAlwaysVisible) CircleShape else TextFieldDefaults.shape,
+                        colors = if (searchAlwaysVisible) TextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            focusedIndicatorColor = Color.Transparent,
+                            unfocusedIndicatorColor = Color.Transparent,
+                        ) else TextFieldDefaults.colors(
                             focusedContainerColor = MaterialTheme.colorScheme.surface
                         )
                     )
@@ -200,6 +175,8 @@ fun <T: Any?> SearchScreen(
                     Scaffold(
                         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
                     ) { innerPadding ->
+                        if (items.isEmpty() && searchText.text.isNotBlank())
+                            Text(stringResource(R.string.settings_search_nothing), Modifier.padding(innerPadding).padding(16.dp))
                         LazyColumn(contentPadding = innerPadding) {
                             items(items) {
                                 itemContent(it)
@@ -222,24 +199,29 @@ fun ExpandableSearchField(
     onSearchChange: (TextFieldValue) -> Unit,
     modifier: Modifier = Modifier,
     colors: TextFieldColors = TextFieldDefaults.colors(),
+    shape: Shape = TextFieldDefaults.shape,
+    requestFocus: Boolean = true,
+    hint: String? = null,
 ) {
     val focusRequester = remember { FocusRequester() }
 
     LaunchedEffect(expanded) {
-        if (expanded) focusRequester.requestFocus()
+        if (expanded && requestFocus) focusRequester.requestFocus()
     }
     AnimatedVisibility(visible = expanded, modifier = Modifier.fillMaxWidth()) {
         TextField(
             value = search,
             onValueChange = onSearchChange,
             modifier = modifier.focusRequester(focusRequester),
+            placeholder = hint?.let { { Text(it) } },
             leadingIcon = { SearchIcon() },
-            trailingIcon = { IconButton(onClick = {
+            trailingIcon = if (!requestFocus && search.text.isEmpty()) null else { { IconButton(onClick = {
                 if (search.text.isBlank()) onDismiss()
                 else onSearchChange(TextFieldValue())
-            }) { CloseIcon(android.R.string.cancel) } },
+            }) { CloseIcon(android.R.string.cancel) } } },
             singleLine = true,
             colors = colors,
+            shape = shape,
             textStyle = contentTextDirectionStyle,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)
         )

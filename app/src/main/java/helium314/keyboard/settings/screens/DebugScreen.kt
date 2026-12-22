@@ -68,7 +68,6 @@ fun DebugScreen(
             onClickBack()
         },
         title = stringResource(R.string.debug_settings_title),
-        settings = emptyList()
     ) {
         // the preferences are not in SettingsContainer, so set content instead
         LazyColumn {

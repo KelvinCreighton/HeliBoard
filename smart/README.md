@@ -9,7 +9,7 @@ doubled letters, apostrophes) + your personal n-grams + correction memory (what 
 + dictionary-whitelist bonus + **SmolLM2-135M** (llama.cpp, Q8, on-device, async off the UI thread) log-prob of the word
 given the last ~160 characters. The correction is applied only if it beats the typed word by a margin
 (small for non-words, larger for valid words, larger still for capitalised names). The settings
-(Text correction) have an eagerness slider, a neural on/off switch, a status line (LM latency) and a reset button.
+(Autocorrect & suggestions) have an eagerness slider, a neural on/off switch, a status line (LM latency) and a reset button.
 Learning is disabled in incognito mode / when personalised dictionaries are off / in password fields.
 Everything is offline; the model is bundled in the APK. Installs beside normal HeliBoard (`helium314.keyboard.smart`).
 
@@ -39,7 +39,7 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
 * A word that only the keyboard's typing history knows no longer counts as a dictionary word.
 * Undoing an earlier-word fix (backspace, or going back and writing the word differently) is remembered as a rejected
   correction, and the word counts the fix moved are moved back.
-* Settings → Text correction → Status and learned words: language model state and speed, learned words and
+* Settings → Your words & privacy → Learned words and AI status: language model state and speed, learned words and
   remembered corrections, with search, delete, "Add word", and in the menu: save / load learned words as a zip
   (`ngram.tsv` + `corrections.tsv`; loading replaces what is on the device) and "Forget everything".
 * The bin on a long-pressed suggestion only unlearns the word (language model + typing history), it never blocks it.
@@ -55,7 +55,7 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
 * The arm64 language model library comes in three builds (baseline, dotprod, i8mm); `LlamaLm.libraryNames` picks the
   fastest the CPU supports. Until 1.0 (v8) only the i8mm build existed and crashed the keyboard (SIGILL) on phones
   without it, such as the Galaxy S21.
-* Settings → Preferences → "Shift changes numbers to symbols" (off by default, shown with the number row on).
+* Settings → Keys → "Shift changes numbers to symbols" (off by default, shown with the number row on).
 
 ## Swipe typing
 HeliBoard's own swipe typing needs Google's closed library. Without it, the fork uses its own decoder (`latin/swipe/`):
@@ -68,13 +68,29 @@ HeliBoard's own swipe typing needs Google's closed library. Without it, the fork
   the text before the word while the finger still moves, and runs on 2 threads: with 4 it stalled for seconds while the
   swipe was drawn (emulator), and never answered in time.
 * A new swipe or key first puts in the word of the last swipe (`LatinIME.finishPendingSwipe`), or it would be lost.
-* Settings → Gesture Typing. One word per swipe; double letters and apostrophes are not swiped ("dont" -> don't).
+* Settings → Swiping. One word per swipe; double letters and apostrophes are not swiped ("dont" -> don't).
 
 Measured offline with real swipes of volunteers (https://huggingface.co/datasets/futo-org/swipe.futo.org, MIT, not part
 of the app), about 1250 swipes not used for tuning, recordings that clearly are not a swipe of the word left out:
 right word first 86% by shape alone, 90% with the language model; in the first three 93% / 94%. Many
 of the misses are words the dictionary does not have.
 On the emulator: `smart/tools/swipe_e2e.py test.jsonl 10` replays recorded sentences on the real keyboard.
+
+## Text shortcuts
+Settings → Your words & privacy → Text shortcuts. Added by hand only: a short word that is written out as a longer text
+when a space or punctuation follows (`latin/shortcuts/TextShortcuts.kt`, used in `InputLogic`).
+* Independent of autocorrect, suggestions and dictionaries; never in password fields. Nothing is learned from it.
+* Upper/lower case of the typed shortcut doesn't matter, the text is written exactly as entered.
+* Backspace right after undoes it (with "Backspace reverts autocorrect" on); it is then left alone.
+* Stored in the settings (`text_shortcuts`), so included in the backup.
+
+## Settings
+`settings/SettingsMap.kt` says where every setting lives: page, group, common or under "More options", what it needs, and
+more words to find it by. The main screen, the pages and the search are made from it.
+* New setting: create it in a `create...Settings` function (name, explanation, switch/slider), then add one `item(...)` line
+  to a group in `SettingsMap`.
+* New page: one `page(...)` there. The code of the settings themselves is still where HeliBoard has it, for easier merges.
+* `SettingsMapTest` fails if a setting has no place or no definition, a name is used twice, or a page gets too long.
 
 ## Edge-case checks (after 1.0)
 Checked end to end with the real model: `smart/tests/edge_cases.tsv` (86 cases at first typed character by character
@@ -119,7 +135,7 @@ Run them: `smart/tools/build_native_lm.sh host` (builds `libsmartlm.so` for this
 * **A symbol at the start of a word ("The .oment", ",ebra")** is fixed like one inside a word. Only a key shown on the
   layout, and only before letters; before a dictionary word the fix must beat reading it as punctuation (",and"
   stays, ".ore" -> "more"); "#tbt", "@mike", "$5", "2nd", ".NET", "...maybe" stay. At a sentence start it gets the capital.
-* **Setting "Fix symbols typed for letters"** (Text correction) switches symbol fixes off; then punctuation no longer
+* **Setting "Fix symbols typed for letters"** (Autocorrect & suggestions) switches symbol fixes off; then punctuation no longer
   waits for the space and glued words are autocorrected as usual.
 * **Typed in capitals**: earlier words are fixed when the whole sentence is in capitals (caps lock: "I THINK ITS
   GOING" -> "IT'S"); a word in capitals among normal words (USB, ASAP) stays. The language model reads capitals badly,
@@ -144,7 +160,7 @@ decoder decides alone). Force-stopping the keyboard makes Android switch to anot
 ## Other 1.0 changes
 * Unknown typed words are always shown in the strip so they can be kept or turned into a replacement.
 * If the language model is too slow for a word, the normal HeliBoard autocorrect is used for it (instead of none).
-* Learned words and corrections are included in Settings → Backup.
+* Learned words and corrections are included in Settings → Backup & about.
 * The model is unpacked once to `noBackupFilesDir` and loaded in the background.
 
 ## Benchmarks of the word being typed (synthetic typos injected into held-out book text and SMS text; real decoder + same LM)
@@ -160,7 +176,7 @@ use the eagerness slider; personal learning adapts to you over time.
 
 ## Caveats
 * Pixel 8a (arm64) LM latency is **not measured** (only an x86 emulator was available, ~200 ms/query there).
-  Settings → Text correction shows the live average/worst. If it feels slow, switch the neural option off.
+  Settings → Your words & privacy → Learned words and AI status shows the live average/worst. If it feels slow, switch the neural option off.
 * Slang/abbreviations in casual text are the weakest area (a kept-typed word is learned after use).
 * Upstream fix: `InputTest.kt` had a nullable compile error; fixed.
 
