@@ -52,6 +52,29 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
   the correction ("mo. " → "most. "); letters after it ("mo.ent") drop it, and the part after the symbol is not
   autocorrected on its own, so the whole word is judged. The model name shown in the settings comes from
   `assets/smartlm/model.name`, written by `smart/tools/fetch_model.sh`.
+* The arm64 language model library comes in three builds (baseline, dotprod, i8mm); `LlamaLm.libraryNames` picks the
+  fastest the CPU supports. Until 1.0 (v8) only the i8mm build existed and crashed the keyboard (SIGILL) on phones
+  without it, such as the Galaxy S21.
+* Settings → Preferences → "Shift changes numbers to symbols" (off by default, shown with the number row on).
+
+## Swipe typing
+HeliBoard's own swipe typing needs Google's closed library. Without it, the fork uses its own decoder (`latin/swipe/`):
+* `SwipeLexicon`: the main dictionary as a letter tree, read from the installed .dict in the background when the
+  keyboard is first shown. Personal dictionary, contacts, app names and learned words are a second, small tree.
+* `SwipeDecoder`: finds the words whose letters fit the path of the finger (key distance, distance from the line
+  between two keys, direction, slower at letters), plus how common the word is.
+* `SwipeRanker`: when the finger is lifted, the language model scores the 8 best shapes after the text so far
+  (`SmartCorrect.scoreSwipe`, off the main thread, at most 500 ms; without an answer the shape alone decides). It reads
+  the text before the word while the finger still moves, and runs on 2 threads: with 4 it stalled for seconds while the
+  swipe was drawn (emulator), and never answered in time.
+* A new swipe or key first puts in the word of the last swipe (`LatinIME.finishPendingSwipe`), or it would be lost.
+* Settings → Gesture Typing. One word per swipe; double letters and apostrophes are not swiped ("dont" -> don't).
+
+Measured offline with real swipes of volunteers (https://huggingface.co/datasets/futo-org/swipe.futo.org, MIT, not part
+of the app), about 1250 swipes not used for tuning, recordings that clearly are not a swipe of the word left out:
+right word first 86% by shape alone, 90% with the language model; in the first three 93% / 94%. Many
+of the misses are words the dictionary does not have.
+On the emulator: `smart/tools/swipe_e2e.py test.jsonl 10` replays recorded sentences on the real keyboard.
 
 ## Edge-case checks (after 1.0)
 Checked end to end with the real model: `smart/tests/edge_cases.tsv` (86 cases at first typed character by character

@@ -23,6 +23,8 @@ import helium314.keyboard.latin.suggestions.SuggestedWordInfo.Companion.KIND_FLA
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo.Companion.KIND_SHORTCUT
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo.Companion.KIND_WHITELIST
 import helium314.keyboard.latin.suggestions.SuggestionResults
+import helium314.keyboard.latin.swipe.SwipeCandidate
+import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.prefs
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -32,6 +34,7 @@ import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowLog
 import java.util.*
+import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -64,6 +67,28 @@ class SuggestTest {
         tapTypingSuggestions = suggestionResults(emptyList())
         glideTypingSuggestions = suggestionResults(emptyList())
         nextWordSuggestions = suggestionResults(emptyList())
+        swipeCandidates = emptyList()
+        // glideTypingSuggestions come from the closed library; the built-in decoder has its own tests below
+        JniUtils.sHaveGestureLib = true
+    }
+
+    @AfterTest fun resetGestureLib() { JniUtils.sHaveGestureLib = false }
+
+    @Test fun `built-in swipe decoder is used without the closed library`() {
+        JniUtils.sHaveGestureLib = false
+        glideTypingSuggestions = suggestionResults(listOf(suggestion("wrong", 100)))
+        swipeCandidates = listOf("but", "buy", "I").mapIndexed { i, w -> SwipeCandidate(w, 100, i.toFloat(), i.toFloat()) }
+        fun words(caps: CapsMode) = getSuggestedWords(true, "", caps).suggestedWordInfoList.map { it.word }
+        assertEquals(listOf("but", "buy", "I"), words(CapsMode.OFF))
+        assertEquals(listOf("But", "Buy", "I"), words(CapsMode.AUTO))
+        assertEquals(listOf("But", "Buy", "I"), words(CapsMode.MANUAL))
+        assertEquals(listOf("BUT", "BUY", "I"), words(CapsMode.MANUAL_LOCKED))
+    }
+
+    @Test fun `nothing is suggested if the built-in decoder finds nothing`() {
+        JniUtils.sHaveGestureLib = false
+        glideTypingSuggestions = suggestionResults(listOf(suggestion("wrong", 100)))
+        assertEquals(emptyList(), getSuggestedWords(true, "", CapsMode.OFF).suggestedWordInfoList.map { it.word })
     }
 
     @Test fun `'on' to 'in' if 'in' was used before in this context`() {
@@ -674,6 +699,7 @@ class SuggestTest {
 private var currentTypingLocale = Locale.ENGLISH
 private var tapTypingSuggestions = suggestionResults(emptyList())
 private var glideTypingSuggestions = suggestionResults(emptyList())
+private var swipeCandidates = emptyList<SwipeCandidate>()
 private var nextWordSuggestions = suggestionResults(emptyList())
 
 fun suggestion(word: String, score: Int, locale: Locale = currentTypingLocale, shortcut: Boolean = false) =
@@ -713,6 +739,9 @@ class ShadowFacilitator {
         composedData.mTypedWord.isEmpty() -> nextWordSuggestions
         else -> tapTypingSuggestions
     }
+    @Implementation
+    fun getSwipeCandidates(pointers: InputPointers, keyboard: Keyboard,
+                           settingsValuesForSuggestion: SettingsValuesForSuggestion, waitMs: Long) = swipeCandidates
 }
 
 private class TestDict(locale: Locale) : Dictionary(TYPE_MAIN, locale) {

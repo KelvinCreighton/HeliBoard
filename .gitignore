@@ -21,7 +21,7 @@ tools/*.txt
 # HeliBoard Smart: large/generated artifacts (rebuild with smart/tools/build_native_lm.sh, fetch model per smart/README.md)
 app/src/main/assets/smartlm/model.gguf
 app/src/main/assets/smartlm/model.name
-app/src/main/jniLibs/*/libsmartlm.so
+app/src/main/jniLibs/*/libsmartlm*.so
 smart/tools/__pycache__/
 smart/third_party/
 smart/build-native/

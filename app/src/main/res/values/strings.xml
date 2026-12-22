@@ -327,6 +327,10 @@
     <string name="localized_number_row_summary">Prefer localized over latin numbers</string>
     <!-- Title of the setting to enable number row hints -->
     <string name="number_row_hints">Show hints on number row</string>
+    <!-- Title of the setting to switch the number row to symbols when shift is pressed -->
+    <string name="number_row_shift_symbols">Shift changes numbers to symbols</string>
+    <!-- Description of the setting to switch the number row to symbols when shift is pressed -->
+    <string name="number_row_shift_symbols_summary">Show !@#$%^&amp;*() on the number row while shift or caps lock is on</string>
     <!-- Title of the setting to save subtype per app -->
     <string name="save_subtype_per_app">Remember language per app</string>
     <!-- Title of the setting to show key hints -->

@@ -41,7 +41,9 @@ object NeuralLmLoader {
     fun tryLoad(context: Context): ContextLm? {
         val f = modelFile(context) ?: run { Log.i(TAG, "no model file found, running without neural LM"); return null }
         val t0 = System.currentTimeMillis()
-        val lm = LlamaLm.load(f.absolutePath, threads = 4) ?: return null
+        // Not more: the threads wait for each other, so if drawing takes the core of one, all of them stall. With 4, the
+        // answer took seconds while a finger was swiping (emulator); 2 are nearly as fast as 4 when nothing else runs.
+        val lm = LlamaLm.load(f.absolutePath, threads = 2) ?: return null
         Log.i(TAG, "loaded ${f.name} in ${System.currentTimeMillis() - t0} ms")
         // the bundled model's name comes with it (smart/tools/fetch_model.sh); a model put on the device by hand is "own"
         val bundled = f.parentFile?.name == "smartlm"

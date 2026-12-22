@@ -24,6 +24,7 @@ class NeuralScorer(
     }
     private var pending: Req? = null
     private var running: String? = null
+    private var warmed: String? = null
     @Volatile private var latestKey: String? = null
     @Volatile var lastDurationMs = 0L; private set
     @Volatile var calls = 0; private set
@@ -45,6 +46,20 @@ class NeuralScorer(
             lock.notifyAll()
         }
         return null
+    }
+
+    /**
+     * Lets the model read [context] now if it has nothing else to do, so that [scores] for it is quicker later: the
+     * model remembers the text it read last. Has no result, and [onReady] is not called.
+     */
+    fun warm(context: String) {
+        if (synchronous) return
+        synchronized(lock) {
+            if (warmed == context || pending != null || running != null) return
+            warmed = context
+            pending = Req("", context, listOf("the"))
+            lock.notifyAll()
+        }
     }
 
     /** true while a result for the latest request is still being computed or queued */
@@ -80,7 +95,8 @@ class NeuralScorer(
                 if (closed) return
                 req = pending!!; pending = null; running = req.key
             }
-            compute(req.key, req.context, req.words)
+            if (req.key.isEmpty()) runCatching { CapsFold.score(lm, req.context, req.words) }
+            else compute(req.key, req.context, req.words)
             val current: Boolean
             synchronized(lock) { running = null; current = latestKey == req.key && pending == null; lock.notifyAll() }
             if (current) runCatching { onReady?.invoke() }

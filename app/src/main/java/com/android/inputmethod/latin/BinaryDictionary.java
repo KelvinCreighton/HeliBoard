@@ -430,6 +430,21 @@ public final class BinaryDictionary extends Dictionary {
                 getWordProperty(word, isBeginningOfSentence[0]), nextToken);
     }
 
+    /**
+     * Like {@link #getNextWordProperty}, but only gives the word (in outWord[0]), which is much faster.
+     * @return the token for the next word, 0 if this was the last one
+     */
+    public int getNextWord(final int token, final String[] outWord) {
+        outWord[0] = "";
+        if (!isValidDictionary()) return 0;
+        final int[] codePoints = new int[DICTIONARY_MAX_WORD_LENGTH];
+        final boolean[] isBeginningOfSentence = new boolean[1];
+        final int nextToken = getNextWordNative(mNativeDict, token, codePoints, isBeginningOfSentence);
+        if (!isBeginningOfSentence[0])
+            outWord[0] = StringUtils.getStringFromNullTerminatedCodePointArray(codePoints);
+        return nextToken;
+    }
+
     // Add a unigram entry to binary dictionary with unigram attributes in native code.
     public boolean addUnigramEntry(final String word, final int probability,
             final String shortcutTarget, final int shortcutProbability,

@@ -40,6 +40,8 @@ public final class JniUtils {
     }
 
     public static boolean sHaveGestureLib = false;
+    /** swipe typing always works: without a gesture library the built-in decoder is used (latin.swipe) */
+    public static final boolean HAVE_SWIPE_TYPING = true;
     static {
         // hardcoded default path, may not work on all phones
         @SuppressLint("SdCardPath") String filesDir = "/data/data/" + BuildConfig.APPLICATION_ID + "/files";

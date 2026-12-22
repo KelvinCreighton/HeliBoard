@@ -302,8 +302,21 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
         }
     }
 
+    private fun parseNumberRow(): MutableList<KeyData> {
+        val id = params.mId
+        if (!id.element.isAlphabetShiftedManually || Settings.getValues().mNumberRowShiftSymbols)
+            return LayoutParser.parseLayout(LayoutType.NUMBER_ROW, params, context).first()
+        // shift should not affect the number row, so parse it as if the keyboard was not shifted
+        params.mId = id.copy(element = KeyboardElement.ALPHABET).apply { editorInfo = id.editorInfo }
+        try {
+            return LayoutParser.parseLayout(LayoutType.NUMBER_ROW, params, context).first()
+        } finally {
+            params.mId = id
+        }
+    }
+
     private fun getNumberRow(): MutableList<KeyData> {
-        val row = LayoutParser.parseLayout(LayoutType.NUMBER_ROW, params, context).first()
+        val row = parseNumberRow()
         val localizedNumbers = params.mLocaleKeyboardInfos.localizedNumberKeys
         if (localizedNumbers?.size != 10) return row
         if (Settings.getValues().mLocalizedNumberRow) {

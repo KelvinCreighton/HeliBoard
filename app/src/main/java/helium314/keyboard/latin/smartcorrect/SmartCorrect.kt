@@ -251,6 +251,34 @@ object SmartCorrect {
             .also { lastJudged = it.lmUsed || !useNeural }
     }
 
+    /**
+     * The language model's score (log probability) of the [words] a swipe may mean, after [contextText].
+     * Waits up to [maxWaitMs] for it (not on the main thread!); null if the model is off, not loaded or too slow.
+     */
+    fun scoreSwipe(contextText: String, words: List<String>, maxWaitMs: Long): DoubleArray? {
+        if (!enabled || !useNeural || words.size < 2) return null
+        val scorer = corrector.neural ?: return null
+        val context = tidyContext(contextText)
+        val start = System.nanoTime()
+        scorer.scores(context, words)?.let { return it }
+        while (true) {
+            val waited = (System.nanoTime() - start) / 1_000_000
+            val limit = if (hurrySwipe) minOf(maxWaitMs, HURRY_WAIT_MS) else maxWaitMs
+            if (waited >= limit) return null
+            // only the latest request is kept, and another one may have replaced this one: then this asks again
+            if (scorer.await(minOf(15, limit - waited))) scorer.scores(context, words)?.let { return it }
+        }
+    }
+
+    /** to be called while the finger is moving: the model reads the text before the word already, see [scoreSwipe] */
+    fun warmSwipe(contextText: String) {
+        if (enabled && useNeural) corrector.neural?.warm(tidyContext(contextText))
+    }
+
+    /** set while the user is already going on after a swipe: its word is needed soon */
+    @Volatile var hurrySwipe = false
+    private const val HURRY_WAIT_MS = 300L
+
     /** last words of the text before the cursor, starting at a word boundary, so the LM never sees a cut-off word */
     internal fun tidyContext(text: String): String {
         var t = text.trimEnd()

@@ -173,6 +173,28 @@ abstract public class ExpandableBinaryDictionary extends Dictionary {
         return NOT_A_PROBABILITY;
     }
 
+    @Override
+    public void forEachWord(@NonNull final WordVisitor visitor) {
+        // collected first, so the lock is not held while the visitor works
+        final ArrayList<String> words = new ArrayList<>();
+        final ArrayList<Integer> frequencies = new ArrayList<>();
+        mLock.readLock().lock();
+        try {
+            if (mBinaryDictionary == null) return;
+            final String[] word = new String[1];
+            int token = 0;
+            do {
+                token = mBinaryDictionary.getNextWord(token, word);
+                if (word[0].isEmpty()) continue;
+                words.add(word[0]);
+                frequencies.add(mBinaryDictionary.getFrequency(word[0]));
+            } while (token != 0);
+        } finally {
+            mLock.readLock().unlock();
+        }
+        for (int i = 0; i < words.size(); i++) visitor.visit(words.get(i), frequencies.get(i));
+    }
+
     void closeBinaryDictionary() {
         if (mBinaryDictionary != null) {
             mBinaryDictionary.close();

@@ -6,6 +6,8 @@
 
 package helium314.keyboard.latin.dictionary;
 
+import androidx.annotation.NonNull;
+
 import helium314.keyboard.latin.NgramContext;
 import helium314.keyboard.latin.common.ComposedData;
 import helium314.keyboard.latin.makedict.WordProperty;
@@ -97,6 +99,12 @@ public final class DictionaryCollection extends Dictionary {
             if (property != null) return property;
         }
         return null;
+    }
+
+    @Override
+    public void forEachWord(@NonNull final WordVisitor visitor) {
+        for (final Dictionary dictionary : mDictionaries)
+            dictionary.forEachWord(visitor);
     }
 
     @Override

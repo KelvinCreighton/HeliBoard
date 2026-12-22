@@ -2,6 +2,7 @@
 package helium314.keyboard.latin.smartcorrect
 
 import helium314.keyboard.latin.utils.Log
+import java.io.File
 
 /** On-device language model (llama.cpp via JNI, GGUF file). Scores candidate words given the text before them. */
 class LlamaLm private constructor(private var handle: Long) : ContextLm {
@@ -21,7 +22,28 @@ class LlamaLm private constructor(private var handle: Long) : ContextLm {
     companion object {
         private const val TAG = "LlamaLm"
         private val libLoaded: Boolean by lazy {
-            try { System.loadLibrary("smartlm"); true } catch (e: Throwable) { Log.w(TAG, "libsmartlm not available: $e"); false }
+            val cpuInfo = runCatching { File("/proc/cpuinfo").readText() }.getOrDefault("")
+            libraryNames(cpuInfo).any { name ->
+                try { System.loadLibrary(name); Log.i(TAG, "using lib$name"); true }
+                catch (e: Throwable) { Log.w(TAG, "lib$name not available: $e"); false }
+            }
+        }
+
+        /**
+         * The builds of the native library this CPU can run, fastest first (see smart/tools/build_native_lm.sh).
+         * Running one with unsupported instructions crashes the keyboard (SIGILL, can't be caught), so a feature only
+         * counts if every core has it. Without arm features (x86, unreadable cpuinfo) only the baseline is left.
+         */
+        internal fun libraryNames(cpuInfo: String): List<String> {
+            val features = cpuInfo.lines().filter { it.startsWith("Features") }
+                .map { it.substringAfter(':').trim().split(' ').toSet() }
+                .reduceOrNull { a, b -> a intersect b }.orEmpty()
+            val dotprod = features.containsAll(listOf("asimddp", "fphp", "asimdhp"))
+            return listOfNotNull(
+                "smartlm_i8mm".takeIf { dotprod && "i8mm" in features },
+                "smartlm_dotprod".takeIf { dotprod },
+                "smartlm"
+            )
         }
 
         fun load(path: String, threads: Int = 4, contextTokens: Int = 512): LlamaLm? {

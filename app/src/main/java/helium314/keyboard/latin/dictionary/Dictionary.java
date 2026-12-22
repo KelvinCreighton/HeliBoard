@@ -6,6 +6,8 @@
 
 package helium314.keyboard.latin.dictionary;
 
+import androidx.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -182,6 +184,15 @@ public abstract class Dictionary {
 
     public WordProperty getWordProperty(final String word, final boolean isBeginningOfSentence) {
         return null;
+    }
+
+    public interface WordVisitor {
+        void visit(@NonNull String word, int frequency);
+    }
+
+    /** Calls the visitor for every word with its frequency. Takes a while for a big dictionary, use a background thread. */
+    public void forEachWord(@NonNull final WordVisitor visitor) {
+        // empty base implementation
     }
 
     /**

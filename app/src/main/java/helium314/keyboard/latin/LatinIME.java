@@ -215,6 +215,7 @@ public class LatinIME extends InputMethodService implements
                     break;
                 case MSG_UPDATE_TAIL_BATCH_INPUT_COMPLETED:
                     final SuggestedWords suggestedWords = (SuggestedWords) msg.obj;
+                    if (!latinIme.mInputLogic.takeTailBatchResult(suggestedWords)) break; // see finishPendingSwipe
                     latinIme.mInputLogic.onUpdateTailBatchInputCompleted(
                             latinIme.mSettings.getCurrent(),
                             suggestedWords, latinIme.mKeyboardSwitcher);
@@ -347,6 +348,10 @@ public class LatinIME extends InputMethodService implements
             removeMessages(MSG_SHOW_GESTURE_PREVIEW_AND_SET_SUGGESTIONS);
             obtainMessage(MSG_SHOW_GESTURE_PREVIEW_AND_SET_SUGGESTIONS,
                     ARG1_NOT_GESTURE_INPUT, ARG2_UNUSED, suggestedWords).sendToTarget();
+        }
+
+        public void removeSuggestionsMessage() {
+            removeMessages(MSG_SHOW_GESTURE_PREVIEW_AND_SET_SUGGESTIONS);
         }
 
         public void showTailBatchInputResult(final SuggestedWords suggestedWords) {
@@ -1254,6 +1259,7 @@ public class LatinIME extends InputMethodService implements
     // This method is public for testability of LatinIME, but also in the future it should
     // completely replace #onCodeInput.
     public void onEvent(@NonNull final Event event) {
+        finishPendingSwipe();
         if (KeyCode.VOICE_INPUT == event.getKeyCode()) {
             mRichImm.switchToShortcutIme(this);
         }
@@ -1265,6 +1271,7 @@ public class LatinIME extends InputMethodService implements
 
     public void onTextInput(@Nullable String rawText) {
         if (rawText == null) return;
+        finishPendingSwipe();
         // TODO: have the keyboard pass the correct key code when we need it.
         Event event = Event.createSoftwareTextEvent(rawText, KeyCode.MULTIPLE_CODE_POINTS, null);
         InputTransaction completeInputTransaction = mInputLogic.onTextInput(mSettings.getCurrent(),
@@ -1274,7 +1281,21 @@ public class LatinIME extends InputMethodService implements
         mKeyboardSwitcher.onEvent(event, getCurrentAutoCapsState(), getCurrentRecapitalizeState());
     }
 
+    /**
+     * Puts in the word of the last swipe now, if it is still on its way. To be called before anything else the user
+     * does, or that would come before the word, or replace it.
+     */
+    private void finishPendingSwipe() {
+        final SuggestedWords suggestedWords = mInputLogic.finishTailBatchInput();
+        if (suggestedWords == null) return;
+        mHandler.removeSuggestionsMessage();
+        showGesturePreviewAndSetSuggestions(suggestedWords, true);
+        mInputLogic.onUpdateTailBatchInputCompleted(mSettings.getCurrent(), suggestedWords, mKeyboardSwitcher);
+        onTailBatchInputResultShown(suggestedWords);
+    }
+
     public void onStartBatchInput() {
+        finishPendingSwipe();
         mInputLogic.onStartBatchInput(mSettings.getCurrent(), mKeyboardSwitcher, mHandler);
         mGestureConsumer.onGestureStarted(mRichImm.getCurrentSubtypeLocale(), mKeyboardSwitcher.getKeyboard());
     }
@@ -1373,6 +1394,7 @@ public class LatinIME extends InputMethodService implements
     // interface
     @Override
     public void pickSuggestionManually(SuggestedWordInfo suggestionInfo) {
+        finishPendingSwipe();
         InputTransaction completeInputTransaction = mInputLogic.onPickSuggestionManually(
                 mSettings.getCurrent(), suggestionInfo, mKeyboardSwitcher.getKeyboardCapsMode(), mHandler);
         updateStateAfterInputTransaction(completeInputTransaction);

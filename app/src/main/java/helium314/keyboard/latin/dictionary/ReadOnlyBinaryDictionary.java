@@ -6,6 +6,8 @@
 
 package helium314.keyboard.latin.dictionary;
 
+import androidx.annotation.NonNull;
+
 import com.android.inputmethod.latin.BinaryDictionary;
 
 import helium314.keyboard.latin.NgramContext;
@@ -119,6 +121,24 @@ public final class ReadOnlyBinaryDictionary extends Dictionary {
             }
         }
         return null;
+    }
+
+    @Override
+    public void forEachWord(@NonNull final WordVisitor visitor) {
+        final String[] word = new String[1];
+        int token = 0;
+        do {
+            final int frequency;
+            // locked for each word only, so close() never has to wait for the whole dictionary
+            mLock.readLock().lock();
+            try {
+                token = mBinaryDictionary.getNextWord(token, word);
+                frequency = word[0].isEmpty() ? NOT_A_PROBABILITY : mBinaryDictionary.getFrequency(word[0]);
+            } finally {
+                mLock.readLock().unlock();
+            }
+            if (frequency != NOT_A_PROBABILITY) visitor.visit(word[0], frequency);
+        } while (token != 0);
     }
 
     @Override

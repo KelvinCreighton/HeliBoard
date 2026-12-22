@@ -14,6 +14,7 @@ import helium314.keyboard.latin.DictionaryFacilitator.DictionaryInitializationLi
 import helium314.keyboard.latin.NgramContext.WordInfo
 import helium314.keyboard.latin.common.ComposedData
 import helium314.keyboard.latin.common.Constants
+import helium314.keyboard.latin.common.InputPointers
 import helium314.keyboard.latin.common.StringUtils
 import helium314.keyboard.latin.common.decapitalize
 import helium314.keyboard.latin.common.mightBeEmoji
@@ -32,6 +33,8 @@ import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
 import helium314.keyboard.latin.suggestions.SuggestedWords
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo
 import helium314.keyboard.latin.suggestions.SuggestionResults
+import helium314.keyboard.latin.swipe.SwipeCandidate
+import helium314.keyboard.latin.swipe.SwipeWords
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.getSecondaryLocales
@@ -532,6 +535,31 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         return suggestionResults
     }
 
+    override fun getSwipeCandidates(pointers: InputPointers, keyboard: Keyboard,
+                                    settingsValuesForSuggestion: SettingsValuesForSuggestion, waitMs: Long): List<SwipeCandidate> {
+        val offensive = !settingsValuesForSuggestion.mBlockPotentiallyOffensive
+        val groups = dictionaryGroups
+        val best = HashMap<String, SwipeCandidate>()
+        for (group in groups) {
+            val dict = group.getDict(Dictionary.TYPE_MAIN) ?: continue
+            // with several languages, the one being typed is preferred a little
+            val penalty = (1f - group.getWeightForLocale(groups, true)) * 10
+            for (c in group.swipeWords.decode(pointers, dict, group.ownWordDicts(), keyboard, offensive, waitMs)) {
+                if (groups.any { it.isBlacklisted(c.word) }) continue
+                val score = c.score + penalty
+                if (score < (best[c.word]?.score ?: Float.MAX_VALUE)) best[c.word] = SwipeCandidate(c.word, c.freq, c.cost, score)
+            }
+        }
+        return best.values.sortedBy { it.score }
+    }
+
+    override fun prepareSwipe(keyboard: Keyboard, settingsValuesForSuggestion: SettingsValuesForSuggestion) {
+        for (group in dictionaryGroups) {
+            val dict = group.getDict(Dictionary.TYPE_MAIN) ?: continue
+            group.swipeWords.prepare(dict, group.ownWordDicts(), keyboard, !settingsValuesForSuggestion.mBlockPotentiallyOffensive)
+        }
+    }
+
     private fun getSuggestions(
         composedData: ComposedData, ngramContext: NgramContext,
         settingsValuesForSuggestion: SettingsValuesForSuggestion, sessionId: Int,
@@ -856,6 +884,14 @@ private class DictionaryGroup(
             }
         }
     }
+
+    // --------------- Swipe typing -------------------
+
+    val swipeWords = SwipeWords()
+
+    /** dictionaries with the user's own words, except the typing history: it also has typos */
+    fun ownWordDicts(): List<Dictionary> =
+        listOf(Dictionary.TYPE_USER, Dictionary.TYPE_CONTACTS, Dictionary.TYPE_APPS).mapNotNull { getSubDict(it) }
 
     // --------------- Dictionary handling -------------------
 

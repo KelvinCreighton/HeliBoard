@@ -644,6 +644,16 @@ public final class InputLogic {
         ++mAutoCommitSequenceNumber;
     }
 
+    /** the word of the last swipe if it was not delivered yet, see {@link InputLogicHandler#finishTailBatchInput} */
+    @Nullable
+    public SuggestedWords finishTailBatchInput() {
+        return mInputLogicHandler.finishTailBatchInput();
+    }
+
+    public boolean takeTailBatchResult(final SuggestedWords suggestedWords) {
+        return mInputLogicHandler.takeTailResult(suggestedWords);
+    }
+
     public void onCancelBatchInput(final LatinIME.UIHandler handler) {
         mInputLogicHandler.onCancelBatchInput();
         handler.showGesturePreviewAndSetSuggestions(
@@ -2591,6 +2601,12 @@ public final class InputLogic {
             return;
         }
         mConnection.beginBatchEdit();
+        if (mWordComposer.isComposingWord() && mWordComposer.isBatchMode()) {
+            // The word of the swipe before arrived so late that this swipe had already started: keep it.
+            commitTyped(settingsValues, LastComposedWord.NOT_A_SEPARATOR);
+            if (settingsValues.mAutospaceBeforeGestureTyping)
+                mSpaceState = SpaceState.PHANTOM;
+        }
         if (SpaceState.PHANTOM == mSpaceState) {
             insertAutomaticSpaceIfOptionsAndTextAllow(settingsValues);
             mSpaceState = SpaceState.NONE;

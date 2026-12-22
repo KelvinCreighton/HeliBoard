@@ -33,10 +33,20 @@ NINJA="$CMAKE_BIN/ninja"
 [ -x "$NINJA" ] || NINJA="$(command -v ninja)"
 
 ABIS=("$@"); [ $# -gt 0 ] || ABIS=(arm64-v8a x86_64)
+# arm64 gets three builds; the app loads the fastest one the CPU supports (LlamaLm.kt). An unsupported instruction
+# kills the whole keyboard (SIGILL), so the plain libsmartlm.so must stay at the armv8-a baseline.
+TARGETS=()
 for ABI in "${ABIS[@]}"; do
-  B="$ROOT/smart/build-native/$ABI"
-  case $ABI in
-    arm64-v8a) EXTRA="-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+i8mm+fp16" ;;   # recent phones (Pixel 8 and similar)
+  if [ "$ABI" = arm64-v8a ]; then TARGETS+=(arm64-v8a: arm64-v8a:_dotprod arm64-v8a:_i8mm); else TARGETS+=("$ABI:"); fi
+done
+for TARGET in "${TARGETS[@]}"; do
+  ABI="${TARGET%%:*}"; VARIANT="${TARGET#*:}"
+  B="$ROOT/smart/build-native/$ABI$VARIANT"
+  LIB="libsmartlm$VARIANT.so"
+  case $ABI$VARIANT in
+    arm64-v8a)         EXTRA="-DGGML_CPU_ARM_ARCH=armv8-a" ;;                        # any 64-bit phone
+    arm64-v8a_dotprod) EXTRA="-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16" ;;         # about 2018-2021 (Galaxy S21)
+    arm64-v8a_i8mm)    EXTRA="-DGGML_CPU_ARM_ARCH=armv8.2-a+dotprod+i8mm+fp16" ;;    # recent phones (Pixel 8)
     x86_64)    EXTRA="-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF -DGGML_BMI2=OFF" ;;  # emulators
     *) echo "unsupported ABI: $ABI" >&2; exit 1 ;;
   esac
@@ -46,6 +56,6 @@ for ABI in "${ABIS[@]}"; do
     -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release -DLLAMA_DIR="$LLAMA" -DCMAKE_ANDROID_ARCH_ABI="$ABI" $EXTRA
   "$CMAKE" --build "$B" --target smartlm
   mkdir -p "$ROOT/app/src/main/jniLibs/$ABI"
-  cp "$B/libsmartlm.so" "$ROOT/app/src/main/jniLibs/$ABI/"
-  for STRIP in "$NDK"/toolchains/llvm/prebuilt/*/bin/llvm-strip; do "$STRIP" "$ROOT/app/src/main/jniLibs/$ABI/libsmartlm.so"; done
+  cp "$B/libsmartlm.so" "$ROOT/app/src/main/jniLibs/$ABI/$LIB"
+  for STRIP in "$NDK"/toolchains/llvm/prebuilt/*/bin/llvm-strip; do "$STRIP" "$ROOT/app/src/main/jniLibs/$ABI/$LIB"; done
 done

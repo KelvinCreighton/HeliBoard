@@ -198,7 +198,8 @@ androidComponents {
 }
 
 // HeliBoard Smart: never produce a smart APK that silently lacks the language model
-val smartLmFiles = listOf("assets/smartlm/model.gguf", "jniLibs/arm64-v8a/libsmartlm.so", "jniLibs/x86_64/libsmartlm.so")
+val smartLmFiles = listOf("assets/smartlm/model.gguf", "jniLibs/arm64-v8a/libsmartlm.so",
+    "jniLibs/arm64-v8a/libsmartlm_dotprod.so", "jniLibs/arm64-v8a/libsmartlm_i8mm.so", "jniLibs/x86_64/libsmartlm.so")
     .map { file("src/main/$it") }
 tasks.matching { it.name == "preSmartBuild" }.configureEach {
     val required = smartLmFiles

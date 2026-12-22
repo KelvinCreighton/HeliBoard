@@ -3,6 +3,7 @@ package helium314.keyboard
 
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodSubtype
+import androidx.core.content.edit
 import com.android.inputmethod.keyboard.ProximityInfo
 import helium314.keyboard.keyboard.Key
 import helium314.keyboard.keyboard.Key.KeyParams
@@ -21,9 +22,12 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.LocaleKeyboardInfos
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.RichInputMethodSubtype
+import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.settings.SettingsValues
 import helium314.keyboard.latin.utils.LayoutUtilsCustom
 import helium314.keyboard.latin.utils.POPUP_KEYS_LAYOUT
 import helium314.keyboard.latin.utils.SubtypeUtilsAdditional
+import helium314.keyboard.latin.utils.prefs
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
@@ -487,6 +491,28 @@ f""", // no newline at the end
         }
     }
 
+    @Test fun `number row only changes with shift if enabled`() {
+        val subtype = SubtypeUtilsAdditional.createEmojiCapableAdditionalSubtype(Locale.ENGLISH, "qwerty", true)
+        fun topRow(element: KeyboardElement) =
+            buildKeyboard(EditorInfo(), subtype, element, Settings.getValues()).second[0].joinToString("") { it.mLabel.orEmpty() }
+        val prefs = latinIME.prefs()
+        val shifted = listOf(KeyboardElement.ALPHABET_MANUAL_SHIFTED, KeyboardElement.ALPHABET_SHIFT_LOCKED)
+        val notShifted = listOf(KeyboardElement.ALPHABET, KeyboardElement.ALPHABET_AUTOMATIC_SHIFTED)
+        try {
+            prefs.edit(commit = true) { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, true) }
+            (shifted + notShifted).forEach { assertEquals("1234567890", topRow(it), it.name) }
+
+            prefs.edit(commit = true) { putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, true) }
+            shifted.forEach { assertEquals("!@#$%^&*()", topRow(it), it.name) }
+            notShifted.forEach { assertEquals("1234567890", topRow(it), it.name) }
+        } finally {
+            prefs.edit(commit = true) {
+                remove(Settings.PREF_SHOW_NUMBER_ROW)
+                remove(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS)
+            }
+        }
+    }
+
     @Test fun parseExistingLayouts() {
         val dir = File("src/main/assets/layouts")
         dir.walk().forEach {
@@ -579,12 +605,15 @@ f""", // no newline at the end
         }
     }
 
-    private fun buildKeyboard(editorInfo: EditorInfo, subtype: InputMethodSubtype, element: KeyboardElement): Pair<Keyboard, List<List<KeyParams>>> {
+    private fun buildKeyboard(editorInfo: EditorInfo, subtype: InputMethodSubtype, element: KeyboardElement,
+            settingsValues: SettingsValues? = null): Pair<Keyboard, List<List<KeyParams>>> {
         val layoutParams = KeyboardLayoutSet.Params()
         val editorInfoField = KeyboardLayoutSet.Params::class.java.getDeclaredField("editorInfo").apply { isAccessible = true }
         editorInfoField.set(layoutParams, editorInfo)
         val subtypeField = KeyboardLayoutSet.Params::class.java.getDeclaredField("subtype").apply { isAccessible = true }
         subtypeField.set(layoutParams, RichInputMethodSubtype.get(subtype))
+        val settingsField = KeyboardLayoutSet.Params::class.java.getDeclaredField("settingsValues").apply { isAccessible = true }
+        settingsField.set(layoutParams, settingsValues)
         val widthField = KeyboardLayoutSet.Params::class.java.getDeclaredField("keyboardWidth").apply { isAccessible = true }
         widthField.setInt(layoutParams, 500)
         val heightField = KeyboardLayoutSet.Params::class.java.getDeclaredField("keyboardHeight").apply { isAccessible = true }

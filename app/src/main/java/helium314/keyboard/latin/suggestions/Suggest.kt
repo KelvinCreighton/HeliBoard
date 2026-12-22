@@ -31,6 +31,8 @@ import helium314.keyboard.latin.smartcorrect.OneLetter
 import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.smartcorrect.Verdict
 import helium314.keyboard.latin.utils.AutoCorrectionUtils
+import helium314.keyboard.latin.swipe.SwipeRanker
+import helium314.keyboard.latin.utils.JniUtils
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.BackgroundGatheringCache
 import helium314.keyboard.latin.utils.TextAtCursor
@@ -71,8 +73,10 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
                           inputStyle: InputStyle, sequenceNumber: Int, contextText: String = ""): SuggestedWords =
         if (wordComposer.isBatchMode) {
             getSuggestedWordsForBatchInput(wordComposer, ngramContext, keyboard, settingsValuesForSuggestion,
-                inputStyle, isCorrectionEnabled, sequenceNumber)
+                inputStyle, isCorrectionEnabled, sequenceNumber, contextText)
         } else {
+            if (useBuiltInSwipe && Settings.getValues().mGestureInputEnabled)
+                mDictionaryFacilitator.prepareSwipe(keyboard, settingsValuesForSuggestion)
             getSuggestedWordsForNonBatchInput(wordComposer, textAtCursor, ngramContext, keyboard, settingsValuesForSuggestion,
                 inputStyle, isCorrectionEnabled, sequenceNumber, contextText)
         }
@@ -356,18 +360,21 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
         wordComposer: WordComposer,
         ngramContext: NgramContext, keyboard: Keyboard,
         settingsValuesForSuggestion: SettingsValuesForSuggestion,
-        inputStyle: InputStyle, isCorrectionEnabled: Boolean, sequenceNumber: Int
+        inputStyle: InputStyle, isCorrectionEnabled: Boolean, sequenceNumber: Int, contextText: String
     ): SuggestedWords {
-        val suggestionResults = mDictionaryFacilitator.getSuggestionResults(
-            wordComposer.composedDataSnapshot, ngramContext, keyboard,
-            settingsValuesForSuggestion, SESSION_ID_GESTURE, inputStyle
-        )
+        val builtIn = useBuiltInSwipe
+        val suggestionResults = if (builtIn)
+                getSwipeResults(wordComposer, ngramContext, keyboard, settingsValuesForSuggestion, inputStyle, contextText)
+            else mDictionaryFacilitator.getSuggestionResults(
+                wordComposer.composedDataSnapshot, ngramContext, keyboard,
+                settingsValuesForSuggestion, SESSION_ID_GESTURE, inputStyle
+            )
 
         // For transforming words that don't come from a dictionary, because it's our best bet
         val locale = mDictionaryFacilitator.mainLocale
         val capsMode = getCapsModeForGesture(wordComposer, keyboard)
         val suggestionsContainer = ArrayList(suggestionResults)
-        replaceSingleLetterFirstSuggestion(suggestionsContainer)
+        if (!builtIn) replaceSingleLetterFirstSuggestion(suggestionsContainer)
 
         val rejected: SuggestedWordInfo?
         if (SHOULD_REMOVE_PREVIOUSLY_REJECTED_SUGGESTION && suggestionsContainer.size > 1 && TextUtils.equals(
@@ -414,7 +421,8 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
         // Exception is when using shift to change capitalization of suggestions.
         // Note that because this method is never used to get predictions, there is no need to
         // modify inputType such in getSuggestedWordsForNonBatchInput.
-        val pseudoTypedWordInfo = preferNextWordSuggestion(
+        // the built-in decoder has already looked at the words before, with the language model
+        val pseudoTypedWordInfo = if (builtIn) pseudoTypedWord else preferNextWordSuggestion(
             pseudoTypedWord, suggestionsContainer,
             getNextWordSuggestions(ngramContext, keyboard, inputStyle, settingsValuesForSuggestion), rejected
         )
@@ -433,6 +441,37 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
         val autocorrectCapitalization = addCapitalizedSuggestion && Settings.getValues().mAutoCorrectCapitalizedSuggestion && isCorrectionEnabled && !wordComposer.isCursorFrontOrMiddleOfComposingWord
         return SuggestedWords(suggestionsList, suggestionResults.rawSuggestions, pseudoTypedWordInfo, true,
             autocorrectCapitalization, false, inputStyle, sequenceNumber)
+    }
+
+    private val useBuiltInSwipe get() = !JniUtils.sHaveGestureLib
+
+    /**
+     * Words for a swipe from the built-in decoder: the shape of the swipe gives the candidates, and when the finger is
+     * lifted the language model chooses between them by the text before.
+     */
+    private fun getSwipeResults(wordComposer: WordComposer, ngramContext: NgramContext, keyboard: Keyboard,
+                                settingsValuesForSuggestion: SettingsValuesForSuggestion, inputStyle: InputStyle,
+                                contextText: String): SuggestionResults {
+        val results = SuggestionResults(SuggestedWords.MAX_SUGGESTIONS, ngramContext, false)
+        val moving = inputStyle == InputStyle.UPDATE_BATCH
+        if (moving) SmartCorrect.warmSwipe(contextText)
+        val candidates = mDictionaryFacilitator.getSwipeCandidates(wordComposer.composedDataSnapshot.mInputPointers, keyboard,
+            settingsValuesForSuggestion, if (moving) 0 else SWIPE_WORDS_WAIT_MS)
+        if (candidates.isEmpty()) return results
+        val sentenceStart = SwipeRanker.isSentenceStart(contextText)
+        val lm = if (moving) null else {
+            // in the form they will be written, which the language model cares about
+            val words = candidates.take(SwipeRanker.LM_WORDS).map { if (sentenceStart) capitalize(it.word, CapsMode.MANUAL, mDictionaryFacilitator.mainLocale) else it.word }
+            SmartCorrect.scoreSwipe(contextText, words, if (inputStyle == InputStyle.TAIL_BATCH) SWIPE_LM_WAIT_MS else 0)
+        }
+        val source = DICTIONARY_SWIPE
+        SwipeRanker.rank(candidates, lm).forEachIndexed { i, c ->
+            // only the order matters from here on
+            results.add(SuggestedWordInfo(c.word, "", SWIPE_TOP_SCORE - i * 1000, SuggestedWordInfo.KIND_CORRECTION, source,
+                SuggestedWordInfo.NOT_AN_INDEX, SuggestedWordInfo.NOT_A_CONFIDENCE))
+        }
+        if (DebugFlags.DEBUG_ENABLED) Log.d(TAG, "swipe ($inputStyle, lm ${lm != null}): ${results.take(5).map { it.word }}")
+        return results
     }
 
     private fun useDefaultEmojiSkinTone(suggestionsList: ArrayList<SuggestedWordInfo>) {
@@ -462,6 +501,13 @@ class Suggest(private val mDictionaryFacilitator: DictionaryFacilitator) {
 
         // Close to -2**31
         private const val SUPPRESS_SUGGEST_THRESHOLD = -2000000000
+
+        private const val SWIPE_TOP_SCORE = 1_000_000
+        /** longest wait for the word list, only right after the keyboard has started */
+        private const val SWIPE_WORDS_WAIT_MS = 3000L
+        /** longest wait for the language model after lifting the finger; then the shape alone decides */
+        private const val SWIPE_LM_WAIT_MS = 500L
+        private val DICTIONARY_SWIPE = Dictionary.PhonyDictionary(Dictionary.TYPE_MAIN)
 
         private const val MAXIMUM_AUTO_CORRECT_LENGTH_FOR_GERMAN = 12
         // TODO: should we add Finnish here?

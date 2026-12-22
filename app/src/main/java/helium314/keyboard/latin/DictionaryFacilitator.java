@@ -13,11 +13,14 @@ import androidx.annotation.Nullable;
 
 import helium314.keyboard.keyboard.Keyboard;
 import helium314.keyboard.latin.common.ComposedData;
+import helium314.keyboard.latin.common.InputPointers;
 import helium314.keyboard.latin.dictionary.Dictionary;
 import helium314.keyboard.latin.dictionary.DictionaryStats;
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion;
 import helium314.keyboard.latin.suggestions.SuggestionResults;
+import helium314.keyboard.latin.swipe.SwipeCandidate;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
@@ -136,6 +139,15 @@ public interface DictionaryFacilitator {
             NgramContext ngramContext, @NonNull Keyboard keyboard,
             SettingsValuesForSuggestion settingsValuesForSuggestion, int sessionId,
             InputStyle inputStyle);
+
+    /** the words a swipe may mean, by its shape only, best first (built-in swipe decoder) */
+    @NonNull default List<SwipeCandidate> getSwipeCandidates(@NonNull InputPointers pointers, @NonNull Keyboard keyboard,
+            SettingsValuesForSuggestion settingsValuesForSuggestion, long waitMs) {
+        return Collections.emptyList();
+    }
+
+    /** gets the words for swiping ready in the background, returns at once */
+    default void prepareSwipe(@NonNull Keyboard keyboard, SettingsValuesForSuggestion settingsValuesForSuggestion) { }
 
     boolean isValidSpellingWord(final String word);
 
