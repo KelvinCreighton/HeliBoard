@@ -1465,4 +1465,38 @@ New dictionary:
     <string name="text_shortcuts_no_spaces">The shortcut can’t contain spaces</string>
     <string name="text_shortcuts_exists">You already have this shortcut</string>
     <string name="text_shortcuts_delete">Delete the shortcut “%s”?</string>
+    <!-- Profiles: separate keyboards in one app -->
+    <string name="profiles">Profiles</string>
+    <!-- Name of the toolbar button that opens the list of profiles -->
+    <string name="profile">Profile</string>
+    <string name="profiles_summary">Separate keyboards, for example one for work</string>
+    <string name="profiles_explanation">Each profile is its own keyboard: settings, languages, look, learned words, corrections, personal dictionary, shortcuts and clipboard are separate. Tap a profile to switch to it.</string>
+    <!-- Name of the profile everybody has at first, can be changed -->
+    <string name="profile_first_name">Default</string>
+    <string name="profile_in_use">In use</string>
+    <!-- Shown above the name of the current profile -->
+    <string name="profile_current">Current profile</string>
+    <string name="profile_switch">Switch</string>
+    <string name="profile_add">New profile</string>
+    <string name="profile_add_summary">It starts empty, like a newly installed keyboard.</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_name_exists">You already have a profile with this name</string>
+    <string name="profile_rename">Rename</string>
+    <string name="profile_duplicate">Duplicate</string>
+    <string name="profile_duplicate_summary">Copies all settings, learned words, dictionaries and the clipboard of “%s”. After that the two are separate.</string>
+    <!-- Suggested name of a copy -->
+    <string name="profile_copy_name">%s copy</string>
+    <string name="profile_delete">Delete profile “%s”?</string>
+    <string name="profile_delete_message">Its settings, learned words, dictionaries, shortcuts and clipboard history are deleted. This can’t be undone.</string>
+    <string name="profile_delete_message_current">The keyboard switches to “%s”.</string>
+    <string name="profile_error">This didn’t work: %s</string>
+    <string name="profile_options">Options for %s</string>
+    <string name="profile_button">Profile button in the toolbar</string>
+    <string name="profile_button_summary">Switch profiles from the keyboard. Open the toolbar with the arrow above the keys.</string>
+    <string name="profile_shared_setting">Same in all profiles</string>
+    <string name="profiles_shared_title">Same in all profiles</string>
+    <string name="profiles_shared">The AI language model file, the swipe library, physical keyboard settings, the app icon, the emoji version and debug settings.</string>
+    <string name="profile_picker_title">Switch profile</string>
+    <string name="profiles_manage">Manage</string>
+    <string name="profile_backup_message">Only the current profile “%s” is saved or restored.</string>
 </resources>

@@ -4,6 +4,7 @@ package helium314.keyboard.latin.smartcorrect
 import android.content.Context
 import android.content.SharedPreferences
 import helium314.keyboard.latin.NgramContext
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.Log
@@ -76,12 +77,33 @@ object SmartCorrect {
 
     fun neuralPending(): Boolean = useNeural && (corrector.neural?.isPending() ?: false)
 
+    private fun dataDir(context: Context) = Profiles.filesDir(context)?.let { File(it, "smartcorrect").apply { mkdirs() } }
+
+    /** held while what was learned is read, written or exchanged, so it never ends up in the wrong profile */
+    private val dataLock = Any()
+
+    /**
+     * What is learned belongs to the profile, the language model is shared. [change] switches the profile: before that,
+     * everything learned is stored in the old one, and after it what the new one knows is loaded.
+     */
+    @Synchronized fun <T> changeProfile(change: () -> T): T = synchronized(dataLock) {
+        latestReview.incrementAndGet() // no fixes for words written with the old profile
+        if (!initialized) return change()
+        flush()
+        recent.clear()
+        lastTyped = null
+        val result = change()
+        dir = appContext?.let { dataDir(it) }
+        loadData()
+        result
+    }
+
     @Synchronized fun init(context: Context) {
         if (initialized) return
         val app = context.applicationContext
         appContext = app
         prefs = app.prefs()
-        dir = File(app.filesDir, "smartcorrect").apply { mkdirs() }
+        dir = dataDir(app)
         loadData()
         initialized = true
         prefs?.registerOnSharedPreferenceChangeListener(prefListener)
@@ -107,7 +129,7 @@ object SmartCorrect {
     }
 
     /** (re)reads what was learned, e.g. after restoring a backup */
-    @Synchronized fun loadData() {
+    @Synchronized fun loadData(): Unit = synchronized(dataLock) {
         val d = dir ?: return
         personal.clear(); memory.clear()
         personal.load(File(d, "ngram.tsv"))
@@ -331,7 +353,7 @@ object SmartCorrect {
         }
     }
 
-    fun flush() {
+    fun flush(): Unit = synchronized(dataLock) {
         val d = dir ?: return
         runCatching { d.mkdirs(); personal.save(File(d, "ngram.tsv")); memory.save(File(d, "corrections.tsv")) }
             .onFailure { Log.w(TAG, "saving failed: $it") }
@@ -434,7 +456,7 @@ object SmartCorrect {
     }
 
     /** wipe everything learned (settings button) */
-    fun resetAll() {
+    fun resetAll(): Unit = synchronized(dataLock) {
         personal.clear(); memory.clear()
         val d = dir ?: return
         File(d, "ngram.tsv").delete(); File(d, "corrections.tsv").delete()

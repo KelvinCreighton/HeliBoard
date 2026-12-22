@@ -7,6 +7,8 @@ import android.os.Looper
 import android.widget.Toast
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.result.ActivityResult
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import helium314.keyboard.dictionarypack.DictionaryPackConstants
 import helium314.keyboard.keyboard.KeyboardSwitcher
@@ -21,6 +24,9 @@ import helium314.keyboard.keyboard.emoji.SupportedEmojis
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.FileUtils
 import helium314.keyboard.latin.database.Database
+import helium314.keyboard.latin.profiles.PersonalWord
+import helium314.keyboard.latin.profiles.PersonalWords
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.utils.DeviceProtectedUtils
@@ -64,7 +70,13 @@ fun BackupRestorePreference(setting: Setting) {
         ConfirmationDialog(
             onDismissRequest = { showDialog = false },
             title = { Text(stringResource(R.string.backup_restore_title)) },
-            content = { Text(stringResource(R.string.backup_restore_message)) },
+            content = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.backup_restore_message))
+                    if (Profiles.all.size > 1)
+                        Text(stringResource(R.string.profile_backup_message, Profiles.current.displayName(ctx)))
+                }
+            },
             confirmButtonText = stringResource(R.string.button_backup),
             neutralButtonText = stringResource(R.string.button_restore),
             onNeutral = {
@@ -80,7 +92,7 @@ fun BackupRestorePreference(setting: Setting) {
                     .putExtra(
                         Intent.EXTRA_TITLE,
                         ctx.getString(R.string.english_ime_name)
-                            .replace(" ", "_") + "_backup_$currentDate.zip"
+                            .replace(" ", "_") + "_backup${Profiles.fileNamePart(ctx)}_$currentDate.zip"
                     )
                 backupLauncher.launch(intent)
             }
@@ -102,7 +114,7 @@ private fun backupLauncher(onError: (String) -> Unit): ManagedActivityResultLaun
         SmartCorrect.flush() // write what was learned so far, so the backup has it
         // zip all files matching the backup patterns
         // essentially this is the typed words information, and user-added dictionaries
-        val filesDir = ctx.filesDir ?: return@filePicker
+        val filesDir = Profiles.filesDir(ctx) ?: return@filePicker
         val filesPath = filesDir.path + File.separator
         val files = mutableListOf<File>()
         filesDir.walk().forEach { file ->
@@ -138,7 +150,7 @@ private fun backupLauncher(onError: (String) -> Unit): ManagedActivityResultLaun
                         fileStream.close()
                         zipStream.closeEntry()
                     }
-                    val dbFile = ctx.getDatabasePath(Database.NAME)
+                    val dbFile = Profiles.databaseFile(ctx, Profiles.currentId)
                     if (dbFile.exists()) {
                         val fileStream = FileInputStream(dbFile).buffered()
                         zipStream.putNextEntry(ZipEntry(Database.NAME))
@@ -151,6 +163,10 @@ private fun backupLauncher(onError: (String) -> Unit): ManagedActivityResultLaun
                     zipStream.closeEntry()
                     zipStream.putNextEntry(ZipEntry(PROTECTED_PREFS_FILE_NAME))
                     settingsToJsonStream(ctx.protectedPrefs().all, zipStream)
+                    zipStream.closeEntry()
+                    // so the personal dictionary can be moved to another profile, only Android's own one stays without backup
+                    zipStream.putNextEntry(ZipEntry(PERSONAL_WORDS_FILE_NAME))
+                    zipStream.write(Json.encodeToString(PersonalWords.getAll(ctx)).toByteArray())
                     zipStream.closeEntry()
                     zipStream.close()
                 }
@@ -174,12 +190,13 @@ private fun restoreLauncher(onError: (String) -> Unit): ManagedActivityResultLau
             val restoredDb = ctx.getDatabasePath(Database.NAME + "_restored")
             val oldPrefs = ctx.prefs().all.toMap()
             val oldProtectedPrefs = ctx.protectedPrefs().all.toMap()
-            val filesDir = ctx.filesDir!!
+            val filesDir = Profiles.filesDir(ctx)!!
             val deviceProtectedFilesDir = DeviceProtectedUtils.getFilesDir(ctx)
             val filesDir2 = File(filesDir.absolutePath + "2")
             val deviceProtectedFilesDir2 = File(deviceProtectedFilesDir.absolutePath + "2")
             filesDir.renameTo(filesDir2)
-            deviceProtectedFilesDir2.renameTo(deviceProtectedFilesDir2)
+            deviceProtectedFilesDir.renameTo(deviceProtectedFilesDir2)
+            var personalWords: List<PersonalWord>? = null // null for backups that have none
             try {
                 var anyMatch = false
                 ctx.getActivity()?.contentResolver?.openInputStream(uri)?.use { inputStream ->
@@ -209,12 +226,17 @@ private fun restoreLauncher(onError: (String) -> Unit): ManagedActivityResultLau
                                 val prefs = ctx.prefs()
                                 prefs.edit { clear() }
                                 anyMatch = true
-                                readJsonLinesToSettings(prefLines, prefs)
+                                // what is shared with other profiles stays as it is
+                                readJsonLinesToSettings(prefLines, prefs) { Profiles.all.size == 1 || !Profiles.isGlobal(it) }
+                            } else if (entry.name == PERSONAL_WORDS_FILE_NAME) {
+                                personalWords = Json.decodeFromString(String(zip.readBytes()))
                             } else if (entry.name == PROTECTED_PREFS_FILE_NAME) {
                                 val prefLines = String(zip.readBytes()).split("\n")
-                                val protectedPrefs = ctx.protectedPrefs()
-                                protectedPrefs.edit { clear() }
-                                readJsonLinesToSettings(prefLines, protectedPrefs)
+                                if (Profiles.currentId == Profiles.FIRST) { // it has nothing of the other profiles
+                                    val protectedPrefs = ctx.protectedPrefs()
+                                    protectedPrefs.edit { clear() }
+                                    readJsonLinesToSettings(prefLines, protectedPrefs)
+                                }
                                 anyMatch = true
                             }
                             zip.closeEntry()
@@ -226,6 +248,7 @@ private fun restoreLauncher(onError: (String) -> Unit): ManagedActivityResultLau
                     throw Exception("nothing to restore in the given file")
 
                 Database.copyFromDb(restoredDb, ctx)
+                personalWords?.let { PersonalWords.set(ctx, it) }
                 SmartCorrect.loadData()
                 filesDir2.deleteRecursively()
                 deviceProtectedFilesDir2.deleteRecursively()
@@ -235,8 +258,10 @@ private fun restoreLauncher(onError: (String) -> Unit): ManagedActivityResultLau
             } catch (t: Throwable) {
                 filesDir.deleteRecursively()
                 filesDir2.renameTo(filesDir)
-                deviceProtectedFilesDir.deleteRecursively()
-                deviceProtectedFilesDir2.renameTo(deviceProtectedFilesDir)
+                if (deviceProtectedFilesDir2.exists()) {
+                    deviceProtectedFilesDir.deleteRecursively()
+                    deviceProtectedFilesDir2.renameTo(deviceProtectedFilesDir)
+                }
                 ctx.prefs().edit {
                     clear()
                     oldPrefs.forEach { (key, value) ->
@@ -307,18 +332,18 @@ private fun settingsToJsonStream(settings: Map<String?, Any?>, out: OutputStream
     out.write(Json.encodeToString(stringSets).toByteArray())
 }
 
-private fun readJsonLinesToSettings(list: List<String>, prefs: SharedPreferences): Boolean {
+private fun readJsonLinesToSettings(list: List<String>, prefs: SharedPreferences, use: (key: String) -> Boolean = { true }): Boolean {
     val i = list.iterator()
     val e = prefs.edit()
     try {
         while (i.hasNext()) {
             when (i.next()) {
-                "boolean settings" -> Json.decodeFromString<Map<String, Boolean>>(i.next()).forEach { e.putBoolean(it.key, it.value) }
-                "int settings" -> Json.decodeFromString<Map<String, Int>>(i.next()).forEach { e.putInt(it.key, it.value) }
-                "long settings" -> Json.decodeFromString<Map<String, Long>>(i.next()).forEach { e.putLong(it.key, it.value) }
-                "float settings" -> Json.decodeFromString<Map<String, Float>>(i.next()).forEach { e.putFloat(it.key, it.value) }
-                "string settings" -> Json.decodeFromString<Map<String, String>>(i.next()).forEach { e.putString(it.key, it.value) }
-                "string set settings" -> Json.decodeFromString<Map<String, Set<String>>>(i.next()).forEach { e.putStringSet(it.key, it.value) }
+                "boolean settings" -> Json.decodeFromString<Map<String, Boolean>>(i.next()).forEach { if (use(it.key)) e.putBoolean(it.key, it.value) }
+                "int settings" -> Json.decodeFromString<Map<String, Int>>(i.next()).forEach { if (use(it.key)) e.putInt(it.key, it.value) }
+                "long settings" -> Json.decodeFromString<Map<String, Long>>(i.next()).forEach { if (use(it.key)) e.putLong(it.key, it.value) }
+                "float settings" -> Json.decodeFromString<Map<String, Float>>(i.next()).forEach { if (use(it.key)) e.putFloat(it.key, it.value) }
+                "string settings" -> Json.decodeFromString<Map<String, String>>(i.next()).forEach { if (use(it.key)) e.putString(it.key, it.value) }
+                "string set settings" -> Json.decodeFromString<Map<String, Set<String>>>(i.next()).forEach { if (use(it.key)) e.putStringSet(it.key, it.value) }
             }
         }
         e.apply()
@@ -341,6 +366,7 @@ private fun restoreEntryToDir(zip: ZipInputStream, baseDir: File, entryName: Str
 
 private const val PREFS_FILE_NAME = "preferences.json"
 private const val PROTECTED_PREFS_FILE_NAME = "protected_preferences.json"
+private const val PERSONAL_WORDS_FILE_NAME = "personal_words.json"
 
 private val backupFilePatterns by lazy { listOf(
     "blacklists${File.separator}.*\\.txt".toRegex(),

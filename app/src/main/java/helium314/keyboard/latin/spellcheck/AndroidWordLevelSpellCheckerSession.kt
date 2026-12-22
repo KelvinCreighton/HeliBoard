@@ -23,6 +23,7 @@ import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
 import helium314.keyboard.latin.common.StringUtils
 import helium314.keyboard.latin.define.DebugFlags
+import helium314.keyboard.latin.profiles.PersonalWords
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.suggestions.SuggestionResults
@@ -43,6 +44,7 @@ abstract class AndroidWordLevelSpellCheckerSession(private val mService: Android
     private lateinit var locale: Locale
     private lateinit var script: String // Cache this for performance
     protected val suggestionsCache: SuggestionsCache = SuggestionsCache()
+    private val clearCache = Runnable { suggestionsCache.clearCache() }
     private val observer = object : ContentObserver(null) {
         override fun onChange(self: Boolean) {
             suggestionsCache.clearCache()
@@ -51,6 +53,7 @@ abstract class AndroidWordLevelSpellCheckerSession(private val mService: Android
 
     init {
         mService.contentResolver.registerContentObserver(Words.CONTENT_URI, true, observer)
+        PersonalWords.addListener(clearCache) // also called when the profile is switched
     }
 
     private fun updateLocale() {
@@ -92,6 +95,7 @@ abstract class AndroidWordLevelSpellCheckerSession(private val mService: Android
 
     override fun onClose() {
         mService.contentResolver.unregisterContentObserver(observer)
+        PersonalWords.removeListener(clearCache)
     }
 
     /**

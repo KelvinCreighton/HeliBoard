@@ -7,7 +7,6 @@ package helium314.keyboard.latin
 
 import android.Manifest
 import android.content.Context
-import android.provider.UserDictionary
 import helium314.keyboard.keyboard.Keyboard
 import helium314.keyboard.keyboard.emoji.SupportedEmojis
 import helium314.keyboard.latin.DictionaryFacilitator.DictionaryInitializationListener
@@ -28,6 +27,8 @@ import helium314.keyboard.latin.dictionary.ExpandableBinaryDictionary
 import helium314.keyboard.latin.dictionary.UserBinaryDictionary
 import helium314.keyboard.latin.permissions.PermissionsUtil
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictionary
+import helium314.keyboard.latin.profiles.PersonalWords
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
 import helium314.keyboard.latin.suggestions.SuggestedWords
@@ -80,7 +81,9 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
      * or rejecting otherwise fine autocorrect or gestures.
      * todo: ideally the native library would allow reverting recent additions
      */
-    private val wordsWaitingForHistory = hashMapOf<String, Job>()
+    private val wordsWaitingForHistory = hashMapOf<String, WaitingWord>()
+    private class WaitingWord(val job: Job, val add: () -> Unit)
+    private val wordsReplacedInMap = mutableListOf<WaitingWord>()
     private val unlearnDuration = 25.seconds
 
     private val scope = CoroutineScope(Dispatchers.Default)
@@ -409,13 +412,7 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         // We don't add words with 0-frequency (assuming they would be profanity etc.).
         val isValid = mainFreq > 0
 
-        var addJob: Job? = null
-        addJob = scope.launch(Dispatchers.IO) {
-            delay(unlearnDuration)
-            synchronized(wordsWaitingForHistory) {
-                if (wordsWaitingForHistory[word] == addJob)
-                    wordsWaitingForHistory.remove(word)
-            }
+        val add = {
             // remove manually entered blacklisted words from blacklist for likely matching languages
             dictionaryGroups.filter { it.confidence == dictionaryGroup.confidence }.forEach {
                 it.removeFromBlacklist(word)
@@ -424,7 +421,34 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
             UserHistoryDictionary.addToDictionary(userHistoryDictionary, ngramContext, wordToUse, isValid, timeStampInSeconds)
         }
         // we use the original word, because that's the one that is "unlearned" when the user corrects the word
-        synchronized(wordsWaitingForHistory) { wordsWaitingForHistory[word] = addJob }
+        synchronized(wordsWaitingForHistory) {
+            // an earlier use of the same word is not waiting in the map anymore, but still added by its job
+            wordsWaitingForHistory[word]?.let { wordsReplacedInMap.add(it) }
+            var waiting: WaitingWord? = null
+            val job = scope.launch(Dispatchers.IO) {
+                delay(unlearnDuration)
+                val stillWaiting = synchronized(wordsWaitingForHistory) {
+                    if (wordsWaitingForHistory[word] === waiting) wordsWaitingForHistory.remove(word) != null
+                    else wordsReplacedInMap.remove(waiting)
+                }
+                if (stillWaiting) add()
+            }
+            waiting = WaitingWord(job, add)
+            wordsWaitingForHistory[word] = waiting
+        }
+    }
+
+    override fun addWaitingWordsToUserHistory() {
+        val waiting = synchronized(wordsWaitingForHistory) {
+            (wordsReplacedInMap + wordsWaitingForHistory.values).also {
+                wordsReplacedInMap.clear()
+                wordsWaitingForHistory.clear()
+            }
+        }
+        waiting.forEach {
+            it.job.cancel()
+            it.add()
+        }
     }
 
     private fun addToPersonalDictionaryIfInvalidButInHistory(word: String) {
@@ -447,7 +471,7 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
                 // adding can throw IllegalArgumentException: Unknown URL content://user_dictionary/words
                 // https://stackoverflow.com/q/41474623 https://github.com/AnySoftKeyboard/AnySoftKeyboard/issues/490
                 // apparently some devices don't have a dictionary? or it's just sporadic hiccups?
-                runCatching { UserDictionary.Words.addWord(userDict.mContext, word, 250, null, dictionaryGroup.locale) }
+                runCatching { PersonalWords.add(userDict.mContext, word, 250, null, dictionaryGroup.locale) }
             }
         }
     }
@@ -497,8 +521,8 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
 
     override fun unlearnFromUserHistory(word: String, ngramContext: NgramContext,
                     timeStampInSeconds: Long, event: DictionaryFacilitator.UnlearnEvent) {
-        val job = synchronized(wordsWaitingForHistory) { wordsWaitingForHistory.remove(word) } ?: return
-        job.cancel()
+        val waiting = synchronized(wordsWaitingForHistory) { wordsWaitingForHistory.remove(word) } ?: return
+        waiting.job.cancel()
     }
 
     // TODO: Revise the way to fusion suggestion results.
@@ -834,9 +858,8 @@ private class DictionaryGroup(
     private val scope = CoroutineScope(Dispatchers.IO)
 
     // words cannot be (permanently) removed from some dictionaries, so we use a blacklist for "removing" words
-    private val blacklistFile = if (context?.filesDir == null) null
-    else {
-        val file = File(context.filesDir.absolutePath + File.separator + "blacklists" + File.separator + locale.toLanguageTag() + ".txt")
+    private val blacklistFile = context?.let { Profiles.filesDir(it) }?.let { filesDir ->
+        val file = File(filesDir.absolutePath + File.separator + "blacklists" + File.separator + locale.toLanguageTag() + ".txt")
         if (file.isDirectory) file.delete() // this apparently was an issue in some versions
         if (file.parentFile?.exists() == true || file.parentFile?.mkdirs() == true) file
         else null

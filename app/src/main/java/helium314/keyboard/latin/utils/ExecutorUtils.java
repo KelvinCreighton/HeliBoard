@@ -6,9 +6,11 @@
 
 package helium314.keyboard.latin.utils;
 
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -97,6 +99,28 @@ public class ExecutorUtils {
             default:
                 throw new IllegalArgumentException("Invalid executor: " + name);
         }
+    }
+
+    /** Waits until everything that was submitted before is done, but not longer than {@code maxMs}. */
+    public static void awaitTasks(final String name, final long maxMs) {
+        final ScheduledExecutorService executor = getBackgroundExecutor(name);
+        if (!(executor instanceof ThreadPoolExecutor)) return; // tests
+        // tasks are started in order: when these have taken all threads, no older one is running anymore
+        final int threads = ((ThreadPoolExecutor) executor).getCorePoolSize();
+        final CountDownLatch latch = new CountDownLatch(threads);
+        for (int i = 0; i < threads; i++) {
+            executor.execute(() -> {
+                latch.countDown();
+                try {
+                    //noinspection ResultOfMethodCallIgnored
+                    latch.await(maxMs, TimeUnit.MILLISECONDS);
+                } catch (InterruptedException ignored) { }
+            });
+        }
+        try {
+            if (!latch.await(maxMs, TimeUnit.MILLISECONDS))
+                Log.w(TAG, "tasks still running after " + maxMs + " ms");
+        } catch (InterruptedException ignored) { }
     }
 
     public static Runnable chain(final Runnable... runnables) {

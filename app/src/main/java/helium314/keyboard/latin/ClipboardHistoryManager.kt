@@ -55,6 +55,11 @@ class ClipboardHistoryManager(
             fetchPrimaryClip()
     }
 
+    /** the clipboard history belongs to the profile */
+    fun onProfileSwitched() {
+        clipboardDao = ClipboardDao.getInstance(latinIME)
+    }
+
     fun onDestroy() {
         clipboardManager.removePrimaryClipChangedListener(this)
     }

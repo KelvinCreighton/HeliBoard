@@ -5,6 +5,7 @@ import android.content.Context
 import helium314.keyboard.latin.define.DebugFlags
 import helium314.keyboard.latin.dictionary.contacts.ContactsBinaryDictionary
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictionary
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.Log
@@ -15,9 +16,9 @@ object ExpandableDictionaryUtils {
 
     /** fill with dicts from file system, so we don't recreate on app start (misses changes that were made while different keyboard were active) */
     fun initUpToDateDicts(context: Context) {
-        val files = context.filesDir.listFiles {
+        val files = (Profiles.filesDir(context) ?: return).listFiles {
             it.isDirectory && it.name.endsWith(".dict") && !it.name.startsWith(UserHistoryDictionary.NAME)
-        }!!
+        } ?: return
         val prefs = context.prefs() // SettingsValues not initialized at this point on app start
         if (!prefs.getBoolean(Settings.PREF_USE_CONTACTS, Defaults.PREF_USE_CONTACTS))
             files.forEach { if (it.name.startsWith(ContactsBinaryDictionary.NAME)) it.deleteRecursively() }
@@ -26,6 +27,12 @@ object ExpandableDictionaryUtils {
         if (!prefs.getBoolean(Settings.PREF_USE_APPS, Defaults.PREF_USE_APPS))
             files.forEach { if (it.name.startsWith(AppsBinaryDictionary.NAME)) it.deleteRecursively() }
         upToDateDicts.addAll(files.map { it.nameWithoutExtension })
+    }
+
+    /** the other profile has other files */
+    fun reinitUpToDateDicts(context: Context) {
+        upToDateDicts.clear()
+        initUpToDateDicts(context)
     }
 
     @JvmStatic

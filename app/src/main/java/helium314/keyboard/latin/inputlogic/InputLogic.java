@@ -192,13 +192,7 @@ public final class InputLogic {
         mCurrentlyPressedHardwareKeys.clear();
         mSuggestedWords = SuggestedWords.getEmptyInstance();
         // a new text field: nothing typed before belongs to us, and unfinished smart actions are dropped
-        SmartCorrect.INSTANCE.getRecent().clear();
-        mPendingRevision = null;
-        mAppliedRevision = null;
-        mUnjudgedRevision = null;
-        mRecentRevisions.clear();
-        mRecentRevisionPrefixes.clear();
-        mDeferredCorrection = null;
+        dropSmartState();
         // In some cases (e.g. after rotation of the device, or when scrolling the text before bringing up keyboard)
         // editorInfo.initialSelStart is not the actual cursor position, so we try using some heuristics to find the correct position.
         mConnection.tryFixIncorrectCursorPosition();
@@ -246,6 +240,66 @@ public final class InputLogic {
         resetComposingState(true);
         mInputLogicHandler.reset();
         mSpaceState = SpaceState.NONE;
+    }
+
+    // Words are learned together with those before them. After a switch in the middle of a text these may have been
+    // written with another profile, and must not get into this one.
+    private int mWordsSinceProfileSwitch = Integer.MAX_VALUE;
+    private int mProfileSwitches = 0; // to notice that a revision was requested before a switch
+    // The text before the cursor at the switch, and where it ended. The keyboard picks up a word again when the cursor
+    // touches it, and would learn it when it's finished; this is for noticing that it was there before.
+    @NonNull private String mTextAtProfileSwitch = "";
+    private int mTextEndAtProfileSwitch = 0;
+    private boolean mCommittingOldWord = false;
+    // a revision may be some words back, and is learned with the words before it
+    // and other texts may look like the one at the switch, so after some words it's not checked any more
+    private static final int WORDS_UNTIL_SWITCH_IS_FORGOTTEN = 10;
+
+    private boolean revisionLearningAllowed(final SettingsValues sv) {
+        return smartLearningAllowed(sv) && mWordsSinceProfileSwitch >= WORDS_UNTIL_SWITCH_IS_FORGOTTEN;
+    }
+
+    /** what was written from the start of the current word on when the profile was switched, empty if this is new text */
+    @NonNull private String textFromOtherProfileHere() {
+        if (mWordsSinceProfileSwitch >= WORDS_UNTIL_SWITCH_IS_FORGOTTEN) return "";
+        final int oldLength = mTextEndAtProfileSwitch - mConnection.getComposingStart();
+        if (oldLength <= 0 || oldLength > mTextAtProfileSwitch.length()) return "";
+        final int start = mTextAtProfileSwitch.length() - oldLength;
+        // the same text before it, or it's another text field
+        final String before = mConnection.getCachedTextBeforeComposing(REVISION_PREFIX_CHARS);
+        if (!before.equals(mTextAtProfileSwitch.substring(Math.max(0, start - REVISION_PREFIX_CHARS), start))) return "";
+        return mTextAtProfileSwitch.substring(start);
+    }
+
+    /** the word being written was started before the profile was switched */
+    private boolean isWordFromOtherProfile() {
+        final String old = textFromOtherProfileHere();
+        final String typed = mWordComposer.getTypedWord();
+        return !old.isEmpty() && !typed.isEmpty()
+                && Character.toLowerCase(old.charAt(0)) == Character.toLowerCase(typed.charAt(0));
+    }
+
+    private void dropSmartState() {
+        SmartCorrect.INSTANCE.getRecent().clear();
+        mPendingRevision = null;
+        mAppliedRevision = null;
+        mUnjudgedRevision = null;
+        mRecentRevisions.clear();
+        mRecentRevisionStarts.clear();
+        mRecentRevisionPrefixes.clear();
+        mDeferredCorrection = null;
+    }
+
+    /** Ends what is being written, so it's learned by the profile it was written with. */
+    public void onBeforeProfileSwitch(SettingsValues settingsValues) {
+        commitTyped(settingsValues, LastComposedWord.NOT_A_SEPARATOR);
+        finishInput();
+        dropSmartState();
+        closeEmojiDictionary();
+        mWordsSinceProfileSwitch = 0;
+        mTextAtProfileSwitch = mConnection.getCachedTextBeforeComposing(Constants.EDITOR_CONTENTS_CACHE_SIZE);
+        mTextEndAtProfileSwitch = mConnection.getComposingStart();
+        mProfileSwitches++;
     }
 
     /**
@@ -381,7 +435,7 @@ public final class InputLogic {
             return inputTransaction;
         }
 
-        if (!keepShortcut && smartLearningAllowed(settingsValues) && mWordComposer.isComposingWord() && !mWordComposer.isBatchMode()) {
+        if (!keepShortcut && smartLearningAllowed(settingsValues) && !isWordFromOtherProfile() && mWordComposer.isComposingWord() && !mWordComposer.isBatchMode()) {
             final String typedBeforePick = mWordComposer.getTypedWord();
             if (typedBeforePick.equalsIgnoreCase(suggestion)) {
                 // user insisted on the typed word although we proposed an autocorrection
@@ -923,6 +977,9 @@ public final class InputLogic {
             case KeyCode.SYSTEM_INPUT_METHOD_PICKER:
                 mLatinIME.showInputPickerDialog();
                 break;
+            case KeyCode.PROFILE_PICKER:
+                mLatinIME.showProfilePickerDialog();
+                break;
             case KeyCode.VOICE_INPUT:
                 // switching to shortcut IME, shift state, keyboard,... is handled by LatinIME,
                 // {@link KeyboardSwitcher#onEvent(Event)}, or {@link #onPressKey(int,int,boolean)} and {@link #onReleaseKey(int,boolean)}.
@@ -1266,7 +1323,7 @@ public final class InputLogic {
     /** After two more words, see whether the user left the revision alone or typed the old word again. */
     private void judgeRevision() {
         final Revision r = mUnjudgedRevision;
-        if (r == null || !smartLearningAllowed(Settings.getValues())) return;
+        if (r == null || !revisionLearningAllowed(Settings.getValues())) return;
         final String text = mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS);
         if (text.contains(r.getBefore())) {
             SmartCorrect.INSTANCE.onRevisionRejected(r, r.getFrom());
@@ -1281,10 +1338,12 @@ public final class InputLogic {
 
     private void requestRevision(final SettingsValues sv) {
         if (!revisionsAllowed(sv)) return;
+        final int profileSwitches = mProfileSwitches;
         SmartCorrect.INSTANCE.reviseRecent(mConnection.getCachedTextBeforeComposing(SmartCorrect.CONTEXT_CHARS),
                 SmartCorrect.INSTANCE.getRecent().snapshot(), symbolFix(),
                 r -> {
                     mRevisionHandler.post(() -> {
+                        if (profileSwitches != mProfileSwitches) return;
                         mPendingRevision = r;
                         mPendingRevisionDeferred = false;
                         applyRevision();
@@ -1328,7 +1387,7 @@ public final class InputLogic {
         final String[] earlier = text.substring(0, start).trim().split("\\s+");
         SmartCorrect.INSTANCE.onRevised(r.getPrev().isEmpty()
                 ? java.util.Collections.singletonList(earlier[earlier.length - 1]) : r.getPrev(), r,
-                smartLearningAllowed(Settings.getValues()));
+                revisionLearningAllowed(Settings.getValues()));
     }
 
     private void replaceBeforeCursor(final String from, final String to) {
@@ -1349,7 +1408,7 @@ public final class InputLogic {
         replaceBeforeCursor(r.getAfter(), r.getBefore());
         SmartCorrect.INSTANCE.getRecent().replace(r.getTo(),
                 new WordRecord(r.getTyped(), r.getFrom(), java.util.Collections.emptyList(), true, true));
-        if (smartLearningAllowed(Settings.getValues())) SmartCorrect.INSTANCE.onRevisionRejected(r, null);
+        if (revisionLearningAllowed(Settings.getValues())) SmartCorrect.INSTANCE.onRevisionRejected(r, null);
         mUnjudgedRevision = null;
         forgetRecentRevision(r);
         return true;
@@ -1389,7 +1448,7 @@ public final class InputLogic {
             if (word.equalsIgnoreCase(r.getTo())) return; // written the same way again: nothing to learn
             if (mUnjudgedRevision == r) mUnjudgedRevision = null;
             if (mAppliedRevision != null && mAppliedRevision.getTo().equals(r.getTo())) mAppliedRevision = null;
-            if (smartLearningAllowed(Settings.getValues())) SmartCorrect.INSTANCE.onRevisionRejected(r, word);
+            if (revisionLearningAllowed(Settings.getValues())) SmartCorrect.INSTANCE.onRevisionRejected(r, word);
             SmartCorrect.INSTANCE.getRecent().replace(word,
                     new WordRecord(r.getTyped(), word, java.util.Collections.emptyList(), true, true));
             return;
@@ -2049,7 +2108,8 @@ public final class InputLogic {
         mDictionaryFacilitator.addToUserHistory(
             text,
             false,
-            mConnection.getNgramContextFromNthPreviousWord(settingsValues.mSpacingAndPunctuations, 2),
+            mConnection.getNgramContextFromNthPreviousWord(settingsValues.mSpacingAndPunctuations, 2)
+                    .limitedTo(mWordsSinceProfileSwitch - 1),
             (int) TimeUnit.MILLISECONDS.toSeconds(System.currentTimeMillis()),
             settingsValues.mBlockPotentiallyOffensive
         );
@@ -2752,7 +2812,7 @@ public final class InputLogic {
         boolean isBatchMode = mWordComposer.isBatchMode();
         commitChosenWord(settingsValues, stringToCommit, autoCorrectionOrNull, LastComposedWord.COMMIT_TYPE_DECIDED_WORD, separator);
         if (!typedWord.equals(stringToCommit)) {
-            if (smartLearningAllowed(settingsValues)) SmartCorrect.INSTANCE.onAutoCorrected(typedWord, stringToCommit);
+            if (smartLearningAllowed(settingsValues) && !mCommittingOldWord) SmartCorrect.INSTANCE.onAutoCorrected(typedWord, stringToCommit);
             // This will make the correction flash for a short while as a visual clue
             // to the user that auto-correction happened. It has no other effect; in particular
             // note that this won't affect the text inside the text field AT ALL: it only makes
@@ -2853,8 +2913,11 @@ public final class InputLogic {
         // When we are composing word, get n-gram context from the 2nd previous word because the
         // 1st previous word is the word to be committed. Otherwise get n-gram context from the 1st
         // previous word.
+        mCommittingOldWord = isWordFromOtherProfile();
         final NgramContext ngramContext = mConnection.getNgramContextFromNthPreviousWord(
-                settingsValues.mSpacingAndPunctuations, mWordComposer.isComposingWord() ? 2 : 1);
+                settingsValues.mSpacingAndPunctuations, mWordComposer.isComposingWord() ? 2 : 1)
+                .limitedTo(textFromOtherProfileHere().isEmpty() ? mWordsSinceProfileSwitch : 0);
+        if (!mCommittingOldWord && mWordsSinceProfileSwitch < Integer.MAX_VALUE) mWordsSinceProfileSwitch++;
         if (DebugFlags.DEBUG_ENABLED) {
             long runTimeMillis = SystemClock.elapsedRealtime() - startTimeMillis;
             Log.d(TAG, "commitChosenWord() : " + runTimeMillis + " ms to run "
@@ -2878,8 +2941,10 @@ public final class InputLogic {
         recordCommittedWord(chosenWord, commitType);
         checkRevisionRewritten(chosenWord);
         // Add the word to the user history dictionary
-        if (smartLearningAllowed(settingsValues)) SmartCorrect.INSTANCE.onWordCommitted(ngramContext, chosenWord);
-        performAdditionToUserHistoryDictionary(settingsValues, chosenWord, ngramContext);
+        if (!mCommittingOldWord) {
+            if (smartLearningAllowed(settingsValues)) SmartCorrect.INSTANCE.onWordCommitted(ngramContext, chosenWord);
+            performAdditionToUserHistoryDictionary(settingsValues, chosenWord, ngramContext);
+        }
         if (DebugFlags.DEBUG_ENABLED) {
             long runTimeMillis = SystemClock.elapsedRealtime() - startTimeMillis;
             Log.d(TAG, "commitChosenWord() : " + runTimeMillis + " ms to run "

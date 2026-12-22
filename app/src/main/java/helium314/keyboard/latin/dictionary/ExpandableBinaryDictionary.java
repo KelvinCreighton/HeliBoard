@@ -9,6 +9,7 @@ package helium314.keyboard.latin.dictionary;
 import android.content.Context;
 import helium314.keyboard.latin.NgramContext;
 import helium314.keyboard.latin.define.DebugFlags;
+import helium314.keyboard.latin.profiles.Profiles;
 import helium314.keyboard.latin.utils.Log;
 
 import androidx.annotation.NonNull;
@@ -133,7 +134,7 @@ abstract public class ExpandableBinaryDictionary extends Dictionary {
     public static File getDictFile(final Context context, final String dictName,
             final File dictFile) {
         return (dictFile != null) ? dictFile
-                : new File(context.getFilesDir(), dictName + DICT_FILE_EXTENSION);
+                : new File(Profiles.filesDir(context), dictName + DICT_FILE_EXTENSION);
     }
 
     public static String getDictName(final String name, final Locale locale,

@@ -52,6 +52,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.utils.NextScreenIcon
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 import helium314.keyboard.latin.utils.SubtypeSettings
@@ -125,7 +126,16 @@ private fun SettingsGroup(group: Group, show: String?, change: Int) {
                         val belongsToOther = SettingsMap.place(item.key)?.let { SettingsMap.parentOnPage(it) } != null
                         AnimatedVisibility(visible[item] == true) {
                             Highlighted(item.key == show) {
-                                Box(Modifier.padding(start = if (belongsToOther) 20.dp else 0.dp)) { setting.Preference() }
+                                Column(Modifier.padding(start = if (belongsToOther) 20.dp else 0.dp)) {
+                                    setting.Preference()
+                                    if (Profiles.all.size > 1 && isSharedByProfiles(item.key))
+                                        Text(
+                                            stringResource(R.string.profile_shared_setting),
+                                            Modifier.padding(start = 12.dp, end = 12.dp, bottom = 10.dp),
+                                            color = MaterialTheme.colorScheme.primary,
+                                            style = MaterialTheme.typography.bodySmall
+                                        )
+                                }
                             }
                         }
                     }
@@ -134,6 +144,10 @@ private fun SettingsGroup(group: Group, show: String?, change: Int) {
         }
     }
 }
+
+/** changing it changes it for all profiles */
+private fun isSharedByProfiles(key: String) = Profiles.isGlobal(key) || key == SettingsWithoutKey.LOAD_GESTURE_LIB
+        || key == SettingsWithoutKey.PROFILE_BUTTON
 
 /** scrolls to the content and marks it for a moment */
 @Composable

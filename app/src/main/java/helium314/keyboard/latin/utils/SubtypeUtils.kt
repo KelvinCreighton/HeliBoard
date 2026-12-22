@@ -103,6 +103,13 @@ class SubtypeState(private val switchToSubtype: (InputMethodSubtype?) -> Unit) {
     var currentSubtypeHasBeenUsed = true // starting with true avoids immediate switch
         private set
 
+    /** the languages of another profile may be different */
+    fun reset() {
+        overriddenByLocale = null
+        lastActiveSubtype = null
+        currentSubtypeHasBeenUsed = true
+    }
+
     fun setCurrentSubtypeHasBeenUsed() {
         currentSubtypeHasBeenUsed = true
     }

@@ -22,6 +22,7 @@ import java.util.Calendar
 import java.util.Locale
 
 object DebugFlags {
+    const val CRASH_REPORT_PREFIX = "crash_report"
     @JvmField
     var DEBUG_ENABLED = false
 
@@ -65,14 +66,14 @@ ${Log.getLog(100).joinToString("\n")}
         try {
             val dir = appContext.getExternalFilesDir(null)
             val date = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Calendar.getInstance().time)
-            val crashReportFile = File(dir, "crash_report_$date.txt")
+            val crashReportFile = File(dir, "${DebugFlags.CRASH_REPORT_PREFIX}_$date.txt")
             crashReportFile.appendText(text)
         } catch (_: Exception) {
             // can't write in external files dir, maybe device just booted and is still locked
             // in this case there shouldn't be any sensitive data and we can put crash logs in unprotected files dir
-            val dir = DeviceProtectedUtils.getFilesDir(appContext) ?: return
+            val dir = DeviceProtectedUtils.getGlobalFilesDir(appContext) ?: return
             val date = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Calendar.getInstance().time)
-            val crashReportFile = File(dir, "crash_report_unprotected_$date.txt")
+            val crashReportFile = File(dir, "${DebugFlags.CRASH_REPORT_PREFIX}_unprotected_$date.txt")
             crashReportFile.appendText(text)
         }
     }

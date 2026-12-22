@@ -5,6 +5,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -16,6 +21,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.settings.getTransitionAnimationScale
 import helium314.keyboard.settings.screens.ColorsScreen
@@ -24,6 +30,7 @@ import helium314.keyboard.settings.screens.DictionaryScreen
 import helium314.keyboard.settings.screens.LanguageScreen
 import helium314.keyboard.settings.screens.MainSettingsScreen
 import helium314.keyboard.settings.screens.PersonalDictionariesScreen
+import helium314.keyboard.settings.screens.ProfilesScreen
 import helium314.keyboard.settings.screens.SmartModelScreen
 import helium314.keyboard.settings.screens.TextShortcutsScreen
 import helium314.keyboard.settings.screens.PersonalDictionaryScreen
@@ -93,6 +100,9 @@ fun SettingsNavHost(
                 locale = locale
             )
         }
+        composable(SettingsDestination.Profiles) {
+            ProfilesScreen(onClickBack = ::goBack)
+        }
         composable(SettingsDestination.TextShortcuts) {
             TextShortcutsScreen(onClickBack = ::goBack)
         }
@@ -118,6 +128,15 @@ fun SettingsNavHost(
             SubtypeScreen(initialSubtype = it.arguments?.getString("subtype")!!.toSettingsSubtype(), onClickBack = ::goBack)
         }
     }
+    // if the profile is switched in the keyboard, what is open here may not exist in the other profile
+    val profileId = Profiles.flow.collectAsState().value.currentId
+    var shownProfileId by rememberSaveable { mutableStateOf(profileId) }
+    LaunchedEffect(profileId) {
+        if (shownProfileId == profileId) return@LaunchedEffect
+        shownProfileId = profileId
+        if (navController.currentBackStackEntry?.destination?.route != SettingsDestination.Profiles)
+            navController.popBackStack(SettingsDestination.Settings, false)
+    }
     if (target.value != SettingsDestination.Settings/* && target.value != navController.currentBackStackEntry?.destination?.route*/)
         navController.navigate(route = target.value)
 }
@@ -133,6 +152,7 @@ object SettingsDestination {
     const val ColorsNight = "colors_night/"
     const val PersonalDictionaries = "personal_dictionaries"
     const val TextShortcuts = "text_shortcuts"
+    const val Profiles = "profiles"
     const val SmartModel = "smart_model"
     const val PersonalDictionary = "personal_dictionary/"
     const val Languages = "languages"

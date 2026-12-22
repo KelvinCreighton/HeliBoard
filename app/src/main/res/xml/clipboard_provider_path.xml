@@ -3,4 +3,8 @@
     <files-path
         name="clipboard_data"
         path="clipboard/"/>
+    <!-- the clipboards of the other profiles, see Profiles.ownDir -->
+    <files-path
+        name="profile_clipboard_data"
+        path="../profiles/"/>
 </paths>

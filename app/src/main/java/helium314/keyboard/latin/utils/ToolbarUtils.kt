@@ -95,6 +95,7 @@ fun getCodeForToolbarKey(key: ToolbarKey) = Settings.getInstance().getCustomTool
     SPLIT -> KeyCode.SPLIT_LAYOUT
     FLOATING -> KeyCode.TOGGLE_FLOATING_WINDOW
     BACKGROUND_GATHERING -> KeyCode.BACKGROUND_GATHERING
+    PROFILE -> KeyCode.PROFILE_PICKER
 }
 
 fun getCodeForToolbarKeyLongClick(key: ToolbarKey) = Settings.getInstance().getCustomToolbarLongpressCode(key) ?: when (key) {
@@ -121,7 +122,7 @@ fun getCodeForToolbarKeyLongClick(key: ToolbarKey) = Settings.getInstance().getC
 enum class ToolbarKey {
     VOICE, CLIPBOARD, NUMPAD, DPAD, UNDO, REDO, SETTINGS, SELECT_ALL, SELECT_WORD, COPY, CUT, PASTE, ONE_HANDED, FLOATING, SPLIT,
     INCOGNITO, AUTOCORRECT, CLEAR_CLIPBOARD, CLOSE_HISTORY, EMOJI, LEFT, RIGHT, UP, DOWN, WORD_LEFT, WORD_RIGHT,
-    PAGE_UP, PAGE_DOWN, FULL_LEFT, FULL_RIGHT, PAGE_START, PAGE_END, BACKGROUND_GATHERING
+    PAGE_UP, PAGE_DOWN, FULL_LEFT, FULL_RIGHT, PAGE_START, PAGE_END, BACKGROUND_GATHERING, PROFILE
 }
 
 enum class ToolbarMode {
@@ -131,7 +132,7 @@ enum class ToolbarMode {
 val toolbarKeyStrings = entries.associateWithTo(EnumMap(ToolbarKey::class.java)) { it.toString().lowercase(Locale.US) }
 
 val defaultToolbarPref by lazy {
-    val default = listOf(SETTINGS, VOICE, CLIPBOARD, UNDO, REDO, SELECT_WORD, COPY, PASTE, LEFT, RIGHT)
+    val default = listOf(SETTINGS, PROFILE, VOICE, CLIPBOARD, UNDO, REDO, SELECT_WORD, COPY, PASTE, LEFT, RIGHT)
     val others = entries.filterNot { it in default || it == CLOSE_HISTORY }
     default.joinToString(Separators.ENTRY) { it.name + Separators.KV + true } + Separators.ENTRY +
             others.joinToString(Separators.ENTRY) { it.name + Separators.KV + false }
@@ -158,6 +159,7 @@ fun upgradeToolbarPrefs(prefs: SharedPreferences) {
 private fun upgradeToolbarPref(prefs: SharedPreferences, pref: String, default: String) {
     if (!prefs.contains(pref)) return
     val list = prefs.getString(pref, default)!!.split(Separators.ENTRY).toMutableList()
+    val isNewProfileKey = pref == Settings.PREF_TOOLBAR_KEYS && list.none { it.startsWith(PROFILE.name + Separators.KV) }
     val splitDefault = defaultToolbarPref.split(Separators.ENTRY)
     splitDefault.forEach { entry ->
         val keyWithSeparator = entry.substringBefore(Separators.KV) + Separators.KV
@@ -173,7 +175,30 @@ private fun upgradeToolbarPref(prefs: SharedPreferences, pref: String, default: 
             true
         }
     }
-    prefs.edit { putString(pref, list.joinToString(Separators.ENTRY)) }
+    prefs.edit {
+        putString(pref, list.joinToString(Separators.ENTRY))
+        // profiles are new: the button is shown to those who have a customized toolbar too
+        if (isNewProfileKey) setToolbarKeyEnabled(list, PROFILE, true)
+    }
+}
+
+fun isToolbarKeyEnabled(prefs: SharedPreferences, key: ToolbarKey) = key in getEnabledToolbarKeys(prefs)
+
+/** shows or hides [key] in the toolbar. If it was hidden, it's placed where it is by default (after the settings button) */
+fun SharedPreferences.Editor.setToolbarKeyEnabled(prefs: SharedPreferences, key: ToolbarKey, enabled: Boolean) {
+    if (isToolbarKeyEnabled(prefs, key) != enabled)
+        setToolbarKeyEnabled(prefs.getString(Settings.PREF_TOOLBAR_KEYS, defaultToolbarPref)!!.split(Separators.ENTRY), key, enabled)
+}
+
+private fun SharedPreferences.Editor.setToolbarKeyEnabled(keys: List<String>, key: ToolbarKey, enabled: Boolean) {
+    val entry = key.name + Separators.KV + enabled
+    val new = keys.toMutableList()
+    val index = new.indexOfFirst { it.startsWith(key.name + Separators.KV) }
+    if (enabled) {
+        if (index >= 0) new.removeAt(index)
+        new.add(new.indexOf(SETTINGS.name + Separators.KV + true) + 1, entry)
+    } else if (index >= 0) new[index] = entry
+    putString(Settings.PREF_TOOLBAR_KEYS, new.joinToString(Separators.ENTRY))
 }
 
 fun getEnabledToolbarKeys(prefs: SharedPreferences) = getEnabledToolbarKeys(prefs, Settings.PREF_TOOLBAR_KEYS, defaultToolbarPref)

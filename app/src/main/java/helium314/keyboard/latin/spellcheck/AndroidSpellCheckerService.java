@@ -28,6 +28,7 @@ import helium314.keyboard.latin.NgramContext;
 import helium314.keyboard.latin.R;
 import helium314.keyboard.latin.RichInputMethodSubtype;
 import helium314.keyboard.latin.common.ComposedData;
+import helium314.keyboard.latin.profiles.Profiles;
 import helium314.keyboard.latin.settings.Defaults;
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion;
@@ -45,7 +46,7 @@ import java.util.concurrent.Semaphore;
  * Service for spell checking, using LatinIME's dictionaries and mechanisms.
  */
 public final class AndroidSpellCheckerService extends SpellCheckerService
-        implements SharedPreferences.OnSharedPreferenceChangeListener {
+        implements SharedPreferences.OnSharedPreferenceChangeListener, Profiles.Listener {
 
     public static final int SPELLCHECKER_DUMMY_KEYBOARD_WIDTH = 480;
     public static final int SPELLCHECKER_DUMMY_KEYBOARD_HEIGHT = 301;
@@ -87,6 +88,29 @@ public final class AndroidSpellCheckerService extends SpellCheckerService
         onSharedPreferenceChanged(prefs, Settings.PREF_USE_APPS);
         final boolean blockOffensive = prefs.getBoolean(Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE, Defaults.PREF_BLOCK_POTENTIALLY_OFFENSIVE);
         mSettingsValuesForSuggestion = new SettingsValuesForSuggestion(blockOffensive, false);
+        Profiles.addListener(this);
+    }
+
+    @Override
+    public void onDestroy() {
+        Profiles.removeListener(this);
+        super.onDestroy();
+    }
+
+    @Override
+    public void saveProfileData() { } // the spell checker learns nothing
+
+    // the dictionaries are not used until the new profile is there
+    @Override
+    public void beforeProfileSwitch() {
+        mSemaphore.acquireUninterruptibly(MAX_NUM_OF_THREADS_READ_DICTIONARY);
+        mDictionaryFacilitatorCache.closeDictionaries();
+    }
+
+    @Override
+    public void afterProfileSwitch() {
+        mKeyboardCache.clear();
+        mSemaphore.release(MAX_NUM_OF_THREADS_READ_DICTIONARY);
     }
 
     public float getRecommendedThreshold() {

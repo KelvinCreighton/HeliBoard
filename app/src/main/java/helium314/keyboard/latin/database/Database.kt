@@ -6,11 +6,12 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import androidx.core.database.getStringOrNull
 import androidx.core.database.sqlite.transaction
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.utils.GestureDataDao
 import helium314.keyboard.latin.utils.Log
 import java.io.File
 
-class Database private constructor(context: Context, name: String = NAME) : SQLiteOpenHelper(context, name, null, VERSION) {
+class Database private constructor(context: Context, name: String = Profiles.databaseFile(context, Profiles.currentId).path) : SQLiteOpenHelper(context, name, null, VERSION) {
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(ClipboardDao.CREATE_TABLE)
         onUpgrade(db, 0, VERSION)
@@ -33,8 +34,19 @@ class Database private constructor(context: Context, name: String = NAME) : SQLi
         private var instance: Database? = null
         fun getInstance(context: Context): Database {
             if (instance == null)
-                instance = Database(context)
+                instance = Database(context.also { Profiles.databaseFile(it, Profiles.currentId).parentFile?.mkdirs() })
             return instance!!
+        }
+
+        /** closes the file so it can be copied; it is opened again when needed */
+        fun closeFile() { instance?.close() }
+
+        /** to be used when the profile changes: each has its own database */
+        fun closeInstance() {
+            instance?.close()
+            instance = null
+            ClipboardDao.dropInstance()
+            GestureDataDao.dropInstance()
         }
 
         // needs to be in sync with db version

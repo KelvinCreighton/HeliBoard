@@ -165,6 +165,14 @@ public class NgramContext {
         return prevTermList.toArray(new String[0]);
     }
 
+    /** The same context, but without what is more than {@code count} words before. */
+    @NonNull
+    public NgramContext limitedTo(final int count) {
+        if (count >= mPrevWordsCount) return this;
+        if (count <= 0) return new NgramContext(mMaxPrevWordCount, WordInfo.EMPTY_WORD_INFO);
+        return new NgramContext(mMaxPrevWordCount, Arrays.copyOf(mPrevWordsInfo, count));
+    }
+
     public boolean isValid() {
         return mPrevWordsCount > 0 && mPrevWordsInfo[0].isValid();
     }

@@ -186,6 +186,8 @@ class GestureDataDao(val db: Database) {
 
         private var instance: GestureDataDao? = null
 
+        internal fun dropInstance() { instance = null }
+
         /** Returns the instance or creates a new one. Returns null if instance can't be created (e.g. no access to db due to device being locked) */
         fun getInstance(context: Context): GestureDataDao? {
             if (instance == null)

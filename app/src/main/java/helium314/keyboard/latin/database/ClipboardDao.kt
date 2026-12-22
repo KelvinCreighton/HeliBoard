@@ -12,6 +12,7 @@ import androidx.core.content.FileProvider
 import androidx.core.database.getStringOrNull
 import helium314.keyboard.latin.ClipboardHistoryEntry
 import helium314.keyboard.latin.common.FileUtils
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.ChecksumCalculator
@@ -75,7 +76,7 @@ class ClipboardDao private constructor(private val db: Database) {
         clearOldClips()
         val extension = if (description.mimeTypeCount == 0) ""
             else ".${MimeTypeMap.getSingleton().getExtensionFromMimeType(description.getMimeType(0))}"
-        val tempFile = File(context.filesDir, "temp_clip")
+        val tempFile = File(Profiles.filesDir(context), "temp_clip")
         tempFile.delete()
         runCatching { FileUtils.copyContentUriToNewFile(uri, context, tempFile) }.onFailure { return@synchronized }
 
@@ -278,7 +279,7 @@ class ClipboardDao private constructor(private val db: Database) {
             if (instance == null)
                 try {
                     instance = ClipboardDao(Database.getInstance(context))
-                    clipFilesDir = File(context.filesDir, "clipboard")
+                    clipFilesDir = File(Profiles.filesDir(context), "clipboard")
                     clipFilesDir.mkdirs()
                     instance?.cleanupFiles(context.prefs())
                 } catch (e: Throwable) {
@@ -286,6 +287,8 @@ class ClipboardDao private constructor(private val db: Database) {
                 }
             return instance
         }
+
+        internal fun dropInstance() { instance = null }
 
         private fun ClipDescription.getMimeTypes(): List<String> {
             val types = mutableListOf<String>()

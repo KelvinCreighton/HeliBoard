@@ -342,6 +342,7 @@ object SettingsMap {
                     item(Settings.PREF_TOOLBAR_HIDING_GLOBAL, "bar", toolbar(ToolbarMode.HIDDEN)),
                     item(Settings.PREF_TOOLBAR_KEYS, "buttons customize add reorder", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
                     item(Settings.PREF_PINNED_TOOLBAR_KEYS, "buttons customize always", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.SUGGESTION_STRIP)),
+                    item(SettingsWithoutKey.PROFILE_BUTTON, "switch account user personal work", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
                     item(Settings.PREF_TOOLBAR_SWIPE_DOWN_TO_HIDE, "gesture close dismiss", anyToolbar),
                     item(Settings.PREF_AUTO_SHOW_TOOLBAR, "automatic open", expandable),
                     item(Settings.PREF_AUTO_HIDE_TOOLBAR, "automatic close", expandable),
@@ -384,6 +385,9 @@ object SettingsMap {
         ),
         page(SYSTEM, R.string.settings_page_system, R.string.settings_page_system_summary, R.drawable.ic_settings_about,
             groups = listOf(
+                group(R.string.profiles,
+                    item(SettingsWithoutKey.PROFILES, "account user personal work professional private switch separate duplicate copy"),
+                ),
                 group(R.string.settings_group_backup,
                     item(SettingsWithoutKey.BACKUP_RESTORE, "save export import transfer new phone"),
                 ),

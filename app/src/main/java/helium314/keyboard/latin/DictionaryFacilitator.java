@@ -155,6 +155,9 @@ public interface DictionaryFacilitator {
 
     void clearUserHistoryDictionary(final Context context);
 
+    /** Adds words to the user history now that would otherwise be added a little later. */
+    default void addWaitingWordsToUserHistory() { }
+
     @NonNull List<DictionaryStats> getDictionaryStats(final Context context);
 
     enum UnlearnEvent { BACKSPACE, REJECTION, REVERT }

@@ -51,6 +51,8 @@ import helium314.keyboard.latin.common.InputPointers;
 import helium314.keyboard.latin.define.DebugFlags;
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictUtils;
 import helium314.keyboard.latin.inputlogic.InputLogic;
+import helium314.keyboard.latin.profiles.ProfilePickerKt;
+import helium314.keyboard.latin.profiles.Profiles;
 import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.smartcorrect.SmartCorrect;
 import helium314.keyboard.latin.settings.SettingsSubtype;
@@ -79,6 +81,8 @@ import helium314.keyboard.latin.utils.SubtypeSettings;
 import helium314.keyboard.latin.utils.SubtypeState;
 import helium314.keyboard.latin.utils.ToolbarMode;
 import helium314.keyboard.settings.SettingsActivity2;
+import helium314.keyboard.settings.SettingsActivity;
+import helium314.keyboard.settings.SettingsDestination;
 import kotlin.Unit;
 
 import java.util.ArrayList;
@@ -121,6 +125,31 @@ public class LatinIME extends InputMethodService implements
 
     private RichInputMethodManager mRichImm;
     final KeyboardSwitcher mKeyboardSwitcher;
+    private final Profiles.Listener mProfileListener = new Profiles.Listener() {
+        @Override
+        public void saveProfileData() {
+            mDictionaryFacilitator.addWaitingWordsToUserHistory();
+            mDictionaryFacilitator.onFinishInput(); // writes the dictionaries
+        }
+
+        @Override
+        public void beforeProfileSwitch() {
+            mHandler.cancelUpdateSuggestionStrip();
+            mHandler.cancelResumeSuggestions();
+            // a word that is being written still belongs to the old profile
+            mInputLogic.onBeforeProfileSwitch(mSettings.getCurrent());
+            saveProfileData();
+            mDictionaryFacilitator.closeDictionaries();
+        }
+
+        @Override
+        public void afterProfileSwitch() {
+            mClipboardHistoryManager.onProfileSwitched();
+            mSubtypeState.reset();
+            loadSettings(); // also loads the dictionaries
+        }
+    };
+
     private final SubtypeState mSubtypeState = new SubtypeState((InputMethodSubtype subtype) -> { switchToSubtype(subtype); return Unit.INSTANCE; });
     private final StatsUtilsManager mStatsUtilsManager;
     // Working variable for {@link #startShowingInputView()} and
@@ -515,6 +544,7 @@ public class LatinIME extends InputMethodService implements
         mClipboardHistoryManager.onCreate();
         mHandler.onCreate();
         mReceiver.register(this);
+        Profiles.addListener(mProfileListener);
 
         StatsUtils.onCreate(mSettings.getCurrent(), mRichImm);
     }
@@ -629,6 +659,7 @@ public class LatinIME extends InputMethodService implements
 
     @Override
     public void onDestroy() {
+        Profiles.removeListener(mProfileListener);
         mClipboardHistoryManager.onDestroy();
         SmartCorrect.INSTANCE.flush();
         mDictionaryFacilitator.closeDictionaries();
@@ -1213,6 +1244,15 @@ public class LatinIME extends InputMethodService implements
         return false;
     }
 
+    /** to change the profile */
+    public void showProfilePickerDialog() {
+        if (isShowingOptionDialog()) return;
+        View keyboardView = mKeyboardSwitcher.getMainKeyboardView();
+        if (keyboardView == null || keyboardView.getWindowToken() == null) return;
+        mOptionsDialog = ProfilePickerKt.createProfilePickerDialog(this, keyboardView.getWindowToken());
+        mOptionsDialog.show();
+    }
+
     private boolean isShowingOptionDialog() {
         return mOptionsDialog != null && mOptionsDialog.isShowing();
     }
@@ -1555,11 +1595,21 @@ public class LatinIME extends InputMethodService implements
     }
 
     public void launchSettings() {
+        launchSettings(null);
+    }
+
+    public void launchProfileSettings() {
+        launchSettings(SettingsDestination.Profiles);
+    }
+
+    private void launchSettings(@Nullable String destination) {
         mInputLogic.commitTyped(mSettings.getCurrent(), LastComposedWord.NOT_A_SEPARATOR);
         requestHideSelf(0);
         closeMainKeyboard();
         Intent intent = new Intent();
         intent.setClass(LatinIME.this, SettingsActivity2.class);
+        if (destination != null)
+            intent.putExtra(SettingsActivity.EXTRA_DESTINATION, destination);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP);

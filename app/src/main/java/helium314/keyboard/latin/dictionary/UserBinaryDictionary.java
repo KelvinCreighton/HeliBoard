@@ -16,6 +16,8 @@ import android.provider.UserDictionary.Words;
 import com.android.inputmethod.latin.BinaryDictionary;
 
 import helium314.keyboard.latin.define.DebugFlags;
+import helium314.keyboard.latin.profiles.PersonalWords;
+import helium314.keyboard.latin.profiles.Profiles;
 import helium314.keyboard.latin.utils.Log;
 
 import java.io.File;
@@ -44,6 +46,8 @@ public class UserBinaryDictionary extends ExpandableBinaryDictionary {
     public static final String NAME = "userunigram";
 
     final private boolean mAlsoUseMoreRestrictiveLocales;
+    // the file is in the folder of this profile, so the words always have to be from there too
+    final private String mProfileId = Profiles.INSTANCE.getCurrentId();
 
     protected UserBinaryDictionary(Context context, Locale locale, boolean alsoUseMoreRestrictiveLocales, File dictFile, String name) {
         super(context, getDictName(name, locale, dictFile), locale, TYPE_USER, dictFile);
@@ -72,8 +76,7 @@ public class UserBinaryDictionary extends ExpandableBinaryDictionary {
             throws IllegalArgumentException {
         Cursor cursor = null;
         try {
-            cursor = mContext.getContentResolver().query(
-                    Words.CONTENT_URI, PROJECTION_QUERY_WITH_SHORTCUT, request, requestArguments, null);
+            cursor = PersonalWords.query(mContext, PROJECTION_QUERY_WITH_SHORTCUT, request, requestArguments, null, mProfileId);
             addWordsLocked(cursor);
         } catch (SQLiteException e) {
             Log.e(TAG, "SQLiteException in the remote User dictionary process.", e);

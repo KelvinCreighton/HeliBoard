@@ -89,7 +89,7 @@ android {
             }
             // the smart fork has its own version, so installed builds can be told apart (Settings > About)
             val smartVersion = "1.0"
-            val smartVersionCode = 4310 // above every upstream 4.3 build, so it updates them
+            val smartVersionCode = 4311 // above every upstream 4.3 build, so it updates them
             variant.outputs.forEach { output ->
                 if (variant.buildType == "smart") {
                     output.versionName.set("$smartVersion (based on HeliBoard ${defaultConfig.versionName})")

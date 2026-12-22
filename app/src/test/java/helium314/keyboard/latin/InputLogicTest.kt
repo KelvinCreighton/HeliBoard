@@ -27,6 +27,7 @@ import helium314.keyboard.latin.dictionary.Dictionary
 import helium314.keyboard.latin.inputlogic.InputLogic
 import helium314.keyboard.latin.inputlogic.SpaceState
 import helium314.keyboard.latin.settings.Settings
+import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.shortcuts.TextShortcut
 import helium314.keyboard.latin.shortcuts.TextShortcuts
 import helium314.keyboard.latin.suggestions.SuggestedWords
@@ -49,6 +50,7 @@ import kotlin.streams.asSequence
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [
@@ -846,6 +848,41 @@ class InputLogicTest {
         pickSuggestion("qx")
         type(" ")
         assertEquals("qx ", text)
+    }
+
+    @Test fun wordsBeforeProfileSwitchAreNotLearnedByNewProfile() {
+        reset()
+        SmartCorrect::class.java.getDeclaredField("appContext").apply { isAccessible = true }.set(SmartCorrect, latinIME)
+        SmartCorrect.changeProfile { }
+        SmartCorrect.resetAll()
+        fun contexts(): List<String> {
+            SmartCorrect.flush()
+            return latinIME.filesDir.resolve("smartcorrect/ngram.tsv").readLines().map { it.substringBefore('\t') }.filter { ' ' in it }
+        }
+        chainInput("secret plan ")
+        assertTrue(contexts().any { "secret plan" in it })
+        chainInput("hal")
+        inputLogic.onBeforeProfileSwitch(settingsValues)
+        assertEquals("", composingText)
+        assertEquals("secret plan hal", text)
+        SmartCorrect.resetAll() // like the empty data of the new profile
+        setCursorPosition(0)
+        setCursorPosition(text.length) // now the word is written again
+        assertEquals("hal", composingText)
+        chainInput(" one two three ")
+        assertEquals("secret plan hal one two three ", text)
+        assertTrue(contexts().any { "one two three" in it })
+        setCursorPosition(9) // in plan
+        functionalKeyPress(KeyCode.DELETE)
+        input('l')
+        setCursorPosition(text.length)
+        SmartCorrect.flush()
+        val learned = latinIME.filesDir.resolve("smartcorrect/ngram.tsv").readText()
+        assertEquals(emptyList(), listOf("secret", "plan", "hal").filter { it in learned })
+        setText("") // another text: everything is learned again
+        chainInput("hello ")
+        SmartCorrect.flush()
+        assertTrue("hello" in latinIME.filesDir.resolve("smartcorrect/ngram.tsv").readText())
     }
 
     private fun chainInput(text: String) = text.forEach { input(it.code) }

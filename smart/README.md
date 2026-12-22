@@ -84,6 +84,19 @@ when a space or punctuation follows (`latin/shortcuts/TextShortcuts.kt`, used in
 * Backspace right after undoes it (with "Backspace reverts autocorrect" on); it is then left alone.
 * Stored in the settings (`text_shortcuts`), so included in the backup.
 
+## Profiles
+Settings → Current profile. Each profile is its own keyboard: settings, languages, look, learned words and corrections,
+personal dictionary, shortcuts, clipboard. New (empty), duplicate, rename, delete; switch in the settings or with the
+toolbar button (`PROFILE`, can be turned off there). Code: `latin/profiles/`.
+* The same in all profiles: the language model file, swipe library, physical keyboard settings, app icon, emoji version,
+  debug settings (`Profiles.globalSettings`).
+* The first profile keeps its data where it was before; the others have `profiles/<id>/` and their own preferences file.
+  It uses Android's personal dictionary, the others have their own (`PersonalWords`).
+* New data: settings through `context.prefs()`, files through `Profiles.filesDir` belong to the profile by themselves.
+  What is kept in memory must be let go in a `Profiles.Listener` or in `ProfileSwitcher`. `ProfilesTest` checks separation.
+* A switch in the middle of a text: words written before it are not learned by the new profile, not even as context.
+* Backup and "Learned words" files are of the current profile, and can be loaded in another one.
+
 ## Settings
 `settings/SettingsMap.kt` says where every setting lives: page, group, common or under "More options", what it needs, and
 more words to find it by. The main screen, the pages and the search are made from it.

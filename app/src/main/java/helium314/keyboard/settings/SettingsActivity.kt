@@ -127,7 +127,10 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
                     else if (showWelcomeWizard) {
                         WelcomeWizard(close = { showWelcomeWizard = false }, finish = this::finish)
                     } else {
-                        SettingsNavHost(onClickBack = { this.finish() })
+                        SettingsNavHost(
+                            onClickBack = { this.finish() },
+                            startDestination = intent?.getStringExtra(EXTRA_DESTINATION)?.takeIf { it == SettingsDestination.Profiles }
+                        )
                         if (crashReports.isNotEmpty()) {
                             val ctx = LocalContext.current
                             ConfirmationDialog(
@@ -202,7 +205,7 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
     }
 
     private fun findCrashReports(onlyUnprotected: Boolean): List<File> {
-        val unprotected = DeviceProtectedUtils.getFilesDir(this)?.listFiles().orEmpty()
+        val unprotected = DeviceProtectedUtils.getGlobalFilesDir(this)?.listFiles().orEmpty()
         if (onlyUnprotected)
             return unprotected.filter { it.name.startsWith("crash_report") }
 
@@ -235,6 +238,9 @@ open class SettingsActivity : ComponentActivity(), SharedPreferences.OnSharedPre
     }
 
     companion object {
+        /** a [SettingsDestination] to open instead of the main screen, currently only for the profiles */
+        const val EXTRA_DESTINATION = "destination"
+
         // public write so compose previews can show the screens
         // having it in a companion object is not ideal as it will stay in memory even after settings are closed
         // but it's small enough to not care

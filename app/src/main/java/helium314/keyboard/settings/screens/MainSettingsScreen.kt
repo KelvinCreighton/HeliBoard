@@ -67,6 +67,7 @@ fun MainSettingsScreen(
                     maxLines = 3,
                     shape = RoundedCornerShape(16.dp),
                 )
+                ProfileCard()
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = MaterialTheme.colorScheme.surfaceContainer,

@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.DebugSettings
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.utils.prefs
@@ -123,7 +124,7 @@ private fun createDebugSettings(context: Context) = listOf(
         Preference(setting.title, { showDialog = true })
         if (showDialog) {
             val dicts = remember {
-                ctx.filesDir.listFiles { it.isDirectory && it.name.endsWith(".dict") && it.list()?.size == 2 }!!
+                Profiles.filesDir(ctx)!!.listFiles { it.isDirectory && it.name.endsWith(".dict") && it.list()?.size == 2 }!!
                     .sortedBy { it.name.substringAfter('.') } // sort by language
                     .map {
                         val split = it.name.substringBefore(".dict").split('.', limit = 2)

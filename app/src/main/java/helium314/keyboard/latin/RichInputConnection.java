@@ -268,6 +268,11 @@ public final class RichInputConnection implements PrivateCommandPerformer {
         }
     }
 
+    /** where the composing word starts in the text, or the cursor position if there is none */
+    public int getComposingStart() {
+        return mExpectedSelStart - mComposingText.length();
+    }
+
     private boolean reloadTextCache() {
         mCommittedTextBeforeComposingText.setLength(0);
         // Clearing composing text was not in original AOSP and OpenBoard, but why? should actually

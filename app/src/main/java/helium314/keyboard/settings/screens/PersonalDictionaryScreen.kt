@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.screens
 
-import android.content.ContentResolver
 import android.content.Context
 import android.database.Cursor
 import android.provider.UserDictionary
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.LocaleUtils.localizedDisplayName
+import helium314.keyboard.latin.profiles.PersonalWords
 import helium314.keyboard.settings.DropDownField
 import helium314.keyboard.settings.SearchScreen
 import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
@@ -105,9 +105,9 @@ private fun EditWordDialog(word: Word, locale: Locale?, onDismissRequest: () -> 
     val wordValid = (newWord.word == word.word && locale == newLocale) || !doesWordExist(newWord.word, newLocale, ctx)
     fun save() {
         if (newWord != word || locale != newLocale) {
-            deleteWord(word, locale, ctx.contentResolver)
+            deleteWord(word, locale, ctx)
             val saveWeight = newWord.weight ?: WEIGHT_FOR_USER_DICTIONARY_ADDS
-            UserDictionary.Words.addWord(ctx, newWord.word, saveWeight, newWord.shortcut, newLocale)
+            PersonalWords.add(ctx, newWord.word, saveWeight, newWord.shortcut, newLocale)
         }
     }
     ThreeButtonAlertDialog(
@@ -117,7 +117,7 @@ private fun EditWordDialog(word: Word, locale: Locale?, onDismissRequest: () -> 
         confirmButtonText = stringResource(R.string.save),
         neutralButtonText = stringResource(R.string.delete),
         onNeutral = {
-            deleteWord(word, locale, ctx.contentResolver) // delete the originally selected word
+            deleteWord(word, locale, ctx) // delete the originally selected word
             onDismissRequest()
         },
         title = {
@@ -195,30 +195,30 @@ private fun EditWordDialog(word: Word, locale: Locale?, onDismissRequest: () -> 
     )
 }
 
-private fun deleteWord(wordDetails: Word, locale: Locale?, resolver: ContentResolver) {
+private fun deleteWord(wordDetails: Word, locale: Locale?, context: Context) {
     val (word, shortcut, weightInt) = wordDetails
     val weight = weightInt.toString()
     if (shortcut.isNullOrBlank()) {
         if (locale == null) {
-            resolver.delete(
-                UserDictionary.Words.CONTENT_URI, DELETE_SELECTION_WITHOUT_SHORTCUT_AND_WITH_ALL_LOCALES,
+            PersonalWords.delete(
+                context, DELETE_SELECTION_WITHOUT_SHORTCUT_AND_WITH_ALL_LOCALES,
                 arrayOf(word, weight)
             )
         } else {
-            resolver.delete( // requires use of locale string for interaction with Android system
-                UserDictionary.Words.CONTENT_URI, DELETE_SELECTION_WITHOUT_SHORTCUT_AND_WITH_LOCALE,
+            PersonalWords.delete( // requires use of locale string for interaction with Android system
+                context, DELETE_SELECTION_WITHOUT_SHORTCUT_AND_WITH_LOCALE,
                 arrayOf(word, weight, locale.toString())
             )
         }
     } else {
         if (locale == null) {
-            resolver.delete(
-                UserDictionary.Words.CONTENT_URI, DELETE_SELECTION_WITH_SHORTCUT_AND_WITH_ALL_LOCALES,
+            PersonalWords.delete(
+                context, DELETE_SELECTION_WITH_SHORTCUT_AND_WITH_ALL_LOCALES,
                 arrayOf(word, shortcut, weight)
             )
         } else {
-            resolver.delete( // requires use of locale string for interaction with Android system
-                UserDictionary.Words.CONTENT_URI, DELETE_SELECTION_WITH_SHORTCUT_AND_WITH_LOCALE,
+            PersonalWords.delete( // requires use of locale string for interaction with Android system
+                context, DELETE_SELECTION_WITH_SHORTCUT_AND_WITH_LOCALE,
                 arrayOf(word, shortcut, weight, locale.toString())
             )
         }
@@ -238,7 +238,7 @@ private fun doesWordExist(word: String, locale: Locale?, context: Context): Bool
         // requires use of locale string (as opposed to more useful language tag) for interaction with Android system
         selectArgs = arrayOf(word, locale.toString())
     }
-    val cursor = context.contentResolver.query(UserDictionary.Words.CONTENT_URI, hasWordProjection, select, selectArgs, null)
+    val cursor = PersonalWords.query(context, hasWordProjection, select, selectArgs, null)
     cursor.use {
         if (null == it) return false
         return it.count > 0
@@ -298,8 +298,8 @@ private fun createCursor(locale: Locale?, context: Context): Cursor? {
         selectArgs = arrayOf(locale.toString())
     }
 
-    return context.contentResolver.query(
-        UserDictionary.Words.CONTENT_URI, QUERY_PROJECTION, select, selectArgs, SORT_ORDER
+    return PersonalWords.query(
+        context, QUERY_PROJECTION, select, selectArgs, SORT_ORDER
     )
 }
 

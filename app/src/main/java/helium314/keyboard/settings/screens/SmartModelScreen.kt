@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.smartcorrect.CorrectionMemory
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.utils.IntentUtils
 import helium314.keyboard.settings.SearchScreen
@@ -112,7 +113,7 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
                 val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
                 saveLauncher.launch(IntentUtils.getResolvableTypeIntent(ctx, "application/zip")
                     .setAction(Intent.ACTION_CREATE_DOCUMENT)
-                    .putExtra(Intent.EXTRA_TITLE, "HeliBoard_Smart_learned_words_$date.zip"))
+                    .putExtra(Intent.EXTRA_TITLE, "HeliBoard_Smart_learned_words${Profiles.fileNamePart(ctx)}_$date.zip"))
             },
             stringResource(R.string.smart_model_load) to {
                 loadLauncher.launch(IntentUtils.getResolvableTypeIntent(ctx, "application/zip")

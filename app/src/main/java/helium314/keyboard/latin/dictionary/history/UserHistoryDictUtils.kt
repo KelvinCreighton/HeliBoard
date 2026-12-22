@@ -1,6 +1,7 @@
 package helium314.keyboard.latin.dictionary.history
 
 import android.content.Context
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.utils.Log
 import java.lang.ref.SoftReference
 import java.util.Locale
@@ -30,6 +31,13 @@ object UserHistoryDictUtils {
         }
     }
 
+    /** the dictionaries are kept as they are, but not used again (they belong to another profile) */
+    fun forgetDictionaries() = synchronized(sLangUserHistoryDictCache) {
+        // closing them a second time does nothing
+        sLangUserHistoryDictCache.values.forEach { it?.get()?.close() }
+        sLangUserHistoryDictCache.clear()
+    }
+
     @JvmStatic
     fun removeAllUserHistoryDictionaries(context: Context) {
         Log.i("UserHistoryDictUtils", "remove user history dictionaries")
@@ -39,7 +47,7 @@ object UserHistoryDictUtils {
                 entry.value?.get()?.clear()
             }
             sLangUserHistoryDictCache.clear()
-            context.filesDir?.listFiles { it.name.startsWith(UserHistoryDictionary.NAME) }?.forEach {
+            Profiles.filesDir(context)?.listFiles { it.name.startsWith(UserHistoryDictionary.NAME) }?.forEach {
                 if (it.isDirectory) it.deleteRecursively()
                 else it.delete()
             }
