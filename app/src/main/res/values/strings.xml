@@ -983,11 +983,11 @@ New dictionary:
     <!-- Title of the setting for showing the toolbar automatically -->
     <string name="auto_show_toolbar">Open automatically</string>
     <!-- Description of the setting for showing the toolbar automatically -->
-    <string name="auto_show_toolbar_summary">Open the toolbar when you start typing or select text</string>
+    <string name="auto_show_toolbar_summary">Open the toolbar when there is nothing to suggest, for example before you start typing</string>
     <!-- Title of the setting for hiding the toolbar automatically -->
     <string name="auto_hide_toolbar">Close automatically</string>
     <!-- Description of the setting for hiding the toolbar automatically -->
-    <string name="auto_hide_toolbar_summary">Close the toolbar when there are suggestions</string>
+    <string name="auto_hide_toolbar_summary">Close the toolbar when you start typing. The arrow opens it again.</string>
     <!-- Toast message shown when content is copied to the clipboard -->
     <string name="toast_msg_clipboard_copy">Content copied</string>
     <!-- Title of the setting to customize icons for keyboard and toolbar keys -->

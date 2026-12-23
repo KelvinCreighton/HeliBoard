@@ -350,6 +350,11 @@ public final class InputLogic {
         return inputTransaction;
     }
 
+    /** whether a word is being typed or swiped right now */
+    public boolean isWritingWord() {
+        return mWordComposer.isComposingWord() || mInputLogicHandler.isInBatchInput();
+    }
+
     /**
      * Writes raised or lowered characters. They are not part of a word: the text before stays as it was typed, without
      * autocorrect or a space in between, as in m² or 10ᵗʰ.

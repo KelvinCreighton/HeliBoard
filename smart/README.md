@@ -103,6 +103,11 @@ Settings → Autocorrect & suggestions, off by default: punctuation typed after 
   punctuation that has a space before it in the language (French ?).
 * Backspace right after undoes it. ` :)`, ` ;D`, ` .5` and ` ./` stay as typed (`undoMovedPunctuationIfWrong`).
 
+## The toolbar opens and closes by itself
+On by default here, off in HeliBoard ("Open / Close automatically" in Settings → Toolbar & clipboard). It opens when there is
+nothing to suggest (`LatinIME.mShowIdleToolbar`, a moment later so that it doesn't flash after every space), and closes when a
+word is started. Opened with the arrow or in use (`isToolbarHeld`), it stays until something is typed.
+
 ## Character search
 A button in the toolbar (on by default, Settings → Toolbar & clipboard) opens `CharacterSearchActivity` between app and
 keyboard. It searches the keys of `KeyCatalog` that write text, and returns the result like the emoji search. Empty search:

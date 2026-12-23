@@ -948,7 +948,9 @@ public class LatinIME extends InputMethodService implements
         if (!mHandler.hasPendingResumeSuggestions()) {
             mHandler.cancelUpdateSuggestionStrip();
             setNeutralSuggestionStrip();
-            if (hasSuggestionStripView() && currentSettingsValues.mAutoShowToolbar && !tryShowClipboardSuggestion()) {
+            // apps may restart input at any time, also between words: then it's not shown right away
+            if (!restarting && hasSuggestionStripView() && currentSettingsValues.mAutoShowToolbar && !tryShowClipboardSuggestion()) {
+                mSuggestionStripView.setToolbarHeld(false);
                 mSuggestionStripView.setToolbarVisibility(true);
             }
         }
@@ -1074,6 +1076,7 @@ public class LatinIME extends InputMethodService implements
     @Override
     public void hideWindow() {
         Log.i(TAG, "hideWindow");
+        mHandler.removeCallbacks(mShowIdleToolbar);
         if (hasSuggestionStripView() && mSettings.getCurrent().mToolbarMode == ToolbarMode.EXPANDABLE)
             mSuggestionStripView.setToolbarVisibility(false);
         mKeyboardSwitcher.onHideWindow();
@@ -1306,6 +1309,7 @@ public class LatinIME extends InputMethodService implements
         }
         InputTransaction completeInputTransaction =
                 mInputLogic.onCodeInput(mSettings.getCurrent(), event, mKeyboardSwitcher.getKeyboardCapsMode(), mHandler);
+        if (!event.isFunctionalKeyEvent()) hideToolbarForTyping();
         updateStateAfterInputTransaction(completeInputTransaction);
         mKeyboardSwitcher.onEvent(event, getCurrentAutoCapsState(), getCurrentRecapitalizeState());
     }
@@ -1347,6 +1351,7 @@ public class LatinIME extends InputMethodService implements
     public void onStartBatchInput() {
         finishPendingSwipe();
         mInputLogic.onStartBatchInput(mSettings.getCurrent(), mKeyboardSwitcher, mHandler);
+        hideToolbarForTyping();
         mGestureConsumer.onGestureStarted(mRichImm.getCurrentSubtypeLocale(), mKeyboardSwitcher.getKeyboard());
     }
 
@@ -1410,8 +1415,12 @@ public class LatinIME extends InputMethodService implements
                 || noSuggestionsFromDictionaries) {
             mSuggestionStripView.setSuggestions(suggestedWords,
                     mRichImm.getCurrentSubtype().isRtlSubtype());
-            // Auto hide the toolbar if dictionary suggestions are available
-            if (currentSettingsValues.mAutoHideToolbar && !noSuggestionsFromDictionaries) {
+            // Auto hide the toolbar if dictionary suggestions are available, but not while the user is using it
+            if (!noSuggestionsFromDictionaries && currentSettingsValues.mAutoShowToolbar && isNothingTyped()) {
+                // guesses for the first word are less useful than the toolbar, they are still there after closing it
+                mHandler.removeCallbacks(mShowIdleToolbar);
+                mHandler.postDelayed(mShowIdleToolbar, IDLE_TOOLBAR_DELAY_MILLIS);
+            } else if (currentSettingsValues.mAutoHideToolbar && !noSuggestionsFromDictionaries && !mSuggestionStripView.isToolbarHeld()) {
                 mSuggestionStripView.setToolbarVisibility(false);
             }
         }
@@ -1468,13 +1477,13 @@ public class LatinIME extends InputMethodService implements
     // if the "Auto hide toolbar" is enabled. Otherwise, an empty suggestion strip (if prediction
     // is enabled) or punctuation suggestions (if it's disabled) will be set.
     // Then, the toolbar will be shown automatically if the relevant setting is enabled
-    // and there is a selection of text or it's the start of a line.
+    // and there are still no suggestions a moment later.
     @Override
     public void setNeutralSuggestionStrip() {
         final SettingsValues currentSettings = mSettings.getCurrent();
         if (tryShowClipboardSuggestion()) {
             // clipboard suggestion has been set
-            if (hasSuggestionStripView() && currentSettings.mAutoHideToolbar)
+            if (hasSuggestionStripView() && currentSettings.mAutoHideToolbar && !mSuggestionStripView.isToolbarHeld())
                 mSuggestionStripView.setToolbarVisibility(false);
             return;
         }
@@ -1482,14 +1491,35 @@ public class LatinIME extends InputMethodService implements
                 ? currentSettings.mPunctuationSuggestions
                 : SuggestedWords.getEmptyInstance();
         setSuggestedWords(neutralSuggestions);
-        if (hasSuggestionStripView() && currentSettings.mAutoShowToolbar) {
-            final int codePointBeforeCursor = mInputLogic.mConnection.getCodePointBeforeCursor();
-            if (mInputLogic.mConnection.hasSelection()
-                    || codePointBeforeCursor == Constants.NOT_A_CODE
-                    || codePointBeforeCursor == Constants.CODE_ENTER) {
-                mSuggestionStripView.setToolbarVisibility(true);
-            }
-        }
+        // This is also called after every space, just before the next words are predicted, so wait for them
+        mHandler.removeCallbacks(mShowIdleToolbar);
+        if (hasSuggestionStripView() && currentSettings.mAutoShowToolbar)
+            mHandler.postDelayed(mShowIdleToolbar, IDLE_TOOLBAR_DELAY_MILLIS);
+    }
+
+    private static final int IDLE_TOOLBAR_DELAY_MILLIS = 300;
+    private boolean isNothingTyped() {
+        return !mInputLogic.isWritingWord() && mInputLogic.mConnection.getCodePointBeforeCursor() == Constants.NOT_A_CODE;
+    }
+
+    /** shows the toolbar if there is nothing to suggest, or nothing typed yet */
+    private final Runnable mShowIdleToolbar = this::showIdleToolbar;
+
+    private void showIdleToolbar() {
+        if (hasSuggestionStripView() && mSettings.getCurrent().mAutoShowToolbar && isInputViewShown()
+                && !mInputLogic.isWritingWord()
+                && (mSuggestionStripView.isStripEmpty() || isNothingTyped() && !mSuggestionStripView.isExternalSuggestionVisible()))
+            mSuggestionStripView.setToolbarVisibility(true);
+    }
+
+    /** The toolbar makes room for the suggestions as soon as a word is started, even if the user opened it */
+    private void hideToolbarForTyping() {
+        if (!hasSuggestionStripView()) return;
+        mSuggestionStripView.setToolbarHeld(false);
+        final SettingsValues settingsValues = mSettings.getCurrent();
+        // characters that don't start a word have no suggestions, the toolbar would come back immediately
+        if (settingsValues.mAutoHideToolbar && (mInputLogic.isWritingWord() || !settingsValues.mAutoShowToolbar))
+            mSuggestionStripView.setToolbarVisibility(false);
     }
 
     @Override

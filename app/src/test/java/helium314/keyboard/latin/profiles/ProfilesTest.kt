@@ -107,7 +107,9 @@ class ProfilesTest {
     @Test fun `listeners notice changes in all profiles and the switch itself`() {
         shadowOf(Looper.getMainLooper()).idle() // some are changed when the app starts
         val keys = mutableListOf<String?>()
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key -> keys.add(key) }
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key != Settings.PREF_EMOJI_MAX_SDK) keys.add(key) // set in background when the app starts
+        }
         val kept = prefs // like the many places that keep it
         kept.registerOnSharedPreferenceChangeListener(listener)
         kept.edit { putString("a", "b") }
