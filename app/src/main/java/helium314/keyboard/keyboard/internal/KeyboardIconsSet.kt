@@ -158,6 +158,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
                     ToolbarKey.PROFILE -> R.drawable.ic_profile
+                    ToolbarKey.CHARACTER_SEARCH -> R.drawable.ic_character_search
                 })
             }
         } }
@@ -223,6 +224,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
                     ToolbarKey.PROFILE -> R.drawable.ic_profile
+                    ToolbarKey.CHARACTER_SEARCH -> R.drawable.ic_character_search
                 })
             }
         } }
@@ -288,6 +290,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
                     ToolbarKey.PROFILE -> R.drawable.ic_profile
+                    ToolbarKey.CHARACTER_SEARCH -> R.drawable.ic_character_search
                 })
             }
         } }

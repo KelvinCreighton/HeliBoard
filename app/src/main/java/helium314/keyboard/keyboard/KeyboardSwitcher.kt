@@ -31,6 +31,7 @@ import helium314.keyboard.keyboard.emoji.EmojiPalettesView
 import helium314.keyboard.keyboard.internal.KeyboardState
 import helium314.keyboard.keyboard.internal.LayoutDirective
 import helium314.keyboard.keyboard.internal.ShiftMode
+import helium314.keyboard.keyboard.internal.keyboard_parser.LayoutParser
 import helium314.keyboard.keyboard.internal.keyboard_parser.loadEmojiDefaultVersionsAndPopupSpecs
 import helium314.keyboard.latin.CapsMode
 import helium314.keyboard.latin.LatinIME
@@ -46,6 +47,7 @@ import helium314.keyboard.latin.utils.CapsModeUtils
 import helium314.keyboard.latin.utils.FloatingKeyboardUtils
 import helium314.keyboard.latin.utils.FoldableUtils.isFolded
 import helium314.keyboard.latin.utils.LanguageOnSpacebarUtils
+import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.RecapitalizeMode
 import helium314.keyboard.latin.utils.ResourceUtils
@@ -269,6 +271,7 @@ class KeyboardSwitcher private constructor() {
     ) {
         val builder = KeyboardLayoutSet.Builder(themeContext, editorInfo, settingsValues)
         val keyboardWidth = ResourceUtils.getKeyboardWidth(themeContext, settingsValues)
+        ResourceUtils.sWholeKeyboardRows = LayoutParser.getWholeKeyboardRows(LayoutType.MAIN, richImm.currentSubtype.mainLayoutName, themeContext)
         val keyboardHeight = ResourceUtils.getKeyboardHeight(themeContext.resources, settingsValues)
         keyboardLayoutSet = builder.setKeyboardGeometry(keyboardWidth, keyboardHeight)
             .setSubtype(richImm.currentSubtype)

@@ -35,6 +35,7 @@ import helium314.keyboard.event.HapticEvent;
 import helium314.keyboard.keyboard.KeyboardActionListener;
 import helium314.keyboard.keyboard.KeyboardActionListenerImpl;
 import helium314.keyboard.keyboard.emoji.EmojiPalettesView;
+import helium314.keyboard.keyboard.emoji.CharacterSearchActivity;
 import helium314.keyboard.keyboard.emoji.EmojiSearchActivity;
 import helium314.keyboard.keyboard.emoji.EmojiSearchActivityKt;
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet;
@@ -1321,6 +1322,15 @@ public class LatinIME extends InputMethodService implements
         mKeyboardSwitcher.onEvent(event, getCurrentAutoCapsState(), getCurrentRecapitalizeState());
     }
 
+    /** writes raised or lowered characters, see {@link helium314.keyboard.keyboard.internal.ScriptShift} */
+    public void onScriptInput(@NonNull String text) {
+        finishPendingSwipe();
+        Event event = Event.createSoftwareTextEvent(text, KeyCode.MULTIPLE_CODE_POINTS, null);
+        updateStateAfterInputTransaction(mInputLogic.onScriptInput(mSettings.getCurrent(), event,
+                mKeyboardSwitcher.getKeyboardCapsMode(), mHandler));
+        mKeyboardSwitcher.onEvent(event, getCurrentAutoCapsState(), getCurrentRecapitalizeState());
+    }
+
     /**
      * Puts in the word of the last swipe now, if it is still on its way. To be called before anything else the user
      * does, or that would come before the word, or replace it.
@@ -1626,6 +1636,14 @@ public class LatinIME extends InputMethodService implements
     public void launchEmojiSearch() {
         Log.d(EmojiSearchActivityKt.TAG, "before activity launch");
         startActivity(new Intent().setClass(this, EmojiSearchActivity.class)
+                          .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_MULTIPLE_TASK));
+    }
+
+    /** search for any character, the result comes back like that of the emoji search */
+    public void launchCharacterSearch() {
+        if (isEmojiSearch()) return; // already searching
+        startActivity(new Intent().setClass(this, CharacterSearchActivity.class)
+                          .putExtra(CharacterSearchActivity.EXTRA_REMEMBER, !mSettings.getCurrent().mIncognitoModeEnabled)
                           .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_MULTIPLE_TASK));
     }
 

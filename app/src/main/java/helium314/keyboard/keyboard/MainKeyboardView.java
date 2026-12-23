@@ -41,6 +41,7 @@ import helium314.keyboard.keyboard.internal.KeyPreviewDrawParams;
 import helium314.keyboard.keyboard.internal.KeyPreviewView;
 import helium314.keyboard.keyboard.internal.PopupKeySpec;
 import helium314.keyboard.keyboard.internal.NonDistinctMultitouchHelper;
+import helium314.keyboard.keyboard.internal.ScriptShift;
 import helium314.keyboard.keyboard.internal.SlidingKeyInputDrawingPreview;
 import helium314.keyboard.keyboard.internal.TimerHandler;
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode;
@@ -311,6 +312,7 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
         PointerTracker.setKeyDetector(mKeyDetector);
         mPopupKeysKeyboardCache.clear();
 
+        updateScriptShift();
         mSpaceKey = keyboard.getKey(Constants.CODE_SPACE);
         final int keyHeight = keyboard.mMostCommonKeyHeight - keyboard.mVerticalGap;
         mLanguageOnSpacebarTextSize = keyHeight * mLanguageOnSpacebarTextRatio;
@@ -670,6 +672,17 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
         }
         lockKey.setLocked(locked);
         invalidateKey(lockKey);
+    }
+
+    /** shows whether the superscript and subscript keys are on, and what the other keys write now */
+    public void updateScriptShift() {
+        final Keyboard keyboard = getKeyboard();
+        if (keyboard == null) return;
+        for (final Key key : keyboard.getSortedKeys()) {
+            if (ScriptShift.INSTANCE.isScriptKey(key.getCode()))
+                key.setLocked(key.getCode() == ScriptShift.INSTANCE.getActive());
+        }
+        invalidateAllKeys();
     }
 
     // the whole language on spacebar thing could probably be simplified quite a bit

@@ -10,12 +10,14 @@ import android.database.ContentObserver
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
+import android.text.InputType
 import android.os.Process
 import android.provider.ContactsContract
 import android.provider.UserDictionary.Words
 import androidx.core.content.ContextCompat
 import helium314.keyboard.dictionarypack.DictionaryPackConstants
 import helium314.keyboard.keyboard.KeyboardSwitcher
+import helium314.keyboard.keyboard.emoji.CharacterSearchActivity
 import helium314.keyboard.keyboard.emoji.EmojiSearchActivity
 import helium314.keyboard.latin.dictionary.ExpandableDictionaryUtils
 import helium314.keyboard.latin.dictionary.UserBinaryDictionary
@@ -51,15 +53,32 @@ class StuffReceiver(latinIME: LatinIME) {
                 TAG, "after activity closing. isEmojiSearch: ${isEmojiSearch()}. Intent: $intent" +
                     intent?.let { ". imeClosed: ${isImeClosed(intent)}. selected emoji: ${getSelectedEmoji(intent)}" }
             )
-            if (intent?.action != EmojiSearchActivity.EMOJI_SEARCH_DONE_ACTION || isEmojiSearch()) return
-            if (isImeClosed(intent)) {
-                latinIME.requestHideSelf(0)
-            } else {
-                latinIME.mHandler.postDelayed({ KeyboardSwitcher.getInstance().setEmojiKeyboard() }, 100)
-                if (intent.hasExtra(EmojiSearchActivity.EMOJI_KEY)) {
-                    latinIME.onTextInput(intent.getStringExtra(EmojiSearchActivity.EMOJI_KEY))
-                }
+            if (intent?.action == EmojiSearchActivity.EMOJI_SEARCH_DONE_ACTION) onSearchDone(intent, 40)
+        }
+
+        /** The search often tells that it's closed before the keyboard is back at the text field of the app, so wait for that */
+        private fun onSearchDone(intent: Intent, triesLeft: Int) {
+            val isClosed = isImeClosed(intent)
+            val editor = latinIME.currentInputEditorInfo
+            val isBack = !isEmojiSearch() && (isClosed || latinIME.isInputViewShown && editor != null
+                // the search without its text field
+                && !(editor.packageName == latinIME.packageName && editor.inputType == InputType.TYPE_NULL))
+            if (!isBack) {
+                if (triesLeft > 0) latinIME.mHandler.postDelayed({ onSearchDone(intent, triesLeft - 1) }, 50)
+                else Log.w(TAG, "text field did not come back after search")
+                return
             }
+            if (isClosed) {
+                latinIME.requestHideSelf(0)
+                return
+            }
+            val text = getSelectedEmoji(intent)
+            if (intent.getBooleanExtra(CharacterSearchActivity.EXTRA_IS_CHARACTER, false)) {
+                if (text != null) latinIME.onScriptInput(text)
+                return
+            }
+            latinIME.mHandler.postDelayed({ KeyboardSwitcher.getInstance().setEmojiKeyboard() }, 100)
+            if (text != null) latinIME.onTextInput(text)
         }
     }
 

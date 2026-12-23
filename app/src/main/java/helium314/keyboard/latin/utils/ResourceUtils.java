@@ -68,17 +68,25 @@ public final class ResourceUtils {
         return keyboardHeight;
     }
 
+    /** Rows of the current layout if it is from the keyboard designer, 0 otherwise. More rows need more height. */
+    public static int sWholeKeyboardRows = 0;
+
     public static int getKeyboardHeight(Resources res, SettingsValues settingsValues) {
         if (settingsValues.mIsFloatingKeyboard) {
             return settingsValues.mFloatingHeight;
         }
-        int defaultKeyboardHeight = getDefaultKeyboardHeight(res, settingsValues.mShowsNumberRow);
+        int defaultKeyboardHeight = getDefaultKeyboardHeight(res, sWholeKeyboardRows > 0 ? sWholeKeyboardRows
+                : settingsValues.mShowsNumberRow ? 5 : 4);
         return (int)(defaultKeyboardHeight * settingsValues.mKeyboardHeightScale);
     }
 
     public static int getDefaultKeyboardHeight(final Resources res, final boolean showsNumberRow) {
+        return getDefaultKeyboardHeight(res, showsNumberRow ? 5 : 4);
+    }
+
+    private static int getDefaultKeyboardHeight(final Resources res, final int rows) {
         final DisplayMetrics dm = res.getDisplayMetrics();
-        final float keyboardHeight = res.getDimension(R.dimen.config_default_keyboard_height) * (showsNumberRow ? 1.33f : 1f);
+        final float keyboardHeight = res.getDimension(R.dimen.config_default_keyboard_height) * (1f + 0.33f * Math.max(0, rows - 4));
         final float maxKeyboardHeight = res.getFraction(
                 R.fraction.config_max_keyboard_height, dm.heightPixels, dm.heightPixels);
         float minKeyboardHeight = res.getFraction(

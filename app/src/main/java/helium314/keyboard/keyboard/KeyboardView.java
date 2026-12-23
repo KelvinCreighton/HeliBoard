@@ -30,6 +30,7 @@ import androidx.annotation.Nullable;
 import helium314.keyboard.keyboard.emoji.EmojiPageKeyboardView;
 import helium314.keyboard.keyboard.internal.KeyDrawParams;
 import helium314.keyboard.keyboard.internal.KeyVisualAttributes;
+import helium314.keyboard.keyboard.internal.ScriptShift;
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode;
 import helium314.keyboard.latin.R;
 import helium314.keyboard.latin.common.ColorType;
@@ -388,7 +389,9 @@ public class KeyboardView extends View {
                 : key.getIcon(keyboard.mIconsSet, params.mAnimAlpha);
         float labelX = centerX;
         float labelBaseline = centerY;
-        final String label = key.getLabel();
+        final int code = key.getCode();
+        final boolean writesText = code > 0 || code == KeyCode.MULTIPLE_CODE_POINTS;
+        final String label = key.getLabel() != null && writesText ? ScriptShift.apply(key.getLabel()) : key.getLabel();
         if (label != null) {
             paint.setTypeface(KeyboardTypeface.resolve(label, key.selectTypeface(params)));
             paint.setTextSize(key.selectTextSize(params) * mFontSizeMultiplier);
@@ -448,7 +451,10 @@ public class KeyboardView extends View {
                 paint.clearShadowLayer();
             }
             blendAlpha(paint, params.mAnimAlpha);
+            // like the line below shift with caps lock
+            paint.setUnderlineText(ScriptShift.INSTANCE.isLocked() && code == ScriptShift.INSTANCE.getActive());
             canvas.drawText(label, 0, label.length(), labelX, labelBaseline, paint);
+            paint.setUnderlineText(false);
             // Turn off drop shadow and reset x-scale.
             paint.clearShadowLayer();
             paint.setTextScaleX(1.0f);

@@ -17,6 +17,7 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.TextKeyData
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.VariationSelector
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.toTextKey
 import helium314.keyboard.latin.common.splitOnWhitespace
+import helium314.keyboard.latin.designer.isWholeKeyboard
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.LayoutUtils
@@ -32,13 +33,34 @@ object LayoutParser {
     private const val TAG = "LayoutParser"
     private val layoutCache = hashMapOf<String, (KeyboardParams) -> MutableList<MutableList<KeyData>>>()
 
-    fun clearCache() = layoutCache.clear()
+    private val wholeKeyboardRows = hashMapOf<String, Int>()
+
+    fun clearCache() {
+        layoutCache.clear()
+        wholeKeyboardRows.clear()
+    }
+
+    /** number of rows if the layout has all keys and nothing must be added (made with the keyboard designer), otherwise 0 */
+    fun getWholeKeyboardRows(layoutType: LayoutType, layoutName: String, context: Context): Int {
+        if (!LayoutUtilsCustom.isCustomLayout(layoutName)) return 0
+        return wholeKeyboardRows.getOrPut(layoutType.name + layoutName) {
+            val content = getLayoutFileContent(layoutType, layoutName, context)
+            if (!isWholeKeyboard(content)) 0
+            else runCatching { parseJsonString(content, false).size }.getOrDefault(0)
+        }
+    }
+
+    fun getLayoutName(layoutType: LayoutType, params: KeyboardParams, context: Context): String =
+        if (layoutType == LayoutType.MAIN) params.mId.subtype.mainLayoutName
+        else params.mId.subtype.layouts[layoutType] ?: Settings.readDefaultLayoutName(layoutType, context.prefs())
 
     fun parseLayout(layoutType: LayoutType, params: KeyboardParams, context: Context): MutableList<MutableList<KeyData>> {
         if (layoutType == LayoutType.FUNCTIONAL && !params.mId.element.takesFunctionalKeys)
             return mutableListOf(mutableListOf()) // no functional keys
-        val layoutName = if (layoutType == LayoutType.MAIN) params.mId.subtype.mainLayoutName
-            else params.mId.subtype.layouts[layoutType] ?: Settings.readDefaultLayoutName(layoutType, context.prefs())
+        return parseLayout(layoutType, getLayoutName(layoutType, params, context), params, context)
+    }
+
+    fun parseLayout(layoutType: LayoutType, layoutName: String, params: KeyboardParams, context: Context): MutableList<MutableList<KeyData>> {
         return layoutCache.getOrPut(layoutType.name + layoutName) {
             createCacheLambda(layoutType, layoutName, context)
         }(params).apply {

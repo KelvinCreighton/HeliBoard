@@ -20,6 +20,8 @@ import helium314.keyboard.latin.AudioAndHapticFeedbackManager
 import helium314.keyboard.latin.EmojiAltPhysicalKeyDetector
 import helium314.keyboard.latin.LatinIME
 import helium314.keyboard.latin.RichInputMethodManager
+import helium314.keyboard.keyboard.internal.ScriptShift
+import helium314.keyboard.latin.common.StringUtils
 import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.common.InputPointers
 import helium314.keyboard.latin.common.WordBreakIterator
@@ -53,6 +55,7 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
 
     override fun onPressKey(primaryCode: Int, repeatCount: Int, pointerCount: Int, hapticEvent: HapticEvent) {
         metaOnPressKey(primaryCode)
+        if (ScriptShift.isScriptKey(primaryCode)) changeScript { onPress(primaryCode) }
         keyboardSwitcher.onPressKey(primaryCode, pointerCount, latinIME.currentAutoCapsState, latinIME.currentRecapitalizeState)
         // we need to use LatinIME for handling of key-down audio and haptics
         latinIME.hapticAndAudioFeedback(primaryCode, repeatCount, hapticEvent)
@@ -65,6 +68,7 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
 
     override fun onReleaseKey(primaryCode: Int, withSliding: Boolean) {
         metaOnReleaseKey(primaryCode)
+        if (ScriptShift.isScriptKey(primaryCode)) changeScript { onRelease(withSliding) }
         keyboardSwitcher.onReleaseKey(primaryCode, withSliding, latinIME.currentAutoCapsState, latinIME.currentRecapitalizeState)
     }
 
@@ -134,6 +138,13 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         }
         if (Settings.getValues().mIsLocked && KeyCode.isIsBlockedWhenLocked(primaryCode))
             return
+        if (ScriptShift.isScriptKey(primaryCode)) return changeScript { onTap(primaryCode) }
+        if (primaryCode > 0 && ScriptShift.current != 0 && metaState == 0) {
+            val text = StringUtils.newSingleCodePointString(primaryCode)
+            val converted = ScriptShift.apply(text)
+            changeScript { onTyped() }
+            if (converted != text) return latinIME.onScriptInput(converted)
+        }
         val mkv = keyboardSwitcher.mainKeyboardView
 
         // checking if the character is a combining accent
@@ -154,7 +165,21 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
         metaAfterCodeInput(primaryCode)
     }
 
-    override fun onTextInput(text: String?) = latinIME.onTextInput(text)
+    override fun onTextInput(text: String?) {
+        if (text == null || ScriptShift.current == 0) return latinIME.onTextInput(text)
+        val converted = ScriptShift.apply(text)
+        changeScript { onTyped() }
+        if (converted != text) latinIME.onScriptInput(converted) else latinIME.onTextInput(text)
+    }
+
+    /** the keys show what they will write, so they have to be drawn again */
+    private fun changeScript(change: ScriptShift.() -> Unit) {
+        fun state() = Triple(ScriptShift.current, ScriptShift.active, ScriptShift.isLocked)
+        val before = state()
+        ScriptShift.change()
+        if (before != state())
+            keyboardSwitcher.mainKeyboardView?.updateScriptShift()
+    }
 
     override fun onContent(content: InputContentInfoCompat) {
         val editorInfo = latinIME.currentInputEditorInfo
@@ -284,6 +309,7 @@ class KeyboardActionListenerImpl(private val latinIME: LatinIME, private val inp
 
     override fun resetMetaState() {
         metaState = 0
+        changeScript { reset() }
     }
 
     private fun onLanguageSlide(steps: Int): Boolean {

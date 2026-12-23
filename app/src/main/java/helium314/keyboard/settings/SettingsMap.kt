@@ -148,6 +148,7 @@ object SettingsMap {
             groups = listOf(
                 group(R.string.settings_group_languages,
                     item(SettingsWithoutKey.LANGUAGES, "add keyboard qwerty azerty dvorak multilingual"),
+                    item(SettingsWithoutKey.DESIGNER, "custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order"),
                     item(SettingsWithoutKey.LAYOUTS, "symbols numbers numpad emoji bottom row customize"),
                     item(Settings.PREF_LOCALIZED_NUMBER_ROW, "digits arabic hindi numerals", available = {
                         SubtypeSettings.getEnabledSubtypes(true).any { it.locale().language in localesWithLocalizedNumberRow }
@@ -278,6 +279,7 @@ object SettingsMap {
                     item(Settings.PREF_AUTO_CAP, "uppercase shift sentence"),
                     item(Settings.PREF_KEY_USE_DOUBLE_SPACE_PERIOD, "dot full stop spacebar twice"),
                     item(Settings.PREF_AUTOSPACE_AFTER_PUNCTUATION, "automatic comma dot"),
+                    item(Settings.PREF_PUNCTUATION_BEFORE_SPACE, "remove delete fix comma period dot full stop question exclamation mark"),
                     item(Settings.PREF_AUTOSPACE_AFTER_SUGGESTION, "automatic"),
                 ),
             ),
@@ -343,6 +345,7 @@ object SettingsMap {
                     item(Settings.PREF_TOOLBAR_KEYS, "buttons customize add reorder", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
                     item(Settings.PREF_PINNED_TOOLBAR_KEYS, "buttons customize always", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.SUGGESTION_STRIP)),
                     item(SettingsWithoutKey.PROFILE_BUTTON, "switch account user personal work", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
+                    item(SettingsWithoutKey.CHARACTER_SEARCH_BUTTON, "find special symbol unicode any sign", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
                     item(Settings.PREF_TOOLBAR_SWIPE_DOWN_TO_HIDE, "gesture close dismiss", anyToolbar),
                     item(Settings.PREF_AUTO_SHOW_TOOLBAR, "automatic open", expandable),
                     item(Settings.PREF_AUTO_HIDE_TOOLBAR, "automatic close", expandable),

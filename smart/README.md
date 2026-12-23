@@ -76,6 +76,39 @@ right word first 86% by shape alone, 90% with the language model; in the first t
 of the misses are words the dictionary does not have.
 On the emulator: `smart/tools/swipe_e2e.py test.jsonl 10` replays recorded sentences on the real keyboard.
 
+## Design your keyboard
+Settings → Languages & layouts → Design your keyboard. A picture of the keyboard on which every key can be changed, moved
+(hold and drag), resized, added or deleted; three pages (letters, symbols, more symbols), letters per language.
+* A design is a normal custom layout file whose first line is `// whole keyboard`. `KeyboardParser` then takes its rows as
+  the complete keyboard: no number row, functional keys or positional number/symbol popups are added. So it shows up in
+  the layout pickers, belongs to the profile and is in backups. The second line is the layout used before, for the reset.
+* `latin/designer/DesignStore`: reads the current keyboard as a starting point (incl. long-press keys and what shift
+  types), saves, resets. `DesignerCaptureTest` compares standard and captured keyboards key by key for 14 setups.
+* `latin/designer/LayoutDesign`: the file format and all changes (move, swap, widths). `places` must follow
+  `KeyboardParser.setReasonableWidths`.
+* `latin/designer/KeyCatalog`: the keys to choose from. One line adds a function. The search also finds other Unicode
+  characters by name or `U+20AC`, and any text can be put on a key.
+* `KeyCatalog.languages`: a group for every enabled language (layout, held keys, digits), read each time, so a language
+  added later is there by itself. Whole scripts are `script("Deva", 0x900..0x97F)`. Characters with a `meaning` (logic)
+  are shown and found with it.
+* Superscript and subscript keys (`ScriptShift`, codes -10901, -10902): tap for one character, twice to stay on, or hold.
+  Only what Unicode has: no subscript b, c, d, f, g, q, w, y, z; upper case falls back to lower case. The characters are
+  committed directly (`InputLogic.onScriptInput`), so autocorrect leaves m² alone.
+* More rows make the keyboard taller (`ResourceUtils.sWholeKeyboardRows`), as the number row does.
+* Forward delete (`FORWARD_DELETE`, -9) was added, it is not in HeliBoard.
+
+## Remove space before punctuation
+Settings → Autocorrect & suggestions, off by default: punctuation typed after a space moves next to the word (`InputLogic.tryMovePunctuationBeforeSpace`).
+* Only after a word, number, quote or bracket and one space; not in password fields and terminals, and not for
+  punctuation that has a space before it in the language (French ?).
+* Backspace right after undoes it. ` :)`, ` ;D`, ` .5` and ` ./` stay as typed (`undoMovedPunctuationIfWrong`).
+
+## Character search
+A button in the toolbar (on by default, Settings → Toolbar & clipboard) opens `CharacterSearchActivity` between app and
+keyboard. It searches the keys of `KeyCatalog` that write text, and returns the result like the emoji search. Empty search:
+the characters used last (not stored in incognito mode), then all groups. Enter takes the first result.
+* A new toolbar key is added to customized toolbars by `upgradeToolbarPref`, which only runs when the version code changes.
+
 ## Text shortcuts
 Settings → Your words & privacy → Text shortcuts. Added by hand only: a short word that is written out as a longer text
 when a space or punctuation follows (`latin/shortcuts/TextShortcuts.kt`, used in `InputLogic`).

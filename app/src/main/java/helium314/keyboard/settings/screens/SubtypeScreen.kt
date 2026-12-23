@@ -40,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet
 import helium314.keyboard.keyboard.internal.keyboard_parser.LocaleKeyboardInfos
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.designer.LayoutDesign
+import helium314.keyboard.latin.designer.isWholeKeyboard
 import helium314.keyboard.latin.common.Constants.Separators
 import helium314.keyboard.latin.common.Constants.Subtype.ExtraValue
 import helium314.keyboard.latin.common.Links
@@ -111,7 +113,8 @@ fun SubtypeScreen(
         val noShiftKey = if (mainLayout != null && LayoutUtilsCustom.isCustomLayout(mainLayout)) {
             // determine from layout
             val content = LayoutUtilsCustom.getLayoutFile(mainLayout, LayoutType.MAIN, ctx).readText()
-            !content.contains("\"shift_state_selector\"")
+            if (isWholeKeyboard(content)) !LayoutDesign.hasShift(content)
+            else !content.contains("\"shift_state_selector\"")
         } else {
             // determine from subtype with same layout
             SubtypeSettings.getResourceSubtypesForLocale(currentSubtype.locale)

@@ -106,6 +106,10 @@ class LocaleKeyboardInfos(dataStream: InputStream?, locale: Locale) {
     fun getPopupKeys(label: String): Collection<String>? = popupKeys[label]
     fun getPriorityPopupKeys(label: String): Collection<String>? = priorityPopupKeys[label]
 
+    /** everything in the file of the language: keys shown when holding another, added keys and digits */
+    fun getAllKeys(): List<String> = (priorityPopupKeys.values + popupKeys.values).flatten() +
+        extraKeys.filterNotNull().flatten().map { it.label } + localizedNumberKeys.orEmpty()
+
     // used by simple parser only, but could be possible for json as well (if necessary)
     fun getExtraKeys(row: Int): List<KeyData>? =
         if (row > extraKeys.size) null

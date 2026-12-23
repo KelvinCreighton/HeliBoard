@@ -16,13 +16,18 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.SimplePopups
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.TextKeyData
 import helium314.keyboard.latin.common.isEmoji
 import helium314.keyboard.latin.define.DebugFlags
+import helium314.keyboard.latin.designer.KeyAction
+import helium314.keyboard.latin.settings.Defaults.default
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.POPUP_KEYS_LAYOUT
 import helium314.keyboard.latin.utils.POPUP_KEYS_NUMBER
+import helium314.keyboard.latin.utils.ResourceUtils
+import helium314.keyboard.latin.utils.POPUP_KEYS_SYMBOLS
 import helium314.keyboard.latin.utils.replaceFirst
 import helium314.keyboard.latin.utils.splitAt
 import helium314.keyboard.latin.utils.sumOf
+import java.util.IdentityHashMap
 import kotlin.math.roundToInt
 
 /**
@@ -43,6 +48,11 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
         else -> 0
     }
 
+    /** what the keys were made from, for the keyboard designer */
+    val sources = IdentityHashMap<KeyParams, KeyData>()
+
+    private fun KeyData.toParams(flags: Int = 0) = toKeyParams(params, flags).also { sources[it] = this }
+
     fun parseLayout(): ArrayList<ArrayList<KeyParams>> {
         params.readAttributes(context, null)
 
@@ -61,12 +71,15 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             else -> LayoutType.MAIN
         }
         val baseKeys = LayoutParser.parseLayout(layoutType, params, context)
-        val keysInRows = createRows(baseKeys)
+        val isWholeKeyboard = params.mId.element.isAlphaOrSymbol
+                && LayoutParser.getWholeKeyboardRows(layoutType, LayoutParser.getLayoutName(layoutType, params, context), context) > 0
+        val keysInRows = if (isWholeKeyboard) createWholeKeyboardRows(baseKeys) else createRows(baseKeys)
         val heightRescale: Float
         if (params.mId.element.isBottomRow) {
             heightRescale = 4f
             // to have same height as alpha keyboard we act as if we had the default number of rows
-            val virtualRows = if (Settings.getValues().mShowsNumberRow) 5 else 4 // determine from Settings, because it's not actually in params for bottom rows
+            val virtualRows = if (ResourceUtils.sWholeKeyboardRows > 0) ResourceUtils.sWholeKeyboardRows
+                else if (Settings.getValues().mShowsNumberRow) 5 else 4 // determine from Settings, because it's not actually in params for bottom rows
             // params rescale is not perfect, especially mTopPadding may cause 1 pixel offsets because it's already been converted to int once
             params.mOccupiedHeight /= virtualRows
             params.mBaseHeight /= virtualRows
@@ -89,6 +102,30 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
 
         return keysInRows
     }
+
+    /** the layout has all keys at their place, so nothing is added or moved */
+    private fun createWholeKeyboardRows(baseKeys: MutableList<MutableList<KeyData>>): ArrayList<ArrayList<KeyParams>> {
+        // The long press keys of the layout are those the user chose, so they are always used. They stand for the numbers
+        // and symbols other layouts get, and take their place in the order.
+        listOf(params.mPopupKeyOrder, params.mPopupKeyHintOrder).forEach { order ->
+            val index = order.indexOfFirst { it == POPUP_KEYS_NUMBER || it == POPUP_KEYS_SYMBOLS || it == POPUP_KEYS_LAYOUT }
+            order.removeAll { it == POPUP_KEYS_NUMBER || it == POPUP_KEYS_SYMBOLS || it == POPUP_KEYS_LAYOUT }
+            if (index >= 0) order.add(index, POPUP_KEYS_LAYOUT)
+            else if (order === params.mPopupKeyOrder) order.add(POPUP_KEYS_LAYOUT)
+        }
+        baseKeys.removeAll { it.isEmpty() }
+        if (!params.mAllowRedundantPopupKeys)
+            params.baseKeys = baseKeys.flatMap { row -> row.map { it.toKeyParams(params) } }
+        val keys = baseKeys.map { row -> row.map { 
+            // same look as in other layouts, where the function keys don't get the default flags
+            it.toParams(getScaleFlag(it) or if (KeyAction.isFunctionName(it.label) && !it.label.startsWith(KeyLabel.CURRENCY)) 0 else defaultLabelFlags)
+         } }
+        return setReasonableWidths(keys, keys.map { emptyList<KeyParams>() to emptyList() })
+    }
+
+    private fun getScaleFlag(key: KeyData) =
+        if (key.label.length > 2 && key.label.codePointCount(0, key.label.length) > 2 && !isEmoji(key.label)) Key.LABEL_FLAGS_AUTO_X_SCALE
+        else 0
 
     private fun createRows(baseKeys: MutableList<MutableList<KeyData>>): ArrayList<ArrayList<KeyParams>> {
         // add padding for number layouts in landscape mode (maybe do it some other way later)
@@ -140,12 +177,9 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             functionalKeys.add(getFunctionalKeysBySide(functionalKeysFromTop, functionalKeysFromBottom))
 
             row.map { key ->
-                val extraFlags = if (key.label.length > 2 && key.label.codePointCount(0, key.label.length) > 2 && !isEmoji(key.label))
-                        Key.LABEL_FLAGS_AUTO_X_SCALE
-                    else 0
                 if (DebugFlags.DEBUG_ENABLED)
                     Log.v(TAG, "adding key ${key.label}, ${key.code}")
-                key.toKeyParams(params, defaultLabelFlags or extraFlags)
+                key.toParams(defaultLabelFlags or getScaleFlag(key))
             }
         }
         return setReasonableWidths(baseKeyParams, functionalKeys)
@@ -265,8 +299,8 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
         // functional keys from top rows are the outermost, if there are some in the same row
         functionalKeysFromTopLeft.addAll(functionalKeysFromBottomLeft)
         functionalKeysFromBottomRight.addAll(functionalKeysFromTopRight)
-        val functionalKeysLeft = functionalKeysFromTopLeft.map { it.toKeyParams(params) }
-        val functionalKeysRight = functionalKeysFromBottomRight.map { it.toKeyParams(params) }
+        val functionalKeysLeft = functionalKeysFromTopLeft.map { it.toParams() }
+        val functionalKeysRight = functionalKeysFromBottomRight.map { it.toParams() }
         return functionalKeysLeft to functionalKeysRight
     }
 
@@ -293,7 +327,11 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
     }
 
     private fun addSymbolPopupKeys(baseKeys: MutableList<MutableList<KeyData>>) {
-        val layout = LayoutParser.parseLayout(LayoutType.SYMBOLS, params, context)
+        val name = LayoutParser.getLayoutName(LayoutType.SYMBOLS, params, context)
+        // in a whole keyboard the symbols are not at the place of the letter they belong to
+        val layout = if (LayoutParser.getWholeKeyboardRows(LayoutType.SYMBOLS, name, context) == 0)
+                LayoutParser.parseLayout(LayoutType.SYMBOLS, params, context)
+            else LayoutParser.parseLayout(LayoutType.SYMBOLS, LayoutType.SYMBOLS.default, params, context)
         layout.forEachIndexed { i, row ->
             val baseRow = baseKeys.getOrNull(i) ?: return@forEachIndexed
             row.forEachIndexed { j, key ->

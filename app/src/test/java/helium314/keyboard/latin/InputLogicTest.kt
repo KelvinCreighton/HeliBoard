@@ -885,6 +885,128 @@ class InputLogicTest {
         assertTrue("hello" in latinIME.filesDir.resolve("smartcorrect/ngram.tsv").readText())
     }
 
+    @Test fun `raised and lowered characters leave the word alone`() {
+        reset()
+        val listener = latinIME.mKeyboardActionListener
+        fun press(code: Int) {
+            if (code < 0) listener.onPressKey(code, 0, 1, helium314.keyboard.event.HapticEvent.NO_HAPTICS)
+            listener.onCodeInput(code, Constants.NOT_A_COORDINATE, Constants.NOT_A_COORDINATE, false)
+            if (code < 0) listener.onReleaseKey(code, false)
+            handleMessages()
+        }
+        chainInput("teh")
+        press(KeyCode.SUPERSCRIPT)
+        press('2'.code)
+        assertEquals("teh²", text)
+        assertEquals("", composingText)
+        press(' '.code)
+        assertEquals("teh² ", text)
+        press('a'.code)
+        press(KeyCode.SUBSCRIPT)
+        listener.onTextInput("12")
+        handleMessages()
+        assertEquals("teh² a₁₂", text)
+        press(KeyCode.SUBSCRIPT)
+        press('b'.code) // doesn't exist
+        assertEquals("teh² a₁₂b", text)
+        press('1'.code)
+        assertEquals("teh² a₁₂b1", text)
+        functionalKeyPress(KeyCode.DELETE)
+        functionalKeyPress(KeyCode.DELETE)
+        functionalKeyPress(KeyCode.DELETE)
+        assertEquals("teh² a₁", text)
+    }
+
+    @Test fun `punctuation is put before the space`() {
+        reset()
+        chainInput("but , then")
+        assertEquals("but , then", text) // off by default
+        latinIME.prefs().edit { putBoolean(Settings.PREF_PUNCTUATION_BEFORE_SPACE, true) }
+        fun check(typed: String, expected: String, type: Int = InputType.TYPE_CLASS_TEXT) {
+            currentInputType = type
+            setText("")
+            // the checks in input() expect the text to be only extended
+            typed.forEach { latinIME.onEvent(Event.createEventForCodePointFromUnknownSource(it.code)); handleMessages(); checkConnectionConsistency() }
+            assertEquals(expected, text, typed)
+        }
+        check("but , then", "but, then")
+        check("but ,then", "but, then")
+        check("ok .", "ok.")
+        check("so ? yes ! no", "so? yes! no")
+        check("so ?! what", "so?! what")
+        check("wait ... what", "wait... what")
+        check("in 1999 , 3 of", "in 1999, 3 of")
+        check("this (one ) here", "this (one) here")
+        check("note : this ; that", "note: this; that")
+        // the space was meant to be there
+        check("hi :) you", "hi :) you")
+        check("hi ;D", "hi ;D")
+        check("about .5 of", "about .5 of")
+        check("run ./it", "run ./it")
+        check("a = .b", "a = .b")
+        check("two  ,", "two. ,") // two spaces are a period
+        check(" .", " .")
+        // passwords and terminals
+        check("add .", "add.", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI) // an address has no space
+        check("add .", "add .", InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_CLASS_TEXT)
+        check("add .", "add .", InputType.TYPE_NULL)
+        currentInputType = InputType.TYPE_CLASS_TEXT
+    }
+
+    @Test fun `French punctuation keeps its space`() {
+        reset()
+        latinIME.prefs().edit { putBoolean(Settings.PREF_PUNCTUATION_BEFORE_SPACE, true) }
+        fun type(typed: String): String {
+            setText("")
+            latinIME.switchToSubtype(SubtypeSettings.getResourceSubtypesForLocale("fr".constructLocale()).first()) // setText goes back to English
+            assertEquals("fr true", "${settingsValues.mLocale} ${settingsValues.isUsuallyPrecededBySpace('?'.code)}")
+            typed.forEach { latinIME.onEvent(Event.createEventForCodePointFromUnknownSource(it.code)); handleMessages() }
+            return text
+        }
+        assertEquals("oui ? non", type("oui ? non"))
+        assertEquals("oui, non", type("oui , non"))
+    }
+
+    @Test fun `backspace undoes putting punctuation before the space`() {
+        reset()
+        latinIME.prefs().edit { putBoolean(Settings.PREF_PUNCTUATION_BEFORE_SPACE, true) }
+        setText("but ")
+        latinIME.onEvent(Event.createEventForCodePointFromUnknownSource(','.code)); handleMessages()
+        assertEquals("but,", text)
+        functionalKeyPress(KeyCode.DELETE)
+        assertEquals("but ,", text)
+        input('t')
+        assertEquals("but ,t", text)
+        // later it is a normal backspace
+        setText("but ")
+        latinIME.onEvent(Event.createEventForCodePointFromUnknownSource(','.code)); handleMessages()
+        input(' ')
+        functionalKeyPress(KeyCode.DELETE)
+        functionalKeyPress(KeyCode.DELETE)
+        assertEquals("but", text)
+    }
+
+    @Test fun `punctuation is put before the space in the middle of a text`() {
+        reset()
+        latinIME.prefs().edit { putBoolean(Settings.PREF_PUNCTUATION_BEFORE_SPACE, true) }
+        setText("but then")
+        setCursorPosition(4)
+        latinIME.onEvent(Event.createEventForCodePointFromUnknownSource(','.code)); handleMessages()
+        assertEquals("but, then", text)
+        assertEquals("but, ", textBeforeCursor)
+    }
+
+    @Test fun `paste keeps the word that is being typed`() {
+        reset()
+        val clipboard = latinIME.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        clipboard.setPrimaryClip(android.content.ClipData.newPlainText("", "dog"))
+        chainInput("cat")
+        functionalKeyPress(KeyCode.CLIPBOARD_PASTE)
+        assertEquals("catdog", text)
+        functionalKeyPress(KeyCode.DELETE)
+        assertEquals("catdo", text)
+    }
+
     private fun chainInput(text: String) = text.forEach { input(it.code) }
 
     private fun input(char: Char) = input(char.code)

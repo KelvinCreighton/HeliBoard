@@ -351,6 +351,24 @@ public final class InputLogic {
     }
 
     /**
+     * Writes raised or lowered characters. They are not part of a word: the text before stays as it was typed, without
+     * autocorrect or a space in between, as in m² or 10ᵗʰ.
+     */
+    public InputTransaction onScriptInput(SettingsValues settingsValues, Event event, CapsMode keyboardCapsMode, LatinIME.UIHandler handler) {
+        final InputTransaction inputTransaction = new InputTransaction(settingsValues, event,
+                SystemClock.uptimeMillis(), mSpaceState, getActualCapsMode(settingsValues, keyboardCapsMode));
+        mConnection.beginBatchEdit();
+        keepTypedWord();
+        mConnection.commitText(event.getTextToCommit(), 1);
+        mConnection.endBatchEdit();
+        handler.postUpdateSuggestionStrip(InputStyle.NONE);
+        mSpaceState = SpaceState.NONE;
+        inputTransaction.setDidAffectContents();
+        inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
+        return inputTransaction;
+    }
+
+    /**
      * A suggestion was picked from the suggestion strip.
      * @param settingsValues the current values of the settings.
      * @param suggestionInfo the suggestion info.
@@ -588,6 +606,7 @@ public final class InputLogic {
         if (GestureDataGatheringKt.useBackgroundGathering && mWordComposer.isComposingWord() && mWordComposer.isCursorFrontOrMiddleOfComposingWord())
             BackgroundGatheringCache.INSTANCE.onEditWord(mWordComposer.getTypedWord());
 
+        undoMovedPunctuationIfWrong(event.getCodePoint());
         Event processedEvent = mWordComposer.processEvent(event);
         InputTransaction inputTransaction = new InputTransaction(settingsValues,
                 processedEvent, SystemClock.uptimeMillis(), mSpaceState,
@@ -867,7 +886,14 @@ public final class InputLogic {
                 }
                 break;
             case KeyCode.CLIPBOARD_PASTE:
+                keepTypedWord(); // or it would be replaced
                 paste(mLatinIME.getCurrentInputEditorInfo().packageName);
+                break;
+            case KeyCode.FORWARD_DELETE:
+                keepTypedWord(); // it may be changed without the cursor moving, so we would not notice
+                if (event.getMetaState() == 0) sendDownUpKeyEvent(KeyEvent.KEYCODE_FORWARD_DEL);
+                else sendDownUpKeyEventWithMetaState(KeyEvent.KEYCODE_FORWARD_DEL, event.getMetaState());
+                inputTransaction.setDidAffectContents();
                 break;
             case KeyCode.SHIFT_ENTER:
                 // todo: try using sendDownUpKeyEventWithMetaState() and remove the key code maybe
@@ -967,6 +993,7 @@ public final class InputLogic {
                 break;
             case KeyCode.SEND_INTENT_ONE, KeyCode.SEND_INTENT_TWO, KeyCode.SEND_INTENT_THREE:
                 IntentUtils.handleSendIntentKey(mLatinIME, event.getKeyCode());
+                break;
             case KeyCode.IME_HIDE_UI:
                 mLatinIME.requestHideSelf(0);
                 break;
@@ -976,6 +1003,10 @@ public final class InputLogic {
                 break;
             case KeyCode.SYSTEM_INPUT_METHOD_PICKER:
                 mLatinIME.showInputPickerDialog();
+                break;
+            case KeyCode.CHARACTER_SEARCH:
+                commitTyped(sv, LastComposedWord.NOT_A_SEPARATOR);
+                mLatinIME.launchCharacterSearch();
                 break;
             case KeyCode.PROFILE_PICKER:
                 mLatinIME.showProfilePickerDialog();
@@ -1495,6 +1526,12 @@ public final class InputLogic {
             }
         }
 
+        if (tryMovePunctuationBeforeSpace(event, settingsValues)) {
+            mSuggestionStripViewAccessor.setNeutralSuggestionStrip();
+            inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
+            return;
+        }
+
         final boolean swapWeakSpace = tryStripSpaceAndReturnWhetherShouldSwapInstead(event, inputTransaction);
 
         final boolean isInsideDoubleQuoteOrAfterDigit = Constants.CODE_DOUBLE_QUOTE == codePoint
@@ -1598,6 +1635,67 @@ public final class InputLogic {
                 requestRevision(Settings.getValues());
             });
         }
+    }
+
+    // punctuation that was put before the space the user had typed, and where it ends. 0 if there is none
+    private int mMovedPunctuation = 0;
+    private int mMovedPunctuationEnd = 0;
+
+    /** Turns "but ," into "but,". The space is added again when the next word starts, if the user doesn't type it. */
+    private boolean tryMovePunctuationBeforeSpace(final Event event, final SettingsValues settingsValues) {
+        final int codePoint = event.getCodePoint();
+        if (!settingsValues.mPunctuationBeforeSpace || event.isSuggestionStripPress() || mConnection.hasSelection()
+                || !settingsValues.shouldInsertSpacesAutomatically() // not in password fields and terminals
+                || isInlineEmojiSearchAction()
+                || PUNCTUATION_WITHOUT_SPACE.indexOf(codePoint) < 0
+                || settingsValues.isUsuallyPrecededBySpace(codePoint)) // like ? in French
+            return false;
+        final CharSequence before = mConnection.getTextBeforeCursor(3, 0);
+        if (before == null || before.length() < 2 || before.charAt(before.length() - 1) != Constants.CODE_SPACE)
+            return false;
+        final int previous = Character.codePointBefore(before, before.length() - 1);
+        final int type = Character.getType(previous);
+        final boolean endsText = Character.isLetterOrDigit(previous) || type == Character.OTHER_NUMBER
+                || type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
+                || "\"'”’)]}»%°".indexOf(previous) >= 0 || StringUtilsKt.isEmoji(previous);
+        if (!endsText) return false; // could be code, a formula or a list
+        final CharSequence after = mConnection.getTextAfterCursor(1, 0);
+        final boolean needsSpaceNow = !TextUtils.isEmpty(after) && !Character.isWhitespace(after.charAt(0));
+        mConnection.deleteTextBeforeCursor(1);
+        mConnection.commitText(StringUtils.newSingleCodePointString(codePoint) + (needsSpaceNow ? " " : ""), 1);
+        if (!needsSpaceNow) {
+            mSpaceState = SpaceState.PHANTOM;
+            mMovedPunctuation = codePoint;
+            mMovedPunctuationEnd = mConnection.getExpectedSelectionEnd();
+        }
+        return true;
+    }
+
+    private static final String PUNCTUATION_WITHOUT_SPACE = ".,;:!?…‽)]}،؛؟۔।॥";
+
+    /** puts the space back to where the user typed it, if nothing happened since it was moved */
+    private boolean undoMovedPunctuation() {
+        final int moved = mMovedPunctuation;
+        mMovedPunctuation = 0;
+        if (moved == 0 || mConnection.hasSelection() || mConnection.getExpectedSelectionEnd() != mMovedPunctuationEnd
+                || mConnection.getCodePointBeforeCursor() != moved)
+            return false;
+        mConnection.deleteTextBeforeCursor(Character.charCount(moved));
+        mConnection.commitText(" " + StringUtils.newSingleCodePointString(moved), 1);
+        mSpaceState = SpaceState.NONE;
+        return true;
+    }
+
+    /** What follows may show that the space was meant to be there: " :)", " ;D", " .5", " ./" */
+    private void undoMovedPunctuationIfWrong(final int nextCodePoint) {
+        if (mMovedPunctuation == 0 || nextCodePoint <= 0) return; // shift is no character
+        final boolean isWrong = switch (mMovedPunctuation) {
+            case ':', ';' -> !Character.isWhitespace(nextCodePoint);
+            case '.' -> Character.isDigit(nextCodePoint) || nextCodePoint == '/';
+            default -> false;
+        };
+        if (isWrong) undoMovedPunctuation();
+        mMovedPunctuation = 0;
     }
 
     /**
@@ -1705,6 +1803,7 @@ public final class InputLogic {
             inputTransaction.setRequiresUpdateSuggestions();
             return;
         }
+        if (undoMovedPunctuation()) return;
         if (undoRevision()) return;
         if (mLastComposedWord.canRevertCommit() && sv.mBackspaceRevertsAutocorrect) {
             String lastComposedWord = mLastComposedWord.mTypedWord;
@@ -3148,6 +3247,13 @@ public final class InputLogic {
     // never need to know this.
     public int getComposingLength() {
         return mWordComposer.size();
+    }
+
+    /** the word that is being typed stays as it is, and what comes next does not belong to it */
+    private void keepTypedWord() {
+        if (!mWordComposer.isComposingWord()) return;
+        mConnection.finishComposingText();
+        resetComposingState(true);
     }
 
     private void paste(String packageName) {

@@ -76,10 +76,12 @@ private fun createSettings(context: Context) = createAboutSettings(context) + cr
 object SettingsWithoutKey {
     const val LANGUAGES = "languages"
     const val LAYOUTS = "layouts"
+    const val DESIGNER = "keyboard_designer"
     const val DICTIONARIES = "dictionaries"
     const val EDIT_PERSONAL_DICTIONARY = "edit_personal_dictionary"
     const val PROFILES = "profiles_screen"
     const val PROFILE_BUTTON = "profile_button"
+    const val CHARACTER_SEARCH_BUTTON = "character_search_button"
     const val TEXT_SHORTCUTS = "text_shortcuts_screen"
     const val SMART_CORRECT_RESET = "smart_correct_reset"
     const val SMART_CORRECT_STATUS = "smart_correct_status"

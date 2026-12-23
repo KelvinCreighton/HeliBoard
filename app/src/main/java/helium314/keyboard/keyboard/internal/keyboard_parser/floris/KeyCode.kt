@@ -31,7 +31,7 @@ object KeyCode {
     const val FN_LOCK =                       -6
     const val DELETE =                        -7
     const val DELETE_WORD =                   -8
-    //const val FORWARD_DELETE =                -9
+    const val FORWARD_DELETE =                -9
     //const val FORWARD_DELETE_WORD =          -10
     const val SHIFT =                        -11
     const val CAPS_LOCK =                    -13
@@ -186,6 +186,9 @@ object KeyCode {
     const val DPAD =                      -10054
     // smart fork only, far away from the codes of HeliBoard so new ones won't clash
     const val PROFILE_PICKER =            -10900
+    const val SUPERSCRIPT =               -10901
+    const val SUBSCRIPT =                 -10902
+    const val CHARACTER_SEARCH =          -10903
 
     // Valid in popups and for toolbar key long press only
     const val KEY_REPEAT =                -11000
@@ -204,7 +207,7 @@ object KeyCode {
         CLIPBOARD_SELECT_WORD, TOGGLE_INCOGNITO_MODE, TOGGLE_AUTOCORRECT, MOVE_START_OF_LINE, MOVE_END_OF_LINE,
         MOVE_START_OF_PAGE, MOVE_END_OF_PAGE, SHIFT, CAPS_LOCK, MULTIPLE_CODE_POINTS, UNSPECIFIED, CTRL, ALT,
         FN, CLIPBOARD_CLEAR_HISTORY, NUMPAD, IME_HIDE_UI, CTRL_LOCK, ALT_LOCK, FN_LOCK, SYSTEM_INPUT_METHOD_PICKER,
-        TOGGLE_FLOATING_WINDOW,
+        TOGGLE_FLOATING_WINDOW, FORWARD_DELETE,
 
         // heliboard only
         SYMBOL_ALPHA, TOGGLE_ONE_HANDED_MODE, SWITCH_ONE_HANDED_MODE, SPLIT_LAYOUT, SHIFT_ENTER,
@@ -213,7 +216,7 @@ object KeyCode {
         MEDIA_PREVIOUS, VOL_UP, VOL_DOWN, MUTE, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, BACK,
         TIMESTAMP, CTRL_LEFT, CTRL_RIGHT, ALT_LEFT, ALT_RIGHT, META_LEFT, META_RIGHT, SEND_INTENT_ONE, SEND_INTENT_TWO,
         SEND_INTENT_THREE, EMOJI_SEARCH, INLINE_EMOJI_SEARCH_DONE, META_LOCK,
-        BACKGROUND_GATHERING, BACKGROUND_GATHERING_TEMP_OFF, DPAD, PROFILE_PICKER,
+        BACKGROUND_GATHERING, BACKGROUND_GATHERING_TEMP_OFF, DPAD, PROFILE_PICKER, SUPERSCRIPT, SUBSCRIPT, CHARACTER_SEARCH,
         -> this
 
         KEY_REPEAT if (longPress) -> this
@@ -229,7 +232,7 @@ object KeyCode {
 
     fun Int.isModifier() = when (this) {
         SHIFT, SYMBOL_ALPHA, ALPHA, SYMBOL, NUMPAD, DPAD, FN, CTRL, CTRL_LEFT, CTRL_RIGHT, CTRL_LOCK,
-        ALT, ALT_LEFT, ALT_RIGHT, ALT_LOCK, META, META_LEFT, META_RIGHT, META_LOCK, -> true
+        ALT, ALT_LEFT, ALT_RIGHT, ALT_LOCK, META, META_LEFT, META_RIGHT, META_LOCK, SUPERSCRIPT, SUBSCRIPT, -> true
         else -> false
     }
 
@@ -251,6 +254,7 @@ object KeyCode {
         PAGE_DOWN -> KeyEvent.KEYCODE_PAGE_DOWN
         ESCAPE -> KeyEvent.KEYCODE_ESCAPE
         INSERT -> KeyEvent.KEYCODE_INSERT
+        FORWARD_DELETE -> KeyEvent.KEYCODE_FORWARD_DEL
         SLEEP -> KeyEvent.KEYCODE_SLEEP
         MEDIA_PLAY -> KeyEvent.KEYCODE_MEDIA_PLAY
         MEDIA_PAUSE -> KeyEvent.KEYCODE_MEDIA_PAUSE
@@ -343,7 +347,7 @@ object KeyCode {
     }
 
     @JvmStatic fun isIsBlockedWhenLocked(keyCode: Int) = when (keyCode) {
-        SETTINGS, TOGGLE_FLOATING_WINDOW, CLIPBOARD, CLIPBOARD_PASTE, PROFILE_PICKER -> true
+        SETTINGS, TOGGLE_FLOATING_WINDOW, CLIPBOARD, CLIPBOARD_PASTE, PROFILE_PICKER, CHARACTER_SEARCH -> true
         else -> false
     }
 }

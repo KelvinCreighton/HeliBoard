@@ -156,6 +156,11 @@ fun createCorrectionSettings(context: Context) = listOf(
     ) {
         SwitchPreference(it, Defaults.PREF_AUTOSPACE_AFTER_PUNCTUATION)
     },
+    Setting(context, Settings.PREF_PUNCTUATION_BEFORE_SPACE,
+        R.string.punctuation_before_space, R.string.punctuation_before_space_summary
+    ) {
+        SwitchPreference(it, Defaults.PREF_PUNCTUATION_BEFORE_SPACE)
+    },
     Setting(context, Settings.PREF_AUTOSPACE_AFTER_SUGGESTION, R.string.autospace_after_suggestion) {
         SwitchPreference(it, Defaults.PREF_AUTOSPACE_AFTER_SUGGESTION)
     },

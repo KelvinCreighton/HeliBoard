@@ -229,6 +229,10 @@ fun createLinkSettings(context: Context) = listOf(
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Languages) }
         ) { NextScreenIcon() }
     },
+    Setting(context, SettingsWithoutKey.DESIGNER, R.string.designer, R.string.designer_summary) {
+        Preference(name = it.title, description = it.description,
+            onClick = { SettingsDestination.navigateTo(SettingsDestination.Designer) }) { NextScreenIcon() }
+    },
     Setting(context, SettingsWithoutKey.LAYOUTS, R.string.settings_screen_secondary_layouts, R.string.settings_layouts_summary) {
         Preference(name = it.title, description = it.description,
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Page + SettingsMap.LAYOUTS) }) { NextScreenIcon() }
