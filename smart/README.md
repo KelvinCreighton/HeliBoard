@@ -77,7 +77,7 @@ of the misses are words the dictionary does not have.
 On the emulator: `smart/tools/swipe_e2e.py test.jsonl 10` replays recorded sentences on the real keyboard.
 
 ## Design your keyboard
-Settings → Languages & layouts → Design your keyboard. A picture of the keyboard on which every key can be changed, moved
+Settings → Keyboard setup → Design your keyboard. A picture of the keyboard on which every key can be changed, moved
 (hold and drag), resized, added or deleted; three pages (letters, symbols, more symbols), letters per language.
 * A design is a normal custom layout file whose first line is `// whole keyboard`. `KeyboardParser` then takes its rows as
   the complete keyboard: no number row, functional keys or positional number/symbol popups are added. So it shows up in
@@ -95,6 +95,9 @@ Settings → Languages & layouts → Design your keyboard. A picture of the keyb
   Only what Unicode has: no subscript b, c, d, f, g, q, w, y, z; upper case falls back to lower case. The characters are
   committed directly (`InputLogic.onScriptInput`), so autocorrect leaves m² alone.
 * More rows make the keyboard taller (`ResourceUtils.sWholeKeyboardRows`), as the number row does.
+* The number row setting works with designs: `LayoutDesign.NumberRowInfo` says whether the row is added, replaced or removed
+  when a design is loaded, the file stays as it is. Adding or removing the row in the designer changes the setting. A page that
+  is meant to be different is marked with `// number row: own`.
 * Forward delete (`FORWARD_DELETE`, -9) was added, it is not in HeliBoard.
 
 ## Remove space before punctuation
@@ -103,13 +106,17 @@ Settings → Autocorrect & suggestions, off by default: punctuation typed after 
   punctuation that has a space before it in the language (French ?).
 * Backspace right after undoes it. ` :)`, ` ;D`, ` .5` and ` ./` stay as typed (`undoMovedPunctuationIfWrong`).
 
+## Toolbar settings
+They are a tab of the designer: the page `TOOLBAR` in `SettingsMap`, shown by `KeyboardDesignerScreen` instead of
+`SettingsPageScreen`. The clipboard settings are on the page "Keyboard setup".
+
 ## The toolbar opens and closes by itself
-On by default here, off in HeliBoard ("Open / Close automatically" in Settings → Toolbar & clipboard). It opens when there is
+On by default here, off in HeliBoard ("Open / Close automatically" in Settings → Keyboard setup → Design your keyboard → Toolbar). It opens when there is
 nothing to suggest (`LatinIME.mShowIdleToolbar`, a moment later so that it doesn't flash after every space), and closes when a
 word is started. Opened with the arrow or in use (`isToolbarHeld`), it stays until something is typed.
 
 ## Character search
-A button in the toolbar (on by default, Settings → Toolbar & clipboard) opens `CharacterSearchActivity` between app and
+A button in the toolbar (on by default, Settings → Keyboard setup → Design your keyboard → Toolbar) opens `CharacterSearchActivity` between app and
 keyboard. It searches the keys of `KeyCatalog` that write text, and returns the result like the emoji search. Empty search:
 the characters used last (not stored in incognito mode), then all groups. Enter takes the first result.
 * A new toolbar key is added to customized toolbars by `upgradeToolbarPref`, which only runs when the version code changes.

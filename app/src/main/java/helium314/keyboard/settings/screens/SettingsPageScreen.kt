@@ -75,24 +75,30 @@ import kotlinx.coroutines.delay
 /** Any page of [SettingsMap]. [show] is the key of a setting to scroll to and highlight. */
 @Composable
 fun SettingsPageScreen(page: Page, show: String?, onClickBack: () -> Unit) {
+    SearchSettingsScreen(onClickBack = onClickBack, title = stringResource(page.title)) {
+        Scaffold(contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)) { innerPadding ->
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(innerPadding).padding(horizontal = 12.dp)) {
+                SettingsPageContent(page, show)
+            }
+        }
+    }
+}
+
+/** the settings of a page, to be used in a column that can be scrolled */
+@Composable
+fun SettingsPageContent(page: Page, show: String?) {
     val ctx = LocalContext.current
     val hasMore = page.more.any { group -> group.items.any { it.available(ctx) } }
     var showMore by rememberSaveable { mutableStateOf(show != null && SettingsMap.place(show)?.isMore == true) }
     val change = prefChangeCount()
-    SearchSettingsScreen(onClickBack = onClickBack, title = stringResource(page.title)) {
-        Scaffold(contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)) { innerPadding ->
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(innerPadding).padding(horizontal = 12.dp)) {
-                page.groups.forEach { SettingsGroup(it, show, change) }
-                if (hasMore) {
-                    MoreOptions(showMore) { showMore = !showMore }
-                    AnimatedVisibility(showMore) {
-                        Column { page.more.forEach { SettingsGroup(it, show, change) } }
-                    }
-                }
-                Spacer(Modifier.height(24.dp))
-            }
+    page.groups.forEach { SettingsGroup(it, show, change) }
+    if (hasMore) {
+        MoreOptions(showMore) { showMore = !showMore }
+        AnimatedVisibility(showMore) {
+            Column { page.more.forEach { SettingsGroup(it, show, change) } }
         }
     }
+    Spacer(Modifier.height(24.dp))
 }
 
 /** changes with every changed setting: what depends on settings has to use it to be updated */
@@ -246,7 +252,8 @@ fun createLinkSettings(context: Context) = listOf(
 /** opens the page of the setting and shows it there */
 fun SettingsDestination.openSetting(key: String) {
     val place = SettingsMap.place(key) ?: return
-    navigateTo(Page + place.page.id + "?show=" + Uri.encode(key))
+    val screen = if (place.page.id == SettingsMap.TOOLBAR) Designer else Page + place.page.id
+    navigateTo(screen + "?show=" + Uri.encode(key))
 }
 
 @Preview

@@ -17,6 +17,7 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.TextKeyData
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.VariationSelector
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.toTextKey
 import helium314.keyboard.latin.common.splitOnWhitespace
+import helium314.keyboard.latin.designer.LayoutDesign
 import helium314.keyboard.latin.designer.isWholeKeyboard
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.LayoutType
@@ -33,21 +34,23 @@ object LayoutParser {
     private const val TAG = "LayoutParser"
     private val layoutCache = hashMapOf<String, (KeyboardParams) -> MutableList<MutableList<KeyData>>>()
 
-    private val wholeKeyboardRows = hashMapOf<String, Int>()
+    private val designs = hashMapOf<String, LayoutDesign.NumberRowInfo?>()
 
     fun clearCache() {
         layoutCache.clear()
-        wholeKeyboardRows.clear()
+        designs.clear()
     }
 
-    /** number of rows if the layout has all keys and nothing must be added (made with the keyboard designer), otherwise 0 */
-    fun getWholeKeyboardRows(layoutType: LayoutType, layoutName: String, context: Context): Int {
-        if (!LayoutUtilsCustom.isCustomLayout(layoutName)) return 0
-        return wholeKeyboardRows.getOrPut(layoutType.name + layoutName) {
+    /** null if it's not a layout that has all keys (made with the keyboard designer). To those only the number row can be added. */
+    fun getDesign(layoutType: LayoutType, layoutName: String, context: Context): LayoutDesign.NumberRowInfo? {
+        if (!LayoutUtilsCustom.isCustomLayout(layoutName)) return null
+        val name = layoutType.name + layoutName
+        if (name !in designs) {
             val content = getLayoutFileContent(layoutType, layoutName, context)
-            if (!isWholeKeyboard(content)) 0
-            else runCatching { parseJsonString(content, false).size }.getOrDefault(0)
+            designs[name] = if (!isWholeKeyboard(content)) null
+                else runCatching { LayoutDesign.numberRowInfo(content) }.getOrNull()?.takeIf { it.rowCount > 0 }
         }
+        return designs[name]
     }
 
     fun getLayoutName(layoutType: LayoutType, params: KeyboardParams, context: Context): String =

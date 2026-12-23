@@ -17,6 +17,7 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.TextKeyData
 import helium314.keyboard.latin.common.isEmoji
 import helium314.keyboard.latin.define.DebugFlags
 import helium314.keyboard.latin.designer.KeyAction
+import helium314.keyboard.latin.designer.LayoutDesign
 import helium314.keyboard.latin.settings.Defaults.default
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.LayoutType
@@ -71,9 +72,9 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             else -> LayoutType.MAIN
         }
         val baseKeys = LayoutParser.parseLayout(layoutType, params, context)
-        val isWholeKeyboard = params.mId.element.isAlphaOrSymbol
-                && LayoutParser.getWholeKeyboardRows(layoutType, LayoutParser.getLayoutName(layoutType, params, context), context) > 0
-        val keysInRows = if (isWholeKeyboard) createWholeKeyboardRows(baseKeys) else createRows(baseKeys)
+        val design = if (!params.mId.element.isAlphaOrSymbol) null
+            else LayoutParser.getDesign(layoutType, LayoutParser.getLayoutName(layoutType, params, context), context)
+        val keysInRows = if (design != null) createWholeKeyboardRows(baseKeys, design) else createRows(baseKeys)
         val heightRescale: Float
         if (params.mId.element.isBottomRow) {
             heightRescale = 4f
@@ -103,8 +104,40 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
         return keysInRows
     }
 
-    /** the layout has all keys at their place, so nothing is added or moved */
-    private fun createWholeKeyboardRows(baseKeys: MutableList<MutableList<KeyData>>): ArrayList<ArrayList<KeyParams>> {
+    /** the usual number row, for the keyboard designer */
+    fun parseNumberRowKeys(): List<KeyParams> {
+        params.readAttributes(context, null)
+        return getNumberRowKeys(getNumberRow()).map { it.toParams(defaultLabelFlags) }
+    }
+
+    private fun getNumberRowKeys(numberRow: List<KeyData>): MutableList<KeyData> {
+        val newLabelFlags = defaultLabelFlags or
+                if (Settings.getValues().mShowNumberRowHints) 0 else Key.LABEL_FLAGS_DISABLE_HINT_LABEL
+        return numberRow.mapTo(mutableListOf()) { it.copy(newLabelFlags = newLabelFlags) }
+    }
+
+    /** same as [LayoutDesign.withNumberRow], but for the keys of the current shift state */
+    private fun changeNumberRow(baseKeys: MutableList<MutableList<KeyData>>, design: LayoutDesign.NumberRowInfo) {
+        val id = params.mId
+        val change = design.change(id.numberRowEnabled || id.numberRowInSymbols && id.element == KeyboardElement.SYMBOLS)
+        when (change) {
+            is LayoutDesign.NumberRowChange.None -> Unit
+            is LayoutDesign.NumberRowChange.Add -> baseKeys.add(0, getNumberRowKeys(getNumberRow()))
+            is LayoutDesign.NumberRowChange.Replace -> baseKeys[change.row] = getNumberRowKeys(getNumberRow())
+            is LayoutDesign.NumberRowChange.Remove -> {
+                baseKeys.removeAt(change.row)
+                if (!id.element.isAlphabet || baseKeys.any { row -> row.any { key -> LayoutDesign.rawPopups(key.popup).any { it in design.digits } } })
+                    return
+                val row = baseKeys.first()
+                row.indices.filterNot { row[it].isKeyPlaceholder() }.zip(design.digits).forEach { (i, digit) ->
+                    row[i] = row[i].copy(newPopup = SimplePopups(listOf(digit)).merge(row[i].popup))
+                }
+            }
+        }
+    }
+
+    /** the layout has all keys at their place, so nothing is added or moved, except the number row */
+    private fun createWholeKeyboardRows(baseKeys: MutableList<MutableList<KeyData>>, design: LayoutDesign.NumberRowInfo): ArrayList<ArrayList<KeyParams>> {
         // The long press keys of the layout are those the user chose, so they are always used. They stand for the numbers
         // and symbols other layouts get, and take their place in the order.
         listOf(params.mPopupKeyOrder, params.mPopupKeyHintOrder).forEach { order ->
@@ -114,6 +147,7 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             else if (order === params.mPopupKeyOrder) order.add(POPUP_KEYS_LAYOUT)
         }
         baseKeys.removeAll { it.isEmpty() }
+        if (baseKeys.size == design.rowCount) changeNumberRow(baseKeys, design)
         if (!params.mAllowRedundantPopupKeys)
             params.baseKeys = baseKeys.flatMap { row -> row.map { it.toKeyParams(params) } }
         val keys = baseKeys.map { row -> row.map { 
@@ -142,9 +176,7 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
         if (element.isAlphabet)
             addSymbolPopupKeys(baseKeys)
         if (element.isAlphaOrSymbol && params.mId.numberRowEnabled) {
-            val newLabelFlags = defaultLabelFlags or
-                    if (Settings.getValues().mShowNumberRowHints) 0 else Key.LABEL_FLAGS_DISABLE_HINT_LABEL
-            baseKeys.add(0, numberRow.mapTo(mutableListOf()) { it.copy(newLabelFlags = newLabelFlags) })
+            baseKeys.add(0, getNumberRowKeys(numberRow))
         }
         if (!params.mAllowRedundantPopupKeys)
             params.baseKeys = baseKeys.flatMap { row -> row.map { it.toKeyParams(params) } }
@@ -329,7 +361,7 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
     private fun addSymbolPopupKeys(baseKeys: MutableList<MutableList<KeyData>>) {
         val name = LayoutParser.getLayoutName(LayoutType.SYMBOLS, params, context)
         // in a whole keyboard the symbols are not at the place of the letter they belong to
-        val layout = if (LayoutParser.getWholeKeyboardRows(LayoutType.SYMBOLS, name, context) == 0)
+        val layout = if (LayoutParser.getDesign(LayoutType.SYMBOLS, name, context) == null)
                 LayoutParser.parseLayout(LayoutType.SYMBOLS, params, context)
             else LayoutParser.parseLayout(LayoutType.SYMBOLS, LayoutType.SYMBOLS.default, params, context)
         layout.forEachIndexed { i, row ->

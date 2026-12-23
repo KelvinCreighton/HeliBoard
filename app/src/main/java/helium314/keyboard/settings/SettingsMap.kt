@@ -70,13 +70,13 @@ class Page(
 class Place(val page: Page, val group: Group, val item: Item, val isMore: Boolean)
 
 object SettingsMap {
-    const val LANGUAGES = "languages_layouts"
+    const val LANGUAGES = "keyboard_setup"
     const val LAYOUTS = "symbol_layouts"
     const val LOOK = "look"
     const val KEYS = "keys"
     const val CORRECTION = "correction"
     const val SWIPING = "swiping"
-    const val TOOLBAR = "toolbar_clipboard"
+    const val TOOLBAR = "toolbar"
     const val WORDS = "words_privacy"
     const val SYSTEM = "backup_about"
 
@@ -144,15 +144,23 @@ object SettingsMap {
     // ------------------------------------------ pages -------------------------------------------
 
     val pages: List<Page> = listOf(
-        page(LANGUAGES, R.string.settings_page_languages, R.string.settings_page_languages_summary, R.drawable.ic_settings_languages,
+        page(LANGUAGES, R.string.settings_page_languages, R.string.settings_page_languages_summary, R.drawable.ic_settings_preferences,
             groups = listOf(
                 group(R.string.settings_group_languages,
                     item(SettingsWithoutKey.LANGUAGES, "add keyboard qwerty azerty dvorak multilingual"),
-                    item(SettingsWithoutKey.DESIGNER, "custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order"),
+                    item(SettingsWithoutKey.DESIGNER, "custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order toolbar bar buttons"),
                     item(SettingsWithoutKey.LAYOUTS, "symbols numbers numpad emoji bottom row customize"),
                     item(Settings.PREF_LOCALIZED_NUMBER_ROW, "digits arabic hindi numerals", available = {
                         SubtypeSettings.getEnabledSubtypes(true).any { it.locale().language in localesWithLocalizedNumberRow }
                     }),
+                ),
+                group(R.string.settings_group_clipboard,
+                    item(Settings.PREF_ENABLE_CLIPBOARD_HISTORY, "copy paste copied"),
+                    item(Settings.PREF_CLIPBOARD_HISTORY_RETENTION_TIME, "copy paste keep delete how long", clipboardHistory),
+                    item(Settings.PREF_CLIPBOARD_HISTORY_PINNED_FIRST, "copy paste order", clipboardHistory),
+                    item(Settings.PREF_CLIPBOARD_USE_FILES, "copy paste pictures photos", clipboardHistory),
+                    item(Settings.PREF_CLIPBOARD_FILES_SIZE_LIMIT, "copy paste storage", clipboardHistory, clipboardFiles),
+                    item(Settings.PREF_SUGGEST_CLIPBOARD_CONTENT, "copy paste copied"),
                 ),
                 group(R.string.settings_group_switching,
                     item(Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY, "globe change button"),
@@ -337,37 +345,6 @@ object SettingsMap {
                 ),
             )
         ),
-        page(TOOLBAR, R.string.settings_page_toolbar, R.string.settings_page_toolbar_summary, R.drawable.sym_keyboard_clipboard_rounded,
-            groups = listOf(
-                group(R.string.settings_screen_toolbar,
-                    item(Settings.PREF_TOOLBAR_MODE, "bar strip above show hide off"),
-                    item(Settings.PREF_TOOLBAR_HIDING_GLOBAL, "bar", toolbar(ToolbarMode.HIDDEN)),
-                    item(Settings.PREF_TOOLBAR_KEYS, "buttons customize add reorder", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
-                    item(Settings.PREF_PINNED_TOOLBAR_KEYS, "buttons customize always", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.SUGGESTION_STRIP)),
-                    item(SettingsWithoutKey.PROFILE_BUTTON, "switch account user personal work", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
-                    item(SettingsWithoutKey.CHARACTER_SEARCH_BUTTON, "find special symbol unicode any sign", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
-                    item(Settings.PREF_TOOLBAR_SWIPE_DOWN_TO_HIDE, "gesture close dismiss", anyToolbar),
-                    item(Settings.PREF_AUTO_SHOW_TOOLBAR, "automatic open", expandable),
-                    item(Settings.PREF_AUTO_HIDE_TOOLBAR, "automatic close", expandable),
-                ),
-                group(R.string.settings_group_clipboard,
-                    item(Settings.PREF_ENABLE_CLIPBOARD_HISTORY, "copy paste copied"),
-                    item(Settings.PREF_CLIPBOARD_HISTORY_RETENTION_TIME, "copy paste keep delete how long", clipboardHistory),
-                    item(Settings.PREF_CLIPBOARD_HISTORY_PINNED_FIRST, "copy paste order", clipboardHistory),
-                    item(Settings.PREF_CLIPBOARD_USE_FILES, "copy paste pictures photos", clipboardHistory),
-                    item(Settings.PREF_CLIPBOARD_FILES_SIZE_LIMIT, "copy paste storage", clipboardHistory, clipboardFiles),
-                    item(Settings.PREF_SUGGEST_CLIPBOARD_CONTENT, "copy paste copied"),
-                ),
-            ),
-            more = listOf(
-                group(R.string.settings_screen_toolbar,
-                    item(Settings.PREF_QUICK_PIN_TOOLBAR_KEYS, "buttons hold", expandable),
-                    item(Settings.PREF_CLIPBOARD_TOOLBAR_KEYS, "buttons customize copy paste", clipboardToolbar),
-                    item(Settings.PREF_TOOLBAR_CUSTOM_KEY_CODES, "buttons action code", clipboardToolbar),
-                    item(Settings.PREF_VARIABLE_TOOLBAR_DIRECTION, "right to left rtl arabic hebrew", anyToolbar),
-                ),
-            )
-        ),
         page(WORDS, R.string.settings_page_words, R.string.settings_page_words_summary, R.drawable.ic_dictionary,
             groups = listOf(
                 group(R.string.settings_group_your_words,
@@ -423,6 +400,32 @@ object SettingsMap {
             )
         ),
         // last, so in search the settings of the main pages come first
+        // a tab of the designer, not a page of its own
+        page(TOOLBAR, R.string.designer, null, null, parent = LANGUAGES,
+            groups = listOf(
+                group(R.string.settings_screen_toolbar,
+                    item(Settings.PREF_TOOLBAR_MODE, "bar strip above show hide off"),
+                    item(Settings.PREF_TOOLBAR_HIDING_GLOBAL, "bar", toolbar(ToolbarMode.HIDDEN)),
+                    item(Settings.PREF_TOOLBAR_KEYS, "buttons customize add reorder", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
+                    item(Settings.PREF_PINNED_TOOLBAR_KEYS, "buttons customize always", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.SUGGESTION_STRIP)),
+                    item(SettingsWithoutKey.PROFILE_BUTTON, "switch account user personal work", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
+                    item(SettingsWithoutKey.CHARACTER_SEARCH_BUTTON, "find special symbol unicode any sign", toolbar(ToolbarMode.EXPANDABLE, ToolbarMode.TOOLBAR_KEYS)),
+                ),
+                group(R.string.settings_group_toolbar_opening,
+                    item(Settings.PREF_TOOLBAR_SWIPE_DOWN_TO_HIDE, "gesture close dismiss", anyToolbar),
+                    item(Settings.PREF_AUTO_SHOW_TOOLBAR, "automatic open", expandable),
+                    item(Settings.PREF_AUTO_HIDE_TOOLBAR, "automatic close", expandable),
+                ),
+            ),
+            more = listOf(
+                group(R.string.settings_screen_toolbar,
+                    item(Settings.PREF_QUICK_PIN_TOOLBAR_KEYS, "buttons hold", expandable),
+                    item(Settings.PREF_CLIPBOARD_TOOLBAR_KEYS, "buttons customize copy paste", clipboardToolbar),
+                    item(Settings.PREF_TOOLBAR_CUSTOM_KEY_CODES, "buttons action code", clipboardToolbar),
+                    item(Settings.PREF_VARIABLE_TOOLBAR_DIRECTION, "right to left rtl arabic hebrew", anyToolbar),
+                ),
+            )
+        ),
         page(LAYOUTS, R.string.settings_screen_secondary_layouts, null, null, parent = LANGUAGES,
             groups = listOf(
                 group(R.string.settings_group_layouts,

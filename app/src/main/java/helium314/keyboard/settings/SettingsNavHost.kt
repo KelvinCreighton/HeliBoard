@@ -107,8 +107,11 @@ fun SettingsNavHost(
         composable(SettingsDestination.TextShortcuts) {
             TextShortcutsScreen(onClickBack = ::goBack)
         }
-        composable(SettingsDestination.Designer) {
-            KeyboardDesignerScreen(onClickBack = ::goBack)
+        composable(
+            SettingsDestination.Designer + "?show={show}",
+            arguments = listOf(navArgument("show") { type = NavType.StringType; nullable = true })
+        ) {
+            KeyboardDesignerScreen(it.arguments?.getString("show"), onClickBack = ::goBack)
         }
         composable(SettingsDestination.SmartModel) {
             SmartModelScreen(onClickBack = ::goBack)

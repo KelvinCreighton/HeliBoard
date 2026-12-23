@@ -301,13 +301,94 @@ object LayoutDesign {
         }
     }
 
+    // ---------------------------------------- number row ----------------------------------------
+
+    /** the row that is switched on and off by the setting for the number row: any with at least 5 different digits. -1 if there is none */
+    fun numberRow(rows: Rows): Int = rows.indexOfFirst { digits(it).size >= 5 }
+
+    /** in their order, as they are written on the keys */
+    fun digits(row: List<DesignKey>): List<String> = row.mapNotNull { key ->
+        key.action?.text?.takeIf { it.isNotEmpty() && it.codePointCount(0, it.length) == 1 && Character.isDigit(it.codePointAt(0)) }
+    }.distinctBy { Character.digit(it.codePointAt(0), 10) }
+
+    fun hasUsualNumberRow(rows: Rows): Boolean = numberRow(rows).let { i ->
+        i >= 0 && rows[i].size == 10 && digits(rows[i]).map { Character.digit(it.codePointAt(0), 10) } == listOf(1, 2, 3, 4, 5, 6, 7, 8, 9, 0)
+    }
+
+    enum class NumberRowMode {
+        /** not changed in the designer, so it also follows the settings for shift, long press and local digits */
+        STANDARD,
+        /** changed in the designer, can only be switched on and off */
+        CUSTOM,
+        /** this page was made to be different from the setting */
+        OWN,
+    }
+
+    sealed interface NumberRowChange {
+        data object None : NumberRowChange
+        data object Add : NumberRowChange
+        data class Replace(val row: Int) : NumberRowChange
+        data class Remove(val row: Int) : NumberRowChange
+    }
+
+    /** what has to be done with the rows of a design file */
+    class NumberRowInfo(val rowCount: Int, val row: Int, val digits: List<String>, val mode: NumberRowMode) {
+        fun change(show: Boolean): NumberRowChange = when {
+            mode == NumberRowMode.OWN -> NumberRowChange.None
+            show && row < 0 -> if (rowCount < MAX_ROWS) NumberRowChange.Add else NumberRowChange.None
+            show && mode == NumberRowMode.STANDARD -> NumberRowChange.Replace(row)
+            !show && row >= 0 && rowCount > 1 -> NumberRowChange.Remove(row)
+            else -> NumberRowChange.None
+        }
+
+        fun rowCount(show: Boolean) = when (change(show)) {
+            is NumberRowChange.Add -> rowCount + 1
+            is NumberRowChange.Remove -> rowCount - 1
+            else -> rowCount
+        }
+    }
+
+    fun numberRowInfo(content: String, rows: Rows = read(content)): NumberRowInfo {
+        val row = numberRow(rows)
+        val mark = content.lineSequence().take(5).firstOrNull { it.startsWith(NUMBER_ROW_MARK) }?.substringAfter(NUMBER_ROW_MARK)?.trim()
+        val mode = NumberRowMode.entries.firstOrNull { it.name.lowercase(Locale.ROOT) == mark } ?: when {
+            // the digits are a part of this layout, also without number row
+            readBase(content)?.startsWith("pcqwerty") == true -> NumberRowMode.OWN
+            hasUsualNumberRow(rows) -> NumberRowMode.STANDARD
+            else -> NumberRowMode.CUSTOM
+        }
+        return NumberRowInfo(rows.size, row, if (row < 0) emptyList() else digits(rows[row]), mode)
+    }
+
+    fun withNumberRow(rows: Rows, change: NumberRowChange, usual: () -> List<DesignKey>, isLetters: Boolean): Rows = when (change) {
+        is NumberRowChange.None -> rows
+        is NumberRowChange.Add -> listOf(usual()) + rows
+        is NumberRowChange.Replace -> rows.mapIndexed { i, row -> if (i == change.row) usual() else row }
+        is NumberRowChange.Remove -> {
+            val without = removeRow(rows, change.row)
+            val digits = digits(rows[change.row])
+            if (!isLetters || without.any { row -> row.any { key -> key.popups.any { it in digits } } }) without
+            else without.mapIndexed { r, row ->
+                // the digits are still there with a long press, like in other layouts
+                val keys = row.filterNot { it.isGap }
+                if (r != 0) row else row.map { key ->
+                    val digit = digits.getOrNull(keys.indexOfFirst { it === key })
+                    if (digit == null || key.isGap) key else key.copy(popups = (listOf(digit) + key.popups).take(MAX_POPUPS))
+                }
+            }
+        }
+    }
+
     // ------------------------------------------ files -------------------------------------------
+
+    private const val NUMBER_ROW_MARK = "// number row: "
 
     private const val BASE_MARK = "// instead of: "
 
     /** [base] is the name of the layout that was used before */
-    fun write(rows: Rows, base: String): String = rows.joinToString(",\n",
-        "$WHOLE_KEYBOARD_MARK, made with the keyboard designer\n$BASE_MARK$base\n[\n", "\n]\n"
+    fun write(rows: Rows, base: String, numberRow: NumberRowMode? = null): String = rows.joinToString(",\n",
+        "$WHOLE_KEYBOARD_MARK, made with the keyboard designer\n$BASE_MARK$base\n"
+                + (if (numberRow == null) "" else "$NUMBER_ROW_MARK${numberRow.name.lowercase(Locale.ROOT)}\n") + "[\n", "\n]\n"
     ) { row ->
         row.joinToString(",\n", "  [\n", "\n  ]") { "    " + toJson(it) }
     }

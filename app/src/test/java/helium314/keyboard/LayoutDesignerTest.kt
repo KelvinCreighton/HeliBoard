@@ -374,6 +374,95 @@ class DesignerEditTest : DesignerTestBase() {
         assertEquals(listOf("delete", "action", "shift", "symbol_alpha"), LayoutDesign.missingKeys(rows, true))
     }
 
+    private fun showNumberRow(show: Boolean) = prefs.edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, show) }
+    private fun isShown() = prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, false)
+    private fun InputMethodSubtype.labels(element: KeyboardElement = KeyboardElement.ALPHABET) = build(this, element).real().map { it.label }
+    private val digits = "1234567890".map { it.toString() }
+
+    /** keyboard and designer have to show the same */
+    private fun checkNumberRow(s: InputMethodSubtype, page: DesignPage, shown: Boolean) {
+        val labels = s.labels(page.element)
+        assertEquals(shown, labels.take(10) == digits, "$page $labels")
+        val rows = DesignStore.load(ime, s, page)
+        assertEquals(shown, LayoutDesign.numberRow(rows) == 0)
+        assertEquals(rows.flatten().count { !it.isGap }, labels.size)
+        assertEquals(rows.size, build(s, page.element).real().map { it.y }.distinct().size)
+    }
+
+    @Test fun numberRowSettingWorksWithDesign() {
+        listOf(false, true).forEach { atStart ->
+            showNumberRow(atStart)
+            var s = subtype("en-US", "qwerty")
+            DesignPage.entries.forEach { page ->
+                build(s, page.element) // loads the settings
+                val rows = DesignStore.load(ime, s, page)
+                s = DesignStore.save(ime, s, page, LayoutDesign.change(rows, Position(rows.lastIndex, 0)) { it.copy(width = 0.12f) })
+            }
+            assertEquals(atStart, isShown())
+            listOf(!atStart, atStart, !atStart).forEach { show ->
+                showNumberRow(show)
+                checkNumberRow(s, DesignPage.LETTERS, show)
+                checkNumberRow(s, DesignPage.SYMBOLS, true) // there is a setting to always have it there
+                checkNumberRow(s, DesignPage.MORE_SYMBOLS, show)
+                val q = build(s, KeyboardElement.ALPHABET).real().first { it.label == "q" }
+                if (!show) assertTrue(q.popupKeys!!.any { it.mLabel == "1" } && q.hintLabel == "1", q.describe())
+            }
+        }
+    }
+
+    @Test fun numberRowInDesignerChangesSetting() {
+        showNumberRow(false)
+        var s = subtype("en-US", "qwerty")
+        build(s, KeyboardElement.ALPHABET)
+        val without = DesignStore.load(ime, s, DesignPage.LETTERS)
+        val with = LayoutDesign.withNumberRow(without, LayoutDesign.NumberRowChange.Add, { DesignStore.usualNumberRow(ime, s, DesignPage.LETTERS) }, true)
+        s = DesignStore.save(ime, s, DesignPage.LETTERS, with)
+        assertTrue(isShown())
+        checkNumberRow(s, DesignPage.LETTERS, true)
+        assertEquals(with, DesignStore.load(ime, s, DesignPage.LETTERS))
+        // the settings for the number row are used too
+        prefs.edit { putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, true) }
+        assertEquals("!", s.labels(KeyboardElement.ALPHABET_MANUAL_SHIFTED).first())
+        prefs.edit { putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, false) }
+        assertEquals("1", s.labels(KeyboardElement.ALPHABET_MANUAL_SHIFTED).first())
+        // changed by the user: stays like that when switched off and on
+        val changed = LayoutDesign.change(DesignStore.load(ime, s, DesignPage.LETTERS), Position(0, 0)) { it.withAction(KeyAction("€")) }
+        s = DesignStore.save(ime, s, DesignPage.LETTERS, changed)
+        assertTrue(isShown())
+        showNumberRow(false)
+        assertEquals("q", s.labels().first())
+        showNumberRow(true)
+        assertEquals("€", s.labels().first())
+        // removed in the designer
+        s = DesignStore.save(ime, s, DesignPage.LETTERS, LayoutDesign.removeRow(changed, 0))
+        assertTrue(!isShown())
+        assertEquals("q", s.labels().first())
+        showNumberRow(true)
+        checkNumberRow(s, DesignPage.LETTERS, true)
+    }
+
+    @Test fun numberRowOfOldDesigns() {
+        // saved before the setting had an effect, without a mark
+        showNumberRow(false)
+        val s = DesignStore.save(ime, subtype("en-US", "qwerty"), DesignPage.LETTERS, rows)
+        LayoutUtilsCustom.getLayoutFiles(LayoutType.MAIN, ime).single().writeText(LayoutDesign.write(rows, "qwerty"))
+        showNumberRow(true)
+        checkNumberRow(s, DesignPage.LETTERS, true)
+        // digits that are always there
+        showNumberRow(false)
+        var pc = subtype("en-US", "pcqwerty")
+        val before = pc.labels()
+        pc = DesignStore.save(ime, pc, DesignPage.LETTERS, DesignStore.load(ime, pc, DesignPage.LETTERS))
+        assertTrue(!isShown())
+        assertEquals(before, pc.labels())
+        // another symbol page than the setting says
+        val without = DesignStore.load(ime, s, DesignPage.SYMBOLS).drop(1)
+        val s2 = DesignStore.save(ime, s, DesignPage.SYMBOLS, without)
+        assertTrue(!isShown())
+        showNumberRow(true)
+        checkNumberRow(s2, DesignPage.SYMBOLS, false)
+    }
+
     @Test fun commaInEmailFields() {
         val english = subtype("en-US", "qwerty")
         val s = DesignStore.save(ime, english, DesignPage.LETTERS, DesignStore.load(ime, english, DesignPage.LETTERS))

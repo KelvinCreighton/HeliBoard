@@ -59,6 +59,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -77,8 +78,10 @@ import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 import helium314.keyboard.latin.utils.getActivity
 import helium314.keyboard.settings.SettingsActivity
+import helium314.keyboard.settings.SettingsMap
 import helium314.keyboard.settings.dialogs.ConfirmationDialog
 import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
+import helium314.keyboard.settings.screens.SettingsPageContent
 import kotlin.math.roundToInt
 
 /** what the picked key is for */
@@ -92,8 +95,9 @@ private val pageNames = mapOf(
 
 /** Edit the whole keyboard on a picture of it */
 @OptIn(ExperimentalMaterial3Api::class)
+/** [show] is the key of a toolbar setting to scroll to */
 @Composable
-fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
+fun KeyboardDesignerScreen(show: String?, onClickBack: () -> Unit) {
     val ctx = LocalContext.current
     val model: DesignerModel = viewModel()
     remember(model) { KeyboardIconsSet.instance.loadIcons(ctx); model.start(ctx) }
@@ -102,6 +106,8 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
     val isLetters = model.page == DesignPage.LETTERS
 
     var pickFor: PickFor? by rememberSaveable { mutableStateOf(null) }
+    var isToolbar by rememberSaveable { mutableStateOf(show != null) }
+    var showSetting by rememberSaveable { mutableStateOf(show) } // only once
     var askUnsaved by rememberSaveable { mutableStateOf(false) }
     var askReset by rememberSaveable { mutableStateOf(false) }
     var isDragging by remember { mutableStateOf(false) }
@@ -126,10 +132,11 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
                 title = { Text(stringResource(R.string.designer_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { BackButton(::back) },
                 actions = {
-                    IconButton(model::undo, enabled = edit.undo.isNotEmpty()) { Icon(painterResource(R.drawable.ic_undo), stringResource(R.string.designer_undo)) }
-                    IconButton(model::redo, enabled = edit.redo.isNotEmpty()) { Icon(painterResource(R.drawable.ic_redo), stringResource(R.string.designer_redo)) }
-                    TextButton({ save() }, enabled = model.hasChanges) { Text(stringResource(R.string.save)) }
-                    if (edit.isDesigned) Box {
+                    // the toolbar settings are used immediately, there is nothing to undo or save
+                    if (!isToolbar) IconButton(model::undo, enabled = edit.undo.isNotEmpty()) { Icon(painterResource(R.drawable.ic_undo), stringResource(R.string.designer_undo)) }
+                    if (!isToolbar) IconButton(model::redo, enabled = edit.redo.isNotEmpty()) { Icon(painterResource(R.drawable.ic_redo), stringResource(R.string.designer_redo)) }
+                    if (!isToolbar || model.hasChanges) TextButton({ save() }, enabled = model.hasChanges) { Text(stringResource(R.string.save)) }
+                    if (edit.isDesigned && !isToolbar) Box {
                         var showMenu by remember { mutableStateOf(false) }
                         IconButton({ showMenu = true }) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.settings_more_options)) }
                         DropdownMenu(showMenu, { showMenu = false }) {
@@ -143,23 +150,33 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
         // not from the free height, which changes when the keyboard opens
         val screenHeight = LocalConfiguration.current.screenHeightDp
         val rowHeight = if (screenHeight < 700 || rows.size > 6) 42.dp else 48.dp
-        val keepVisible = screenHeight > rowHeight.value * rows.size + 380
+        val keepVisible = !isToolbar && screenHeight > rowHeight.value * rows.size + 380
         val scroll = rememberScrollState()
         LaunchedEffect(edit.selected) { if (keepVisible) scroll.scrollTo(0) }
         Column(
             Modifier.fillMaxSize().padding(padding).then(if (keepVisible) Modifier else Modifier.verticalScroll(scroll)),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            if (model.languages.size > 1)
+            if (model.languages.size > 1 && !isToolbar)
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
                     model.languages.forEachIndexed { i, subtype ->
                         FilterChip(model.language == i, { model.language = i }, { Text(subtype.displayName()) })
                     }
                 }
-            PrimaryTabRow(model.page.ordinal) {
+            PrimaryTabRow(if (isToolbar) DesignPage.entries.size else model.page.ordinal) {
+                @Composable fun PageTab(name: Int, selected: Boolean, onClick: () -> Unit) =
+                    Tab(selected, onClick, text = { Text(stringResource(name), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis) })
                 DesignPage.entries.forEach { page ->
-                    Tab(model.page == page, { model.page = page }, text = { Text(stringResource(pageNames[page]!!), maxLines = 1, overflow = TextOverflow.Ellipsis) })
+                    PageTab(pageNames[page]!!, !isToolbar && model.page == page) { model.page = page; isToolbar = false; showSetting = null }
                 }
+                PageTab(R.string.settings_screen_toolbar, isToolbar) { isToolbar = true }
+            }
+            if (isToolbar) {
+                Column(Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = 12.dp)) {
+                    DemoToolbar(Modifier.padding(top = 12.dp))
+                    SettingsPageContent(SettingsMap.page(SettingsMap.TOOLBAR)!!, showSetting)
+                }
+                return@Column
             }
             Text(
                 stringResource(if (isDragging) R.string.designer_hint_dragging else R.string.designer_hint),
@@ -193,6 +210,12 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
                     if (missing.isNotEmpty())
                         Text(stringResource(R.string.designer_missing, missing.joinToString(", ") { KeyCatalog.name(ctx, KeyAction(it)) }),
                             Modifier.padding(horizontal = 4.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    if (isLetters) Panel {
+                        val hasNumberRow = LayoutDesign.numberRow(rows) >= 0
+                        Line(R.string.number_row) {
+                            Switch(hasNumberRow, { model.showNumberRow(ctx, it) }, enabled = if (hasNumberRow) rows.size > 1 else rows.size < LayoutDesign.MAX_ROWS)
+                        }
+                    }
                     OutlinedButton({ pickFor = PickFor.ROW_BELOW }, enabled = rows.size < LayoutDesign.MAX_ROWS) {
                         Icon(painterResource(R.drawable.ic_plus), null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.designer_add_row))

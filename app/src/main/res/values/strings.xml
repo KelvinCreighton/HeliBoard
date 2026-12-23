@@ -1404,8 +1404,8 @@ New dictionary:
     <string name="settings_more_options_summary">Rarely needed settings</string>
     <string name="settings_needs_on">Only works with “%s” turned on. Tap to go there.</string>
     <string name="settings_needs_other">Only works with another choice for “%s”. Tap to go there.</string>
-    <string name="settings_page_languages">Languages &amp; layouts</string>
-    <string name="settings_page_languages_summary">Languages, layouts, switching</string>
+    <string name="settings_page_languages">Keyboard setup</string>
+    <string name="settings_page_languages_summary">Languages, layout, toolbar, clipboard</string>
     <string name="settings_page_look">Look &amp; size</string>
     <string name="settings_page_look_summary">Theme, keyboard size, fonts, emoji</string>
     <string name="settings_page_keys">Keys</string>
@@ -1414,13 +1414,11 @@ New dictionary:
     <string name="settings_page_correction_summary">Typos, suggestions, spaces, capitals</string>
     <string name="settings_page_swiping">Swiping</string>
     <string name="settings_page_swiping_summary">Swipe typing, space bar, delete key</string>
-    <string name="settings_page_toolbar">Toolbar &amp; clipboard</string>
-    <string name="settings_page_toolbar_summary">Buttons above the keys, copied texts</string>
     <string name="settings_page_words">Your words &amp; privacy</string>
     <string name="settings_page_words_summary">Learned words, dictionaries, incognito</string>
     <string name="settings_page_system">Backup &amp; about</string>
     <string name="settings_page_system_summary">Backup, physical keyboard, help</string>
-    <string name="settings_group_languages">Languages and layouts</string>
+    <string name="settings_group_languages">Your keyboard</string>
     <string name="settings_group_switching">Switching language</string>
     <string name="settings_group_special_characters">Special characters</string>
     <string name="settings_group_layouts">Layouts</string>
@@ -1436,6 +1434,7 @@ New dictionary:
     <string name="settings_group_swipe_typing">Swipe typing</string>
     <string name="settings_group_space_bar">Space bar</string>
     <string name="settings_group_delete_key">Delete key</string>
+    <string name="settings_group_toolbar_opening">When the toolbar opens and closes</string>
     <string name="settings_group_clipboard">Clipboard</string>
     <string name="settings_group_your_words">Your words</string>
     <string name="settings_group_learning">Learning and privacy</string>
@@ -1504,7 +1503,7 @@ New dictionary:
     <!-- keyboard designer -->
     <string name="designer">Design your keyboard</string>
     <string name="designer_title">Your keyboard</string>
-    <string name="designer_summary">Put every key where you want it: letters, functions, symbols, sizes</string>
+    <string name="designer_summary">Put every key where you want it, and choose the buttons of the toolbar</string>
     <string name="designer_page_letters">Letters</string>
     <string name="designer_page_symbols">Symbols</string>
     <string name="designer_page_more_symbols">More symbols</string>
@@ -1521,7 +1520,7 @@ New dictionary:
     <string name="designer_reset">Back to the standard keyboard</string>
     <string name="designer_reset_message">The page “%s” will look like before you designed it. Your design of this page is deleted.</string>
     <string name="designer_missing">Missing: %s. The keyboard still works, but is harder to use without.</string>
-    <string name="designer_note">Your design has all keys, so settings that add keys, such as the number row and the emoji key, don’t change it. More rows make the keyboard taller.</string>
+    <string name="designer_note">The number row can also be switched on and off in the settings for keys. Other settings that add keys, such as the emoji key, don’t change your design. More rows make the keyboard taller.</string>
     <string name="designer_note_symbols">All languages use this page.</string>
     <string name="designer_add_row">Add row</string>
     <string name="designer_change">Change key</string>

@@ -72,6 +72,14 @@ class DesignerModel : ViewModel() {
             selected = selected?.takeIf { s -> LayoutDesign.key(rows, s) != null })
     }
 
+    fun showNumberRow(context: Context, show: Boolean) {
+        val rows = edits[key(page)]?.rows ?: return
+        val row = LayoutDesign.numberRow(rows)
+        val change = if (show) LayoutDesign.NumberRowChange.Add else LayoutDesign.NumberRowChange.Remove(row)
+        if (show != (row >= 0))
+            change(LayoutDesign.withNumberRow(rows, change, { DesignStore.usualNumberRow(context, subtype, page) }, page == DesignPage.LETTERS), null)
+    }
+
     fun undo() = update {
         val rows = it.undo.lastOrNull() ?: return@update it
         it.copy(rows = rows, undo = it.undo.dropLast(1), redo = it.redo + listOf(it.rows), selected = null, lastChange = null)
@@ -88,7 +96,8 @@ class DesignerModel : ViewModel() {
     fun save(context: Context) {
         val shownLanguage = language
         try {
-            edits.filterValues { it.isChanged }.forEach { (key, edit) ->
+            // the letters last: they can change the setting for the number row, which the other pages follow
+            edits.filterValues { it.isChanged }.toList().sortedByDescending { it.first.second }.forEach { (key, edit) ->
                 if (key.first.isNotEmpty()) language = key.first.toInt()
                 setSubtype(DesignStore.save(context, subtype, key.second, edit.rows))
                 edits[key] = edit.copy(saved = edit.rows, isDesigned = true, lastChange = null)

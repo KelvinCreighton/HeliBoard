@@ -271,7 +271,8 @@ class KeyboardSwitcher private constructor() {
     ) {
         val builder = KeyboardLayoutSet.Builder(themeContext, editorInfo, settingsValues)
         val keyboardWidth = ResourceUtils.getKeyboardWidth(themeContext, settingsValues)
-        ResourceUtils.sWholeKeyboardRows = LayoutParser.getWholeKeyboardRows(LayoutType.MAIN, richImm.currentSubtype.mainLayoutName, themeContext)
+        ResourceUtils.sWholeKeyboardRows = LayoutParser.getDesign(LayoutType.MAIN, richImm.currentSubtype.mainLayoutName, themeContext)
+            ?.rowCount(settingsValues.mShowsNumberRow) ?: 0
         val keyboardHeight = ResourceUtils.getKeyboardHeight(themeContext.resources, settingsValues)
         keyboardLayoutSet = builder.setKeyboardGeometry(keyboardWidth, keyboardHeight)
             .setSubtype(richImm.currentSubtype)

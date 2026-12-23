@@ -5,6 +5,8 @@ import android.content.Context
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodSubtype
+import androidx.core.content.edit
+import helium314.keyboard.keyboard.Key
 import helium314.keyboard.keyboard.KeyboardElement
 import helium314.keyboard.keyboard.KeyboardId
 import helium314.keyboard.keyboard.KeyboardLayoutSet
@@ -59,12 +61,25 @@ object DesignStore {
     /** the design if there is one, otherwise all keys of the keyboard as it is now */
     fun load(context: Context, subtype: InputMethodSubtype, page: DesignPage): Rows {
         readDesign(context, layoutName(context, subtype, page), page)?.let { content ->
-            runCatching { LayoutDesign.read(content) }.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return it }
+            val rows = runCatching { LayoutDesign.read(content) }.getOrNull()?.takeIf { it.isNotEmpty() } ?: return@let
+            val change = LayoutDesign.numberRowInfo(content, rows).change(isNumberRowOn(context, page))
+            return LayoutDesign.withNumberRow(rows, change, { usualNumberRow(context, subtype, page) }, page == DesignPage.LETTERS)
         }
         return capture(context, subtype, page)
     }
 
-    private fun parse(context: Context, subtype: InputMethodSubtype, element: KeyboardElement): Pair<KeyboardParams, List<List<Captured>>> {
+    private fun isNumberRowOn(context: Context, page: DesignPage): Boolean {
+        val prefs = context.prefs()
+        return prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, Defaults.PREF_SHOW_NUMBER_ROW) || page == DesignPage.SYMBOLS
+                && prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW_IN_SYMBOLS, Defaults.PREF_SHOW_NUMBER_ROW_IN_SYMBOLS)
+    }
+
+    /** the number row the keyboard has without a design */
+    fun usualNumberRow(context: Context, subtype: InputMethodSubtype, page: DesignPage): List<DesignKey> =
+        capture(context, subtype, page) { listOf(it.parseNumberRowKeys()) }.first()
+
+    private fun parse(context: Context, subtype: InputMethodSubtype, element: KeyboardElement,
+                      getRows: (KeyboardParser) -> List<List<Key.KeyParams>>): Pair<KeyboardParams, List<List<Captured>>> {
         if (Settings.getValues() == null)
             Settings.getInstance().loadSettings(context)
         val setParams = KeyboardLayoutSet.Params()
@@ -77,7 +92,7 @@ object DesignStore {
         params.mId = KeyboardId(element, setParams)
         KeyboardBuilder(context, params).setupParams()
         val parser = KeyboardParser(params, context)
-        val rows = parser.parseLayout().map { row ->
+        val rows = getRows(parser).map { row ->
             row.map { key ->
                 val data = parser.sources[key] ?: return@map Captured(DesignKey(null, key.mWidth))
                 // same as in createPopupKeysArray
@@ -108,10 +123,11 @@ object DesignStore {
 
     private class Captured(val key: DesignKey)
 
-    fun capture(context: Context, subtype: InputMethodSubtype, page: DesignPage): Rows {
-        val (params, rows) = parse(context, subtype, page.element)
+    fun capture(context: Context, subtype: InputMethodSubtype, page: DesignPage,
+                getRows: (KeyboardParser) -> List<List<Key.KeyParams>> = { it.parseLayout() }): Rows {
+        val (params, rows) = parse(context, subtype, page.element, getRows)
         // letters are upper case after shift, but some layouts have other keys
-        fun parseShifted(element: KeyboardElement) = if (page == DesignPage.LETTERS) parse(context, subtype, element).second else null
+        fun parseShifted(element: KeyboardElement) = if (page == DesignPage.LETTERS) parse(context, subtype, element, getRows).second else null
         val shifted = parseShifted(KeyboardElement.ALPHABET_MANUAL_SHIFTED)
         val automatic = parseShifted(KeyboardElement.ALPHABET_AUTOMATIC_SHIFTED)
         val locked = parseShifted(KeyboardElement.ALPHABET_SHIFT_LOCKED)
@@ -139,14 +155,32 @@ object DesignStore {
         if (size > 2 && first().isGap && last().isGap && abs(first().width - last().width) < 0.001f) subList(1, lastIndex)
         else this
 
-    /** makes [rows] the layout for the language, and @return the language with the new layout */
+    /**
+     *  Makes [rows] the layout for the language, and @return the language with the new layout.
+     *  If the number row of the letters was added or removed, the setting for it is changed too.
+     */
     fun save(context: Context, subtype: InputMethodSubtype, page: DesignPage, rows: Rows): InputMethodSubtype {
         val current = layoutName(context, subtype, page)
         val currentDesign = readDesign(context, current, page)
         val name = if (currentDesign != null) current
             else LayoutUtilsCustom.getLayoutName(freeDisplayName(context, subtype, page), page.type, subtype.locale())
         val base = currentDesign?.let { LayoutDesign.readBase(it) } ?: if (currentDesign == null) current else page.type.default
-        LayoutUtilsCustom.getLayoutFile(name, page.type, context).writeText(LayoutDesign.write(rows, base))
+        val isOn = isNumberRowOn(context, page)
+        val hasNumberRow = LayoutDesign.numberRow(rows) >= 0
+        val wasSwitched = hasNumberRow != (LayoutDesign.numberRow(load(context, subtype, page)) >= 0)
+        val wasOwn = currentDesign?.let { LayoutDesign.numberRowInfo(it).mode } == LayoutDesign.NumberRowMode.OWN
+        val switchSetting = wasSwitched && page == DesignPage.LETTERS && hasNumberRow != isOn
+        val mode = when {
+            page == DesignPage.LETTERS && !wasSwitched && (wasOwn || hasNumberRow != isOn) -> LayoutDesign.NumberRowMode.OWN
+            page != DesignPage.LETTERS && (wasSwitched || wasOwn || hasNumberRow != isOn) -> LayoutDesign.NumberRowMode.OWN
+            hasNumberRow && rows[LayoutDesign.numberRow(rows)] == usualNumberRow(context, subtype, page) -> LayoutDesign.NumberRowMode.STANDARD
+            else -> LayoutDesign.NumberRowMode.CUSTOM
+        }
+        LayoutUtilsCustom.getLayoutFile(name, page.type, context).writeText(LayoutDesign.write(rows, base, mode))
+        if (switchSetting) {
+            context.prefs().edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, hasNumberRow) }
+            Settings.getInstance().loadSettings(context)
+        }
         LayoutUtilsCustom.onLayoutFileChanged()
         LayoutParser.clearCache()
         val noShift = page == DesignPage.LETTERS && !ScriptUtils.scriptSupportsUppercase(subtype.locale()) && !LayoutDesign.hasShift(rows)
