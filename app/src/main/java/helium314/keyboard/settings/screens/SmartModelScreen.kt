@@ -27,6 +27,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.smartcorrect.CorrectionMemory
@@ -49,14 +54,22 @@ import helium314.keyboard.latin.utils.prefs
 import kotlin.math.roundToInt
 
 /** how the learned words and corrections are listed; remembered between visits */
-private enum class SortOrder(val label: Int) {
-    MOST_WRITTEN(R.string.smart_model_sort_most), LEAST_WRITTEN(R.string.smart_model_sort_least), A_TO_Z(R.string.smart_model_sort_az), Z_TO_A(R.string.smart_model_sort_za)
+private enum class SortOrder(private val wordLabel: Int, private val correctionLabel: Int = wordLabel) {
+    MOST_WRITTEN(R.string.smart_model_sort_most, R.string.smart_model_sort_most_used),
+    LEAST_WRITTEN(R.string.smart_model_sort_least, R.string.smart_model_sort_least_used),
+    A_TO_Z(R.string.smart_model_sort_az),
+    Z_TO_A(R.string.smart_model_sort_za);
+
+    fun label(tab: ModelTab) = if (tab == ModelTab.WORDS) wordLabel else correctionLabel
 }
 private const val PREF_SORT = "smart_model_sort"
 
+/** Corrections come first: there are far fewer of them than words. */
+private enum class ModelTab { CORRECTIONS, WORDS, STATUS }
+
 private sealed interface ModelItem {
     data object Overview : ModelItem
-    data class Header(val text: String, val sortable: Boolean = false) : ModelItem
+    data object Sort : ModelItem
     data class Word(val word: String, val count: Float) : ModelItem
     data class Correction(val entry: CorrectionMemory.Entry) : ModelItem
     data class Note(val text: String) : ModelItem
@@ -91,6 +104,12 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
             SortOrder.Z_TO_A -> all.sortedWith(alphabetical.reversed())
         }
     }
+    fun findWords(term: String) = if (term.isBlank()) words else words.filter { it.first.contains(term.trim(), true) }
+    fun findCorrections(term: String) = if (term.isBlank()) corrections
+        else corrections.filter { it.typed.contains(term.trim(), true) || it.corrected.contains(term.trim(), true) }
+    var selectedTab by rememberSaveable { mutableStateOf(ModelTab.CORRECTIONS) }
+    // there is nothing to search in the status
+    fun shownTab(term: String) = if (selectedTab == ModelTab.STATUS && term.isNotBlank()) ModelTab.CORRECTIONS else selectedTab
     var deleteWord: String? by remember { mutableStateOf(null) }
     var deleteCorrection: CorrectionMemory.Entry? by remember { mutableStateOf(null) }
     var addWord by remember { mutableStateOf(false) }
@@ -121,45 +140,52 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
             },
             stringResource(R.string.smart_correct_reset) to { reset = true },
         ),
+        listKey = selectedTab,
+        header = { term ->
+            val tabs = ModelTab.entries.filter { it != ModelTab.STATUS || term.isBlank() }
+            PrimaryTabRow(tabs.indexOf(shownTab(term))) {
+                tabs.forEach { tab ->
+                    val name = when (tab) {
+                        ModelTab.CORRECTIONS -> stringResource(R.string.smart_model_corrections, findCorrections(term).size)
+                        ModelTab.WORDS -> stringResource(R.string.smart_model_words, findWords(term).size)
+                        ModelTab.STATUS -> stringResource(R.string.smart_model_status)
+                    }
+                    Tab(tab == shownTab(term), { selectedTab = tab },
+                        text = { Text(name, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis) })
+                }
+            }
+        },
         filteredItems = { term ->
-            val t = term.trim()
-            buildList {
-                if (t.isEmpty()) add(ModelItem.Overview)
-                val w = if (t.isEmpty()) words else words.filter { it.first.contains(t, ignoreCase = true) }
-                add(ModelItem.Header(ctx.getString(R.string.smart_model_words, w.size), sortable = true))
-                if (w.isEmpty()) add(ModelItem.Note(ctx.getString(
-                    if (t.isEmpty()) R.string.smart_model_no_words else R.string.smart_model_nothing_found)))
-                w.forEach { add(ModelItem.Word(it.first, it.second)) }
-                val c = if (t.isEmpty()) corrections
-                    else corrections.filter { it.typed.contains(t, true) || it.corrected.contains(t, true) }
-                add(ModelItem.Header(ctx.getString(R.string.smart_model_corrections, c.size)))
-                if (c.isEmpty()) add(ModelItem.Note(ctx.getString(
-                    if (t.isEmpty()) R.string.smart_model_no_corrections else R.string.smart_model_nothing_found)))
-                c.forEach { add(ModelItem.Correction(it)) }
+            val tab = shownTab(term)
+            val items = when (tab) {
+                ModelTab.CORRECTIONS -> findCorrections(term).map { ModelItem.Correction(it) }
+                ModelTab.WORDS -> findWords(term).map { ModelItem.Word(it.first, it.second) }
+                ModelTab.STATUS -> listOf(ModelItem.Overview)
+            }
+            when {
+                tab == ModelTab.STATUS -> items
+                items.isNotEmpty() -> listOf(ModelItem.Sort) + items
+                term.isNotBlank() -> listOf(ModelItem.Note(ctx.getString(R.string.smart_model_nothing_found)))
+                tab == ModelTab.WORDS -> listOf(ModelItem.Note(ctx.getString(R.string.smart_model_no_words)))
+                else -> listOf(ModelItem.Note(ctx.getString(R.string.smart_model_no_corrections)))
             }
         },
         itemContent = { item ->
             when (item) {
                 ModelItem.Overview -> Overview(version)
-                is ModelItem.Header -> Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp)
-                ) {
-                    Text(item.text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(vertical = 8.dp))
-                    if (item.sortable) Box {
-                        var open by remember { mutableStateOf(false) }
-                        TextButton(onClick = { open = true }) {
-                            Text(stringResource(R.string.smart_model_sort, stringResource(sort.label)) + " ▾")
-                        }
-                        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                            SortOrder.entries.forEach { s ->
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(s.label)) },
-                                    onClick = { open = false; setSort(s) },
-                                )
-                            }
+                ModelItem.Sort -> Box(Modifier.fillMaxWidth().wrapContentSize(Alignment.CenterEnd).padding(end = 4.dp)) {
+                    // only the two lists have this, and searching in the status shows corrections
+                    val tab = if (selectedTab == ModelTab.WORDS) ModelTab.WORDS else ModelTab.CORRECTIONS
+                    var open by remember { mutableStateOf(false) }
+                    TextButton(onClick = { open = true }) {
+                        Text(stringResource(R.string.smart_model_sort, stringResource(sort.label(tab))) + " ▾")
+                    }
+                    DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                        SortOrder.entries.forEach { s ->
+                            DropdownMenuItem(
+                                text = { Text(stringResource(s.label(tab))) },
+                                onClick = { open = false; setSort(s) },
+                            )
                         }
                     }
                 }
@@ -199,7 +225,7 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
             }
         }
     )
-    ExtendedFloatingActionButton(
+    if (selectedTab == ModelTab.WORDS) ExtendedFloatingActionButton(
         onClick = { addWord = true },
         text = { Text(stringResource(R.string.smart_model_add_word)) },
         icon = { Icon(painterResource(R.drawable.ic_plus), null) },

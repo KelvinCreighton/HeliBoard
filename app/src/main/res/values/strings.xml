@@ -1355,6 +1355,7 @@ New dictionary:
     <string name="smart_model_title" translatable="false">Language model</string>
     <string name="smart_model_words" translatable="false">Learned words (%d)</string>
     <string name="smart_model_corrections" translatable="false">Remembered corrections (%d)</string>
+    <string name="smart_model_status" translatable="false">Status</string>
     <string name="smart_model_no_words" translatable="false">Nothing learned yet. Words are learned as you type.</string>
     <string name="smart_model_no_corrections" translatable="false">None yet. Corrections you keep, undo or pick by hand show up here.</string>
     <string name="smart_model_nothing_found" translatable="false">Nothing found.</string>
@@ -1380,6 +1381,8 @@ New dictionary:
     <string name="smart_model_sort" translatable="false">Sort: %s</string>
     <string name="smart_model_sort_most" translatable="false">Most written</string>
     <string name="smart_model_sort_least" translatable="false">Least written</string>
+    <string name="smart_model_sort_most_used" translatable="false">Most used</string>
+    <string name="smart_model_sort_least_used" translatable="false">Least used</string>
     <string name="smart_model_sort_az" translatable="false">A → Z</string>
     <string name="smart_model_sort_za" translatable="false">Z → A</string>
     <string name="smart_model_save" translatable="false">Save learned words to file</string>

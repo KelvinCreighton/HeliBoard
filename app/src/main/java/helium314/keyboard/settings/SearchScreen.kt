@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -85,6 +86,8 @@ fun <T: Any?> SearchScreen(
     menu: List<Pair<String, () -> Unit>>? = null,
     searchHint: String? = null,
     searchAlwaysVisible: Boolean = false, // otherwise there is a button for it
+    listKey: Any? = null, // the list starts at the top when this changes, for screens with several lists
+    header: @Composable ((String) -> Unit)? = null, // stays above the list, gets the search text
     content: @Composable (ColumnScope.() -> Unit)? = null,
 ) {
     // searchText and showSearch should have the same remember or rememberSaveable
@@ -171,15 +174,18 @@ fun <T: Any?> SearchScreen(
                         content()
                     }
                 } else {
+                    header?.invoke(searchText.text)
                     val items = filteredItems(searchText.text)
                     Scaffold(
                         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
                     ) { innerPadding ->
                         if (items.isEmpty() && searchText.text.isNotBlank())
                             Text(stringResource(R.string.settings_search_nothing), Modifier.padding(innerPadding).padding(16.dp))
-                        LazyColumn(contentPadding = innerPadding) {
-                            items(items) {
-                                itemContent(it)
+                        key(listKey) {
+                            LazyColumn(contentPadding = innerPadding) {
+                                items(items) {
+                                    itemContent(it)
+                                }
                             }
                         }
                     }

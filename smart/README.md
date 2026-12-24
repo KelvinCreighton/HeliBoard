@@ -39,8 +39,8 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
 * A word that only the keyboard's typing history knows no longer counts as a dictionary word.
 * Undoing an earlier-word fix (backspace, or going back and writing the word differently) is remembered as a rejected
   correction, and the word counts the fix moved are moved back.
-* Settings → Your words & privacy → Learned words and AI status: language model state and speed, learned words and
-  remembered corrections, with search, delete, "Add word", and in the menu: save / load learned words as a zip
+* Settings → Your words & privacy → Learned words and AI status: tabs for remembered corrections, learned words, and
+  language model state and speed, with search, delete, "Add word", and in the menu: save / load learned words as a zip
   (`ngram.tsv` + `corrections.tsv`; loading replaces what is on the device) and "Forget everything".
 * The bin on a long-pressed suggestion only unlearns the word (language model + typing history), it never blocks it.
 * Symbols inside a word ("co.e", "h3llo", "tha5s") are fixed like typos (`ContextReviser.symbolFix`, also for earlier
