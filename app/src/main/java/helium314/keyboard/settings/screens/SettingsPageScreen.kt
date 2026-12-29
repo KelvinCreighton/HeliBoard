@@ -152,7 +152,7 @@ private fun SettingsGroup(group: Group, show: String?, change: Int) {
 }
 
 /** changing it changes it for all profiles */
-private fun isSharedByProfiles(key: String) = Profiles.isGlobal(key) || key == SettingsWithoutKey.LOAD_GESTURE_LIB
+private fun isSharedByProfiles(key: String) = Profiles.isGlobal(key)
 
 /** scrolls to the content and marks it for a moment */
 @Composable
@@ -237,10 +237,6 @@ fun createLinkSettings(context: Context) = listOf(
     Setting(context, SettingsWithoutKey.DESIGNER, R.string.designer) {
         Preference(name = it.title,
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Designer) }) { NextScreenIcon() }
-    },
-    Setting(context, SettingsWithoutKey.DICTIONARIES, R.string.dictionary_settings_category, R.string.settings_dictionaries_summary) {
-        Preference(name = it.title, description = it.description,
-            onClick = { SettingsDestination.navigateTo(SettingsDestination.Dictionaries) }) { NextScreenIcon() }
     },
 )
 

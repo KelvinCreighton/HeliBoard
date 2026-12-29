@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">Inserta un punto seguido de un espacio al pulsar dos veces la barra espaciadora</string>
     <string name="auto_cap">"Mayúsculas automáticas"</string>
     <string name="auto_cap_summary">Escribe en mayúscula la primera palabra de cada frase</string>
-    <string name="edit_personal_dictionary">"Diccionario personal"</string>
     <string name="main_dictionary">"Diccionario principal"</string>
     <string name="prefs_show_suggestions">Sugerencias de corrección</string>
     <string name="prefs_show_suggestions_summary">Muestra palabras sugeridas al escribir</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Autocorrección"</string>
     <string name="auto_correction_summary">La barra espaciadora y los signos de puntuación corrigen automáticamente las palabras mal escritas</string>
     <string name="auto_correction_threshold_mode_off">"Desactivado"</string>
-    <string name="auto_correction_threshold_mode_modest">Moderada</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agresiva"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Muy agresiva"</string>
     <string name="bigram_prediction">Sugerencias de la siguiente palabra</string>
     <string name="bigram_prediction_summary">Utiliza la palabra anterior para generar sugerencias</string>
     <string name="gesture_input">"Habilitar escritura gestual"</string>
     <string name="gesture_input_summary">Escribe una palabra deslizando el dedo sobre las letras</string>
     <string name="gesture_preview_trail">"Mostrar recorrido del gesto"</string>
-    <string name="gesture_floating_preview_text">"Vista previa dinámica flotante"</string>
-    <string name="gesture_space_aware">Gestos para frases</string>
-    <string name="gesture_space_aware_summary">Introduce espacios al deslizar el dedo por la tecla Espacio mientras escribes con gestos</string>
     <string name="subtype_en_GB">Inglés (Reino Unido)</string>
     <string name="subtype_en_US">Inglés (EE.UU.)</string>
     <string name="subtype_es_US">"Español (EE.UU.)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Ajustes"</string>
     <string name="delete">"Eliminar"</string>
     <string name="version_text">Versión %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Acceso directo:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Idioma:"</string>
-    <string name="user_dict_settings_add_word_hint">"Escribe una palabra"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Introducir"</string>
     <string name="user_dict_settings_edit_dialog_title">"Editar palabra"</string>
-    <string name="user_dict_settings_all_languages">"Todos los idiomas"</string>
-    <string name="user_dict_settings_more_languages">"Más idiomas…"</string>
     <string name="day_night_mode_summary">La apariencia seguirá los ajustes del sistema</string>
     <string name="settings_category_additional_keys">Teclas adicionales</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Cambiar método de entrada con la barra espaciadora</string>
@@ -123,7 +110,6 @@
     <string name="enable_clipboard_history_summary">Si se desactiva, la tecla del portapapeles pegará el contenido disponible si lo hay</string>
     <string name="autospace_after_punctuation">Espacio automático tras puntuación</string>
     <string name="autospace_after_punctuation_summary">Inserta automáticamente un espacio después de los signos de puntuación al escribir una palabra nueva</string>
-    <string name="auto_correction_confidence">Sensibilidad de la autocorrección</string>
     <string name="select_input_method">"Selecciona un método de entrada"</string>
     <string name="undo">"Deshacer"</string>
     <string name="redo">"Rehacer"</string>
@@ -136,8 +122,6 @@
     <string name="label_search_key">"Buscar"</string>
     <string name="label_pause_key">"Pausar"</string>
     <string name="label_wait_key">"Espera"</string>
-    <string name="add_to_personal_dictionary">Añadir palabras al diccionario personal</string>
-    <string name="add_to_personal_dictionary_summary">Utiliza el diccionario personal del dispositivo para guardar las palabras aprendidas</string>
     <string name="prefs_always_show_suggestions">Mostrar siempre sugerencias</string>
     <string name="more_autocorrect_summary">Activa la autocorrección incluso en los campos de texto que no la solicitan explícitamente</string>
     <string name="backup_restore_title">Copia de seguridad y restauración</string>
@@ -146,11 +130,6 @@
     <string name="button_backup">Copia de seguridad</string>
     <string name="button_restore">Restaurar</string>
     <string name="secondary_locale">Escritura multilingüe</string>
-    <string name="load_gesture_library">Cargar la biblioteca de escritura gestual</string>
-    <string name="load_gesture_library_summary">Permite cargar una biblioteca nativa para habilitar la escritura gestual</string>
-    <string name="checksum_mismatch_message">Archivo de biblioteca desconocido. ¿Seguro que proviene de una fuente confiable y es para «%s»?</string>
-    <string name="load_gesture_library_button_load">Cargar biblioteca</string>
-    <string name="load_gesture_library_button_delete">Borrar biblioteca</string>
     <string name="show_popup_keys_title">Mostrar más letras con diacríticos en la ventana emergente</string>
     <string name="show_popup_keys_more">Añadir variantes comunes</string>
     <string name="show_popup_keys_all">Añadir todas las variantes disponibles</string>
@@ -180,8 +159,6 @@
     <string name="dictionary_file_error">Error: Archivo no válido</string>
     <string name="dictionary_file_wrong_script">Error: script incompatible con este teclado</string>
     <string name="dictionary_load_error">Error al cargar diccionario</string>
-    <string name="user_dict_settings_add_weight_value">Ancho:</string>
-    <string name="user_dict_word_already_present">Esta palabra ya está presente en el diccionario del usuario %s. Por favor, escriba otra.</string>
     <string name="user_dict_add_word_button">Añadir una palabra</string>
     <string name="theme_style">Estilo</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Redondeado</string>
@@ -208,7 +185,6 @@
     <string name="prefs_always_show_suggestions_summary">Ignora la solicitud de otras aplicaciones para desactivar las sugerencias (puede causar problemas)</string>
     <string name="more_autocorrect">Autocorrección ampliada</string>
     <string name="backup_restore_message">Guardar o cargar desde un archivo. Advertencia: la restauración sobrescribirá los datos existentes</string>
-    <string name="load_gesture_library_message">Se necesita la biblioteca para \'%s\'. Las bibliotecas incompatibles pueden causar errores al usar la escritura gestual. \n\nAdvertencia: cargar código externo puede suponer un riesgo para la seguridad. Utiliza solo bibliotecas de fuentes confiables.</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Borrar portapapeles</string>
     <string name="button_title_add_custom_layout">Añadir diseño personalizado</string>
     <string name="message_add_custom_layout">Seleccione un archivo en un formato compatible. La información sobre los formatos está disponible %s.</string>
@@ -245,8 +221,6 @@
     <string name="prefs_bottom_padding_scale">Escala del relleno inferior</string>
     <string name="select_color_key">Texto de tecla</string>
     <string name="select_color_accent">Acento</string>
-    <string name="center_suggestion_text_to_enter">Usar siempre la sugerencia central</string>
-    <string name="center_suggestion_text_to_enter_summary">Al pulsar espacio o un signo de puntuación, se insertará la sugerencia central</string>
     <string name="localized_number_row_summary">Utiliza los números del idioma en lugar de los latinos</string>
     <string name="layout_symbols_arabic" tools:keep="@string/layout_symbols_arabic">Símbolos (Árabe)</string>
     <string name="layout_phone" tools:keep="@string/layout_phone">Teléfono</string>
@@ -303,13 +277,9 @@
     <string name="no_dictionary_message">"Sin un diccionario, solo obtendrás sugerencias para el texto que hayas introducido anteriormente.&lt;br&gt;\n        Puedes descargar diccionarios %1$s, o comprobar si un diccionario para «%2$s» se puede descargar directamente %3$s."</string>
     <string name="gesture_floating_preview_static">Vista previa flotante</string>
     <string name="gesture_floating_preview_static_summary">Muestra la palabra sugerida mientras escribes con gestos</string>
-    <string name="gesture_trail_fadeout_duration">Duración del rastro del gesto</string>
     <string name="suggest_clipboard_content">Sugerencias del portapapeles</string>
     <string name="suggest_clipboard_content_summary">Muestra el contenido copiado recientemente en la barra de sugerencias</string>
-    <string name="gesture_floating_preview_dynamic_summary">Mueve la vista previa mientras escribes con gestos</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Fila numérica</string>
-    <string name="gesture_fast_typing_cooldown">Intervalo de escritura rápida</string>
-    <string name="gesture_fast_typing_cooldown_instant">Iniciar siempre al instante</string>
     <string name="prefs_space_bar_text">Texto personalizado en la barra de espacio</string>
     <string name="customize_currencies">Personalizar divisas</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Fila inferior de Emoji</string>
@@ -328,7 +298,6 @@
     <string name="after_emoji">Seleccionar emoji en las vista de emojis</string>
     <string name="after_clip">Seleccionar entrada del historial del portapapeles</string>
     <string name="after_symbol_and_space">Al presionar Intro o espacio después de otras teclas en la vista de símbolos</string>
-    <string name="space_swipe_toggle_numpad_entry">Alternar teclado numérico</string>
     <string name="remove_redundant_popups_summary">Eliminar las teclas emergentes que están presentes en el diseño base</string>
     <string name="remove_redundant_popups">Remover emergentes redundantes</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Enter</string>
@@ -353,8 +322,6 @@
     <string name="subtype_generic_phonetic">%s (Fonético)</string>
     <string name="prefs_key_emoji_max_sdk">Sustituir versión de Emoji</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="auto_correct_shortcuts_summary">Sustituye automáticamente las abreviaturas por las palabras completas</string>
-    <string name="auto_correct_shortcuts">Autocorrección de abreviaturas</string>
     <string name="custom_font">Establecer una fuente personalizada desde un archivo</string>
     <string name="customize_background_image_landscape">Establecer imagen de fondo (horizontal)</string>
     <string name="summary_customize_background_image_landscape">Si no se establece, se utilizará la imagen vertical</string>
@@ -362,8 +329,6 @@
     <string name="prefs_emoji_font_scale">Tamaño de fuente de la vista Emoji</string>
     <string name="prefs_side_padding_scale">Escala de relleno lateral</string>
     <string name="custom_subtype">Subtipo personalizado</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Los campos de edición web (presentes sobre todo en los navegadores) suelen causar problemas con la opción de mostrar siempre sugerencias</string>
-    <string name="prefs_always_show_suggestions_except_web_text">No mostrar siempre sugerencias en campos de edición web</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Fila de números (básica)</string>
     <string name="subtype_baishakhi_bn_IN">%s (Baishakhi)</string>
     <string name="name_invalid">Nombre inválido</string>
@@ -371,18 +336,13 @@
     <string name="backspace_reverts_autocorrect">Retroceso deshace la autocorrección</string>
     <string name="show_tld_popup_keys">Mostrar dominios TLD en teclas emergentes</string>
     <string name="autospace_after_suggestion">Espacio automático tras elegir una sugerencia</string>
-    <string name="autospace_after_gesture_typing">Espacio automático después de la escritura gestual</string>
-    <string name="shift_removes_autospace">Sin espacio automático al pulsar Mayús</string>
-    <string name="shift_removes_autospace_summary">Mayús cancela el espacio automático pendiente</string>
     <string name="discussion_section_link">sección de discusión</string>
-    <string name="autospace_before_gesture_typing">Espacio automático antes de la escritura gestual</string>
     <string name="show_tld_popup_keys_summary">Sustituye los símbolos emergentes de la tecla «.» por extensiones de dominio (como .com o .org) al escribir URL o correos electrónicos</string>
     <string name="timestamp_format_title">Formato de fecha y hora</string>
     <string name="after_numpad_and_space">Pulsar intro o espacio después de otras teclas en el teclado numérico</string>
     <string name="delete_confirmation">¿Borrar %s realmente?</string>
     <string name="settings_screen_secondary_layouts">Diseños secundarios</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Teclas funcionales (pantalla grande)</string>
-    <string name="prefs_language_swipe_distance">Distancia de deslizamiento para cambiar de idioma</string>
     <string name="locales_with_dict">Idiomas con diccionarios</string>
     <string name="split" tools:keep="@string/split">Teclado dividido</string>
     <string name="layout_in_use">Advertencia: el diseño está en uso actualmente</string>
@@ -396,8 +356,6 @@
     <string name="show_emoji_descriptions">Muestra la descripción del emoji al mantener pulsado</string>
     <string name="use_apps_dict">Buscar nombres de aplicaciones</string>
     <string name="use_apps_dict_summary">Utiliza los nombres de las aplicaciones instaladas para sugerencias y correcciones</string>
-    <string name="suggest_punctuation">Sugerencias de puntuación</string>
-    <string name="suggest_punctuation_summary">Muestra signos de puntuación cuando no haya otras sugerencias disponibles</string>
     <string name="clipboard_history_pinned_first">Mostrar los elementos fijados arriba</string>
     <string name="backup_restored">Copia de seguridad restaurada</string>
     <string name="save_subtype_per_app">Recordar el idioma por aplicación</string>
@@ -471,11 +429,8 @@
     <string name="gesture_data_please_switch_keyboard">Cambia a %s</string>
     <string name="gesture_data_share_limit">Para evitar superar los límites de tamaño, solo se exportarán las primeras %s palabras</string>
     <string name="folded">Plegado</string>
-    <string name="custom_punctuation_suggestions">Configurar sugerencias de puntuación</string>
     <string name="space_swipe_touchpad_mode_entry">Panel táctil</string>
     <string name="touchpad_sensitivity">Sensibilidad del panel táctil</string>
-    <string name="touchpad_edge_scroll">Desplazamiento por el borde</string>
-    <string name="touchpad_edge_scroll_description">Desplazamiento automático al llegar al borde del teclado</string>
     <string name="spell_check_suggestions">Activar/desactivar las sugerencias del corrector ortográfico</string>
     <string name="spell_check_suggestions_summary">Muestra sugerencias al seleccionar una palabra subrayada en rojo. Requiere configurar la aplicación como corrector ortográfico predeterminado.</string>
     <string name="prefs_key_gap_scale">Separación entre las teclas</string>
@@ -522,12 +477,9 @@
     <string name="gesture_data_swipe_o_scope">Herramienta para visualizar datos de gestos: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="about_community_links">Enlaces de la comunidad</string>
     <string name="about_community_links_description">Temas, editor de diseño, debates,…</string>
-    <string name="auto_correct_capitalized_suggestions">Corrección automática de sugerencias en mayúsculas</string>
-    <string name="auto_correct_capitalized_suggestions_description">Después de presionar shift para poner en mayúscula las sugerencias, se activará la autocorrección</string>
     <string name="prefs_hint_font_scale">ajustar el tamaño del texto de las atajos visuales</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Cruceta</string>
-    <string name="space_swipe_toggle_dpad_entry">Alternar cruceta</string>
     <string name="recent_emojis_cleared">Borrados los emojis recientes</string>
     <string name="prefs_enable_hardware_keyboard">Compatibilidad con teclado físico</string>
     <string name="accent_shifted_icon">Icono de mayúsculas resaltado</string>

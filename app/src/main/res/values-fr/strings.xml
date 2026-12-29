@@ -24,13 +24,10 @@
     <string name="use_contacts_dict_summary">Utilise les noms de contacts pour les suggestions et les corrections</string>
     <string name="use_personalized_dicts">"Suggestions personnalisées"</string>
     <string name="disable_personalized_dicts_message">Attention : la désactivation de ce paramètre effacera les données apprises.</string>
-    <string name="add_to_personal_dictionary">Ajouter les mots au dictionnaire personnel</string>
-    <string name="add_to_personal_dictionary_summary">Enregistre les mots appris dans le dictionnaire personnel de l\'appareil</string>
     <string name="use_double_space_period">"Point et espace"</string>
     <string name="use_double_space_period_summary">"Appuyez deux fois sur la barre d\'espace pour insérer un point et un espace"</string>
     <string name="auto_cap">"Majuscules automatique"</string>
     <string name="auto_cap_summary">"Majuscule au premier mot de chaque phrase"</string>
-    <string name="edit_personal_dictionary">"Dictionnaire personnel"</string>
     <string name="main_dictionary">"Dictionnaire principal"</string>
     <string name="prefs_show_suggestions">"Suggestions de correction"</string>
     <string name="prefs_show_suggestions_summary">"Affiche les mots suggérés lors de la saisie"</string>
@@ -43,17 +40,11 @@
     <string name="more_autocorrect">Correction automatique avancée</string>
     <string name="more_autocorrect_summary">La correction automatique fonctionne même si le champ de saisie ne le demande pas explicitement</string>
     <string name="auto_correction_threshold_mode_off">"Désactiver"</string>
-    <string name="auto_correction_threshold_mode_modest">"Simple"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Forcée"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Très proactive"</string>
     <string name="bigram_prediction">"Suggestions pour le mot suivant"</string>
     <string name="bigram_prediction_summary">"Utilise le mot précédent pour les suggestions"</string>
     <string name="gesture_input">"Activer la saisie gestuelle"</string>
     <string name="gesture_input_summary">"Saisit un mot en faisant glisser le doigt sur les lettres"</string>
     <string name="gesture_preview_trail">"Afficher le tracé du geste"</string>
-    <string name="gesture_floating_preview_text">"Aperçu flottant dynamique"</string>
-    <string name="gesture_space_aware">"Geste multiterme"</string>
-    <string name="gesture_space_aware_summary">"Saisir des espaces lors des gestes en glissant vers la barre d\'espace"</string>
     <string name="subtype_en_GB">"Anglais (Royaume-Uni)"</string>
     <string name="subtype_en_US">"Anglais (États-Unis)"</string>
     <string name="subtype_es_US">"Espagnol (États-Unis)"</string>
@@ -124,15 +115,7 @@ Nouveau dictionnaire:
     <string name="dictionary_available">Dictionnaires disponibles</string>
     <string name="delete">"Supprimer"</string>
     <string name="version_text">Version %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Raccourci :"</string>
-    <string name="user_dict_settings_add_weight_value">Poids :</string>
-    <string name="user_dict_settings_add_locale_option_name">"Langue :"</string>
-    <string name="user_dict_settings_add_word_hint">"Saisissez un mot"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Raccourci facultatif"</string>
     <string name="user_dict_settings_edit_dialog_title">"Modifier le mot"</string>
-    <string name="user_dict_settings_all_languages">"Pour toutes les langues"</string>
-    <string name="user_dict_settings_more_languages">"Plus de langues…"</string>
-    <string name="user_dict_word_already_present">Ce mot est déjà présent dans le dictionnaire utilisateur %s. Veuillez en saisir un autre.</string>
     <string name="user_dict_add_word_button">Ajouter un mot</string>
     <string name="spell_checker_service_name">Correcteur orthographique HeliBoard</string>
     <string name="android_spell_checker_settings">Paramètres du correcteur orthographique HeliBoard</string>
@@ -146,12 +129,6 @@ Nouveau dictionnaire:
     <string name="button_backup">Sauvegarder</string>
     <string name="button_restore">Restaurer</string>
     <string name="secondary_locale">Saisie multilingue</string>
-    <string name="load_gesture_library">Charger la bibliothèque de saisie gestuelle</string>
-    <string name="load_gesture_library_summary">Fournir une bibliothèque native pour activer la saisie gestuelle</string>
-    <string name="load_gesture_library_message">Vous aurez besoin de la bibliothèque \'%s\'. Les bibliothèques incompatibles peuvent crasher lors de l\'utilisation de la saisie gestuelle. \n\nAttention : le chargement de fichier externe peut constituer un risque pour la sécurité. N\'utilisez qu\'une bibliothèque provenant d\'une source en laquelle vous avez confiance.</string>
-    <string name="checksum_mismatch_message">Fichier de bibliothèque inconnu. Êtes-vous sûr qu\'il provient d\'une source fiable et que c\'est pour \'%s\' ?</string>
-    <string name="load_gesture_library_button_load">Charger bibliothèque</string>
-    <string name="load_gesture_library_button_delete">Supprimer bibliothèque</string>
     <string name="ime_settings">Paramètres d\'HeliBoard</string>
     <string name="settings_category_input">Saisie</string>
     <string name="settings_category_correction">Corrections</string>
@@ -244,7 +221,6 @@ Nouveau dictionnaire:
     <string name="show_popup_keys_all">Ajouter toutes les variantes disponibles</string>
     <string name="url_detection_title">Détection d\'URL</string>
     <string name="url_detection_summary">Essaye de détecter les URL et autres éléments similaires comme un seul mot</string>
-    <string name="auto_correction_confidence">Confiance dans la correction automatique</string>
     <string name="select_input_method">"Sélectionnez le mode de saisie"</string>
     <string name="settings_screen_appearance">"Apparence"</string>
     <string name="dialog_close">Fermer</string>
@@ -285,8 +261,6 @@ Nouveau dictionnaire:
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Symboles</string>
     <string name="subtype_generic_student">%s (Étudiant)</string>
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
-    <string name="center_suggestion_text_to_enter">Toujours utiliser la suggestion du milieu</string>
-    <string name="center_suggestion_text_to_enter_summary">En appuyant sur espace ou sur un signe de ponctuation, la suggestion du milieu sera saisie</string>
     <string name="close_history" tools:keep="@string/close_history">Fermer le presse-papiers</string>
     <string name="clipboard_toolbar_keys">Sélectionner les touches de la barre d\'outils du presse-papiers</string>
     <string name="subtype_generic_extended">%s (Étendu)</string>
@@ -307,8 +281,6 @@ Nouveau dictionnaire:
     <string name="auto_show_toolbar">Afficher automatiquement la barre d\'outils</string>
     <string name="language_switch_key_behavior">Comportement de la touche de changement de langue</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
-    <string name="gesture_fast_typing_cooldown">Temps de réponse de la saisie rapide</string>
-    <string name="gesture_fast_typing_cooldown_instant">Commencer toujours instantanément</string>
     <string name="customize_currencies">Personnaliser les devises</string>
     <string name="customize_currencies_detail">Définir le symbole principal et jusqu\'à 6 symboles secondaires, séparés par un espace</string>
     <string name="load">Charger</string>
@@ -322,7 +294,6 @@ Nouveau dictionnaire:
     <string name="word_right" tools:keep="@string/word_right">Mot de droite</string>
     <string name="page_up" tools:keep="@string/page_up">Haut de page</string>
     <string name="page_down" tools:keep="@string/page_down">Bas de page</string>
-    <string name="space_swipe_toggle_numpad_entry">Basculer vers le pavé numérique</string>
     <string name="switch_keyboard_after">Passer au clavier principal après avoir…</string>
     <string name="after_clip">Sélectionné une entrée dans l\'historique du presse-papiers</string>
     <string name="after_symbol_and_space">Appuyé sur Entrée ou sur la barre d\'espace après la sélection d\'un symbole dans la vue des symboles</string>
@@ -331,9 +302,7 @@ Nouveau dictionnaire:
     <string name="remove_redundant_popups_summary">Supprimer les touches pop-up déjà présentes dans la disposition de base</string>
     <string name="remove_redundant_popups">Supprimer les pop-ups redondants</string>
     <string name="gesture_floating_preview_static_summary">Voir le mot proposé lors d\'un geste</string>
-    <string name="gesture_floating_preview_dynamic_summary">Déplacer l\'aperçu pendant un geste</string>
     <string name="gesture_floating_preview_static">Aperçu flottant</string>
-    <string name="gesture_trail_fadeout_duration">Durée du tracé du geste</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Rangée de chiffres</string>
     <string name="prefs_space_bar_text">Texte personnalisé sur la barre d\'espace</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Rangée inférieure du presse-papier</string>
@@ -359,15 +328,12 @@ Nouveau dictionnaire:
     <string name="subtype_generic_phonetic">%s (Phonétique)</string>
     <string name="prefs_key_emoji_max_sdk">Remplacer la version des émojis</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="auto_correct_shortcuts">Correction automatique des raccourcis</string>
-    <string name="auto_correct_shortcuts_summary">Lorsque les raccourcis sont activés, ils peuvent être étendus par correction automatique</string>
     <string name="custom_font">Définir une police personnalisée à partir d\'un fichier</string>
     <string name="summary_customize_background_image_landscape">Si non défini, l\'image portrait sera utilisée</string>
     <string name="customize_background_image_landscape">Définir l\'image d\'arrière-plan (paysage)</string>
     <string name="prefs_font_scale">Échelle de police du clavier</string>
     <string name="prefs_emoji_font_scale">Échelle de police de la vue Emoji</string>
     <string name="prefs_side_padding_scale">Espacement latéral</string>
-    <string name="prefs_language_swipe_distance">Distance de balayage pour changer de langue</string>
     <string name="split" tools:keep="@string/split">Clavier divisé</string>
     <string name="delete_confirmation">Voulez-vous vraiment supprimer %s ?</string>
     <string name="name_invalid">Nom invalide</string>
@@ -383,16 +349,10 @@ Nouveau dictionnaire:
     <string name="show_tld_popup_keys">Afficher les suggestions de domaines (TLD)</string>
     <string name="show_tld_popup_keys_summary">Remplacer les suggestions de la touche point par des extensions de domaine (TLD) lors de la saisie d’URL ou d’adresses e-mail</string>
     <string name="after_numpad_and_space">Appuyé sur Entrée ou sur la barre d\'espace après d\'autres touches du pavé numérique</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Les champs d\'édition Web (principalement présents dans les navigateurs) sont une cause très courante de problèmes avec le paramètre « Toujours afficher les suggestions »</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Rangée numérique (standard)</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Ne pas forcer l\'affichage des suggestions pour les champs de saisie web</string>
     <string name="settings_category_space">Espace</string>
-    <string name="autospace_before_gesture_typing">Espace automatique avant de saisir un mot par geste</string>
-    <string name="autospace_after_gesture_typing">Espace automatique après la saisie gestuelle d\'un mot</string>
-    <string name="shift_removes_autospace_summary">Shift supprime l\'espace automatique en attente</string>
     <string name="autospace_after_suggestion">Espace automatique après avoir sélectionné une suggestion</string>
     <string name="backspace_reverts_autocorrect">La touche Retour arrière annule la correction automatique</string>
-    <string name="shift_removes_autospace">Pas d\'espace automatique lors de l\'appui sur Maj</string>
     <string name="timestamp_format_title">Format de la clé d\'horodatage</string>
     <string name="subtype_dag">Dagbani</string>
     <string name="subtype_st">Sesotho</string>
@@ -414,8 +374,6 @@ Nouveau dictionnaire:
     <string name="suggest_emojis_summary">Utiliser le dictionnaire d\'emojis dans les suggestions normales</string>
     <string name="suggest_emojis">Suggérer des émojis</string>
     <string name="space_swipe_hide_keyboard_entry">Masquer le clavier</string>
-    <string name="suggest_punctuation">Suggestions de ponctuation</string>
-    <string name="suggest_punctuation_summary">Afficher la ponctuation lorsqu\'aucune autre suggestion n\'est disponible</string>
     <string name="about_wiki_link_description">Le Wiki peut être amélioré par n\'importe quel utilisateur de GitHub !</string>
     <string name="about_wiki_link">Accéder au Wiki</string>
     <string name="save_subtype_per_app">Mémoriser la langue par application</string>
@@ -476,11 +434,8 @@ Nouveau dictionnaire:
     <string name="gesture_data_share_limit">Pour éviter de dépasser les limites de taille, seuls les %s premiers mots seront exportés</string>
     <string name="gesture_data_links">Information sur la collecte active :</string>
     <string name="folded">Plié</string>
-    <string name="custom_punctuation_suggestions">Définir les suggestions de ponctuation</string>
     <string name="space_swipe_touchpad_mode_entry">Mode pavé tactile</string>
     <string name="touchpad_sensitivity">Sensibilité du pavé tactile</string>
-    <string name="touchpad_edge_scroll">Défilement sur le bord du pavé tactile</string>
-    <string name="touchpad_edge_scroll_description">Défilement automatique lors du glissement vers le bord du clavier</string>
     <string name="spell_check_suggestions">Afficher les suggestions du correcteur orthographique</string>
     <string name="spell_check_suggestions_summary">Afficher des suggestions lors de la sélection d\'un mot souligné en rouge. Nécessite de définir l\'application comme correcteur orthographique par défaut.</string>
     <string name="prefs_key_gap_scale">Échelle de l\'espace entre les touches</string>
@@ -525,14 +480,11 @@ Nouveau dictionnaire:
     <string name="gesture_data_add_key">Ajouter la touche de la barre d\'outils</string>
     <string name="gesture_data_no_known_dict">La collecte de données en arrière-plan ne récupère que les mots provenant de dictionnaires intégrés ou disponibles dans le &lt;a href=%s&gt;référentiel de dictionnaires&lt;/a&gt;. Actuellement, vous n\'avez aucun dictionnaire de ce type activé.</string>
     <string name="gesture_data_swipe_o_scope">Outil pour visualiser les données gestuelles : &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
-    <string name="auto_correct_capitalized_suggestions">Suggestions de correction automatique en majuscules</string>
-    <string name="auto_correct_capitalized_suggestions_description">Après avoir appuyé sur la touche Maj pour mettre en majuscule les suggestions, la correction automatique se déclenchera</string>
     <string name="prefs_hint_font_scale">Taille de police des infobulles</string>
     <string name="about_community_links">Liens communautaires</string>
     <string name="about_community_links_description">Thèmes, éditeur de mise en page, discussions, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Pavé directionnel</string>
-    <string name="space_swipe_toggle_dpad_entry">Basculer vers le pavé directionnel</string>
     <string name="recent_emojis_cleared">Émojis récents effacés</string>
     <string name="prefs_enable_hardware_keyboard">Prise en charge du clavier physique</string>
     <string name="accent_shifted_icon">Icône de majuscule accentuée</string>

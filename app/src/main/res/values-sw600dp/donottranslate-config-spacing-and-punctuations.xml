@@ -4,6 +4,4 @@
     SPDX-License-Identifier: Apache-2.0
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <!-- Symbols that are suggested between words -->
-    <string name="suggested_punctuations">:,;,\",(,),\',-,/,@,_</string>
 </resources>

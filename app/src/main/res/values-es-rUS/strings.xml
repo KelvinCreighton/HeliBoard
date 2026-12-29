@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Tocar dos veces la barra espaciadora inserta un punto y espacio."</string>
     <string name="auto_cap">"Mayúsculas automáticas"</string>
     <string name="auto_cap_summary">"Escribe con mayúscula la primera palabra de cada frase"</string>
-    <string name="edit_personal_dictionary">"Diccionario personal"</string>
     <string name="main_dictionary">"Diccionario principal"</string>
     <string name="prefs_show_suggestions">"Mostrar sugerencias de correcciones"</string>
     <string name="prefs_show_suggestions_summary">"Mostrar palabras sugeridas al escribir"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Corrección automática"</string>
     <string name="auto_correction_summary">"La barra espaciadora y las teclas de puntuación insertan automáticamente la palabra corregida"</string>
     <string name="auto_correction_threshold_mode_off">"Desactivado"</string>
-    <string name="auto_correction_threshold_mode_modest">"Moderado"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Intensa"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Muy intensa"</string>
     <string name="bigram_prediction">"Suger. de próxima palabra"</string>
     <string name="bigram_prediction_summary">"Usar la palabra anterior para hacer sugerencias"</string>
     <string name="gesture_input">"Habilitar escritura gestual"</string>
     <string name="gesture_input_summary">"Ingresa una palabra deslizando el dedo sobre las letras."</string>
     <string name="gesture_preview_trail">"Mostrar recorrido de gesto"</string>
-    <string name="gesture_floating_preview_text">"Vista previa dinámica flotante"</string>
-    <string name="gesture_space_aware">"Frase gestual"</string>
-    <string name="gesture_space_aware_summary">"Desliza el dedo hasta la tecla de espacio para ingresar espacios."</string>
     <string name="subtype_en_GB">"Inglés (Reino Unido)"</string>
     <string name="subtype_en_US">"Inglés (EE.UU.)"</string>
     <string name="subtype_es_US">"Español (EE.UU.)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Configuración"</string>
     <string name="delete">"Eliminar"</string>
     <string name="version_text">"Versión %1$s"</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Acceso directo:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Idioma:"</string>
-    <string name="user_dict_settings_add_word_hint">"Escribe una palabra"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Acceso directo opcional"</string>
     <string name="user_dict_settings_edit_dialog_title">"Editar palabra"</string>
-    <string name="user_dict_settings_all_languages">"Todos los idiomas"</string>
-    <string name="user_dict_settings_more_languages">"Más idiomas"</string>
     <string name="enable_clipboard_history">Habilitar historial del portapapeles</string>
     <string name="clipboard_history_retention_time">Tiempo para mantener el historial</string>
     <string name="abbreviation_unit_minutes">%smin.</string>
@@ -138,11 +125,9 @@
     <string name="split_spacer_scale">Distancia de dividido</string>
     <string name="language_switch_key_switch_both">Intercambiar ambos</string>
     <string name="disable_personalized_dicts_message">Advertencia: Desactivar esta opción eliminará la información aprendida</string>
-    <string name="add_to_personal_dictionary">Añadir palabras al diccionario personal</string>
     <string name="prefs_always_show_suggestions">Siempre mostrar sugerencias</string>
     <string name="more_autocorrect_summary">Autocorrección incluso cuando el campo de entrada no lo solicita explícitamente</string>
     <string name="more_autocorrect">Más autocorrecciones</string>
-    <string name="auto_correction_confidence">Confianza de autocorrección</string>
     <string name="backup_restore_title">Copia de seguridad y restauración</string>
     <string name="backup_restore_message">Guardar o cargar desde archivo. Advertencia: la restauración sobrescribirá los datos existentes</string>
     <string name="backup_error">Error de copia de seguridad: %s</string>
@@ -151,7 +136,6 @@
     <string name="layout_numpad_landscape" tools:keep="@string/layout_numpad_landscape">Teclado númerico (apaisado)</string>
     <string name="day_or_night_day">Día</string>
     <string name="day_or_night_night">Noche</string>
-    <string name="user_dict_settings_add_weight_value">Peso:</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">Violeta</string>
     <string name="text_tap_languages">Toca el idioma para abrir los ajustes</string>
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">Más símbolos</string>
@@ -164,17 +148,9 @@
     <string name="show_vertical_space_swipe">Gesto vertical en la barra espaciadora</string>
     <string name="action_none">Ninguna</string>
     <string name="space_swipe_move_cursor_entry">Mover cursor</string>
-    <string name="load_gesture_library">Cargar biblioteca de escritura gestual</string>
-    <string name="load_gesture_library_summary">Proporcionar una biblioteca nativa para permitir la escritura gestual</string>
     <string name="switch_language">Intercambiar idioma</string>
     <string name="button_restore">Restaurar</string>
     <string name="secondary_locale">Escritura multilingüe</string>
-    <string name="load_gesture_library_message">Necesitarás la biblioteca para \'%s\'. Las bibliotecas incompatibles pueden bloquearse al utilizar la escritura gestual.
-\n
-\nAdvertencia: cargar código externo puede ser un riesgo para la seguridad. Utiliza únicamente una biblioteca de una fuente en la que confíes.</string>
-    <string name="checksum_mismatch_message">Archivo de biblioteca desconocido. ¿Está seguro de que lo ha obtenido de una fuente de confianza y que es para \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Cargar librería</string>
-    <string name="load_gesture_library_button_delete">Eliminar librería</string>
     <string name="show_popup_keys_title">Mostrar más letras con diacríticos en la ventana emergente</string>
     <string name="show_popup_keys_normal">Mostrar las variantes definidas en los idiomas del teclado</string>
     <string name="show_popup_keys_more">Añadir variantes comunes</string>
@@ -237,7 +213,6 @@
     <string name="dictionary_file_wrong_script">Error: script no compatible con este teclado</string>
     <string name="dictionary_load_error">Error al cargar el archivo del diccionario</string>
     <string name="theme_style">Estilo</string>
-    <string name="user_dict_word_already_present">Esta palabra ya está presente en el diccionario del usuario %s. Por favor, escriba otra.</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Redondeado</string>
     <string name="theme_colors">Colores</string>
     <string name="theme_colors_night">Colores (noche)</string>
@@ -283,14 +258,11 @@
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">Indigo</string>
     <string name="full_left" tools:keep="@string/full_left">A la izquierda</string>
     <string name="subtype_generic_student">%s (Student)</string>
-    <string name="add_to_personal_dictionary_summary">Utilizar el diccionario personal del dispositivo para almacenar las palabras aprendidas</string>
     <string name="prefs_always_show_suggestions_summary">Ignorar la petición de otras aplicaciones de desactivar las sugerencias (puede producir problemas)</string>
     <string name="prefs_bottom_padding_scale">Escala del borde inferior</string>
     <string name="no_dictionary_message">"Sin diccionario, sólo obtendrá sugerencias para el texto que haya introducido anteriormente.&lt;br&gt;
 \n        Puede descargar los diccionarios %1$s, o comprobar si se puede descargar directamente un diccionario para \"%2$s\" %3$s."</string>
     <string name="hidden_features_message">► Pulsando prolongadamente la tecla del portapapeles (la opcional en la tira de sugerencias) se pega el contenido del portapapeles del sistema. &lt;br&gt; &lt;br&gt; ► Al pulsar prolongadamente las teclas de la barra de sugerencias, éstas se fijan a la barra de sugerencias. &lt;br&gt; &lt;br&gt; ► Pulse prolongadamente la tecla Coma para acceder a la vista del portapapeles, la vista de emoji, el modo de una mano, Ajustes o Cambiar idioma: &lt;br&gt; \t• La vista Emoji y el cambio de idioma desaparecerán si tienes activada la tecla correspondiente; &lt;br&gt; \t• Para algunas distribuciones no es la tecla Coma, sino la tecla en la misma posición (por ejemplo, es \'q\' para la distribución Dvorak). &lt;br&gt; &lt;br&gt; ► Cuando el modo incógnito está activado, no se aprende ninguna palabra ni se añaden emojis a los favoritos. &lt;br&gt; &lt;br&gt; ► Pulse el icono Incógnito para acceder a la barra de herramientas. &lt;br&gt; &lt;br&gt; ► Tecla deslizante: Desliza desde Mayúsculas a otra tecla para escribir una sola mayúscula: &lt;br&gt; \t• Esto también funciona con la tecla \'?123\' para escribir un solo símbolo del teclado de símbolos, y con las teclas relacionadas. &lt;br&gt; &lt;br&gt; ► Mantenga pulsada una sugerencia en la tira de sugerencias para mostrar más sugerencias, y el botón suprimir para eliminar esta sugerencia. &lt;br&gt; &lt;br&gt; ► Desliza el dedo hacia arriba desde una sugerencia para abrir más sugerencias y suéltalo para seleccionarla. &lt;br&gt; &lt;br&gt; ► Mantén pulsada una entrada del historial del portapapeles para anclarla (se mantendrá en el portapapeles hasta que la desancles). &lt;br&gt; &lt;br&gt; ► Puedes añadir diccionarios abriéndolos en un explorador de archivos: &lt;br&gt; \t• Esto sólo funciona con &lt;i&gt;content-uris&lt;/i&gt; y no con &lt;i&gt;file-uris&lt;/i&gt;, lo que significa que puede no funcionar con algunos exploradores de archivos. &lt;br&gt; &lt;br&gt; &lt;i&gt;Modo depuración / depurar APK&lt;/i&gt; &lt;br&gt; &lt;br&gt; \t• Pulsa prolongadamente una sugerencia para mostrar el diccionario de origen.&lt;br&gt; &lt;br&gt; \t• Cuando se utiliza el APK de depuración, se puede encontrar la Configuración de Depuración dentro de las Preferencias Avanzadas, aunque la utilidad es limitada excepto para volcar diccionarios en el registro. &lt;br&gt; &lt;br&gt; \t• En caso de que se bloquee una aplicación, se te preguntará si quieres los registros de bloqueo cuando abras la Configuración. &lt;br&gt; &lt;br&gt; \t• Al utilizar la escritura multilingüe, la barra espaciadora mostrará un indicador de confianza utilizado para determinar el idioma utilizado en ese momento. &lt;br&gt; &lt;br&gt; \t• Las sugerencias tendrán unos pequeños números en la parte superior mostrando alguna puntuación interna y el diccionario de fuentes (se puede desactivar). &lt;br&gt; &lt;br&gt; ► Para usuarios que realizan copias de seguridad manuales con acceso root: A partir de Android 7, el archivo de preferencias compartidas no está en la ubicación predeterminada, porque la aplicación está utilizando %s. &lt;br&gt; Esto es necesario para poder leer los ajustes antes de desbloquear el dispositivo, por ejemplo, en el arranque. &lt;br&gt; El archivo se encuentra en /data/user_de/0/package_id/shared_prefs/, aunque esto puede depender del dispositivo y de la versión de Android.</string>
-    <string name="center_suggestion_text_to_enter">Utilizar siempre la sugerencia del centro</string>
-    <string name="center_suggestion_text_to_enter_summary">Al presionar espacio o puntuación, se ingresará la sugerencia central</string>
     <string name="close_history" tools:keep="@string/close_history">Cerrar el historial del portapapeles</string>
     <string name="clipboard_toolbar_keys">Seleccionar teclas de la barra de herramientas del portapapeles</string>
     <string name="subtype_generic_extended">%s (Extendido)</string>
@@ -311,8 +283,6 @@
     <string name="auto_hide_toolbar_summary">Ocultar la barra de herramientas cuando las sugerencias estén disponibles</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="settings_screen_toolbar">Barra de herramientas</string>
-    <string name="gesture_fast_typing_cooldown">Enfriamiento de escritura rápida</string>
-    <string name="gesture_fast_typing_cooldown_instant">Siempre iniciar instantáneamente</string>
     <string name="customize_currencies">Personalizar divisas</string>
     <string name="page_end" tools:keep="@string/page_end">Final de página</string>
     <string name="page_start" tools:keep="@string/page_start">Inicio de página</string>
@@ -330,14 +300,11 @@
     <string name="after_emoji">Seleccionar un emoji en la vista de emojis</string>
     <string name="after_clip">Seleccionar una entrada en el historial del portapapeles</string>
     <string name="after_symbol_and_space">Presionar Ingresar o Espacio después de otras teclas en la vista de símbolos</string>
-    <string name="space_swipe_toggle_numpad_entry">Alternar al diseño numérico</string>
     <string name="remove_redundant_popups">Eliminar emergentes redundantes</string>
     <string name="remove_redundant_popups_summary">Elimina las teclas emergentes que no están presentes en el diseño base</string>
     <string name="show_popup_keys_main">Añadir variantes más comunes (Defecto)</string>
     <string name="gesture_floating_preview_static">Vista previa flotante</string>
     <string name="gesture_floating_preview_static_summary">Ver la palabra sugerida mientras de realizan gestos</string>
-    <string name="gesture_floating_preview_dynamic_summary">Mover la vista previa durante los gestos</string>
-    <string name="gesture_trail_fadeout_duration">Duración del rastro gestual</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Fila numérica</string>
     <string name="prefs_space_bar_text">Texto personalizado en la barra espaciadora</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Fila inferior de emojis</string>

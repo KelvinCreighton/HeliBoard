@@ -87,9 +87,7 @@ object SettingsMap {
     private val sound = on(Settings.PREF_SOUND_ON, Defaults.PREF_SOUND_ON)
 
     private val autocorrect = on(Settings.PREF_AUTO_CORRECTION, Defaults.PREF_AUTO_CORRECTION)
-    private val smart = on(SmartCorrect.PREF_ENABLED, true)
     private val sentence = on(SmartCorrect.PREF_NEURAL, true)
-    private val revise = on(SmartCorrect.PREF_REVISE, true)
     private val suggestionBar = Need(Settings.PREF_TOOLBAR_MODE, false) {
         Settings.readToolbarMode(it) in listOf(ToolbarMode.SUGGESTION_STRIP, ToolbarMode.EXPANDABLE)
     }
@@ -97,20 +95,10 @@ object SettingsMap {
     private val suggestionsOrAutocorrect = Need(Settings.PREF_SHOW_SUGGESTIONS) {
         autocorrect.isMet(it) || suggestionBar.isMet(it) && suggestions.isMet(it)
     }
-    private val alwaysSuggest = on(Settings.PREF_ALWAYS_SHOW_SUGGESTIONS, Defaults.PREF_ALWAYS_SHOW_SUGGESTIONS)
-    private val punctuation = on(Settings.PREF_SUGGEST_PUNCTUATION, Defaults.PREF_SUGGEST_PUNCTUATION)
-    private val learning = on(Settings.PREF_KEY_USE_PERSONALIZED_DICTS, Defaults.PREF_KEY_USE_PERSONALIZED_DICTS)
 
     private val swipeTyping = on(Settings.PREF_GESTURE_INPUT, Defaults.PREF_GESTURE_INPUT)
-    private val swipePreview = on(Settings.PREF_GESTURE_FLOATING_PREVIEW_TEXT, Defaults.PREF_GESTURE_FLOATING_PREVIEW_TEXT)
-    private val swipeTrail = Need(Settings.PREF_GESTURE_PREVIEW_TRAIL) {
-        it.getBoolean(Settings.PREF_GESTURE_PREVIEW_TRAIL, Defaults.PREF_GESTURE_PREVIEW_TRAIL) || swipePreview.isMet(it)
-    }
     private val touchpad = Need(Settings.PREF_SPACE_VERTICAL_SWIPE, false) {
         Settings.readVerticalSpaceSwipe(it) == SwipeAction.TOUCHPAD_MODE
-    }
-    private val languageSwipe = Need(Settings.PREF_SPACE_HORIZONTAL_SWIPE, false) {
-        Settings.readHorizontalSpaceSwipe(it) == SwipeAction.SWITCH_LANGUAGE || Settings.readVerticalSpaceSwipe(it) == SwipeAction.SWITCH_LANGUAGE
     }
 
     private fun toolbar(vararg modes: ToolbarMode) = Need(Settings.PREF_TOOLBAR_MODE, false) { Settings.readToolbarMode(it) in modes }
@@ -140,7 +128,7 @@ object SettingsMap {
         page(LANGUAGES, R.string.settings_page_languages, R.string.settings_page_languages_summary, R.drawable.ic_settings_preferences,
             groups = listOf(
                 group(R.string.settings_group_languages,
-                    item(SettingsWithoutKey.LANGUAGES, "accents diacritics umlaut foreign add keyboard qwerty azerty dvorak multilingual"),
+                    item(SettingsWithoutKey.LANGUAGES, "accents diacritics umlaut foreign add keyboard qwerty azerty dvorak multilingual dictionary dictionaries word list download"),
                     item(SettingsWithoutKey.DESIGNER, "show language key globe number row digits top show emoji key smiley arrow keys extra keys symbols layout functional keys custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order toolbar bar buttons pinned always visible profile character search button in the toolbar clipboard view numbers number pad numpad phone dpad emoji clipboard bottom row pages"),
                     item(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, "digits caps", available = { ctx ->
                         SubtypeSettings.getEnabledSubtypes(true).any { DesignStore.hasNumberRow(ctx, it) }
@@ -252,14 +240,11 @@ object SettingsMap {
         page(CORRECTION, R.string.settings_page_correction, R.string.settings_page_correction_summary, R.drawable.ic_settings_correction,
             groups = listOf(
                 group(R.string.settings_group_autocorrect,
-                    item(Settings.PREF_AUTO_CORRECTION, "spelling typos mistakes fix"),
+                    item(Settings.PREF_AUTO_CORRECTION, "spelling typos mistakes fix smart intelligent learning"),
+                    item(SmartCorrect.PREF_AGGRESSIVENESS, "strength strong weak more less confidence", autocorrect),
+                    item(SmartCorrect.PREF_NEURAL, "ai smart llm language model context grammar symbols battery"),
+                    item(SmartCorrect.PREF_REVISE, "ai previous past", autocorrect, sentence),
                     item(Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT, "undo delete", autocorrect),
-                    item(SmartCorrect.PREF_ENABLED, "ai intelligent learning spelling"),
-                    item(SmartCorrect.PREF_AGGRESSIVENESS, "ai strength strong weak more less", smart),
-                    item(SmartCorrect.PREF_NEURAL, "ai llm language model context grammar", smart),
-                    item(SmartCorrect.PREF_REVISE, "ai previous past", autocorrect, smart, sentence),
-                    item(SmartCorrect.PREF_REVISE_COUNT, "ai previous number how many", autocorrect, smart, sentence, revise),
-                    item(SmartCorrect.PREF_SYMBOL_FIX, "ai punctuation numbers", autocorrect, smart, sentence),
                 ),
                 group(R.string.settings_category_suggestions,
                     item(Settings.PREF_SHOW_SUGGESTIONS, "predictions words bar strip", suggestionBar),
@@ -277,24 +262,14 @@ object SettingsMap {
             ),
             more = listOf(
                 group(R.string.settings_group_autocorrect,
-                    item(Settings.PREF_AUTO_CORRECT_CONFIDENCE, "strength strong weak threshold", autocorrect),
                     item(Settings.PREF_MORE_AUTO_CORRECTION, "fields everywhere", autocorrect),
-                    item(Settings.PREF_AUTOCORRECT_SHORTCUTS, "abbreviations expand text", autocorrect),
-                    item(Settings.PREF_AUTOCORRECT_CAPITALIZED_SUGGESTION, "uppercase shift", autocorrect),
                     item(Settings.PREF_URL_DETECTION, "web address link email website"),
                     item(Settings.PREF_SPELLCHECK_SUGGEST, "red underline spell checker",
                         available = { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }),
                 ),
                 group(R.string.settings_category_suggestions,
-                    item(Settings.PREF_CENTER_SUGGESTION_TEXT_TO_ENTER, "center space", suggestionBar, suggestions),
                     item(Settings.PREF_INLINE_EMOJI_SEARCH, "colon smiley find", suggestionsOrAutocorrect),
                     item(Settings.PREF_ALWAYS_SHOW_SUGGESTIONS, "force apps", suggestionBar, suggestions),
-                    item(Settings.PREF_ALWAYS_SHOW_SUGGESTIONS_EXCEPT_WEB_TEXT, "browser website", suggestionBar, suggestions, alwaysSuggest),
-                    item(Settings.PREF_SUGGEST_PUNCTUATION, "comma dot question mark"),
-                    item(Settings.PREF_PUNCTUATION_SUGGESTIONS, "comma dot customize", punctuation),
-                ),
-                group(R.string.settings_group_spaces_capitals,
-                    item(Settings.PREF_SHIFT_REMOVES_AUTOSPACE, "automatic"),
                 ),
             )
         ),
@@ -304,28 +279,15 @@ object SettingsMap {
                     item(Settings.PREF_GESTURE_INPUT, "glide gesture slide swype", available = swipeAvailable),
                     item(Settings.PREF_GESTURE_PREVIEW_TRAIL, "glide gesture line", swipeTyping, available = swipeAvailable),
                     item(Settings.PREF_GESTURE_FLOATING_PREVIEW_TEXT, "glide gesture word popup", swipeTyping, available = swipeAvailable),
-                    item(Settings.PREF_GESTURE_FLOATING_PREVIEW_DYNAMIC, "glide gesture follow finger", swipeTyping, swipePreview, available = swipeAvailable),
-                    item(Settings.PREF_AUTOSPACE_BEFORE_GESTURE_TYPING, "glide gesture automatic", swipeTyping, available = swipeAvailable),
-                    item(Settings.PREF_AUTOSPACE_AFTER_GESTURE_TYPING, "glide gesture automatic", swipeTyping, available = swipeAvailable),
+                    item(Settings.PREF_AUTOSPACE_GESTURE_TYPING, "glide gesture autospace before after", swipeTyping, available = swipeAvailable),
                 ),
                 group(R.string.settings_group_space_bar,
                     item(Settings.PREF_SPACE_HORIZONTAL_SWIPE, "spacebar gesture cursor left right move"),
                     item(Settings.PREF_SPACE_VERTICAL_SWIPE, "spacebar gesture cursor up down hide touchpad move"),
-                    item(Settings.PREF_LANGUAGE_SWIPE_DISTANCE, "spacebar gesture sensitivity", languageSwipe),
                     item(Settings.PREF_TOUCHPAD_SENSITIVITY, "spacebar mouse cursor speed", touchpad),
-                    item(Settings.PREF_TOUCHPAD_EDGE_SCROLL, "spacebar mouse cursor", touchpad),
                 ),
                 group(R.string.settings_group_delete_key,
                     item(Settings.PREF_DELETE_SWIPE, "backspace gesture erase words"),
-                ),
-            ),
-            more = listOf(
-                group(R.string.settings_group_swipe_typing,
-                    item(Settings.PREF_GESTURE_FAST_TYPING_COOLDOWN, "glide gesture accidental delay", swipeTyping, available = swipeAvailable),
-                    item(Settings.PREF_GESTURE_TRAIL_FADEOUT_DURATION, "glide gesture line fade time", swipeTyping, swipeTrail, available = swipeAvailable),
-                    // the built-in decoder reads one word per swipe
-                    item(Settings.PREF_GESTURE_SPACE_AWARE, "glide gesture several words", swipeTyping, available = { JniUtils.sHaveGestureLib }),
-                    item(SettingsWithoutKey.LOAD_GESTURE_LIB, "glide gesture google file so", available = { BuildConfig.BUILD_TYPE != "nouserlib" }),
                 ),
             )
         ),
@@ -333,17 +295,15 @@ object SettingsMap {
             groups = listOf(
                 group(R.string.settings_group_your_words,
                     item(SettingsWithoutKey.TEXT_SHORTCUTS, "custom shortcut words abbreviation snippet expand replace add"),
-                    item(SettingsWithoutKey.EDIT_PERSONAL_DICTIONARY, "add custom words names"),
-                    item(SettingsWithoutKey.SMART_CORRECT_STATUS, "ai model speed corrections forget", smart),
-                    item(SettingsWithoutKey.DICTIONARIES, "download add language word list emoji"),
+                    item(SettingsWithoutKey.MY_WORDS, "add custom words names personal dictionary"),
+                    item(SettingsWithoutKey.SMART_CORRECT_STATUS, "learned words corrections ai language model speed save load"),
                 ),
-                group(R.string.settings_group_learning,
-                    item(Settings.PREF_ALWAYS_INCOGNITO_MODE, "private privacy secret"),
+                group(R.string.settings_group_privacy,
                     item(Settings.PREF_KEY_USE_PERSONALIZED_DICTS, "privacy history remember"),
-                    item(Settings.PREF_ADD_TO_PERSONAL_DICTIONARY, "learn save automatic", learning),
+                    item(Settings.PREF_ALWAYS_INCOGNITO_MODE, "private privacy secret"),
                     item(Settings.PREF_USE_CONTACTS, "people names privacy"),
                     item(Settings.PREF_USE_APPS, "applications names"),
-                    item(SettingsWithoutKey.SMART_CORRECT_RESET, "delete clear reset ai privacy"),
+                    item(SettingsWithoutKey.SMART_CORRECT_RESET, "delete clear reset ai privacy history learned words"),
                 ),
             )
         ),

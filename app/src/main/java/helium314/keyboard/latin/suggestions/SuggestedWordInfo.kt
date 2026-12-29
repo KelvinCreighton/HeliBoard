@@ -4,7 +4,6 @@ import android.view.inputmethod.CompletionInfo
 import helium314.keyboard.latin.common.StringUtils
 import helium314.keyboard.latin.common.isEmoji
 import helium314.keyboard.latin.dictionary.Dictionary
-import helium314.keyboard.latin.settings.Settings
 
 data class SuggestedWordInfo(
     val word: String,
@@ -67,7 +66,7 @@ data class SuggestedWordInfo(
     val isExactMatchWithIntentionalOmission get() = (kindAndFlags and KIND_FLAG_EXACT_MATCH_WITH_INTENTIONAL_OMISSION) != 0
 
     val isAppropriateForAutoCorrection get() = (kindAndFlags and KIND_FLAG_APPROPRIATE_FOR_AUTO_CORRECTION) != 0
-            || (isKindOf(KIND_SHORTCUT) && Settings.getValues().mAutoCorrectShortcuts)
+            || isKindOf(KIND_SHORTCUT)
 
     val isEmoji by lazy { isEmoji(word) }
 

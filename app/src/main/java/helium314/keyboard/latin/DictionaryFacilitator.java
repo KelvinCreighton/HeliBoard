@@ -158,6 +158,9 @@ public interface DictionaryFacilitator {
     /** Adds words to the user history now that would otherwise be added a little later. */
     default void addWaitingWordsToUserHistory() { }
 
+    /** Forgets the words that would be added to the user history a little later. */
+    default void dropWaitingWords() { }
+
     @NonNull List<DictionaryStats> getDictionaryStats(final Context context);
 
     enum UnlearnEvent { BACKSPACE, REJECTION, REVERT }

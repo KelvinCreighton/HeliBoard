@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Dobbeltrykk på mellomromstasten for punktum etterfulgt av mellomrom"</string>
     <string name="auto_cap">Automatisk stor forbokstav</string>
     <string name="auto_cap_summary">"Bruk stor forbokstav i det første ordet i hver setning"</string>
-    <string name="edit_personal_dictionary">"Personlig ordliste"</string>
     <string name="main_dictionary">"Hovedordliste"</string>
     <string name="prefs_show_suggestions">"Vis rettingsforslag"</string>
     <string name="prefs_show_suggestions_summary">"Vis ordforslag under skriving"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Autokorrektur"</string>
     <string name="auto_correction_summary">"Mellomromstast og skilletegn retter automatisk feilstavede ord"</string>
     <string name="auto_correction_threshold_mode_off">"Av"</string>
-    <string name="auto_correction_threshold_mode_modest">"Moderat"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Omfattende"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Veldig omfattende"</string>
     <string name="bigram_prediction">"Forslag til neste ord"</string>
     <string name="bigram_prediction_summary">"Bruk forrige ord til å lage forslag"</string>
     <string name="gesture_input">"Aktiver ordføring"</string>
     <string name="gesture_input_summary">Skriv inn et ord ved å sveipe over bokstavene</string>
     <string name="gesture_preview_trail">"Vis bevegelsesspor"</string>
-    <string name="gesture_floating_preview_text">Dynamisk flytende forhåndsvisning</string>
-    <string name="gesture_space_aware">"Frasebevegelse"</string>
-    <string name="gesture_space_aware_summary">"Sett inn mellomrom ved å dra fingeren til mellomromstasten"</string>
     <string name="subtype_en_GB">"Engelsk (Storbritannia)"</string>
     <string name="subtype_en_US">"Engelsk (USA)"</string>
     <string name="subtype_es_US">Spansk (USA)</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Innstillinger"</string>
     <string name="delete">"Slett"</string>
     <string name="version_text">Versjon %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Snarvei:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Språk:"</string>
-    <string name="user_dict_settings_add_word_hint">"Skriv inn et ord"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Valgfri snarvei"</string>
     <string name="user_dict_settings_edit_dialog_title">"Rediger ord"</string>
-    <string name="user_dict_settings_all_languages">"For alle språk"</string>
-    <string name="user_dict_settings_more_languages">Flere språk…</string>
     <string name="day_night_mode_summary">Utseendet følger systeminnstillingene</string>
     <string name="day_night_mode">Automatisk dag-/nattmodus</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Langt trykk på mellomromstasten åpner meny for valg av inndatametode</string>
@@ -133,12 +120,9 @@
     <string name="split_spacer_scale">Delingsmellomrom</string>
     <string name="settings_no_limit">Uten begrensninger</string>
     <string name="disable_personalized_dicts_message">Advarsel: Ved å skru av dette slettes også de lærte dataene</string>
-    <string name="add_to_personal_dictionary">Legg til ord i personlig ordbok</string>
     <string name="prefs_always_show_suggestions">Vis alltid forslag</string>
-    <string name="add_to_personal_dictionary_summary">Bruk enhetens personlige ordbok for å lagre lærte ord</string>
     <string name="more_autocorrect">Mer autokorrektur</string>
     <string name="more_autocorrect_summary">Autokorrekt selv om det ikke er eksplisitt forespurt av inndatafeltet</string>
-    <string name="auto_correction_confidence">Selvsikkerhet for autokorrektur</string>
     <string name="enable_clipboard_history">Tillate utklippstavlehistorikk</string>
     <string name="button_backup">Sikkerhetskopi</string>
     <string name="enable_clipboard_history_summary">Hvis deaktivert, vil utklippstavletasten lime inn innhold hvis tilgjengelig</string>
@@ -193,12 +177,6 @@
     <string name="dictionary_file_wrong_script">Feil: scriptet er ikke kompatibelt med dette tastaturet</string>
     <string name="dictionary_load_error">Feil ved innlasting av ordbok-fil</string>
     <string name="switch_language">Bytt språk</string>
-    <string name="load_gesture_library">Last inn bibliotek for bevegelsesskriving</string>
-    <string name="load_gesture_library_summary">Definer et innebygd bibliotek for å aktivere bevegelsesskriving</string>
-    <string name="load_gesture_library_message">Du vil trenge biblioteket for \'%s\'. Ukompatible biblioteker kan krasje når du bruker bevegelsesskriving. \n\nAdvarsel: Å laste inn ekstern kode kan være en sikkerhetsrisiko. Bruk kun bibliotek fra kilder du stoler på.</string>
-    <string name="checksum_mismatch_message">Ukjent bibliotekfil. Er du sikker på at du har fått den fra en pålitelig kilde, og at den er for \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Last inn bibliotek</string>
-    <string name="load_gesture_library_button_delete">Slett bibliotek</string>
     <string name="autospace_after_punctuation">Automatisk mellomrom etter punktum</string>
     <string name="autospace_after_punctuation_summary">Automatisk mellomrom etter punktum når man skriver et nytt ord</string>
     <string name="show_popup_keys_normal">Vis varianter definert i tastaturspråk</string>
@@ -232,7 +210,6 @@
     <string name="remove_dictionary_message">Virkelig fjerne brukertillagt ordbok \"%s\"?</string>
     <string name="no_dictionary_dont_show_again_button">Ikke vis igjen</string>
     <string name="available_dictionary_experimental">%s (eksperimentell)</string>
-    <string name="user_dict_settings_add_weight_value">Vekt:</string>
     <string name="user_dict_add_word_button">Legg til et ord</string>
     <string name="theme_style">Stil</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Avrundet</string>
@@ -278,7 +255,6 @@
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
     <string name="no_dictionary_message">Uten ordbok vil du kun få forslag til tekst som du tidligere har skrevet.&lt;br&gt;
 \n........Du kan laste ned ordbøker %1$s, eller sjekke om ordbok for \"%2$s\" kan lastes ned direkte %3$s.</string>
-    <string name="user_dict_word_already_present">Dette ordet finnes allerede i %s brukerordbok. Vennligst skriv et annet.</string>
     <string name="prefs_bottom_padding_scale">Nederste polstringsskala</string>
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
     <string name="select_color_accent">Fargepreg</string>
@@ -297,34 +273,17 @@
     <string name="language_switch_key_behavior">Oppførsel for språkbyttetast</string>
     <string name="use_apps_dict">Slå opp appnavn</string>
     <string name="use_apps_dict_summary">Bruk navn på installerte apper til forslag og rettelser</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Ikke alltid vis forslag i webredigeringsfelt</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Webredigeringsfelt (ofte i nettlesere) er en vanlig årsak til problemer med innstillingen for alltid å vise forslag</string>
-    <string name="auto_correct_shortcuts">Autokorriger snarveier</string>
-    <string name="auto_correct_shortcuts_summary">Når aktivert kan snarveier bli utvidet av autokorrektur</string>
     <string name="backspace_reverts_autocorrect">Tilbaketast tilbakestiller autokorrektur</string>
-    <string name="center_suggestion_text_to_enter">Bruk alltid midterste forslag</string>
-    <string name="center_suggestion_text_to_enter_summary">Når mellomrom eller tegnsetting trykkes, velges midterste forslag</string>
-    <string name="suggest_punctuation">Tegnsettingsforslag</string>
-    <string name="suggest_punctuation_summary">Vis tegnsetting når ingen andre forslag er tilgjengelige</string>
-    <string name="custom_punctuation_suggestions">Angi tegnsettingsforslag</string>
     <string name="suggest_clipboard_content">Foreslå innhold fra utklippstavlen</string>
     <string name="suggest_clipboard_content_summary">Vis nylig kopiert innhold fra utklippstavlen som forslag</string>
     <string name="gesture_floating_preview_static">Flytende forhåndsvisning</string>
     <string name="gesture_floating_preview_static_summary">Se foreslått ord mens du sveiper</string>
-    <string name="gesture_floating_preview_dynamic_summary">Flytt forhåndsvisningen under sveiping</string>
-    <string name="gesture_fast_typing_cooldown">Pause ved rask skriving</string>
-    <string name="gesture_fast_typing_cooldown_instant">Start alltid umiddelbart</string>
-    <string name="gesture_trail_fadeout_duration">Varighet for sveipespor</string>
     <string name="clipboard_history_pinned_first">Vis festede elementer øverst</string>
     <string name="backup_restored">Sikkerhetskopi gjenopprettet</string>
     <string name="timestamp_format_title">Format for tidsstempel-nøkkel</string>
     <string name="timestamp_description">Du kan legge til tidsstempel-nøkkelen med et tilpasset oppsett ved å bruke «timestamp»-nøkkelen eller nøkkelkode -10043</string>
     <string name="locales_with_dict">Språk med ordbøker</string>
     <string name="autospace_after_suggestion">Automatisk mellomrom etter valg av forslag</string>
-    <string name="autospace_before_gesture_typing">Automatisk mellomrom før sveiping av ord</string>
-    <string name="autospace_after_gesture_typing">Automatisk mellomrom etter sveiping av ord</string>
-    <string name="shift_removes_autospace">Ingen automatisk mellomrom ved bruk av shift</string>
-    <string name="shift_removes_autospace_summary">Shift fjerner ventende automatisk mellomrom</string>
     <string name="show_popup_keys_main">Legg til svært vanlige varianter (standard)</string>
     <string name="save_subtype_per_app">Husk språk per app</string>
     <string name="show_tld_popup_keys">Vis TLD popup-taster</string>
@@ -420,11 +379,9 @@
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Taleinntasting deaktivert</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Vis / skjul verktøylinje</string>
     <string name="label_bin" tools:keep="@string/label_bin">Papirkurv</string>
-    <string name="space_swipe_toggle_numpad_entry">Slå på/av numerisk tastatur</string>
     <string name="space_swipe_hide_keyboard_entry">Skjul tastatur</string>
     <string name="space_swipe_touchpad_mode_entry">Styreplate-modus</string>
     <string name="touchpad_sensitivity">Følsomhet for styreplate</string>
-    <string name="prefs_language_swipe_distance">Sveipeavstand for språkbytte</string>
     <string name="auto_show_toolbar">Vis verktøylinje automatisk</string>
     <string name="auto_show_toolbar_summary">Vis verktøylinjen når inntasting starter eller tekst er markert</string>
     <string name="auto_hide_toolbar">Skjul verktøylinje automatisk</string>
@@ -480,8 +437,6 @@
     <string name="gesture_data_links">Informasjon om innsamling av bevegelsesdata:</string>
     <string name="gesture_data_delete_dialog">Du har data for %1$s nye og %2$s allerede delte ord.</string>
     <string name="spell_check_suggestions_summary">Vis forslag når du velger et ord med rød understreking. Krever at appen er angitt som standard stavekontroll.</string>
-    <string name="touchpad_edge_scroll">Kantskrolling på styreflaten</string>
-    <string name="touchpad_edge_scroll_description">Ruller automatisk når du skyver fingeren til kanten av tastaturet</string>
     <string name="spell_check_suggestions">Vis staveforslag</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Nullbredde-sammenføyer</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Nullbredde-ikke-sammenføyer</string>
@@ -489,8 +444,6 @@
     <string name="prefs_key_gap_scale">Avstand mellom tastene</string>
     <string name="toolbar_only_with_hw_keyboard">Vis kun verktøylinjen ved fysisk tastatur</string>
     <string name="toolbar_only_with_hw_keyboard_summary">Du må fortsatt aktivere visning av skjermtastaturet i systeminnstillingene</string>
-    <string name="auto_correct_capitalized_suggestions">Autokorriger forslag med stor forbokstav</string>
-    <string name="auto_correct_capitalized_suggestions_description">Autokorrektur utløses etter at du har trykket shift for å gi forslagene stor forbokstav</string>
     <string name="clipboard_history_files">Legg til bilder og andre filer i utklippstavlehistorikken</string>
     <string name="clipboard_history_max_file_size">Størrelsesgrense for utklippstavlen</string>
     <string name="item_description">Beskrivelse: %s</string>
@@ -502,7 +455,6 @@
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="about_community_links">Fellesskapslenker</string>
     <string name="about_community_links_description">Temaer, oppsettredigering, diskusjoner …</string>
-    <string name="space_swipe_toggle_dpad_entry">Slå på/av D-pad</string>
     <string name="gesture_data_share_duplicate">Du kan dele allerede innsendte data på nytt hvis du ikke er sikker på at de ble mottatt riktig. Vi oppdager og fjerner duplikater når dataene behandles.</string>
     <string name="gesture_data_active">Aktiv innsamling</string>
     <string name="background_gesture_data_links">Informasjon om bakgrunnsinnsamling:</string>

@@ -6,7 +6,6 @@
 
 package helium314.keyboard.keyboard.internal;
 
-import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.utils.Log;
 
 import helium314.keyboard.latin.common.Constants;
@@ -23,6 +22,9 @@ public final class GestureStrokeRecognitionPoints {
     private static final String TAG = GestureStrokeRecognitionPoints.class.getSimpleName();
     private static final boolean DEBUG = false;
     private static final boolean DEBUG_SPEED = false;
+
+    /** a swipe that starts this soon after tapping a key is more likely fast tapping */
+    private static final int FAST_TYPING_COOLDOWN = 500; // millisecond
 
     // The height of extra area above the keyboard to draw gesture trails.
     // Proportional to the keyboard height.
@@ -105,7 +107,7 @@ public final class GestureStrokeRecognitionPoints {
     public void addDownEventPoint(final int x, final int y, final int elapsedTimeSinceFirstDown,
             final int elapsedTimeSinceLastTyping) {
         reset();
-        if (elapsedTimeSinceLastTyping < Settings.getValues().mGestureFastTypingCooldown) {
+        if (elapsedTimeSinceLastTyping < FAST_TYPING_COOLDOWN) {
             mAfterFastTyping = true;
         }
         if (DEBUG) {

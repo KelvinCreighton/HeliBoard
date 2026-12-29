@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.latin.smartcorrect
 
+import androidx.annotation.VisibleForTesting
 import android.content.Context
 import android.content.SharedPreferences
 import helium314.keyboard.latin.NgramContext
+import helium314.keyboard.latin.dictionary.history.UserHistoryDictUtils
 import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
@@ -19,14 +21,15 @@ import java.util.concurrent.atomic.AtomicInteger
  */
 object SmartCorrect {
     private const val TAG = "SmartCorrect"
-    const val PREF_ENABLED = "smart_correct_enabled"
     const val PREF_AGGRESSIVENESS = "smart_correct_aggressiveness"
     const val PREF_NEURAL = "smart_correct_neural"
     // the keys keep their old names, so settings survive the update
     const val PREF_REVISE = "smart_correct_previous_word"
-    const val PREF_REVISE_COUNT = "smart_correct_previous_word_count"
-    const val PREF_SYMBOL_FIX = "smart_correct_symbol_fix"
-    const val DEFAULT_REVISE_COUNT = 3
+    const val DEFAULT_AGGRESSIVENESS = 0.5f
+    private const val REVISE_COUNT = 3
+
+    /** always on, except in tests of the stock suggestions */
+    @VisibleForTesting var isActive = true
 
     private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-io").apply { isDaemon = true } }
     private var prefs: SharedPreferences? = null
@@ -44,6 +47,8 @@ object SmartCorrect {
 
     /** removes a word from the keyboard's own typing history too (set by LatinIME, which owns the dictionaries) */
     @Volatile var decoderForget: ((String) -> Unit)? = null
+    /** the running keyboard drops what it still holds of the typing history */
+    @Volatile var decoderForgetAll: (() -> Unit)? = null
 
     /** asks the keyboard to recompute the suggestion strip (set by LatinIME; called from a background thread) */
     @Volatile var refreshRequester: (() -> Unit)? = null
@@ -59,21 +64,6 @@ object SmartCorrect {
 
     /** If an LM result for the current word is still being computed, wait a short time for it (called when a word is committed). */
     fun awaitNeural(maxMs: Long): Boolean = corrector.neural?.let { if (it.isPending()) it.await(maxMs) else false } ?: false
-
-    /** state of the smart autocorrect in words, for the settings screen */
-    fun status(context: Context): String {
-        init(context)
-        if (!neuralEnabled) return "Language model off. Learned ${personal.vocabularySize()} of your words."
-        val sc = corrector.neural
-        return when {
-            sc != null && sc.calls > 0 -> "Ready. Learned ${personal.vocabularySize()} of your words. " +
-                "Checks take ${"%.0f".format(sc.avgMs)} ms on average."
-            sc != null -> "Ready. Learned ${personal.vocabularySize()} of your words."
-            loading -> "Loading the language model…"
-            loadFailed -> "The language model could not be loaded on this device; corrections work without it."
-            else -> "The language model loads when you start typing."
-        }
-    }
 
     fun neuralPending(): Boolean = useNeural && (corrector.neural?.isPending() ?: false)
 
@@ -112,13 +102,13 @@ object SmartCorrect {
 
     /** the switches take effect right away: a model that is switched off is unloaded, and nothing more is judged */
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key != PREF_NEURAL && key != PREF_ENABLED && key != PREF_REVISE && key != PREF_SYMBOL_FIX) return@OnSharedPreferenceChangeListener
+        if (key != PREF_NEURAL && key != PREF_REVISE) return@OnSharedPreferenceChangeListener
         latestReview.incrementAndGet() // a check waiting to run is dropped
         if (modelWanted) ensureModel() else unloadModel()
     }
 
-    /** the model is used only with smart autocorrect and its language model both switched on */
-    private val modelWanted: Boolean get() = neuralEnabled && (prefs?.getBoolean(PREF_ENABLED, true) ?: false)
+    /** the model is used only if it is switched on */
+    private val modelWanted: Boolean get() = neuralEnabled && isActive && prefs != null
 
     /** frees the language model (memory, and no thread computes anything anymore) */
     private fun unloadModel() {
@@ -151,18 +141,22 @@ object SmartCorrect {
         }
     }
 
-    val enabled: Boolean get() = initialized && (prefs?.getBoolean(PREF_ENABLED, true) ?: false)
-    val aggressiveness: Double get() = (prefs?.getFloat(PREF_AGGRESSIVENESS, 0.5f) ?: 0.5f).toDouble()
+    val enabled: Boolean get() = initialized && isActive
+    val aggressiveness: Double get() = (prefs?.getFloat(PREF_AGGRESSIVENESS, DEFAULT_AGGRESSIVENESS) ?: DEFAULT_AGGRESSIVENESS).toDouble()
+
+    /** [aggressiveness] as the confidence (0..1) of the stock autocorrect. The default is the one of HeliBoard, 0.24. */
+    @JvmStatic fun stockConfidence(aggressiveness: Float): Float =
+        if (aggressiveness <= 0.5f) aggressiveness * 0.48f else 0.24f + (aggressiveness - 0.5f) * 1.52f
+
     val neuralEnabled: Boolean get() = prefs?.getBoolean(PREF_NEURAL, true) ?: true
     private val useNeural: Boolean get() = modelWanted.also { if (it) ensureModel() }
 
     val reviseEnabled: Boolean get() = enabled && neuralEnabled && (prefs?.getBoolean(PREF_REVISE, true) ?: false)
-    /** a letter that came out as the symbol next to it ("co.e") is fixed like a typo (needs the language model; a setting) */
-    val symbolFixEnabled: Boolean get() = enabled && neuralEnabled && (prefs?.getBoolean(PREF_SYMBOL_FIX, true) ?: false)
+    /** a letter that came out as the symbol next to it ("co.e") is fixed like a typo (needs the language model) */
+    val symbolFixEnabled: Boolean get() = enabled && neuralEnabled
     /** one switch for both: backspace undoes an autocorrection and an earlier-word fix */
     val reviseUndo: Boolean get() = prefs?.getBoolean(Settings.PREF_BACKSPACE_REVERTS_AUTOCORRECT,
         Defaults.PREF_BACKSPACE_REVERTS_AUTOCORRECT) ?: Defaults.PREF_BACKSPACE_REVERTS_AUTOCORRECT
-    val reviseCount: Int get() = prefs?.getInt(PREF_REVISE_COUNT, DEFAULT_REVISE_COUNT) ?: DEFAULT_REVISE_COUNT
 
     private val latestReview = AtomicInteger()
     private val reviewer = Executors.newSingleThreadExecutor { r -> Thread(r, "smartcorrect-revise").apply { isDaemon = true } }
@@ -175,7 +169,7 @@ object SmartCorrect {
         if (!useNeural) return
         val lm = neuralLm ?: return
         // without earlier-word fixes only words with a symbol in them are looked at
-        val count = if (reviseEnabled) reviseCount else 0
+        val count = if (reviseEnabled) REVISE_COUNT else 0
         if (count == 0 && symbols == null) return
         val aggr = aggressiveness
         val request = latestReview.incrementAndGet()
@@ -455,7 +449,19 @@ object SmartCorrect {
         }.get()
     }
 
-    /** wipe everything learned (settings button) */
+    /**
+     * Forgets every word and correction learned from typing, in the current profile: here, in the keyboard's typing
+     * history of all languages, and the words that are only about to be added to it.
+     */
+    fun forgetEverything(context: Context) {
+        init(context) // or it would not know yet where its files are
+        recent.clear()
+        resetAll()
+        runCatching { decoderForgetAll?.invoke() }.onFailure { Log.w(TAG, "forgetting failed: $it") }
+        UserHistoryDictUtils.clearAll(context)
+    }
+
+    /** forgets only what the smart autocorrect learned, see [forgetEverything] */
     fun resetAll(): Unit = synchronized(dataLock) {
         personal.clear(); memory.clear()
         val d = dir ?: return

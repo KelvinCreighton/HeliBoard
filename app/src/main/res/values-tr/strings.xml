@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Boşluk çubuğuna iki kez dokunmak nokta ve ardından bir boşluk ekler"</string>
     <string name="auto_cap">"Otomatik büyük harf yap"</string>
     <string name="auto_cap_summary">"Her cümlenin ilk harfini büyük harf yapar"</string>
-    <string name="edit_personal_dictionary">"Kişisel sözlük"</string>
     <string name="main_dictionary">"Ana sözlük"</string>
     <string name="prefs_show_suggestions">"Düzeltme önerilerini göster"</string>
     <string name="prefs_show_suggestions_summary">"Yazarken, önerilen kelimeleri görüntüle"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Otomatik düzelt"</string>
     <string name="auto_correction_summary">Boşluk tuşu ve noktalama işaretleri yanlış yazılan kelimeleri otomatik düzeltir</string>
     <string name="auto_correction_threshold_mode_off">"Kapalı"</string>
-    <string name="auto_correction_threshold_mode_modest">"Ölçülü"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Geniş ölçekte"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Çok geniş ölçekte"</string>
     <string name="bigram_prediction">"Sonraki kelime önerileri"</string>
     <string name="bigram_prediction_summary">"Öneride bulunurken önceki kelimeyi kullanır"</string>
     <string name="gesture_input">"Hareketle yazmayı etkinleştir"</string>
     <string name="gesture_input_summary">"Kelime girmek için parmağınızı harflerin üzerinde kaydırın"</string>
     <string name="gesture_preview_trail">"Hareket izini göster"</string>
-    <string name="gesture_floating_preview_text">"Dinamik kayan önizleme"</string>
-    <string name="gesture_space_aware">"Kelime öbeği hareketi"</string>
-    <string name="gesture_space_aware_summary">"Hareketle girişte boşlukları, boşluk tuşuna kaydırarak girin"</string>
     <string name="subtype_en_GB">"İngilizce (BK)"</string>
     <string name="subtype_en_US">"İngilizce (ABD)"</string>
     <string name="subtype_es_US">"İspanyolca (ABD)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Ayarlar"</string>
     <string name="delete">"Sil"</string>
     <string name="version_text">Sürüm %1$s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Kısayol:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Dil:"</string>
-    <string name="user_dict_settings_add_word_hint">Bir kelime yaz</string>
-    <string name="user_dict_settings_add_shortcut_hint">"İsteğe bağlı kısayol"</string>
     <string name="user_dict_settings_edit_dialog_title">"Kelimeyi düzenle"</string>
-    <string name="user_dict_settings_all_languages">"Tüm diller için"</string>
-    <string name="user_dict_settings_more_languages">"Diğer diller…"</string>
     <string name="settings_category_clipboard_history">Pano geçmişi</string>
     <string name="settings_category_correction">Düzeltmeler</string>
     <string name="settings_category_experimental">Deneysel</string>
@@ -123,7 +110,6 @@
     <string name="settings_category_additional_keys">Ek tuşlar</string>
     <string name="autospace_after_punctuation">Noktalama işaretlerinden sonra otomatik boşluk</string>
     <string name="autospace_after_punctuation_summary">Yeni bir sözcük yazarken noktalama işaretlerinden sonra otomatik olarak boşluk ekle</string>
-    <string name="auto_correction_confidence">Otomatik düzeltme güveni</string>
     <string name="select_input_method">"Giriş yöntemini seçin"</string>
     <string name="undo">"Geri al"</string>
     <string name="redo">"Yeniden yap"</string>
@@ -137,7 +123,6 @@
     <string name="label_pause_key">"Dur"</string>
     <string name="label_wait_key">"Bekle"</string>
     <string name="disable_personalized_dicts_message">Uyarı: Bu ayarı devre dışı bırakmak öğrenilmiş verileri temizler</string>
-    <string name="add_to_personal_dictionary">Kişisel sözlüğe kelime ekle</string>
     <string name="prefs_always_show_suggestions">Her zaman önerileri göster</string>
     <string name="language_switch_key_switch_both">İkisini de değiştir</string>
     <string name="button_backup">Yedekle</string>
@@ -147,20 +132,13 @@
     <string name="switch_language">Dili değiştir</string>
     <string name="button_restore">Geri yükle</string>
     <string name="secondary_locale">Çok dilli yazma</string>
-    <string name="load_gesture_library_button_load">Kitaplığı yükle</string>
-    <string name="load_gesture_library_button_delete">Kitaplığı sil</string>
     <string name="language_and_layouts_title">Diller ve Düzenler</string>
     <string name="more_autocorrect">Daha fazla otomatik düzeltme</string>
-    <string name="add_to_personal_dictionary_summary">Öğrenilmiş kelimeleri depolamak için cihaz kişisel sözlüğünü kullan</string>
     <string name="localized_number_row">Sayı satırını yerelleştir</string>
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Gölgeli</string>
     <string name="toast_msg_clipboard_copy">İçerik kopyalandı</string>
-    <string name="checksum_mismatch_message">Bilinmeyen kitaplık dosyası. Bunun güvenilir bir kaynaktan geldiğine ve \'%s\' için olduğuna emin misin?</string>
     <string name="gesture_floating_preview_static">Kayan önizleme</string>
     <string name="gesture_floating_preview_static_summary">Kaydırırken önerilen kelimeyi gör</string>
-    <string name="gesture_fast_typing_cooldown">Hızlı yazma bekleme süresi</string>
-    <string name="gesture_floating_preview_dynamic_summary">Bir hareket sırasında önizlemeyi taşı</string>
-    <string name="gesture_trail_fadeout_duration">Hareket izi ömrü</string>
     <string name="url_detection_summary">Bağlantı vb. tek kelime olarak tespit etmeye çalış</string>
     <string name="toolbar_keys">Araç çubuğu tuşlarını seç</string>
     <string name="clipboard" tools:keep="@string/clipboard">Pano</string>
@@ -216,12 +194,9 @@
 \n%3$s</string>
     <string name="split_spacer_scale">Bölünmüş mesafe</string>
     <string name="more_autocorrect_summary">Giriş alanı tarafından açıkça talep edilmese bile otomatik düzeltme</string>
-    <string name="center_suggestion_text_to_enter">Her zaman orta öneriyi kullan</string>
-    <string name="center_suggestion_text_to_enter_summary">Boşluk veya noktalama işaretine basıldığında ortadaki öneri girilecektir</string>
     <string name="show_popup_keys_title">Açılır pencerede aksanlı daha fazla harf göster</string>
     <string name="show_popup_keys_normal">Klavye dillerinde tanımlanan varyantları göster</string>
     <string name="localized_number_row_summary">Latin sayıları yerine yerel olanı tercih et</string>
-    <string name="user_dict_word_already_present">Bu kelime zaten %s kullanıcı sözlüğünde mevcut. Lütfen başka bir tane yaz.</string>
     <string name="hidden_features_summary">Fark edilmeyebilecek özellikleri göster</string>
     <string name="hidden_features_text">cihaz korumalı depolama</string>
     <string name="close_history" tools:keep="@string/close_history">Pano geçmişini kapat</string>
@@ -238,7 +213,6 @@
     <string name="dictionary_settings_category">Sözlükler</string>
     <string name="setup_step3_action">Klavyeyi yapılandır</string>
     <string name="add_new_dictionary_title">Dosyadan sözlük ekle</string>
-    <string name="user_dict_settings_add_weight_value">Sıklık:</string>
     <string name="theme_colors">Renkler</string>
     <string name="theme_name_chocolate" tools:keep="@string/theme_name_chocolate">Çikolata</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Orman</string>
@@ -268,11 +242,6 @@
     <string name="auto_user_color">Rengi otomatik olarak seç</string>
     <string name="dialog_close">Kapat</string>
     <string name="text_tap_languages">Ayarları açmak için dile dokun</string>
-    <string name="load_gesture_library">Hareketle yazma kitaplığını yükle</string>
-    <string name="load_gesture_library_summary">Hareketle yazmayı etkinleştirmek için yerel bir kitaplık sağla</string>
-    <string name="load_gesture_library_message">\'%s\' için kütüphaneye ihtiyacın olacak. Hareketle yazma kullanılırken uyumsuz kitaplıklar çökebilir.
-\n
-\nUyarı: Harici kodun yüklenmesi güvenlik riski oluşturabilir. Yalnızca güvenilir bir kaynaktan gelen kitaplığı kullan.</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="replace_dictionary">Sözlüğü değiştir</string>
     <string name="version">Sürüm</string>
@@ -319,7 +288,6 @@
     <string name="remove_redundant_popups_summary">Temel düzende zaten bulunan açılır tuşları gizle</string>
     <string name="settings_screen_toolbar">Araç çubuğu</string>
     <string name="remove_redundant_popups">Gereksiz açılır pencereleri kaldır</string>
-    <string name="space_swipe_toggle_numpad_entry">Sayısal tuş takımını aç kapa</string>
     <string name="subtype_generic_student">%s (Öğrenci)</string>
     <string name="add_dictionary">Eklemek için bir sözlük seç .dict biçimindeki sözlükler %s indirilebilir.</string>
     <string name="dictionary_file_error">Hata: Seçilen dosya geçerli bir sözlük dosyası değil</string>
@@ -330,7 +298,6 @@
     <string name="select_color_functional_key_background">İşlevsel tuş arka planı</string>
     <string name="select_color_key">Tuş metni</string>
     <string name="select_color_key_hint">Tuş ipucu metni</string>
-    <string name="gesture_fast_typing_cooldown_instant">Her zaman anında başla</string>
     <string name="subtype_mns">Mansi</string>
     <string name="url_detection_title">Bağlantı tespiti</string>
     <string name="prefs_always_show_suggestions_summary">Diğer uygulamaların önerileri devre dışı bırakma isteklerini göz ardı et (sorunlara neden olabilir)</string>
@@ -354,7 +321,6 @@
     <string name="prefs_emoji_key_fit">Emoji boyutunu yazı tipi boyutuna göre ölçeklendir</string>
     <string name="settings_screen_secondary_layouts">İkincil düzenler</string>
     <string name="label_shift_key_locked" tools:keep="@string/label_shift_key_locked">Caps lock</string>
-    <string name="autospace_before_gesture_typing">Bir sözcük yazmadan önce otomatik boşluk ekle</string>
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Shift</string>
     <string name="use_apps_dict">Uygulama adlarında ara</string>
     <string name="use_apps_dict_summary">Öneriler ve düzeltmeler için yüklü uygulamaların adlarını kullan</string>
@@ -363,8 +329,6 @@
     <string name="prefs_emoji_skin_tone">Varsayılan emoji cilt tonu</string>
     <string name="prefs_emoji_skin_tone_neutral">Doğal</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Boşluk (sayı düzeni)</string>
-    <string name="auto_correct_shortcuts_summary">Etkin kısayolları otomatik düzeltme ile genişlet</string>
-    <string name="shift_removes_autospace">Shift basarken otomatik boşluk ekleme</string>
     <string name="toolbar_mode_toolbar_keys">Yalnızca araç çubuğu tuşları</string>
     <string name="toolbar_mode_suggestion_strip">Yalnızca öneriler</string>
     <string name="toolbar_mode_hidden">Gizli</string>
@@ -373,22 +337,15 @@
     <string name="custom_font">Dosyadan özel yazı tipi seç</string>
     <string name="prefs_key_emoji_max_sdk">Emoji sürümünü geçersiz kıl</string>
     <string name="timestamp_format_title">Zaman damgası anahtarı için biçim</string>
-    <string name="autospace_after_gesture_typing">Bir sözcük yazma hareketinden sonra otomatik boşluk ekle</string>
     <string name="show_emoji_descriptions">Uzun basmada emoji açıklamasını göster</string>
     <string name="autospace_after_suggestion">Bir öneri seçildikten sonra otomatik boşluk ekle</string>
     <string name="subtype_with_layout_generic">%1$s (%2$s)</string>
     <string name="suggest_emojis">Emoji öner</string>
     <string name="suggest_emojis_summary">Normal önerilerde emoji sözlüğünü kullanın</string>
     <string name="landscape">Yatay</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Web düzenleme alanları için her zaman öneriler gösterme</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Web düzenleme alanları (çoğunlukla tarayıcılarda bulunur), her zaman önerileri göster ayarıyla ilgili sorunların çok yaygın bir nedenidir</string>
-    <string name="auto_correct_shortcuts">Kısayolları otomatik düzelt</string>
     <string name="backspace_reverts_autocorrect">Sil tuşu otomatik düzeltmeyi geri alır</string>
-    <string name="suggest_punctuation">Noktalama önerileri</string>
-    <string name="suggest_punctuation_summary">Başka öneri bulunamadığında noktalama işaretlerini göster</string>
     <string name="backup_restored">Yedekleme geri yüklendi</string>
     <string name="locales_with_dict">Sözlükleri olan diller</string>
-    <string name="shift_removes_autospace_summary">Büyük harf tuşu, bekleyen otomatik boşluğu kaldırır</string>
     <string name="show_tld_popup_keys_summary">URL\'leri ve e-posta adreslerini yazarken nokta tuşunun açılır pencerelerini üst düzey alan adlarıyla değiştirin</string>
     <string name="toolbar_mode_expandable">Araç çubuğu tuşları ve öneriler</string>
     <string name="prefs_side_padding_scale">Yan dolgu ölçeği</string>
@@ -409,7 +366,6 @@
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Ses girişi devre dışı</string>
     <string name="label_bin" tools:keep="@string/label_bin">Çöp kutusu</string>
     <string name="space_swipe_hide_keyboard_entry">Klavyeyi gizle</string>
-    <string name="prefs_language_swipe_distance">Dil değiştirme kaydırma mesafesi</string>
     <string name="customize_icons">Simgeleri özelleştirin</string>
     <string name="customize_icons_reset_message">Tüm özelleştirilmiş simgeleri gerçekten sıfırlamak mı istiyorsunuz?</string>
     <string name="delete_confirmation">%s\'yi gerçekten silmek istiyor musunuz?</string>
@@ -431,9 +387,6 @@
     <string name="toolbar_swipe_down_to_hide_summary">Klavyeyi kapatmak için araç çubuğunu aşağı kaydır</string>
     <string name="custom_emoji_font">Dosyadan özel emoji fontu ayarla</string>
     <string name="prefs_bottom_row_scale">Alt satır ölçeği</string>
-    <string name="auto_correct_capitalized_suggestions">Büyük harfli önerileri otomatik düzelt</string>
-    <string name="auto_correct_capitalized_suggestions_description">Önerileri büyük harf yapmak için Shift tuşuna basıldıktan sonra otomatik düzeltme tetiklenir</string>
-    <string name="custom_punctuation_suggestions">Noktalama önerilerini ayarla</string>
     <string name="clipboard_history_files">Görselleri ve diğer dosyaları pano geçmişine ekle</string>
     <string name="clipboard_history_max_file_size">Pano boyutu sınırı</string>
     <string name="item_description">Açıklama: %s</string>
@@ -453,11 +406,8 @@
     <string name="about_community_links">Topluluk bağlantıları</string>
     <string name="about_community_links_description">Temalar, düzen editörü, tartışmalar, …</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Sıfır genişlikli bağlantı önleyici eleman</string>
-    <string name="space_swipe_toggle_dpad_entry">Yön tuşlarını aç kapa</string>
     <string name="space_swipe_touchpad_mode_entry">Dokunmatik yüzey modu</string>
     <string name="touchpad_sensitivity">Dokunmatik yüzey hassasiyeti</string>
-    <string name="touchpad_edge_scroll">Dokunmatik yüzey kenar kaydırması</string>
-    <string name="touchpad_edge_scroll_description">Klavyenin kenarına doğru kaydırırken otomatik olarak kaydır</string>
     <string name="toolbar_only_with_hw_keyboard">Fiziksel klavyeyle yalnızca araç çubuğunu göster</string>
     <string name="toolbar_only_with_hw_keyboard_summary">Yine de sistem ayarlarında sanal klavyenin gösterilmesini etkinleştirmen gerekir</string>
     <string name="folded">Katlanmış</string>

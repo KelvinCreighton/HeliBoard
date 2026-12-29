@@ -64,6 +64,12 @@ object ContextReviser {
      * no dictionary knows (slang, names, their spellings) is never changed here.
      */
     @Volatile var confusableMargin = 1.5
+    /**
+     * The same for "its" -> "it's": leaving out the apostrophe is a common slip, so less is needed. Measured on 1332
+     * real uses (see smart/README.md). [ITS_MIN] is the least it can become with the most eager setting.
+     */
+    @Volatile var itsMargin = 0.5
+    private const val ITS_MIN = 0.25
     /** evidence needed to switch from one correction to another (or back to what was typed) */
     @Volatile var between = 1.5
     /** tests and benchmarks: told how each word was judged */
@@ -340,7 +346,12 @@ object ContextReviser {
                 if (sentence.split(' ').takeLast(6).any { w -> w.trim { !it.isLetter() && it != '\'' && it != '’' }
                         .lowercase() in others }) continue
             }
-            val lms = CapsFold.score(lm, SmartCorrect.tidyContext(left), idx.map { pool[it].word + rest }) ?: continue
+            // the model is unsure about a sentence that starts in lower case ("its cold today"), so it reads the first
+            // word with a capital, the same for every candidate. The text itself stays as it was typed
+            val asStart = confusables.isNotEmpty() && word[0].isLowerCase() && sentenceStart(text, tok.start)
+            val lms = CapsFold.score(lm, SmartCorrect.tidyContext(left), idx.map {
+                (if (asStart) pool[it].word.replaceFirstChar { c -> c.uppercaseChar() } else pool[it].word) + rest
+            }) ?: continue
             val mx = lms.max()
             val total = DoubleArray(idx.size) { base[idx[it]] + lmWeight * (lms[it] - mx) }
             val curJ = idx.indexOf(cur)
@@ -359,7 +370,9 @@ object ContextReviser {
                 fun conf(k: Int) = lms[k] + wp.personal * (corrector.personal.logProb(prev, pool[idx[k]].word) ?: 0.0) +
                     (if (idx[k] == 0) 0.0 else confusionMemory(corrector.memory, typed, pool[idx[k]].word, next))
                 j = inGroup.filter { it != curJ }.maxByOrNull { conf(it) } ?: continue
-                excess = conf(j) - conf(curJ) - (confusableMargin + eagerness + wait)
+                val need = if (word.equals("its", true) && pool[idx[j]].word.equals("it's", true))
+                    maxOf(itsMargin + eagerness, ITS_MIN) else confusableMargin + eagerness
+                excess = conf(j) - conf(curJ) - need - wait
             } else {
                 if (j == curJ) continue
                 // replacing one dictionary word with a different one needs as much evidence as while typing ("if"

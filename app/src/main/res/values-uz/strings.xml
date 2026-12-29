@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Bo‘sh joy tugmasi ikki marta bosilsa, nuqta qo‘yiladi va bo‘sh joy tashlanadi"</string>
     <string name="auto_cap">"Avtomatik bosh harf"</string>
     <string name="auto_cap_summary">"Har bir gapning birinchi so‘zini bosh harf bilan boshlash"</string>
-    <string name="edit_personal_dictionary">"Shaxsiy lug‘at"</string>
     <string name="main_dictionary">"Asosiy lug‘at"</string>
     <string name="prefs_show_suggestions">"Tuzatma variantlari"</string>
     <string name="prefs_show_suggestions_summary">"Matn kiritishda so‘z variantlarini taklif qilish"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Avtomatik tuzatish"</string>
     <string name="auto_correction_summary">"Tinish belgisi kiritilganda yoki bo‘sh joy qoldirilganda, xato so‘zni avtomatik tuzatish"</string>
     <string name="auto_correction_threshold_mode_off">"O‘ch."</string>
-    <string name="auto_correction_threshold_mode_modest">"O‘rtacha"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Juda faol"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Juda faol"</string>
     <string name="bigram_prediction">"Keyingi so‘zni taklif qilish"</string>
     <string name="bigram_prediction_summary">"Avvalgi so‘zlar asosida keyingi so‘zni taklif qilish"</string>
     <string name="gesture_input">"Qo‘l uzmasdan yozish"</string>
     <string name="gesture_input_summary">"So‘zlarni barmog‘ingizni klaviaturadan uzmasdan yozing"</string>
     <string name="gesture_preview_trail">"Barmoq yo‘lini chizish"</string>
-    <string name="gesture_floating_preview_text">"Takliflarni ko‘rsatish"</string>
-    <string name="gesture_space_aware">"Qo‘l uzmasdan yozish"</string>
-    <string name="gesture_space_aware_summary">"Barmoqni har bir so‘zdan so‘ng bo‘sh joy qoldirish tugmasiga olib borish"</string>
     <string name="subtype_en_GB">"Ingliz (Buyuk Britaniya)"</string>
     <string name="subtype_en_US">"Ingliz (AQSH)"</string>
     <string name="subtype_es_US">"Ispan (AQSH)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Sozlamalar"</string>
     <string name="delete">"O‘chirish"</string>
     <string name="version_text">%1$s versiya</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Qisqartma:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Til:"</string>
-    <string name="user_dict_settings_add_word_hint">"So‘zni kiriting"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Ibora uchun qisqartma (ixtiyoriy)"</string>
     <string name="user_dict_settings_edit_dialog_title">"So‘zni tahrirlash"</string>
-    <string name="user_dict_settings_all_languages">"Barcha tillar uchun"</string>
-    <string name="user_dict_settings_more_languages">"Ko‘proq tillar…"</string>
     <string name="settings_category_clipboard_history">Bufer tarixi</string>
     <string name="select_input_method">"Matn kiritish usulini tanlang"</string>
     <string name="abbreviation_unit_minutes">%smin.</string>
@@ -123,7 +110,6 @@
     <string name="settings_category_correction">Tuzatishlar</string>
     <string name="show_hints">Simvollarni ko‘rsatish</string>
     <string name="show_hints_summary">Uzoq bosish ko‘rsatish</string>
-    <string name="auto_correction_confidence">Avto-to‘g‘irlash maxfiyligi</string>
     <string name="more_keys_strip_description">Ko‘proq so‘zlar</string>
     <string name="undo">"Bekor qilish"</string>
     <string name="redo">"Qaytarish"</string>

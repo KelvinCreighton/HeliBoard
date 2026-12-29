@@ -7,7 +7,6 @@
     <string name="ime_settings">מנטׄימאת HeliBoard‬‏</string>
     <string name="use_personalized_dicts">פישנהאדאת שכֿצי שודה</string>
     <string name="settings" tools:keep="@string/settings">מנטׄימאת</string>
-    <string name="user_dict_settings_add_shortcut_option_name">מיאנבר:‏</string>
     <string name="day_or_night_day">רוז</string>
     <string name="settings_screen_advanced">פישרפֿתה</string>
     <string name="settings_screen_theme">טרחזמינה</string>
@@ -23,13 +22,9 @@
     <string name="settings_system_default">פישפֿרץֿ סיסתם</string>
     <string name="settings_no_limit">בימחדודײת</string>
     <string name="use_double_space_period">נקטה בא דו פֿאצלה</string>
-    <string name="edit_personal_dictionary">ואזׅנאמה שכֿצי</string>
     <string name="main_dictionary">ואזׅנאמה אצלי</string>
     <string name="auto_correction_threshold_mode_off">כֿאמוש</string>
-    <string name="auto_correction_threshold_mode_modest">מתװסט</string>
-    <string name="auto_correction_threshold_mode_aggressive">שדיד</string>
     <string name="bigram_prediction">פישנהאדאת כלמה בעדי</string>
-    <string name="gesture_space_aware">ורוד עבארת בא חרכת אשארהאי</string>
     <string name="more_keys_strip_description">כלידהאי בישתר</string>
     <string name="number_row">רדיףֿ אעדאד</string>
     <string name="undo" tools:keep="@string/undo">לגֿו</string>
@@ -50,14 +45,11 @@
     <string name="setup_start_action">שרוע בה כאר</string>
     <string name="setup_finish_action">תמאם שוד</string>
     <string name="dictionary_settings_category">לגֿאת</string>
-    <string name="user_dict_settings_add_weight_value">וזן:‏</string>
-    <string name="user_dict_settings_add_locale_option_name">זבאן:‏</string>
     <string name="label_go_key">רפֿתן</string>
     <string name="label_send_key">ארסאל</string>
     <string name="label_search_key">גׄסתגׄו</string>
     <string name="label_pause_key" tools:keep="@string/label_pause_key">מכת</string>
     <string name="label_wait_key" tools:keep="@string/label_wait_key">אנתטׄאר</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">בסיאר שדיד</string>
     <string name="redo" tools:keep="@string/redo">באזאנגׄאם</string>
     <string name="label_next_key">בעדי</string>
     <string name="label_previous_key">קבלי</string>

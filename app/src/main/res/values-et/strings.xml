@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Tühikuklahvi kaks korda puudutades sisestatakse punkt ja tühik"</string>
     <string name="auto_cap">"Automaatne suurtähtede kasutamine"</string>
     <string name="auto_cap_summary">"Iga lause esimese sõna kirjutamine suure algustähega"</string>
-    <string name="edit_personal_dictionary">"Isiklik sõnastik"</string>
     <string name="main_dictionary">"Peamine sõnaraamat"</string>
     <string name="prefs_show_suggestions">"Kuva korrigeerimise soovitused"</string>
     <string name="prefs_show_suggestions_summary">"Kuva sisestamise ajal sõnasoovitusi"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Automaatne korrigeerimine"</string>
     <string name="auto_correction_summary">Tühik ja kirjavahemärgid parandavad kirjavigadega sõnad</string>
     <string name="auto_correction_threshold_mode_off">"Väljas"</string>
-    <string name="auto_correction_threshold_mode_modest">"Mõõdukas"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agressiivne"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Väga agressiivne"</string>
     <string name="bigram_prediction">"Järgmise sõna soovitused"</string>
     <string name="bigram_prediction_summary">"Soovituste tegemisel eelmise sõna kasutamine"</string>
     <string name="gesture_input">"Luba joonistusega sisestamine"</string>
     <string name="gesture_input_summary">"Sõna sisestamine tähtede lohistamisega"</string>
     <string name="gesture_preview_trail">"Näita liigutuse jälge"</string>
-    <string name="gesture_floating_preview_text">"Dünaamiline ujuv eelvaade"</string>
-    <string name="gesture_space_aware">"Fraasi liigutus"</string>
-    <string name="gesture_space_aware_summary">"Sisestage liigutuste kasutamisel tühikuid, libistades tühikuklahvile"</string>
     <string name="subtype_en_GB">"Inglise (UK)"</string>
     <string name="subtype_en_US">"Inglise (USA)"</string>
     <string name="subtype_es_US">Hispaania (USA)</string>
@@ -84,13 +77,7 @@
     <string name="settings">Seadistused</string>
     <string name="delete">"Kustuta"</string>
     <string name="version_text">Versioon %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Otsetee:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Keel:"</string>
-    <string name="user_dict_settings_add_word_hint">"Sisestage sõna"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Valikuline otsetee"</string>
     <string name="user_dict_settings_edit_dialog_title">"Sõna muutmine"</string>
-    <string name="user_dict_settings_all_languages">"Kõikides keeltes"</string>
-    <string name="user_dict_settings_more_languages">"Rohkem keeli …"</string>
     <string name="select_input_method">"Valige sisestusmeetod"</string>
     <string name="undo">"Võta tagasi"</string>
     <string name="redo">"Tee uuesti"</string>
@@ -120,16 +107,11 @@
     <string name="number_row">Numbririda</string>
     <string name="gesture_floating_preview_static">Ujuv eelvaade</string>
     <string name="gesture_floating_preview_static_summary">Viipamisel kuvatakse soovitatud sõna klahvistiku kohal</string>
-    <string name="gesture_fast_typing_cooldown">Ooteaeg kiirel kirjutamisel</string>
-    <string name="gesture_trail_fadeout_duration">Viipe kestus</string>
     <string name="localized_number_row">Lokaliseeri numbririda</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="language_switch_key_behavior">Keelevahetuse nupu käitumine</string>
-    <string name="add_to_personal_dictionary">Lisa sõnad isiklikku sõnastikku</string>
-    <string name="add_to_personal_dictionary_summary">Kasuta selles seadmes isiklikku sõnastikku meeldejäetud sõnade salvestamiseks</string>
     <string name="prefs_always_show_suggestions">Alati näita soovitusi</string>
     <string name="more_autocorrect">Automaatne korrektuur kõikidel väljadel</string>
-    <string name="auto_correction_confidence">Automaatse korrektuuri usaldusmäär</string>
     <string name="show_popup_keys_more">Kuva levinud variandid</string>
     <string name="autospace_after_punctuation">Automaatne tühik pärast kirjavahemärke</string>
     <string name="autospace_after_punctuation_summary">Uue sõnaga alustamisel lisa peale kirjavahemärki tühik automaatselt</string>
@@ -148,14 +130,10 @@
     <string name="settings_category_miscellaneous">Muud eelistused</string>
     <string name="split_spacer_scale">Kaheks jaotatud klahvistiku eri poolte vahemaa</string>
     <string name="language_switch_key_switch_both">Vaheta mõlemad</string>
-    <string name="center_suggestion_text_to_enter">Alati kasuta keskmist soovitust</string>
-    <string name="center_suggestion_text_to_enter_summary">Tühiku- või punktiklahvi vajutusel sisestame keskmise soovituse</string>
     <string name="enable_clipboard_history_summary">Kui see eelistus pole kasutusel, siis lõikelaua klahv asetab selle, mis lõikelaual parasjagu leidub</string>
     <string name="clipboard_history_retention_time">Lõikelaua ajaloo salvestamise aeg</string>
     <string name="enable_clipboard_history">Luba lõikelaua ajaloo salvestamine</string>
-    <string name="load_gesture_library_button_delete">Kustuta viibete teek</string>
     <string name="backup_restore_title">Varundamine ja taastamine</string>
-    <string name="load_gesture_library_button_load">Laadi viibete teek</string>
     <string name="backup_error">Varunduse viga: %s</string>
     <string name="button_backup">Tee varukoopia</string>
     <string name="secondary_locale">Kirjutamine mitmes keeles</string>
@@ -165,10 +143,8 @@
     <string name="button_restore">Taasta</string>
     <string name="suggest_clipboard_content">Kasuta lõikelaua sisu soovitusena</string>
     <string name="suggest_clipboard_content_summary">Näita soovitusena viimasena lõikelauale kopeeritud sisu</string>
-    <string name="gesture_fast_typing_cooldown_instant">Puudub - kirjutamine algab kohe</string>
     <string name="disable_personalized_dicts_message">Hoiatus: selle eelistuse väljalülitamisel meeldejäetud ja õpitud andmed kustutatakse</string>
     <string name="prefs_always_show_suggestions_summary">Eira teiste rakenduste päringuid soovituste väljalülitamiseks (sellest võib vigu tekkida)</string>
-    <string name="gesture_floating_preview_dynamic_summary">Liiguta eelvaadet sõrme liigutamise ajal</string>
     <string name="settings_no_limit">Piirangut pole</string>
     <string name="more_autocorrect_summary">Käivata automaatne korrektuur ka siis, kui sisendväli seda otseselt ei eelda</string>
     <string name="show_popup_keys_main">Kuva vaid väga levinud variante (vaikimisi väärtus)</string>
@@ -177,14 +153,10 @@
     <string name="full_left" tools:keep="@string/full_left">Täis vasak</string>
     <string name="full_right" tools:keep="@string/full_right">Täis parem</string>
     <string name="left" tools:keep="@string/left">Vasakule</string>
-    <string name="load_gesture_library_summary">Kasuta oma teeki, mis kirjeldab sisestamisel kasutatavaid viipamisi</string>
     <string name="delete_swipe_summary">Alustades viipamist kustutamise nupust luba suurema kustutatava teksti valimine</string>
     <string name="show_hints_summary">Näita klahvide pika vajutuse vihjeid</string>
     <string name="delete_swipe">Kustutamine viipamisega</string>
-    <string name="checksum_mismatch_message">Tundmatu teegifail. Kas sa oled kindel, et said ta usaldusväärsest allikast ja ta on mõeldud „%s“ jaoks?</string>
-    <string name="load_gesture_library_message">Viipamiste teek on sul vajalik „%s“ jaoks. Mitteühilduvad teegid võivad viipamisega sisestusel kokku joosta. \n \nHoiatus: välise koodi laadimine võib olla seotud turvariskiga. Kasuta vaid sellist teeki, mille allikat sa usaldad.</string>
     <string name="close_history" tools:keep="@string/close_history">Sulge lõikelaua ajalugu</string>
-    <string name="load_gesture_library">Laadi sisestusel kasutatav viipamiste teek</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="page_start" tools:keep="@string/page_start">Lehe algus</string>
     <string name="page_end" tools:keep="@string/page_end">Lehe lõpp</string>
@@ -223,11 +195,9 @@
     <string name="remove_redundant_popups_summary">Ära käivita hüpikvalikuid, mis on juba olemas klaviatuuri tavapaigutuses</string>
     <string name="internal_dictionary_summary">Sisemine põhisõnastik</string>
     <string name="add_new_dictionary_title">Lisa sõnastik failist</string>
-    <string name="user_dict_settings_add_weight_value">Kaal:</string>
     <string name="customize_currencies">Kohanda valuutasid</string>
     <string name="dictionary_settings_category">Sõnastikud</string>
     <string name="button_select_language">Vali keel</string>
-    <string name="user_dict_word_already_present">See sõna juba leidub kasutaja loodud sõnastikus „%s“. Palun sisesta uus.</string>
     <string name="theme_style">Stiil</string>
     <string name="user_dict_add_word_button">Lisa sõna</string>
     <string name="customize_currencies_detail">Lisa põhivaluuta ja kuni kuue lisavaluuta sümbolid, eraldades need tühikuga</string>
@@ -310,7 +280,6 @@
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Pruun</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Mets</string>
     <string name="hidden_features_summary">Näita funktsionaalsusi, mida niisama ei märka</string>
-    <string name="space_swipe_toggle_numpad_entry">Lülita numbriklahvistik sisse/välja</string>
     <string name="switch_keyboard_after">Vaheta põhiklahvistikule peale…</string>
     <string name="after_clip">Valides kirje lõikelaua ajaloost</string>
     <string name="after_emoji">Valides emojide vaatest emoji</string>
@@ -354,15 +323,12 @@
     <string name="subtype_generic_phonetic">%s (Phonetic)</string>
     <string name="prefs_key_emoji_max_sdk">Ära arvesta emojide versiooni Androidis</string>
     <string name="subtype_dru">Dargi (Urahhi)</string>
-    <string name="auto_correct_shortcuts">Paranda lühendid automaatselt</string>
-    <string name="auto_correct_shortcuts_summary">Selle valikuga luuakse lühendist või sõnaosast terve sõna</string>
     <string name="customize_background_image_landscape">Vali taustapilt (rõhtvormingus)</string>
     <string name="summary_customize_background_image_landscape">Kui see valik pole sisselülitatud, siis kasutatakse püstvormingus taustapilti</string>
     <string name="custom_font">Vali oma kirjatüübi fail</string>
     <string name="prefs_font_scale">Klahvistiku kirjatüüpide mõõtkava</string>
     <string name="prefs_emoji_font_scale">Emojide vaate kirjatüüpide mõõtkava</string>
     <string name="prefs_side_padding_scale">Külgmiste veeriste mõõtkava</string>
-    <string name="prefs_language_swipe_distance">Vaheta keele viipamiskaugust</string>
     <string name="split" tools:keep="@string/split">Poolitatud klahvistik</string>
     <string name="delete_confirmation">Kas kindlasti kustutame „%s“?</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Funktsiooniklahvid (suurel ekraanil)</string>
@@ -379,15 +345,9 @@
     <string name="show_tld_popup_keys_summary">Võrgu- ja e-posti aadresside kirjutamisel asenda punktuatsiooni hüpikaknad tipptaseme domeenide omadega</string>
     <string name="after_numpad_and_space">Vajutades numbriklahvistikus peale muud sisestust tühiku- või sisestusklahvi</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Numbririda (lihtne)</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Ära alati näita sisestuse soovitusi täites veebivormide välju</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Kui alati näitad sisestuse soovitusi veebivormide väljadel (nii nagu sa neid veebibrauseris näed), siis võib sellest tekkida probleeme</string>
     <string name="settings_category_space">Tühik</string>
     <string name="backspace_reverts_autocorrect">Tagasivõtuklahv muudab autokorrektsiooni tagasi</string>
     <string name="autospace_after_suggestion">Automaatne tühik peale soovituse valimist</string>
-    <string name="autospace_before_gesture_typing">Automaatne tühik enne viipamisega sõna kirjutamist</string>
-    <string name="shift_removes_autospace">Automaatse tühiku keelamine shift-klahviga</string>
-    <string name="shift_removes_autospace_summary">Shift-klahvi vajutus välistab lisatava automaatse tühiku</string>
-    <string name="autospace_after_gesture_typing">Automaatne tühik peale viipamisega sõna kirjutamist</string>
     <string name="timestamp_format_title">Ajatempli klahvi vorming</string>
     <string name="subtype_dag">dagbani</string>
     <string name="subtype_st">sotho</string>
@@ -409,8 +369,6 @@
     <string name="suggest_emojis">Soovita emojisid</string>
     <string name="suggest_emojis_summary">Kasuta tavaliste soovituste jaoks emojide sõnastikku</string>
     <string name="space_swipe_hide_keyboard_entry">Peida klahvistik</string>
-    <string name="suggest_punctuation">Kirjavahemärkide soovitused</string>
-    <string name="suggest_punctuation_summary">Kui muid soovitusi ei leidu, siis näita kirjavahemärkide soovitusi</string>
     <string name="about_wiki_link_description">Iga GitHubi kasutaja võib viki importida!</string>
     <string name="about_wiki_link">Ava viki leht</string>
     <string name="clipboard_history_pinned_first">Näita esiletõstetud objekte ülal</string>
@@ -438,7 +396,6 @@
     <string name="gesture_data_delete_data">Eemalda viipamise andmed</string>
     <string name="gesture_data_send_mail">Saada andmed e-postiga</string>
     <string name="gesture_data_copy_mail">Kopeeri e-posti aadress</string>
-    <string name="custom_punctuation_suggestions">Seadista kirjavahemärkide tarvituse reeglid</string>
     <string name="space_swipe_touchpad_mode_entry">Puuteplaadi režiim</string>
     <string name="touchpad_sensitivity">Puuteplaadi tundlikkus</string>
     <string name="gesture_data_description">&lt;b&gt;Tere tulemast viipamisandmete kogumise vaatesse!&lt;/b&gt;&lt;br/&gt;&lt;br/&gt; See on osa &lt;a href=https://nlnet.nl/project/GestureTyping&gt;NLneti rahastatud projektist&lt;/a&gt;, mille eesmärk on luua täielikult avatud lähtekoodiga viipamisandmete teek, mis suudaks asendada suletud lähtekoodiga Google’i teegi. &lt;br/&gt; Meie eesmärgiks on võimalikult lihtne asendus AOSP-põhistele klahvistikele, kuid seda saaks kasutada ka teiste klahvistikega, nt FlorisBoardiga.&lt;br/&gt;&lt;br/&gt; Teegi arendamiseks on äärmiselt suureks abiks, kui on olemas üksikasjalikud viipamiste andmed erinevates keeltes ja erinevate kasutajate poolt.&lt;br/&gt; Viipekirjutamisandmete kogumise ja esitamisega saad aidata kaasa avatud viipamisandmete kogu loomisele, mida kasutatakse teekide arendamiseks. Andmekogum avaldatakse CC BY-SA 4.0 litsentsi alusel mõni aeg pärast andmete kogumise faasi lõppu %s. Kui oled andmed mõnda aega kogunud, saad need meile saata, kasutades selle ekraani allosas asuvat jagamisikooni.</string>
@@ -457,8 +414,6 @@
     <string name="gesture_data_much_data">Sul on kogunenud palju andmeid, mida sa pole veel edastanud. Palun edasta see kõik ja eemalda vanad andmed.</string>
     <string name="floating" tools:keep="@string/floating">Hõljuv klahvistik</string>
     <string name="prefs_key_gap_scale">Klahvide vahe mõõtkava</string>
-    <string name="touchpad_edge_scroll">Kerimine üle klahvistiku äärte</string>
-    <string name="touchpad_edge_scroll_description">Klahvistiku ääreni jõudes keri automaatselt edasi</string>
     <string name="toolbar_only_with_hw_keyboard">Näita tööriistariba vaid välise klahvistiku ühendamisel</string>
     <string name="toolbar_only_with_hw_keyboard_summary">Lisaks pead süsteemi seadistustes lubama virtuaalse klahvistiku kuvamise</string>
     <string name="spell_check_suggestions">Näita õigekirjakontrolli soovitusi</string>
@@ -520,14 +475,11 @@
     <string name="gesture_data_background_gathering_indicator_message">Kui viipeandmeid salvestatakse, kuvatakse klahvistiku vasakus alumises nurgas vastav ikoon. Kui ring on täidetud, on salvestatud vähemalt üks viibe ja see ootab salvestamist. Andmed salvestatakse kas tööriistariba nupu abil (vt &lt;i&gt;%1$s&lt;/i&gt;) või automaatselt (kui &lt;i&gt;%2$s&lt;/i&gt; on keelatud). Automaatne salvestamine toimub tavaliselt tekstiväljade vahetamisel või klahvistiku sulgemisel, kuid võib toimuda ka siis, kui tekstiväli muutub mõnel muul põhjusel. Andmete salvestamise ajal muutub indikaator lühikeseks ajaks roheliseks.</string>
     <string name="gesture_data_background_gathering_review_message">Kasitades &lt;i&gt;%1$s&lt;/i&gt;-vaadet saad kogutud andmeid vaadata ja filtreerida, kustutada andmeid, mida pead jagamiseks liiga delikaatseks. Kustutamis- ja jagamisnupud toimivad filtreeritud andmete puhul või valiku puhul, kui kasutad sõnade valimiseks pikka vajutust. (Pand tähele, et „tavaline“ jagamisikoon väljaspool &lt;i&gt;%1$s&lt;/i&gt; vaadet jagab ainult aktiivse kogumise andmeid.)&lt;br&gt; Jagatud andmete järjekord on juhuslik, seega ei ole võimalik järeldada midagi enamat kui üksikuid sõnu. &lt;br&gt; Kui soovid vaadata viipe kohta salvestatud täielikke andmeid, saad need jagada failina ja laadida faili &lt;a href=%2$s&gt;Swipe-O-Scope\'i&lt;a&gt; teenusesse.</string>
     <string name="gesture_data_background_gathering_control_message">Sõltumata seadistustest on taustal andmete kogumine privaatses režiimis keelatud. See on keelatud ka delikaatseks märgitud sisestusväljade puhul (salasõnad, e-post või juhul, kui sisestusväli nõuab, et klahvistik sõnu ei õpiks). Kogutakse ainult neid sõnu, mis on peamises sõnastikus (sisseehitatud või pärit &lt;a href=%5$s&gt;sõnastike hoidlast&lt;/a&gt;). &lt;br&gt;&lt;br&gt; Kasutades &lt;i&gt;%1$s&lt;/i&gt; saad valida, millistes rakendustes soovid lubada andmete kogumist taustal. Vaikeseadistused keelavad kõik rakendused, kusjuures iga rakenduse puhul tuleb andmete kogumine eraldi lubada. Võid toimida ka teistpidi - valid, et lubad kõik rakendused ja keelad need, kus sa seda ei soovi. See on mugavam, kuid lubab automaatselt andmete kogumist ka äsja paigaldatud rakendustest. See võib põhjustada ootamatut andmekogumist. &lt;br&gt;&lt;br&gt; &lt;i&gt;%2$s&lt;/i&gt; abil saad välistada teatud delikaatsed sõnad. Kui viipad välistatud sõnaga, näitab indikaatori ikoon endiselt täidetud ikooni („andmed ootavad salvestamist“), kuid andmed tegelikult salvestamise asemel kustutatakse. Kõik blokeeritud sõnad, mis on juba enne sõna blokeerimist salvestatud, kustutatakse andmete eksportimisel ära. &lt;br&gt; Pane tähele, et taustal kogutakse ainult sõnu, mis on juba põhisõnastikus, seega on ainsad sõnad, mida sa tõenäoliselt blokeerima pead, tavalised sõnad, mida võidakse kasutada sinu isiku tuvastamiseks, nagu: sinu nimi, tänav, linn, piirkond jne. &lt;br&gt;&lt;br&gt; Kui &lt;i&gt;%3$s&lt;/i&gt; on sisse lülitatud, salvestatakse andmed ainult siis, kui teed seda käsitsi tööriistariba nupu &lt;i&gt;%4$s&lt;/i&gt; abil (vt allpool). Kui andmeid ei salvestata, kustutatakse ootele jäänud andmed sisestusvälja vahetamisel või klaviatuuri sulgemisel. &lt;br&gt; Selles režiimis kehtivad endiselt rakenduste ja sõnade välistused. &lt;br&gt;&lt;br&gt; Tööriistariba nuppu &lt;i&gt;%4$s&lt;/i&gt; saad kasutada andmete kogumise juhtimiseks. Nupu vajutamise mõju sõltub hetkeolukorrast: kui taustal kogumine on keelatud, lülitatakse see sisse.&lt;br&gt; Pikk vajutus lülitab kogumise viieks minutiks välja.&lt;br&gt; Saad taustal andmete kogumise varem uuesti sisse lülitada tavalise nupuvajutusega.&lt;br&gt; Kui &lt;i&gt;%3$s&lt;/i&gt; on sisse lülitatud, salvestatakse ootel olevad andmed.&lt;br&gt; Muidu kustutatakse ootel olevad andmed ära.&lt;br&gt;</string>
-    <string name="auto_correct_capitalized_suggestions">Paranda suurtähtedes soovitused automaatselt</string>
-    <string name="auto_correct_capitalized_suggestions_description">Suurtähtedeks tegemiseks Shift-klahvi vajutaamise järel käivitub automaatne parandus</string>
     <string name="prefs_hint_font_scale">Soovituste kirjatüüpide mõõtkava</string>
     <string name="about_community_links">Kogukonna lingid</string>
     <string name="about_community_links_description">Kujundused, klahvipaigutused, arutelud, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Suunaklahvistik</string>
-    <string name="space_swipe_toggle_dpad_entry">Lülita suunaklahvistik sisse/välja</string>
     <string name="recent_emojis_cleared">Hiljutikasutatud emojid on eemaldatud</string>
     <string name="prefs_enable_hardware_keyboard">Raudvaralise klahvistiku tugi</string>
     <string name="accent_shifted_icon">Rõhutatud Shift-ikoon</string>

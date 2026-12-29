@@ -27,7 +27,6 @@ import helium314.keyboard.latin.dictionary.ExpandableBinaryDictionary
 import helium314.keyboard.latin.dictionary.UserBinaryDictionary
 import helium314.keyboard.latin.permissions.PermissionsUtil
 import helium314.keyboard.latin.dictionary.history.UserHistoryDictionary
-import helium314.keyboard.latin.profiles.PersonalWords
 import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValuesForSuggestion
@@ -295,17 +294,6 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         if (wasAutoCapitalized && !ngramContext.isBeginningOfSentenceContext)
             return // could be word caps text field, too much danger of adding wrong capitalization
 
-        // Add word to user dictionary if it is in no other dictionary except user history dictionary (i.e. typed again).
-        val sv = Settings.getValues()
-        if (sv.mAddToPersonalDictionary // require the opt-in
-            && sv.mAutoCorrectEnabled == sv.mAutoCorrectionEnabledPerUserSettings // don't add if user wants autocorrect but input field does not, see https://github.com/HeliBorg/HeliBoard/issues/427#issuecomment-1905438000
-            && dictionaryGroups[0].hasDict(Dictionary.TYPE_USER_HISTORY) // require personalized suggestions
-            && !wasAutoCapitalized // we can't be 100% sure about what the user intended to type, so better don't add it
-            && words.size == 1 // only single words
-        ) {
-            addToPersonalDictionaryIfInvalidButInHistory(suggestion)
-        }
-
         var ngramContextForCurrentWord = ngramContext
         for (i in words.indices) {
             val currentWord = words[i]
@@ -438,43 +426,16 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
         }
     }
 
-    override fun addWaitingWordsToUserHistory() {
-        val waiting = synchronized(wordsWaitingForHistory) {
-            (wordsReplacedInMap + wordsWaitingForHistory.values).also {
-                wordsReplacedInMap.clear()
-                wordsWaitingForHistory.clear()
-            }
+    private fun takeWaitingWords() = synchronized(wordsWaitingForHistory) {
+        (wordsReplacedInMap + wordsWaitingForHistory.values).also {
+            wordsReplacedInMap.clear()
+            wordsWaitingForHistory.clear()
         }
-        waiting.forEach {
-            it.job.cancel()
-            it.add()
-        }
-    }
+    }.onEach { it.job.cancel() }
 
-    private fun addToPersonalDictionaryIfInvalidButInHistory(word: String) {
-        if (word.length <= 1) return
-        val dictionaryGroup = clearlyPreferredDictionaryGroup ?: return
-        val userDict = dictionaryGroup.getSubDict(Dictionary.TYPE_USER) ?: return
-        val userHistoryDict = dictionaryGroup.getSubDict(Dictionary.TYPE_USER_HISTORY) ?: return
-        if (isValidWord(word, DictionaryFacilitator.ALL_DICTIONARY_TYPES, dictionaryGroup))
-            return // valid word, no reason to auto-add it to personal dict
-        if (userDict.isInDictionary(word))
-            return // should never happen, but better be safe
+    override fun addWaitingWordsToUserHistory() = takeWaitingWords().forEach { it.add() }
 
-        // User history always reports words as invalid, so we check the frequency instead.
-        // Testing shows that after 2 times adding, the frequency is 111, and then rises slowly with usage (values vary slightly).
-        // 120 is after 3 uses of the word, so we simply require more than that. todo: Could be made configurable.
-        // Words added to dictionaries (user and history) seem to be found only after some delay.
-        // This is not too bad, but it delays adding in case a user wants to fill a dictionary using this functionality
-        if (userHistoryDict.getFrequency(word) > 120) {
-            scope.launch(Dispatchers.IO) {
-                // adding can throw IllegalArgumentException: Unknown URL content://user_dictionary/words
-                // https://stackoverflow.com/q/41474623 https://github.com/AnySoftKeyboard/AnySoftKeyboard/issues/490
-                // apparently some devices don't have a dictionary? or it's just sporadic hiccups?
-                runCatching { PersonalWords.add(userDict.mContext, word, 250, null, dictionaryGroup.locale) }
-            }
-        }
-    }
+    override fun dropWaitingWords() { takeWaitingWords() }
 
     override fun adjustConfidences(word: String, wasAutoCapitalized: Boolean) {
         if (dictionaryGroups.size == 1 || word.contains(Constants.WORD_SEPARATOR))
@@ -507,17 +468,6 @@ class DictionaryFacilitatorImpl : DictionaryFacilitator {
 
     /** the dictionaryGroup with most confidence, first group when tied  */
     private val currentlyPreferredDictionaryGroup: DictionaryGroup get() = dictionaryGroups.maxBy { it.confidence }
-
-    /** the only dictionary group, or the dictionaryGroup confidence >= DictionaryGroup.MAX_CONFIDENCE if all others have 0 */
-    private val clearlyPreferredDictionaryGroup: DictionaryGroup? get() {
-        if (dictionaryGroups.size == 1) return dictionaryGroups.first() // confidence not used if we only have a single group
-
-        val preferred = currentlyPreferredDictionaryGroup
-        if (preferred.confidence < DictionaryGroup.MAX_CONFIDENCE) return null
-        if (dictionaryGroups.any { it.confidence > 0 && it !== preferred })
-            return null
-        return preferred
-    }
 
     override fun unlearnFromUserHistory(word: String, ngramContext: NgramContext,
                     timeStampInSeconds: Long, event: DictionaryFacilitator.UnlearnEvent) {

@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Dubbelt blanksteg ger en punkt följt av mellanslag"</string>
     <string name="auto_cap">"Automatiska versaler"</string>
     <string name="auto_cap_summary">"Inled varje mening med stor bokstav"</string>
-    <string name="edit_personal_dictionary">"Personlig ordlista"</string>
     <string name="main_dictionary">"Huvudordlistan"</string>
     <string name="prefs_show_suggestions">"Visa rättningsförslag"</string>
     <string name="prefs_show_suggestions_summary">"Visar ordförslag när du skriver"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Autokorrigering"</string>
     <string name="auto_correction_summary">"Blanksteg/skiljetecken rättar felstavning"</string>
     <string name="auto_correction_threshold_mode_off">"Av"</string>
-    <string name="auto_correction_threshold_mode_modest">Måttligt</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Aggressivt"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Mycket aggressivt"</string>
     <string name="bigram_prediction">"Föreslå nästa ord"</string>
     <string name="bigram_prediction_summary">"Ge förslag utifrån föregående ord"</string>
     <string name="gesture_input">"Aktivera svepskrivning"</string>
     <string name="gesture_input_summary">"Skriv genom att dra från tecken till tecken utan att lyfta handen"</string>
     <string name="gesture_preview_trail">"Visa spår efter rörelse"</string>
-    <string name="gesture_floating_preview_text">Dynamisk flytande förhandsvis.</string>
-    <string name="gesture_space_aware">"Frasrörelse"</string>
-    <string name="gesture_space_aware_summary">"Infoga blanksteg genom att dra fingret över blankstegstangenten"</string>
     <string name="subtype_en_GB">Engelska (UK)</string>
     <string name="subtype_en_US">Engelska (USA)</string>
     <string name="subtype_es_US">Spanska (USA)</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Inställningar"</string>
     <string name="delete">"Ta bort"</string>
     <string name="version_text">Version %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Genväg:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Språk:"</string>
-    <string name="user_dict_settings_add_word_hint">"Skriv ett ord"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Valfri genväg"</string>
     <string name="user_dict_settings_edit_dialog_title">"Redigera ord"</string>
-    <string name="user_dict_settings_all_languages">"För alla språk"</string>
-    <string name="user_dict_settings_more_languages">"Fler språk …"</string>
     <string name="settings_category_correction">Korrigeringar</string>
     <string name="settings_category_suggestions">Förslag</string>
     <string name="settings_category_experimental">Experimentella</string>
@@ -123,7 +110,6 @@
     <string name="key_borders">Kantlinjer runt tangenter</string>
     <string name="day_night_mode">Automatiskt dag-/nattläge</string>
     <string name="day_night_mode_summary">Utseendet kommer att följa systeminställningarna</string>
-    <string name="auto_correction_confidence">Förtroende för automatisk korrigering</string>
     <string name="select_input_method">"Välj inmatningsmetod"</string>
     <string name="undo">"Ångra"</string>
     <string name="redo">"Gör om"</string>
@@ -148,8 +134,6 @@
     <string name="version">Version</string>
     <string name="button_backup">Säkerhetskopiera</string>
     <string name="button_restore">Återställ</string>
-    <string name="load_gesture_library">Ladda svepskrivningsbibliotek</string>
-    <string name="load_gesture_library_summary">Tillhandahåll ett ursprungligt bibliotek för att aktivera svepskrivning</string>
     <string name="show_popup_keys_normal">Visa varianter definierade i tangentbordsspråk</string>
     <string name="show_popup_keys_more">Lägg till vanliga varianter</string>
     <string name="show_popup_keys_all">Lägg till alla tillgängliga varianter</string>
@@ -165,8 +149,6 @@
     <string name="dialog_close">Stäng</string>
     <string name="user_dict_add_word_button">Lägg till ett ord</string>
     <string name="language_switch_key_switch_both">Byt båda</string>
-    <string name="add_to_personal_dictionary">Lägg till ord i personlig ordbok</string>
-    <string name="add_to_personal_dictionary_summary">Använd enhetens personliga ordbok för lagring av inlärda ord</string>
     <string name="prefs_always_show_suggestions">Visa alltid förslag</string>
     <string name="more_autocorrect">Mer autokorrigering</string>
     <string name="backup_restore_message">Spara till eller ladda från fil. Varning: Återställning kommer att skriva över befintliga data</string>
@@ -252,20 +234,11 @@
     <string name="inline_emoji_search_summary">Föreslå bara emojis när ett ord föregås av ett kolon</string>
     <string name="show_emoji_descriptions">Visa emojibeskrivning vid långtryck</string>
     <string name="settings_category_space">Mellanslag</string>
-    <string name="center_suggestion_text_to_enter">Använd alltid mittenförslaget</string>
-    <string name="center_suggestion_text_to_enter_summary">Mellanslag eller skiljetecken infogar mittenförslaget</string>
-    <string name="suggest_punctuation">Skiljeteckensförslag</string>
-    <string name="suggest_punctuation_summary">Visa skiljetecken när andra förslag är otillgängliga</string>
     <string name="suggest_clipboard_content">Föreslå urklippsinnehåll</string>
-    <string name="gesture_fast_typing_cooldown_instant">Börja alltid omedelbart</string>
     <string name="clipboard_history_pinned_first">Visa fastnålade objekt överst</string>
     <string name="backup_restored">Säkerhetskopia återställd</string>
     <string name="backup_error">Säkerhetskopieringsfel: %s</string>
     <string name="restore_error">Fel vid återställning av säkerhetskopian: %s</string>
-    <string name="load_gesture_library_message">Du behöver biblioteket för ”%s”. Inkompatibla bibliotek kan krascha vid användning av gestinmatning. \n\nVarning: att läsa in extern kod kan innebära en säkerhetsrisk. Använd endast ett bibliotek från en källa som du litar på.</string>
-    <string name="checksum_mismatch_message">Okänd biblioteksfil. Är du säker på att den kommer från en betrodd källa och är avsedd för ”%s”?</string>
-    <string name="load_gesture_library_button_load">Läs in bibliotek</string>
-    <string name="load_gesture_library_button_delete">Ta bort bibliotek</string>
     <string name="localized_number_row">Anpassa sifferraden till språket</string>
     <string name="localized_number_row_summary">Föredra lokalanpassade siffror framför latinska siffror</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
@@ -286,8 +259,6 @@
     <string name="dictionary_file_error">Fel: Den valda filen är inte en giltig ordboksfil</string>
     <string name="dictionary_file_wrong_script">Fel: Skriptet är inte kompatibelt med det här tangentbordet</string>
     <string name="dictionary_load_error">Fel vid inläsning av ordboksfil</string>
-    <string name="user_dict_settings_add_weight_value">Vikt:</string>
-    <string name="user_dict_word_already_present">Det här ordet finns redan i användarordboken %s. Skriv ett annat.</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">Holo White</string>
     <string name="auto_user_color">Välj färg automatiskt</string>
     <string name="select_color_background">Tangentbordets bakgrund</string>
@@ -321,22 +292,18 @@
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">Funktionstangenter (fler symboler)</string>
     <string name="toast_msg_clipboard_copy">Innehållet har kopierats</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
-    <string name="gesture_fast_typing_cooldown">Fördröjning vid snabb inmatning</string>
     <string name="customize_currencies">Anpassa valutor</string>
     <string name="customize_currencies_detail">Ange huvudsymbol och upp till 6 sekundära valutasymboler, avgränsade med blanksteg</string>
     <string name="load">Läs in</string>
     <string name="button_save_file">Spara till fil</string>
     <string name="copy_to_clipboard">Kopiera till urklipp</string>
     <string name="suggest_clipboard_content_summary">Visa nyligen kopierat urklippsinnehåll som förslag</string>
-    <string name="space_swipe_toggle_numpad_entry">Växla numeriskt tangentbord</string>
     <string name="switch_keyboard_after">Växla till huvudtangentbordet efter …</string>
     <string name="after_emoji">Val av emoji i emojivyn</string>
     <string name="after_clip">Val av post i urklippshistoriken</string>
     <string name="after_symbol_and_space">Tryck på Retur eller blanksteg efter andra tangenter i symbolvyn</string>
     <string name="gesture_floating_preview_static">Flytande förhandsvisning</string>
     <string name="gesture_floating_preview_static_summary">Se det föreslagna ordet under gestinmatning</string>
-    <string name="gesture_floating_preview_dynamic_summary">Flytta förhandsvisningen under en gest</string>
-    <string name="gesture_trail_fadeout_duration">Visningstid för gestspår</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Sifferrad</string>
     <string name="prefs_space_bar_text">Egen text på blankstegstangenten</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Emojivyns nedre rad</string>
@@ -361,15 +328,12 @@
     <string name="subtype_generic_phonetic">%s (fonetisk)</string>
     <string name="prefs_key_emoji_max_sdk">Åsidosätt emoji-version</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="auto_correct_shortcuts">Autokorrigeringsgenvägar</string>
-    <string name="auto_correct_shortcuts_summary">När funktionen är aktiverad kan genvägar utökas av autokorrigering</string>
     <string name="customize_background_image_landscape">Ange bakgrundsbild (liggande)</string>
     <string name="summary_customize_background_image_landscape">Om ingen anges används bilden för stående läge</string>
     <string name="custom_font">Ange eget teckensnitt från fil</string>
     <string name="prefs_font_scale">Skala för tangentbordets teckensnitt</string>
     <string name="prefs_emoji_font_scale">Skala för emojivyns teckensnitt</string>
     <string name="prefs_side_padding_scale">Skala för sidutfyllnad</string>
-    <string name="prefs_language_swipe_distance">Svepavstånd för språkbyte</string>
     <string name="split" tools:keep="@string/split">Delat tangentbord</string>
     <string name="delete_confirmation">Vill du verkligen ta bort %s?</string>
     <string name="settings_screen_secondary_layouts">Sekundära layouter</string>
@@ -385,14 +349,8 @@
     <string name="show_tld_popup_keys">Visa popup-tangenter för toppdomäner</string>
     <string name="show_tld_popup_keys_summary">Ersätt popup-funktioner för punkttangenten med toppdomäner vid inmatning av webbadresser och e-postadresser</string>
     <string name="after_numpad_and_space">Tryck på Retur eller blanksteg efter andra tangenter på det numeriska tangentbordet</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Visa inte alltid förslag i redigeringsfält på webben</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Redigeringsfält på webben (som främst finns i webbläsare) orsakar ofta problem med inställningen för att alltid visa förslag</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Sifferrad (grundläggande)</string>
     <string name="autospace_after_suggestion">Automatiskt blanksteg efter val av förslag</string>
-    <string name="autospace_before_gesture_typing">Automatiskt blanksteg före gestinmatning av ett ord</string>
-    <string name="autospace_after_gesture_typing">Automatiskt blanksteg efter gestinmatning av ett ord</string>
-    <string name="shift_removes_autospace">Inget automatiskt blanksteg vid tryck på skift</string>
-    <string name="shift_removes_autospace_summary">Skift tar bort väntande automatiskt blanksteg</string>
     <string name="backspace_reverts_autocorrect">Backsteg återställer autokorrigering</string>
     <string name="timestamp_format_title">Format för tidsstämpeltangent</string>
     <string name="subtype_dag">Dagbani</string>
@@ -465,11 +423,8 @@
     <string name="gesture_data_please_switch_keyboard">Byt till %s</string>
     <string name="gesture_data_share_limit">För att undvika att storleksgränser överskrids exporteras endast de första %s orden</string>
     <string name="folded">Vikt</string>
-    <string name="custom_punctuation_suggestions">Ange skiljeteckensförslag</string>
     <string name="space_swipe_touchpad_mode_entry">Pekplatteläge</string>
     <string name="touchpad_sensitivity">Pekplattans känslighet</string>
-    <string name="touchpad_edge_scroll">Kantskrollning på pekplattan</string>
-    <string name="touchpad_edge_scroll_description">Rulla automatiskt när du glider till tangentbordets kant</string>
     <string name="spell_check_suggestions">Visa förslag från stavningskontrollen</string>
     <string name="spell_check_suggestions_summary">Visa förslag när du väljer ett ord med röd understrykning. Kräver att appen är inställd som standardstavningskontroll.</string>
     <string name="prefs_key_gap_scale">Skala för tangentmellanrum</string>
@@ -510,12 +465,9 @@
     <string name="subtype_generic_4row">%s (4 rader)</string>
     <string name="about_community_links">Gemenskapslänkar</string>
     <string name="about_community_links_description">Teman, layoutredigerare, diskussioner, …</string>
-    <string name="auto_correct_capitalized_suggestions">Autokorrigera förslag med versal</string>
-    <string name="auto_correct_capitalized_suggestions_description">Efter att du tryckt på Skift för att skriva förslag med versal utlöses autokorrigering</string>
     <string name="prefs_hint_font_scale">Skala för tangenttipsens teckensnitt</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Styrkors</string>
-    <string name="space_swipe_toggle_dpad_entry">Växla styrkors</string>
     <string name="recent_emojis_cleared">Senaste emoji rensade</string>
     <string name="gesture_data_description">&lt;b&gt;Välkommen till skärmen för insamling av gestdata!&lt;/b&gt;&lt;br/&gt;&lt;br/&gt; Detta ingår i ett &lt;a href=https://nlnet.nl/project/GestureTyping&gt;NLnet-finansierat projekt&lt;/a&gt; som strävar efter att skapa ett helt öppet bibliotek för gestinmatning som kan ersätta Googles slutna bibliotek.&lt;br/&gt; Resultatet är tänkt som en enkel ersättning för AOSP-baserade tangentbord, men kan även användas med andra tangentbord, till exempel FlorisBoard.&lt;br/&gt;&lt;br/&gt; För att utveckla biblioteket är det mycket värdefullt med detaljerad gestdata från olika språk och användare.&lt;br/&gt; Genom att samla in och skicka gestdata kan du bidra till en öppen datamängd som används för att utveckla biblioteket. Datamängden publiceras under licensen CC BY-SA 4.0 en tid efter att insamlingsfasen är klar den %s. När du har samlat data kan du skicka den med delningsikonen längst ned på skärmen.</string>
     <string name="gesture_data_description_modes">Det ”säkra” sättet att bidra är läget &lt;i&gt;aktiv insamling&lt;/i&gt;, där du får se ett visst ord och skriver det med gestinmatning.&lt;br&gt; Du kan även använda läget &lt;i&gt;insamling i bakgrunden&lt;/i&gt;, där du kan lämna exempel från din vanliga gestinmatning i andra appar. Eftersom detta är känsligt är funktionen frivillig, konfigurerbar och har en granskningsskärm för data som du tänker skicka.</string>

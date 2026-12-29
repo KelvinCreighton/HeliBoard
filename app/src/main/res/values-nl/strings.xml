@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">Dubbele tik op spatiebalk voor een punt gevolgd door een spatie</string>
     <string name="auto_cap">Automatische hoofdletters</string>
     <string name="auto_cap_summary">Het eerste woord van elke zin met een hoofdletter</string>
-    <string name="edit_personal_dictionary">"Persoonlijk woordenboek"</string>
     <string name="main_dictionary">Hoofdwoordenboek</string>
     <string name="prefs_show_suggestions">"Correctievoorstellen weergeven"</string>
     <string name="prefs_show_suggestions_summary">"Voorgestelde woorden weergeven tijdens typen"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Autocorrectie"</string>
     <string name="auto_correction_summary">"Met spatiebalk en interpunctie worden verkeerd gespelde woorden automatisch gecorrigeerd"</string>
     <string name="auto_correction_threshold_mode_off">"Uitgeschakeld"</string>
-    <string name="auto_correction_threshold_mode_modest">Bescheiden</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agressief"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Zeer agressief"</string>
     <string name="bigram_prediction">"Suggesties voor volgend woord"</string>
     <string name="bigram_prediction_summary">"Het vorige woord gebruiken bij het doen van suggesties"</string>
     <string name="gesture_input">Typen met gebaren inschakelen</string>
     <string name="gesture_input_summary">Voer een woord in door van letter naar letter te vegen</string>
     <string name="gesture_preview_trail">Veegspoor weergeven</string>
-    <string name="gesture_floating_preview_text">"Dynamisch zwevend voorbeeld"</string>
-    <string name="gesture_space_aware">Woordgroepen gebaren</string>
-    <string name="gesture_space_aware_summary">Spaties invoeren door te vegen over de spatiebalk</string>
     <string name="subtype_en_GB">Engels (VK)</string>
     <string name="subtype_en_US">"Engels (VS)"</string>
     <string name="subtype_es_US">"Spaans (VS)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Instellingen"</string>
     <string name="delete">"Verwijderen"</string>
     <string name="version_text">Versie %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Sneltoets:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Taal:"</string>
-    <string name="user_dict_settings_add_word_hint">"Typ een woord"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Optionele snelkoppeling"</string>
     <string name="user_dict_settings_edit_dialog_title">"Woord bewerken"</string>
-    <string name="user_dict_settings_all_languages">"Voor alle talen"</string>
-    <string name="user_dict_settings_more_languages">"Meer talen…"</string>
     <string name="autospace_after_punctuation">Automatische spatie na interpunctie</string>
     <string name="select_input_method">"Invoermethode selecteren"</string>
     <string name="day_night_mode">Automatische dag/nachtmodus</string>
@@ -112,7 +99,6 @@
     <string name="settings_category_suggestions">Suggesties</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Druk lang op de spatietoets voor het selectiemenu van de invoermethode</string>
-    <string name="auto_correction_confidence">Betrouwbaarheid autocorrectie</string>
     <string name="enable_clipboard_history_summary">Indien uitgeschakeld, plakt de klembord-toets de inhoud van het klembord</string>
     <string name="show_hints">Hints bij toetsen weergeven</string>
     <string name="prefs_force_incognito_mode_summary">Het leren van nieuwe woorden uitschakelen</string>
@@ -144,8 +130,6 @@
     <string name="setup_step3_action">Het toetsenbord configureren</string>
     <string name="split_spacer_scale">Scheidingsruimte</string>
     <string name="language_switch_key_switch_both">Beide</string>
-    <string name="add_to_personal_dictionary">Woorden toevoegen aan persoonlijk woordenboek</string>
-    <string name="add_to_personal_dictionary_summary">Gebruik het persoonlijke woordenboek van het apparaat om geleerde woorden op te slaan</string>
     <string name="disable_personalized_dicts_message">Waarschuwing: Als u deze instelling uitschakelt, worden de geleerde gegevens gewist</string>
     <string name="prefs_always_show_suggestions">Altijd suggesties tonen</string>
     <string name="more_autocorrect_summary">Automatisch corrigeren, zelfs als dit niet expliciet wordt gevraagd door het invoerveld</string>
@@ -160,18 +144,11 @@
 \nNieuw woordenboek:
 \n%3$s</string>
     <string name="subtype_xdq">Kaitag</string>
-    <string name="center_suggestion_text_to_enter">Altijd middelste suggestie gebruiken</string>
-    <string name="center_suggestion_text_to_enter_summary">Bij spatie of interpunctie wordt de middelste suggestie ingevoerd</string>
-    <string name="load_gesture_library">Bibliotheek laden voor typen met gebaren</string>
-    <string name="load_gesture_library_summary">Zorg voor een passende bibliotheek om typen met gebaren in te schakelen</string>
     <string name="button_backup">Back-up</string>
     <string name="button_restore">Terugzetten</string>
     <string name="backup_restore_message">Opslaan of laden vanuit bestand. Waarschuwing: terugzetten overschrijft bestaande gegevens</string>
     <string name="backup_restore_title">Back-up en terugzetten</string>
     <string name="secondary_locale">Meertalig typen</string>
-    <string name="checksum_mismatch_message">Onbekend bibliotheekbestand. Komt het van een vertrouwde bron en is het geschikt voor \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Bibliotheek laden</string>
-    <string name="load_gesture_library_button_delete">Bibliotheek verwijderen</string>
     <string name="show_popup_keys_title">Meer letters met diakritische tekens weergeven in pop-up</string>
     <string name="show_popup_keys_more">Algemene varianten toevoegen</string>
     <string name="show_popup_keys_all">Alle beschikbare varianten toevoegen</string>
@@ -195,11 +172,9 @@
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Symbolen</string>
     <string name="available_dictionary_experimental">%s (experimenteel)</string>
     <string name="dictionary_file_wrong_script">Fout: script niet compatibel met dit toetsenbord</string>
-    <string name="user_dict_settings_add_weight_value">Gewicht:</string>
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Bewolkt</string>
     <string name="subtype_generic_extended">%s (Extended)</string>
     <string name="button_select_language">Taal kiezen</string>
-    <string name="user_dict_word_already_present">Dit woord is al aanwezig in het gebruikerswoordenboek van %s. Typ er nog een.</string>
     <string name="user_dict_add_word_button">Woord toevoegen</string>
     <string name="switch_language">Taal wisselen</string>
     <string name="clipboard" tools:keep="@string/clipboard">Klembord</string>
@@ -284,9 +259,6 @@
     <string name="var_toolbar_direction">Variabele werkbalkrichting</string>
     <string name="var_toolbar_direction_summary">Omgekeerde richting wanneer een rechts-naar-links toetsenbord-subtype is geselecteerd</string>
     <string name="show_vertical_space_swipe">Verticaal veeggebaar over spatiebalk</string>
-    <string name="load_gesture_library_message">Een bibliotheek is nodig voor \'%s\'. Incompatibele bibliotheken kunnen crashen bij het typen van gebaren.
-\n
-\nWaarschuwing: het laden van externe code kan een veiligheidsrisico vormen. Gebruik alleen een bibliotheek van een vertrouwde bron.</string>
     <string name="no_dictionary_message">Zonder woordenboek krijg je alleen suggesties voor tekst die eerder is ingevoerd.&lt;br&gt;
 \nJe kunt woordenboeken %1$s downloaden, of een woordenboek voor \"%2$s\" %3$s direct downloaden.</string>
     <string name="show_popup_keys_normal">Varianten gedefinieerd in toetsenbordtalen weergeven</string>
@@ -311,8 +283,6 @@
     <string name="auto_show_toolbar_summary">Toon de werkbalk bij invoer of selectie van tekst</string>
     <string name="language_switch_key_behavior">Gedrag van taalkeuzetoets</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
-    <string name="gesture_fast_typing_cooldown_instant">Altijd direct starten</string>
-    <string name="gesture_fast_typing_cooldown">Afkoelperiode bij snel typen</string>
     <string name="customize_currencies_detail">Stel tot 6 valutasymbolen in, gescheiden door spatie</string>
     <string name="customize_currencies">Valuta aanpassen</string>
     <string name="button_save_file">Opslaan naar bestand</string>
@@ -326,7 +296,6 @@
     <string name="page_down" tools:keep="@string/page_down">Pagina omlaag</string>
     <string name="suggest_clipboard_content">Inhoud van het klembord voorstellen</string>
     <string name="suggest_clipboard_content_summary">Recent gekopieerde inhoud van het klembord tonen als suggestie</string>
-    <string name="space_swipe_toggle_numpad_entry">Numpad omschakelen</string>
     <string name="after_emoji">Emoji selecteren in de emoji-weergave</string>
     <string name="after_clip">Vermelding in de klembordgeschiedenis selecteren</string>
     <string name="switch_keyboard_after">Schakel over naar het hoofdtoetsenbord na…</string>
@@ -334,8 +303,6 @@
     <string name="show_popup_keys_main">Zeer veelgebruikte varianten toevoegen (standaard)</string>
     <string name="remove_redundant_popups_summary">Pop-uptoetsen onderdrukken die al aanwezig zijn in de basislay-out</string>
     <string name="remove_redundant_popups">Overbodige pop-ups verwijderen</string>
-    <string name="gesture_floating_preview_dynamic_summary">Voorbeeld verplaatsen tijdens het gebaar</string>
-    <string name="gesture_trail_fadeout_duration">Levensduur van het veegspoor</string>
     <string name="gesture_floating_preview_static">Zwevend voorbeeld</string>
     <string name="gesture_floating_preview_static_summary">Zie het voorgestelde woord tijdens het gebaar</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Cijferregel</string>
@@ -363,15 +330,12 @@
     <string name="prefs_key_emoji_max_sdk">Emoji-versie overschrijven</string>
     <string name="subtype_generic_phonetic">%s (Phonetic)</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="auto_correct_shortcuts">Sneltoetsen autom. corrigeren</string>
-    <string name="auto_correct_shortcuts_summary">Indien ingeschakeld, kunnen sneltoetsen worden uitgebreid met autocorrectie</string>
     <string name="custom_font">Aangepast lettertype instellen vanuit bestand</string>
     <string name="customize_background_image_landscape">Achtergrondafbeelding instellen (liggend)</string>
     <string name="summary_customize_background_image_landscape">Als deze niet is ingesteld, wordt de staande afbeelding gebruikt</string>
     <string name="prefs_font_scale">Schaal van toetsenbordlettertype</string>
     <string name="prefs_emoji_font_scale">Schaal van Emoji-weergave</string>
     <string name="prefs_side_padding_scale">Schaal van vulling zijkanten</string>
-    <string name="prefs_language_swipe_distance">Veegafstand voor taal wisselen</string>
     <string name="split" tools:keep="@string/split">Gesplitst toetsenbord</string>
     <string name="delete_confirmation">%s echt verwijderen?</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Functionele toetsen (groot scherm)</string>
@@ -388,14 +352,8 @@
     <string name="show_tld_popup_keys_summary">Vervang pop-ups met interpunctie door topleveldomeinen bij het typen van URL\'s en e-mailadressen</string>
     <string name="after_numpad_and_space">Druk op enter of spatie na andere toetsen in het numpad</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Cijferregel (basis)</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Suggesties voor webbewerkingsvelden niet altijd weergeven</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Webbewerkingsvelden (meestal te vinden in browsers) zijn een veel voorkomende oorzaak van problemen met de instelling Altijd suggesties weergeven</string>
     <string name="settings_category_space">Spatie</string>
     <string name="autospace_after_suggestion">Autom. spatie na keuze van suggestie</string>
-    <string name="autospace_before_gesture_typing">Autom. spatie voor typen van woord met gebaren</string>
-    <string name="autospace_after_gesture_typing">Autom. spatie na typen van woord met gebaren</string>
-    <string name="shift_removes_autospace">Geen autom. spatie bij indrukken van shift</string>
-    <string name="shift_removes_autospace_summary">Shift verwijdert autom. spatie in afwachting</string>
     <string name="backspace_reverts_autocorrect">Backspace draait autocorrectie terug</string>
     <string name="timestamp_format_title">Formaat voor tijdstempeltoetd</string>
     <string name="subtype_dag">Dagbani</string>
@@ -418,8 +376,6 @@
     <string name="suggest_emojis">Emoji\'s voorstellen</string>
     <string name="suggest_emojis_summary">Emoji-woordenboek gebruiken in normale suggesties</string>
     <string name="space_swipe_hide_keyboard_entry">Toetsenbord verbergen</string>
-    <string name="suggest_punctuation">Interpunctie-suggesties</string>
-    <string name="suggest_punctuation_summary">Toon interpunctie wanneer er geen andere suggesties beschikbaar zijn</string>
     <string name="about_wiki_link">Ga naar Wiki</string>
     <string name="about_wiki_link_description">De Wiki kan door elke GitHub-gebruiker worden verbeterd!</string>
     <string name="gesture_data_privacy">Privacy</string>
@@ -480,11 +436,8 @@
     <string name="toolbar_swipe_down_to_hide_summary">Veeg omlaag op de werkbalk om het toetsenbord te sluiten</string>
     <string name="gesture_data_please_switch_keyboard">Overschakelen naar %s</string>
     <string name="folded">Ingeklapt</string>
-    <string name="custom_punctuation_suggestions">Suggesties voor interpunctie instellen</string>
     <string name="space_swipe_touchpad_mode_entry">Touchpadmodus</string>
     <string name="touchpad_sensitivity">Touchpad gevoeligheid</string>
-    <string name="touchpad_edge_scroll">Touchpadrand bladeren</string>
-    <string name="touchpad_edge_scroll_description">Automatisch bladeren bij het schuiven naar de rand van het toetsenbord</string>
     <string name="spell_check_suggestions">Spellingcontrole suggesties tonen</string>
     <string name="spell_check_suggestions_summary">Suggesties tonen bij het selecteren van een woord met rode onderstreping. Vereist het instellen van de app als standaard spellingcontrole.</string>
     <string name="prefs_key_gap_scale">Toetsruimte</string>
@@ -529,14 +482,11 @@
     <string name="gesture_data_background_gathering_indicator_message">Elke keer dat gebarengegevens worden opgenomen, ziet u linksonder op het toetsenbord een indicator. Wanneer de cirkel gevuld is, is er minstens één gebaar verzameld dat klaar staat om opgeslagen te worden. Gegevens worden opgeslagen met behulp van de toets op de werkbalk (zie &lt;i&gt;%1$s&lt;/i&gt;) of automatisch (wanneer &lt;i&gt;%2$s&lt;/i&gt; is uitgeschakeld). Automatisch opslaan gebeurt meestal bij het wisselen van tekstvelden of het sluiten van het toetsenbord, maar kan ook gebeuren als het tekstveld om een andere reden verandert. Wanneer gegevens worden opgeslagen, wordt de indicator korte tijd groen.</string>
     <string name="gesture_data_background_gathering_control_message">Onafhankelijk van de instellingen wordt het verzamelen van achtergrondgegevens uitgeschakeld bij gebruik van de incognitomodus. Het is ook uitgeschakeld voor invoervelden die als gevoelig zijn gemarkeerd (wachtwoorden, e-mail of wanneer het invoerveld het toetsenbord vraagt de woorden niet te leren). Alleen woorden die zich in een hoofdwoordenlijst bevinden (ingebouwd of uit de &lt;a href=%5$s&gt;woordenlijstenopslagplaats&lt;/a&gt;) worden verzameld. &lt;br&gt;&lt;br&gt; Met behulp van &lt;i&gt;%1$s&lt;/i&gt; kunt u selecteren in welke apps u het verzamelen van achtergrondgegevens wilt toestaan. De standaardinstelling schakelt elke app uit, met opt-in per app U kunt ervoor kiezen om in plaats daarvan elke app in te schakelen, en opt-out per app Dit doen is handiger, maar zal automatisch het verzamelen van gegevens van nieuw geïnstalleerde apps mogelijk maken. Hierdoor kunnen gegevens worden verzameld die u niet had verwacht. &lt;br&gt;&lt;br&gt; Met &lt;i&gt;%2$s&lt;/i&gt; kunt u specifieke gevoelige woorden uitsluiten. Bij het gebaren van een uitgesloten woord toont het indicatorpictogram nog steeds het gevulde pictogram (\"gegevens die klaarstaan om te worden opgeslagen\"), maar de gegevens worden weggegooid wanneer deze normaal gesproken worden opgeslagen. Alle geblokkeerde woorden die al zijn opgeslagen voordat het woord werd geblokkeerd, worden weggegooid bij het exporteren van gegevens.&lt;br&gt; Merk op dat achtergrondverzameling alleen woorden verzamelt die al in een hoofdwoordenboek staan, dus de enige woorden die u waarschijnlijk moet blokkeren zijn veel voorkomende woorden die kunnen worden gebruikt om u persoonlijk te identificeren, zoals: uw naam, straat, stad, territorium, enz. &lt;br&gt;&lt;br&gt; Wanneer &lt;i&gt;%3$s&lt;/i&gt; is ingeschakeld, worden gegevens alleen opgeslagen als u ervoor kiest dit handmatig te doen met behulp van de &lt;i&gt;%4$s&lt;/i&gt; werkbalktoets (zie hieronder). Als er geen gegevens worden opgeslagen, worden openstaande gegevens verwijderd bij het wijzigen van het invoerveld of het sluiten van het toetsenbord.&lt;br&gt; App- en woorduitsluitingen zijn nog steeds van toepassing in deze modus. &lt;br&gt;&lt;br&gt; De &lt;i&gt;%4$s&lt;/i&gt; werkbalktoets kan worden gebruikt om het verzamelen van gegevens te controleren. Het effect van een pers hangt af van de huidige status: Wanneer achtergrondverzameling is uitgeschakeld, wordt deze ingeschakeld.&lt;br&gt; Een long-press schakelt het verzamelen gedurende vijf minuten uit.&lt;br&gt; U kunt het verzamelen van achtergrondgegevens eerder opnieuw inschakelen met een normale toets. &lt;br&gt; Wanneer &lt;i&gt;%3$s&lt;/i&gt; is ingeschakeld, worden openstaande gegevens opgeslagen.&lt;br&gt; Anders worden hangende gegevens weggegooid.&lt;br&gt;</string>
     <string name="gesture_data_background_gathering_review_message">Met behulp van het &lt;i&gt;%1$s&lt;/i&gt;-scherm kunt u de verzamelde gegevens controleren en filteren, gegevens verwijderen die u als te gevoelig beschouwt en gegevens delen. De knoppen verwijderen en delen werken op de gefilterde gegevens, of op de selectie als u lang indrukken gebruikt om woorden te selecteren. (Merk op dat het \"normale\" deelpictogram buiten het scherm &lt;i&gt;%1$s&lt;/i&gt; alleen gegevens van actieve verzameling zal delen.)&lt;br&gt; De volgorde van gedeelde gegevens is gerandomiseerd, dus niets meer dan de afzonderlijke woorden kunnen worden afgeleid.&lt;br&gt; Als u de volledige gegevens wilt bekijken die zijn opgeslagen voor een gebaar, moet u u kunt het delen met een bestand en het bestand laden in &lt;a href=%2$s&gt;Swipe-O-Scope&lt;a&gt;.</string>
-    <string name="auto_correct_capitalized_suggestions">Gekapitaliseerde suggesties autom. corrigeren</string>
-    <string name="auto_correct_capitalized_suggestions_description">Shift drukken voor kapitalisatie van suggesties, activeert autom. correctie</string>
     <string name="prefs_hint_font_scale">Lettertypeschaal voor toetsenhints</string>
     <string name="about_community_links">Gemeenschapslinks</string>
     <string name="about_community_links_description">Thema\'s, lay-outeditor, discussies, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="space_swipe_toggle_dpad_entry">D-pad omschakelen</string>
     <string name="recent_emojis_cleared">Recente emoji\'s gewist</string>
     <string name="prefs_enable_hardware_keyboard">Ondersteuning voor fysiek toetsenbord</string>
     <string name="accent_shifted_icon">Geaccentueerd Shift-pictogram</string>

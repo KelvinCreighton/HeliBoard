@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">双击空格键可插入句号并后跟空格</string>
     <string name="auto_cap">"自动大写"</string>
     <string name="auto_cap_summary">句首字词大写</string>
-    <string name="edit_personal_dictionary">个人字典</string>
     <string name="main_dictionary">主字典</string>
     <string name="prefs_show_suggestions">"显示更正建议"</string>
     <string name="prefs_show_suggestions_summary">键入时显示建议的字词</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"自动更正"</string>
     <string name="auto_correction_summary">"按空格键和标点可自动更正错别字"</string>
     <string name="auto_correction_threshold_mode_off">"关闭"</string>
-    <string name="auto_correction_threshold_mode_modest">"小改"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"大幅改动"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"极大幅度改动"</string>
     <string name="bigram_prediction">后续字词建议</string>
     <string name="bigram_prediction_summary">根据上一个字词提供建议</string>
     <string name="gesture_input">"启用滑行输入"</string>
     <string name="gesture_input_summary">以滑行方式写出字词中字母来输入字词</string>
     <string name="gesture_preview_trail">"显示滑行输入轨迹"</string>
-    <string name="gesture_floating_preview_text">动态漂浮预览</string>
-    <string name="gesture_space_aware">"词组滑行输入"</string>
-    <string name="gesture_space_aware_summary">"滑行输入时，滑过空格键即可输入空格"</string>
     <string name="subtype_en_GB">英语（英国）</string>
     <string name="subtype_en_US">英语（美国）</string>
     <string name="subtype_es_US">西班牙语（美国）</string>
@@ -84,13 +77,7 @@
     <string name="settings">"设置"</string>
     <string name="delete">"删除"</string>
     <string name="version_text">版本 %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"快捷键："</string>
-    <string name="user_dict_settings_add_locale_option_name">"语言："</string>
-    <string name="user_dict_settings_add_word_hint">输入字词</string>
-    <string name="user_dict_settings_add_shortcut_hint">可选快捷键</string>
     <string name="user_dict_settings_edit_dialog_title">修改字词</string>
-    <string name="user_dict_settings_all_languages">对于所有语言</string>
-    <string name="user_dict_settings_more_languages">"更多语言…"</string>
     <string name="settings_category_suggestions">建议</string>
     <string name="settings_category_miscellaneous">杂项</string>
     <string name="settings_category_clipboard_history">剪贴板历史</string>
@@ -123,7 +110,6 @@
     <string name="prefs_long_press_keyboard_to_change_lang_summary">长按空格键将提示输入法选择菜单</string>
     <string name="prefs_long_press_keyboard_to_change_lang">使用空格键更改输入法</string>
     <string name="prefs_keyboard_height_scale">键盘高度比例</string>
-    <string name="auto_correction_confidence">自动更正置信度</string>
     <string name="select_input_method">"选择输入法"</string>
     <string name="undo">撤销</string>
     <string name="redo">重做</string>
@@ -138,8 +124,6 @@
     <string name="label_wait_key">"等待"</string>
     <string name="gesture_floating_preview_static">漂浮预览</string>
     <string name="gesture_floating_preview_static_summary">在滑行输入过程中显示建议字词</string>
-    <string name="gesture_fast_typing_cooldown_instant">始终立即开始</string>
-    <string name="gesture_trail_fadeout_duration">滑行输入轨迹寿命</string>
     <string name="subtype_generic_sebeolsik_final">%s (Sebeolsik Final)</string>
     <string name="dictionary_file_error">错误：所选文件不是有效的字典文件</string>
     <string name="theme_style">样式</string>
@@ -158,36 +142,25 @@
     <string name="button_title_add_custom_layout">添加自定义布局</string>
     <string name="day_or_night_night">夜间</string>
     <string name="internal_dictionary_summary">内部主字典</string>
-    <string name="user_dict_settings_add_weight_value">权重：</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">粉红色</string>
     <string name="select_color_key_hint">按键提示文本</string>
     <string name="select_color_accent">强调</string>
     <string name="language_switch_key_behavior">语言切换键行为</string>
     <string name="button_restore">还原</string>
-    <string name="load_gesture_library_summary">提供本地库以启用滑行输入</string>
-    <string name="load_gesture_library_message">您将需要“%s”的库。使用滑行输入时，不兼容的库可能会崩溃。
-\n
-\n警告：加载外部代码可能存在安全风险。仅使用您信任来源的库。</string>
-    <string name="load_gesture_library_button_load">加载库</string>
     <string name="right" tools:keep="@string/right">右</string>
     <string name="up" tools:keep="@string/up">上</string>
     <string name="down" tools:keep="@string/down">下</string>
     <string name="select_color_suggestion">建议条文本</string>
     <string name="split_spacer_scale">分离距离</string>
     <string name="language_switch_key_switch_both">切换两者</string>
-    <string name="add_to_personal_dictionary">将字词添加到个人字典</string>
-    <string name="add_to_personal_dictionary_summary">使用设备个人字典存储学习到的字词</string>
     <string name="disable_personalized_dicts_message">警告：禁用此设置将清除学习数据</string>
     <string name="prefs_always_show_suggestions">始终显示建议</string>
     <string name="prefs_always_show_suggestions_summary">忽略其他应用禁用建议的请求（可能会导致问题）</string>
     <string name="more_autocorrect_summary">即使输入字段没有明确要求，也会自动更正</string>
     <string name="more_autocorrect">更多自动更正</string>
     <string name="no_dictionary_dont_show_again_button">不再显示</string>
-    <string name="center_suggestion_text_to_enter">始终使用中间建议</string>
-    <string name="center_suggestion_text_to_enter_summary">按空格键或标点时，将输入中间的建议</string>
     <string name="backup_error">备份错误：%s</string>
     <string name="button_backup">备份</string>
-    <string name="load_gesture_library_button_delete">删除库</string>
     <string name="backup_restore_message">保存或从文件加载。警告：还原将覆盖现有数据</string>
     <string name="show_popup_keys_title">弹出显示更多带有变音符号的字母</string>
     <string name="show_popup_keys_normal">显示以键盘语言定义的变体</string>
@@ -245,7 +218,6 @@
     <string name="backup_restore_title">备份和还原</string>
     <string name="suggest_clipboard_content_summary">显示最近复制的剪贴板内容作为建议</string>
     <string name="secondary_locale">多语言输入</string>
-    <string name="load_gesture_library">加载滑行输入库</string>
     <string name="show_popup_keys_more">添加常见变体</string>
     <string name="show_popup_keys_all">添加所有可用变体</string>
     <string name="voice" tools:keep="@string/voice">语音输入</string>
@@ -259,7 +231,6 @@
     <string name="load">加载</string>
     <string name="button_load_custom">加载文件</string>
     <string name="setup_step3_action">配置键盘</string>
-    <string name="user_dict_word_already_present">此字词已存在于 %s 用户字典中。请再输入一个。</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">圆形</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">海洋</string>
     <string name="auto_user_color">自动选择颜色</string>
@@ -311,9 +282,6 @@
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">功能键（更多符号）</string>
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">更多符号</string>
     <string name="layout_numpad_landscape" tools:keep="@string/layout_numpad_landscape">数字键盘（横屏）</string>
-    <string name="gesture_floating_preview_dynamic_summary">在滑行输入过程中移动预览</string>
-    <string name="gesture_fast_typing_cooldown">快速输入冷却</string>
-    <string name="checksum_mismatch_message">未知库文件。您确定是从可信来源获得并且是“%s”的？</string>
     <string name="text_tap_languages">点按语言以打开设置</string>
     <string name="hidden_features_title">隐藏功能的描述</string>
     <string name="auto_show_toolbar">自动显示工具栏</string>
@@ -326,7 +294,6 @@
     <string name="show_vertical_space_swipe">垂直空格键滑动手势</string>
     <string name="action_none">无</string>
     <string name="space_swipe_move_cursor_entry">移动光标</string>
-    <string name="space_swipe_toggle_numpad_entry">切换数字键盘</string>
     <string name="var_toolbar_direction">可变工具栏方向</string>
     <string name="var_toolbar_direction_summary">选择从右到左的键盘子类型时反转方向</string>
     <string name="auto_hide_toolbar">自动隐藏工具栏</string>
@@ -357,15 +324,12 @@
     <string name="subtype_generic_phonetic">%s（注音）</string>
     <string name="prefs_key_emoji_max_sdk">覆盖表情符号版本</string>
     <string name="subtype_dru">达尔格瓦语 (Urakhi)</string>
-    <string name="auto_correct_shortcuts">自动更正快捷方式</string>
     <string name="custom_font">从文件设置自定义字体</string>
     <string name="summary_customize_background_image_landscape">如果未设置，将使用纵向图片</string>
-    <string name="auto_correct_shortcuts_summary">启用后，快捷方式可能会通过自动更正扩展</string>
     <string name="customize_background_image_landscape">设置背景图片（横屏）</string>
     <string name="prefs_font_scale">键盘字体比例</string>
     <string name="prefs_emoji_font_scale">表情符号视图字体比例</string>
     <string name="prefs_side_padding_scale">侧边距比例</string>
-    <string name="prefs_language_swipe_distance">切换语言滑动距离</string>
     <string name="split" tools:keep="@string/split">分离式键盘</string>
     <string name="delete_confirmation">确定要删除 %s？</string>
     <string name="settings_screen_secondary_layouts">次要布局</string>
@@ -382,13 +346,7 @@
     <string name="show_tld_popup_keys">显示顶级域弹出键</string>
     <string name="after_numpad_and_space">在数字键盘输入内容后按回车键或空格键</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">数字行（基本）</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Web 编辑字段（主要存在于浏览器中）是导致“始终显示建议”设置出现问题的一个非常常见的原因</string>
-    <string name="prefs_always_show_suggestions_except_web_text">不要总是显示对 Web 编辑字段的建议</string>
     <string name="settings_category_space">空格</string>
-    <string name="autospace_before_gesture_typing">滑行输入字词前自动插入空格</string>
-    <string name="autospace_after_gesture_typing">滑行输入字词后自动插入空格</string>
-    <string name="shift_removes_autospace">按下 Shift 键不自动插入空格</string>
-    <string name="shift_removes_autospace_summary">按 Shift 键移除待插入的自动空格</string>
     <string name="backspace_reverts_autocorrect">退格键恢复自动更正</string>
     <string name="autospace_after_suggestion">选择建议后自动插入空格</string>
     <string name="timestamp_format_title">时间戳键的格式</string>
@@ -411,8 +369,6 @@
     <string name="show_emoji_descriptions">长按时显示表情符号描述</string>
     <string name="suggest_emojis">建议表情符号</string>
     <string name="suggest_emojis_summary">在常规建议中使用表情符号字典</string>
-    <string name="suggest_punctuation">标点建议</string>
-    <string name="suggest_punctuation_summary">无其他建议时显示标点</string>
     <string name="space_swipe_hide_keyboard_entry">隐藏键盘</string>
     <string name="about_wiki_link_description">任何 GitHub 用户都可以改进 Wiki！</string>
     <string name="about_wiki_link">前往 Wiki</string>
@@ -474,11 +430,8 @@
     <string name="gesture_data_please_switch_keyboard">请切换到 %s</string>
     <string name="gesture_data_share_limit">为避免超出大小限制，仅导出前 %s 个字词</string>
     <string name="folded">折叠</string>
-    <string name="custom_punctuation_suggestions">设置标点建议</string>
     <string name="space_swipe_touchpad_mode_entry">触控板模式</string>
     <string name="touchpad_sensitivity">触控板灵敏度</string>
-    <string name="touchpad_edge_scroll">触控板边缘滚动</string>
-    <string name="touchpad_edge_scroll_description">滑动到键盘边缘时自动滚动</string>
     <string name="spell_check_suggestions">显示拼写检查建议</string>
     <string name="spell_check_suggestions_summary">选择带红色下划线的字词时显示建议。需要将应用设置为默认拼写检查器。</string>
     <string name="prefs_key_gap_scale">按键间距比例</string>
@@ -516,14 +469,11 @@
     <string name="gesture_data_shared">已提交</string>
     <string name="gesture_data_saving">正在保存… %s%%</string>
     <string name="gesture_data_add_key">添加工具栏键</string>
-    <string name="auto_correct_capitalized_suggestions">自动更正大写建议</string>
-    <string name="auto_correct_capitalized_suggestions_description">按 Shift 键启用大写建议后，自动更正将触发</string>
     <string name="prefs_hint_font_scale">按键提示字体比例</string>
     <string name="about_community_links">社区链接</string>
     <string name="about_community_links_description">主题、布局编辑器、讨论…</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">方向键盘</string>
-    <string name="space_swipe_toggle_dpad_entry">切换方向键盘</string>
     <string name="gesture_data_background_gathering_info_message">开启后台数据收集后，HeliBoard 可以记录您在其他应用中的滑行输入。这对滑行输入项目非常有用，因为它可以产生相当可观的数据量，尽管质量低于主动收集。后台数据收集并不能替代主动收集的数据，而是作为补充，因为数据质量比数量更重要。\n\n后台收集很有可能收集到您认为过于私密而不宜分享的数据，即使数据以匿名方式发布。因此，我们希望向您说明何时会收集滑行输入数据，以及您可以如何控制。\n\n您可以在此屏幕右下角的链接部分找到详细介绍后台数据收集的视频。</string>
     <string name="gesture_data_background_gathering_indicator_message">每当可能记录滑行输入数据时，键盘左下角都会显示一个指示图标。当圆圈被填满时，表示至少已收集了一次滑行输入并正在等待保存。数据可通过工具栏键保存（参见&lt;i&gt;%1$s&lt;/i&gt;），或自动保存（当&lt;i&gt;%2$s&lt;/i&gt;被禁用时）。自动保存通常发生在切换文本字段或关闭键盘时，但如果文本字段因其他原因发生变化，也可能会自动保存。保存数据时，指示图标会短暂变为绿色。</string>
     <string name="gesture_data_background_gathering_control_message">无论设置如何，使用隐身模式时后台数据收集都会被禁用。对于标记为敏感的输入字段（密码、电子邮件，或输入字段要求键盘不学习字词的情况），后台数据收集同样会被禁用。只会收集主字典（内置或来自&lt;a href=%5$s&gt;字典仓库&lt;/a&gt;）中的字词。&lt;br&gt;&lt;br&gt;通过&lt;i&gt;%1$s&lt;/i&gt;，您可以选择允许在哪些应用中进行后台数据收集。默认设置会禁用所有应用，需按应用逐个启用。您也可以改为启用所有应用，再按应用逐个禁用。这样更方便，但会自动允许从新安装的应用中收集数据，可能导致收集到您意料之外的数据。&lt;br&gt;&lt;br&gt;通过&lt;i&gt;%2$s&lt;/i&gt;，您可以排除特定的敏感字词。滑行输入被排除的字词时，指示图标仍会显示为填满状态（“数据等待保存”），但这些数据会在本应保存时被舍弃。在字词被屏蔽之前已保存的该字词数据，将在导出数据时被舍弃。&lt;br&gt;请注意，后台收集只会收集已存在于主字典中的字词，因此您可能需要屏蔽的只是那些可用于识别您个人身份的常见字词，例如：您的姓名、街道、城市、地区等。&lt;br&gt;&lt;br&gt;启用&lt;i&gt;%3$s&lt;/i&gt;后，只有当您使用&lt;i&gt;%4$s&lt;/i&gt;工具栏键手动保存时，数据才会被保存（见下文）。如果数据未保存，待保存的数据将在更改输入字段或关闭键盘时被删除。&lt;br&gt;在此模式下，应用和字词排除规则仍然适用。&lt;br&gt;&lt;br&gt;&lt;i&gt;%4$s&lt;/i&gt;工具栏键可用于控制数据收集。按下该键的效果取决于当前状态：当后台收集处于禁用状态时，按下会将其启用。&lt;br&gt;长按会将收集禁用五分钟。&lt;br&gt;您可以通过普通按键提前重新启用后台数据收集。&lt;br&gt;当&lt;i&gt;%3$s&lt;/i&gt;已启用时，待保存的数据将被保存。&lt;br&gt;否则，待保存的数据将被舍弃。&lt;br&gt;</string>

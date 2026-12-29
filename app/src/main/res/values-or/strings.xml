@@ -6,9 +6,7 @@
 --><resources>
     <string name="settings_category_miscellaneous">ଵିଵିଧ</string>
     <string name="subtype_locale">ଭାଷା</string>
-    <string name="user_dict_settings_add_locale_option_name">ଭାଷା:</string>
     <string name="user_dict_settings_edit_dialog_title">ଶବ୍ଦ ସମ୍ପାଦନା</string>
-    <string name="user_dict_settings_more_languages">ଅଧିକ ଭାଷା…</string>
     <string name="settings_screen_theme">ଥିମ୍</string>
     <string name="auto_correction_threshold_mode_off">ବନ୍ଦ</string>
     <string name="settings_screen_advanced">ଵିକଶିତ</string>
@@ -26,7 +24,5 @@
     <string name="android_spell_checker_settings">ହେଲିବୋର୍ଡ ବନାନ ଯାଞ୍ଚକାରୀ ସେଟିଂସ୍</string>
     <string name="spell_checker_service_name">ହେଲିବୋର୍ଡ ବନାନ ଯାଞ୍ଚକାରୀ</string>
     <string name="suggest_emojis">ଇମୋଜ୍ଜି ସଙ୍କେତ କରିବା</string>
-    <string name="auto_correction_threshold_mode_aggressive">ଉଗ୍ର</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">ଅତୀ ଉଗ୍ର</string>
     <string name="button_restore">ପୂର୍ବାବସ୍ଥାକୁ ଆଣିବା</string>
 </resources>

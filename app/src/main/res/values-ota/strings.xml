@@ -9,8 +9,6 @@
     <string name="settings_category_miscellaneous">چشیتلی</string>
     <string name="auto_cap">اوتوماتیك بویوك حرف یاپ</string>
     <string name="autocorrect">اوتوماتیك دوزەلت</string>
-    <string name="auto_correction_threshold_mode_modest">اولچولو</string>
-    <string name="auto_correction_threshold_mode_aggressive">گنیش اولچكدە</string>
     <string name="button_restore">گری یوكلە</string>
     <string name="settings" tools:keep="@string/settings">آیرلر</string>
     <string name="undo" tools:keep="@string/undo">گری آل</string>
@@ -46,8 +44,6 @@
     <string name="button_default">وارصاییلان</string>
     <string name="dictionary_settings_category">سوزلوكلر</string>
     <string name="delete">سیل</string>
-    <string name="user_dict_settings_add_weight_value">سیقلق:</string>
-    <string name="user_dict_settings_add_locale_option_name">دیل:</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">یووارلادلمش</string>
     <string name="theme_colors">رنگلر</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">آچیق</string>
@@ -82,7 +78,6 @@
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">اورمان</string>
     <string name="subtype_locale">دیل</string>
     <string name="day_or_night_night">گجە</string>
-    <string name="user_dict_settings_add_shortcut_option_name">قیصەیول:</string>
     <string name="setup_finish_action">تماملاندی</string>
     <string name="dictionary_link_text">بورادە</string>
 </resources>

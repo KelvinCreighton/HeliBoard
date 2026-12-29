@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"To tryk på mellemrumstasten indsætter et punktum og et mellemrum"</string>
     <string name="auto_cap">"Skriv automatisk med stort"</string>
     <string name="auto_cap_summary">"Skriv det første ord i hver sætning med stort"</string>
-    <string name="edit_personal_dictionary">"Personlig ordbog"</string>
     <string name="main_dictionary">"Hovedordbog"</string>
     <string name="prefs_show_suggestions">"Vis rettelsesforslag"</string>
     <string name="prefs_show_suggestions_summary">"Vis ordforslag under indtastning"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Automatisk rettelse"</string>
     <string name="auto_correction_summary">Mellemrumstast og skilletegn retter automatisk forkerte ord</string>
     <string name="auto_correction_threshold_mode_off">"Fra"</string>
-    <string name="auto_correction_threshold_mode_modest">"Moderat"</string>
-    <string name="auto_correction_threshold_mode_aggressive">Aggressiv</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Maksimal"</string>
     <string name="bigram_prediction">"Forslag til næste ord"</string>
     <string name="bigram_prediction_summary">"Brug det forrige ord til at give forslag"</string>
     <string name="gesture_input">"Aktivér glidende indtastning"</string>
     <string name="gesture_input_summary">Indtast et ord ved at glide mellem bogstaverne</string>
     <string name="gesture_preview_trail">"Vis glidende trykspor"</string>
-    <string name="gesture_floating_preview_text">"Dynamiske ordeksempler"</string>
-    <string name="gesture_space_aware">"Glidende mellemrum"</string>
-    <string name="gesture_space_aware_summary">"Tilføj mellemrum ved at glide til mellemrumstasten"</string>
     <string name="subtype_en_GB">Engelsk (Storbritannien)</string>
     <string name="subtype_en_US">Engelsk (USA)</string>
     <string name="subtype_es_US">"Spansk (USA)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Indstillinger"</string>
     <string name="delete">"Slet"</string>
     <string name="version_text">Version %1$s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Genvej:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Sprog:"</string>
-    <string name="user_dict_settings_add_word_hint">"Skriv et ord"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Valgfri genvej"</string>
     <string name="user_dict_settings_edit_dialog_title">"Rediger ord"</string>
-    <string name="user_dict_settings_all_languages">Til alle sprog</string>
-    <string name="user_dict_settings_more_languages">"Flere sprog…"</string>
     <string name="settings_category_clipboard_history">Historik for udklipsholder</string>
     <string name="settings_category_correction">Rettelser</string>
     <string name="settings_category_suggestions">Forslag</string>
@@ -123,7 +110,6 @@
     <string name="prefs_force_incognito_mode_summary">Deaktiver indlæring af nye ord</string>
     <string name="more_keys_strip_description">Flere taster</string>
     <string name="show_hints_summary">Vis hints ved langt tryk</string>
-    <string name="auto_correction_confidence">Tillid til autokorrektion</string>
     <string name="select_input_method">"Vælg inputmetode"</string>
     <string name="undo">"Fortryd"</string>
     <string name="redo">"Annuller fortryd"</string>
@@ -139,18 +125,13 @@
     <string name="prefs_always_show_suggestions_summary">Ignorer andre apps\' anmodning om at deaktivere forslag (kan skabe problemer)</string>
     <string name="button_backup">Backup</string>
     <string name="language_switch_key_switch_both">Skift begge</string>
-    <string name="add_to_personal_dictionary">Føj ord til personlig ordbog</string>
-    <string name="add_to_personal_dictionary_summary">Brug enhedens personlige ordbog til at gemme indlærte ord</string>
     <string name="prefs_always_show_suggestions">Vis altid forslag</string>
     <string name="more_autocorrect">Mere autokorrektion</string>
     <string name="more_autocorrect_summary">Autokorrektur, selv når inputfeltet ikke eksplicit efterspørger det</string>
-    <string name="center_suggestion_text_to_enter">Brug altid midterste forslag</string>
     <string name="switch_language">Skift sprog</string>
     <string name="button_restore">Gendan</string>
     <string name="secondary_locale">Flersproget skrivning</string>
     <string name="gesture_floating_preview_static">Flydende forhåndsvisning</string>
-    <string name="load_gesture_library_button_load">Indlæs bibliotek</string>
-    <string name="load_gesture_library_button_delete">Slet bibliotek</string>
     <string name="down" tools:keep="@string/down">Ned</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Symboler</string>
     <string name="theme_name_dark" tools:keep="@string/theme_name_dark">Mørk</string>
@@ -179,8 +160,6 @@
     <string name="button_save_file">Gem til fil</string>
     <string name="copy_to_clipboard">Kopiér til udklipsholder</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
-    <string name="user_dict_settings_add_weight_value">Vægt:</string>
-    <string name="user_dict_word_already_present">Dette ord findes allerede i brugerordbogen %s. Skriv venligst et andet.</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Lys</string>
     <string name="vibrate_in_dnd_mode">Vibrer i Forstyr ikke-tilstand</string>
     <string name="disable_personalized_dicts_message">Advarsel: Deaktivering af denne indstilling rydder indlærte data</string>
@@ -204,8 +183,6 @@
     <string name="theme_style">Stil</string>
     <string name="theme_colors_night">Farver (nat)</string>
     <string name="layout_error">Layoutfejl: %s</string>
-    <string name="auto_correct_shortcuts">Auto-korrektur genveje</string>
-    <string name="auto_correct_shortcuts_summary">Når aktiveret, kan genveje udvides af autokorrektur</string>
     <string name="show_popup_keys_normal">Vis varianter defineret i tastatursprog</string>
     <string name="show_popup_keys_main">Tilføj meget almindelige varianter (standard)</string>
     <string name="url_detection_title">URL-registrering</string>
@@ -249,7 +226,6 @@
     <string name="right" tools:keep="@string/right">Højre</string>
     <string name="up" tools:keep="@string/up">Op</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="center_suggestion_text_to_enter_summary">Ved tryk på mellemrum eller skilletegn indsættes det midterste forslag</string>
     <string name="show_popup_keys_more">Tilføj almindelige varianter</string>
     <string name="prefs_side_padding_scale">Skala for padding i siderne</string>
     <string name="subtype_mns">Mansi</string>

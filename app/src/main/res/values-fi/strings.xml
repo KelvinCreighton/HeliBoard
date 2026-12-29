@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">Välilyöntinäppäimen kaksoisnapautus lisää pisteen, jota seuraa välilyönti</string>
     <string name="auto_cap">"Automaattiset isot kirjaimet"</string>
     <string name="auto_cap_summary">Kirjoita jokaisen lauseen ensimmäinen sana isolla</string>
-    <string name="edit_personal_dictionary">"Oma sanakirja"</string>
     <string name="main_dictionary">"Pääsanakirja"</string>
     <string name="prefs_show_suggestions">"Näytä korjausehdotukset"</string>
     <string name="prefs_show_suggestions_summary">Näytä ehdotetut sanat kirjoittaessasi</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Autom. korjaus"</string>
     <string name="auto_correction_summary">"Välilyönti ja -merkit korjaavat väärinkirjoitetut sanat"</string>
     <string name="auto_correction_threshold_mode_off">"Ei käytössä"</string>
-    <string name="auto_correction_threshold_mode_modest">"Osittainen"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Aggressiivinen"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Hyvin aggressiivinen"</string>
     <string name="bigram_prediction">"Seuraavan sanan ehdotukset"</string>
     <string name="bigram_prediction_summary">"Käytä edellistä sanaa ehdotuksien perusteena"</string>
     <string name="gesture_input">"Ota piirtokirjoitus käyttöön"</string>
     <string name="gesture_input_summary">Syötä sana liu\'uttamalla kirjainten läpi</string>
     <string name="gesture_preview_trail">"Näytä eleen jälki"</string>
-    <string name="gesture_floating_preview_text">"Dynaaminen kelluva esikatselu"</string>
-    <string name="gesture_space_aware">"Ilmausele"</string>
-    <string name="gesture_space_aware_summary">"Lisää välilyöntejä eleiden aikana liukumalla välilyöntinäppäimelle"</string>
     <string name="subtype_en_GB">"englanti (Iso-Britannia)"</string>
     <string name="subtype_en_US">"englanti (Yhdysvallat)"</string>
     <string name="subtype_es_US">"espanja (Yhdysvallat)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Asetukset"</string>
     <string name="delete">"Poista"</string>
     <string name="version_text">"Versio %1$s"</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Pikanäppäin:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Kieli:"</string>
-    <string name="user_dict_settings_add_word_hint">"Kirjoita sana"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Valinnainen pikanäppäin"</string>
     <string name="user_dict_settings_edit_dialog_title">"Muokkaa sanaa"</string>
-    <string name="user_dict_settings_all_languages">"Kaikille kielille"</string>
-    <string name="user_dict_settings_more_languages">"Lisää kieliä…"</string>
     <string name="select_input_method">"Valitse syöttötapa"</string>
     <string name="settings_screen_appearance">Ulkoasu</string>
     <string name="undo">"Kumoa"</string>
@@ -109,8 +96,6 @@
     <string name="theme_name_dark" tools:keep="@string/theme_name_dark">Tumma</string>
     <string name="theme_colors">Värit</string>
     <string name="restore_error">Virhe varmuuskopiota palauttaessa: %s</string>
-    <string name="load_gesture_library_button_load">Lataa kirjasto</string>
-    <string name="load_gesture_library_button_delete">Poista kirjasto</string>
     <string name="button_restore">Palauta</string>
     <string name="language_and_layouts_title">Kielet ja asettelut</string>
     <string name="incognito">Pakota yksityinen tila</string>
@@ -136,7 +121,6 @@
     <string name="day_night_mode">Automaattinen päivä-/yötila</string>
     <string name="language_switch_key_behavior">Kielen vaihtonäppäimen toiminta</string>
     <string name="abbreviation_unit_minutes">%s min</string>
-    <string name="add_to_personal_dictionary">Lisää sanat henkilökohtaiseen sanakirjaan</string>
     <string name="prefs_always_show_suggestions">Näytä ehdotukset aina</string>
     <string name="more_autocorrect">Enemmän autom. korjausta</string>
     <string name="day_or_night_day">Päivä</string>
@@ -158,7 +142,6 @@
     <string name="user_dict_add_word_button">Lisää sana</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Vaalea</string>
     <string name="auto_show_toolbar_summary">Näytä työkalupalkki jos syöte aloitetaan tai tekstiä valitaan</string>
-    <string name="space_swipe_toggle_numpad_entry">Numeronäppäimistö päällä/pois</string>
     <string name="android_spell_checker_settings">HeliBoard-oikoluvun asetukset</string>
     <string name="settings_screen_about">Tietoja</string>
     <string name="about_github_link">Näytä GitHubissa</string>
@@ -189,8 +172,6 @@
     <string name="backup_error">Varmuuskopioinnin virhe: %s</string>
     <string name="button_backup">Varmuuskopioi</string>
     <string name="secondary_locale">Kirjoitus useilla kielillä</string>
-    <string name="load_gesture_library">Lataa elekirjoittamisen kirjasto</string>
-    <string name="load_gesture_library_summary">Tarjoa natiivi kirjasto ottaaksesi elekirjoittamisen käyttöön</string>
     <string name="dictionary_load_error">Virhe ladatessa sanakirjatiedostoa</string>
     <string name="clipboard" tools:keep="@string/clipboard">Leikepöytä</string>
     <string name="voice" tools:keep="@string/voice">Äänisyöte</string>
@@ -246,20 +227,14 @@
     <string name="word_left" tools:keep="@string/word_left">Sana vasen</string>
     <string name="page_up" tools:keep="@string/page_up">Sivu ylös</string>
     <string name="page_down" tools:keep="@string/page_down">Sivu alas</string>
-    <string name="add_to_personal_dictionary_summary">Käytä laitteen henkilökohtaista sanakirjaa opittujen sanojen tallentamiseen</string>
     <string name="more_autocorrect_summary">Korjaa automaattisesti, vaikka syöttökenttä ei sitä nimenomaisesti pyytäisi</string>
     <string name="show_popup_keys_normal">Näytä näppäimistökielillä määritellyt muunnelmat</string>
-    <string name="center_suggestion_text_to_enter">Käytä aina keskimmäistä ehdotusta</string>
     <string name="autospace_after_punctuation_summary">Lisää automaattisesti välilyönti välimerkkien jälkeen, kun kirjoitat uutta sanaa</string>
     <string name="show_popup_keys_title">Näytä lisää diakriittisiä kirjaimia ponnahdusikkunassa</string>
     <string name="url_detection_summary">Yritä havaita URL-osoitteet ja vastaavat yhdeksi sanaksi</string>
     <string name="full_right" tools:keep="@string/full_right">Täysi oikea</string>
     <string name="full_left" tools:keep="@string/full_left">Täysi vasen</string>
     <string name="left" tools:keep="@string/left">Vasen</string>
-    <string name="center_suggestion_text_to_enter_summary">Välilyöntiä tai välimerkkiä painettaessa syötetään keskimmäinen ehdotus</string>
-    <string name="gesture_fast_typing_cooldown_instant">Aloita aina välittömästi</string>
-    <string name="gesture_floating_preview_dynamic_summary">Siirrä esikatselua eleen aikana</string>
-    <string name="auto_correction_confidence">Automaattisen korjauksen luottamus</string>
     <string name="show_hints_summary">Näytä pitkän painalluksen vinkit</string>
     <string name="delete_swipe_summary">Pyyhkäise poistonäppäimestä valitaksesi ja poistaaksesi suurempia tekstiosia kerralla</string>
     <string name="show_popup_keys_more">Lisää yleiset muunnelmat</string>
@@ -269,14 +244,10 @@
     <string name="disable_personalized_dicts_message">Varoitus: Tämän asetuksen poistaminen käytöstä poistaa opitut tiedot</string>
     <string name="gesture_floating_preview_static">Kelluva esikatselu</string>
     <string name="gesture_floating_preview_static_summary">Katso ehdotettu sana elehtimisen aikana</string>
-    <string name="auto_correct_shortcuts_summary">Kun käytössä, pikanäppäimet voidaan laajentaa autocorrectilla</string>
-    <string name="gesture_trail_fadeout_duration">Elepolun elinkaari</string>
     <string name="enable_clipboard_history_summary">Jos se ei ole käytössä, leikepöydän näppäin liittää leikepöydän sisällön, jos sellaista on</string>
-    <string name="load_gesture_library_message">Tarvitset kirjaston kohteelle \'%s\'. Yhteensopimattomat kirjastot voivat kaatua piirtokirjoitusta käytettäessä.\n\nVaroitus: ulkoisen koodin lataaminen voi olla turvallisuusriski. Käytä kirjastoa vain sellaisesta lähteestä, johon luotat.</string>
     <string name="autospace_after_punctuation">Automaattinen välilyönti välimerkkien jälkeen</string>
     <string name="show_popup_keys_all">Lisää kaikki saatavilla olevat muunnelmat</string>
     <string name="delete_swipe">Poista pyyhkäisy</string>
-    <string name="checksum_mismatch_message">Tuntematon kirjastotiedosto. Oletko varma, että sait sen luotettavasta lähteestä ja se on \'%s\':lle?</string>
     <string name="show_popup_keys_main">Lisää hyvin yleiset muunnelmat (oletus)</string>
     <string name="remove_redundant_popups">Poista ylimääräiset ponnahdusikkunat</string>
     <string name="suggest_emojis">Ehdota emojeja</string>

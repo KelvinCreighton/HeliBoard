@@ -25,7 +25,6 @@
     <string name="use_double_space_period_summary">"Падвойнае нацiсканне на клавішу прабелу ўстаўляе кропку з наступным прабелам"</string>
     <string name="auto_cap">"Аўтаматычна рабіць літары вялікімі"</string>
     <string name="auto_cap_summary">"Пісаць з загалоўнай літары першае слова ў кожным сказе"</string>
-    <string name="edit_personal_dictionary">"Асабісты слоўнік"</string>
     <string name="main_dictionary">"Асноўны слоўнік"</string>
     <string name="prefs_show_suggestions">"Паказваць прапановы выпраўлення"</string>
     <string name="prefs_show_suggestions_summary">"Паказваць прапанаваныя словы падчас набору тэксту"</string>
@@ -34,17 +33,11 @@
     <string name="autocorrect">"Аўтавыпраўленне"</string>
     <string name="auto_correction_summary">"Прабелы і пунктуацыйныя знакі дазваляюць аўтаматычна выпраўляць памылкова ўведзеныя словы"</string>
     <string name="auto_correction_threshold_mode_off">Адкл.</string>
-    <string name="auto_correction_threshold_mode_modest">"Сціплы"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Агрэсіўна"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Вельмі агрэсіўна"</string>
     <string name="bigram_prediction">"Падказкi для наступнага слова"</string>
     <string name="bigram_prediction_summary">"Выкарыстоўваць папярэдняе слова, каб атрымлiваць падказкi"</string>
     <string name="gesture_input">Ўключыць ўвод жэстамі</string>
     <string name="gesture_input_summary">Ўвядзіце слова, перасоўваючы палец па літарах</string>
     <string name="gesture_preview_trail">"Паказаць след жэста"</string>
-    <string name="gesture_floating_preview_text">"Дынамічны плаваючы прагляд"</string>
-    <string name="gesture_space_aware">"Жэст фразы"</string>
-    <string name="gesture_space_aware_summary">Ўвядзіце прабелы паміж жэстамі, праводзячы па клавішы прабелу</string>
     <string name="subtype_en_GB">"Англійская (Вялікабрытанія)"</string>
     <string name="subtype_en_US">"Англійская (ЗША)"</string>
     <string name="subtype_es_US">"Іспанская (ЗША)"</string>
@@ -85,13 +78,7 @@
     <string name="settings">"Налады"</string>
     <string name="delete">"Выдаліць"</string>
     <string name="version_text">Версія %1$s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Гарачая клавіша:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Мова:"</string>
-    <string name="user_dict_settings_add_word_hint">Ўвядзіце слова</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Неабавязковая гарачая клавіша"</string>
     <string name="user_dict_settings_edit_dialog_title">"Рэдагаваць слова"</string>
-    <string name="user_dict_settings_all_languages">"Для ўсіх моў"</string>
-    <string name="user_dict_settings_more_languages">"Іншыя мовы…"</string>
     <string name="settings_category_clipboard_history">Гісторыя буфера абмену</string>
     <string name="settings_category_correction">Выпраўленні</string>
     <string name="settings_category_suggestions">Прапановы</string>
@@ -115,8 +102,6 @@
     <string name="button_backup">Рэзервовае капіраванне</string>
     <string name="button_restore">Аднаўленне</string>
     <string name="secondary_locale">Шматмоўны набор тэксту</string>
-    <string name="load_gesture_library">Загрузіць бібліятэку ўводу жэстамі</string>
-    <string name="load_gesture_library_summary">Падайце ўбудаваную бібліятэку для ўключэння ўводу жэстамі</string>
     <string name="incognito">Прымусовы рэжым інкогніта</string>
     <string name="more_keys_strip_description">Больш клавіш</string>
     <string name="theme_navbar">Колер панэлі навігацыі</string>
@@ -165,7 +150,6 @@
     <string name="autospace_after_punctuation_summary">Аўтаматычна ўстаўляць прабел пасля знакаў прыпынку пры ўводзе новага слова</string>
     <string name="autospace_after_punctuation">Аўтапрабел пасля знакаў прыпынку</string>
     <string name="day_night_mode_summary">Знешні выгляд будзе адпавядаць наладам сістэмы</string>
-    <string name="auto_correction_confidence">Канфідэнцыяльнасць аўтавыпраўлення</string>
     <string name="undo">"Адрабіць"</string>
     <string name="redo">Паўтарыць</string>
     <string name="use_personalized_dicts_summary">"Запам. паведамл. і даныя, якія вы ўводзіце, для паляпшэння прапаноў"</string>
@@ -178,13 +162,7 @@
     <string name="label_wait_key">"Чакаць"</string>
     <string name="prefs_always_show_suggestions">Заўсёды паказваць прапановы</string>
     <string name="voice" tools:keep="@string/voice">Галасавы ўвод</string>
-    <string name="add_to_personal_dictionary">Дадаць словы ў асабісты слоўнік</string>
     <string name="language_and_layouts_title">Мовы і раскладкі</string>
-    <string name="load_gesture_library_message">Вам спатрэбіцца бібліятэка для «%s». Несумяшчальныя бібліятэкі могуць выйсці з ладу пры выкарыстанні жэставага ўводу.
-\n
-\nПапярэджанне: загрузка знешняга кода можа пагражаць бяспецы. Выкарыстоўвайце толькі бібліятэку з крыніцы, якой давяраеце.</string>
-    <string name="load_gesture_library_button_delete">Выдаліць бібліятэку</string>
-    <string name="checksum_mismatch_message">Невядомы файл бібліятэкі. Вы ўпэўненыя, што атрымалі яго з надзейнай крыніцы, і гэта для «%s»?</string>
     <string name="show_popup_keys_normal">Паказаць варыянты, вызначаныя ў мовах клавіятуры</string>
     <string name="show_popup_keys_more">Дадаць распаўсюджаныя варыянты</string>
     <string name="show_popup_keys_all">Дадаць ўсе даступныя варыянты</string>
@@ -193,7 +171,6 @@
     <string name="prefs_always_show_suggestions_summary">Ігнараваць запыты іншых праграм на адключэнне прапаноў (можа выклікаць праблемы)</string>
     <string name="switch_language">Змена мовы</string>
     <string name="disable_personalized_dicts_message">Папярэджанне: Адключэнне гэтай налады прывядзе да выдалення атрыманых дадзеных</string>
-    <string name="load_gesture_library_button_load">Загрузіць бібліятэку</string>
     <string name="show_popup_keys_title">Паказаць больш літар з дыякрытычнымі знакамі пры ўтрыманні</string>
     <string name="more_autocorrect_summary">Аўтавыпраўленне, нават калі гэта відавочна не запытана ў полі ўводу</string>
     <string name="language_switch_key_switch_both">Змена абодвух</string>
@@ -214,7 +191,6 @@
     <string name="prefs_bottom_padding_scale">Вышыня ніжняй водступу</string>
     <string name="one_handed" tools:keep="@string/one_handed">Рэжым адной рукой</string>
     <string name="localized_number_row">Лакалізаваць лікавы радок</string>
-    <string name="add_to_personal_dictionary_summary">Выкарыстоўваць асабісты слоўнік прылады для захоўвання вывучаных слоў</string>
     <string name="subtype_probhat_bn_BD">%s (Прабгат)</string>
     <string name="subtype_generic_sebeolsik_390">%s (Себяольсік 390)</string>
     <string name="subtype_generic_sebeolsik_final">%s (Себяольсік фінальная)</string>
@@ -269,7 +245,6 @@
     <string name="internal_dictionary_summary">Ўнутраны асноўны слоўнік</string>
     <string name="add_dictionary">Абярыце для дадання слоўніка. Слоўнікі ў фармаце .dict можна скачаць %s.</string>
     <string name="dictionary_link_text">тут</string>
-    <string name="user_dict_word_already_present">Гэтае слова ўжо прысутнічае ў карыстацкім слоўніку %s. Калі ласка, ўвядзіце іншае.</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Карычневы</string>
     <string name="select_color_gesture">Ўвод жэстамі</string>
     <string name="save_log">Захаваць лог</string>
@@ -278,22 +253,17 @@
     <string name="hidden_features_text">сховішча, абароненае прыладай</string>
     <string name="var_toolbar_direction_summary">Зваротны напрамак, калі выбраны падтып клавіятуры з пісьмом справа налева</string>
     <string name="add_new_dictionary_title">Дадаць слоўнік з файла</string>
-    <string name="user_dict_settings_add_weight_value">Вага:</string>
     <string name="label_search_key">Пошук</string>
     <string name="subtype_generic_student">%s (Студэнцкая)</string>
-    <string name="gesture_fast_typing_cooldown_instant">Заўсёды пачынаць неадкладна</string>
     <string name="auto_hide_toolbar_summary">Хаваць панэль інструментаў пры з\'яўленні прапаноў</string>
     <string name="quick_pin_toolbar_keys">Замацоўваць клавішы панэлі інструментаў пры працяглым націску</string>
     <string name="language_switch_key_behavior">Паводзіны клавішы змены мовы</string>
-    <string name="center_suggestion_text_to_enter">Заўсёды выкарыстоўваць сярэднюю прапанову</string>
-    <string name="gesture_fast_typing_cooldown">Час аднаўлення хуткага друку</string>
     <string name="clipboard_toolbar_keys">Выбраць клавішы панэлі інструментаў буфера абмену</string>
     <string name="all_colors_warning">Гэтая настройка паказвае ўсе колеры, якія выкарыстоўваюцца ўнутры праграмы. Спіс колераў можа мяняцца. Колер па змаўчанні з\'яўляецца выпадковым, і імёны не будуць перакладзены.</string>
     <string name="auto_show_toolbar_summary">Паказваць панэль інструментаў пры ўводзе ці пры выбары тэксту</string>
     <string name="auto_hide_toolbar">Хаваць панэль інструментаў аўтаматычна</string>
     <string name="toast_msg_clipboard_copy">Кантэнт скапіяваны</string>
     <string name="auto_show_toolbar">Паказваць панэль інструментаў аўтаматычна</string>
-    <string name="center_suggestion_text_to_enter_summary">Пры націску кропкі або пунктуацыі будзе выкарыстана сярэдняя прапанова</string>
     <string name="quick_pin_toolbar_keys_summary">Гэта адключыць астатнія функцыі клавіш панэлі інструментаў пры працяглым націску</string>
     <string name="close_history" tools:keep="@string/close_history">Закрыць буфер абмену</string>
     <string name="subtype_generic_extended">%s (Пашыраная)</string>
@@ -322,7 +292,6 @@
     <string name="after_emoji">Выбар эмодзі ў рэжыме прагляду</string>
     <string name="after_clip">Выбар запісы з гісторыі буфера абмену</string>
     <string name="after_symbol_and_space">Націск Enter або прабелу пасля іншых клавіш у рэжыме сімвалаў</string>
-    <string name="space_swipe_toggle_numpad_entry">Пераключыць лічбавую клавіятуру</string>
     <string name="show_popup_keys_main">Дадаць самыя распаўсюджаныя варыянты (па змаўчанні)</string>
     <string name="remove_redundant_popups">Выдаліць лішнія ўсплывальныя вокны</string>
     <string name="remove_redundant_popups_summary">Прыбраць усплывальныя клавішы, якія ўжо прысутнічаюць у базавай раскладцы</string>
@@ -330,10 +299,6 @@
     <string name="gesture_floating_preview_static_summary">Бачыць прапанаванае слова падчас набору жэстамі</string>
     <string name="split" tools:keep="@string/split">Раздзельная клавіятура</string>
     <string name="vibrate_in_dnd_mode">Вібрацыя ў рэжыме «Не турбаваць»</string>
-    <string name="gesture_floating_preview_dynamic_summary">Перамяшчаць прадпрагляд падчас набору жэстамі</string>
-    <string name="gesture_trail_fadeout_duration">Час жыцця следа жэста</string>
-    <string name="auto_correct_shortcuts">Аўтакарэкцыя спалучэнняў клавіш</string>
-    <string name="auto_correct_shortcuts_summary">Калі ўключана, спалучэнні клавіш могуць быць пашыраны з дапамогай аўтакарэкцыі</string>
     <string name="prefs_side_padding_scale">Маштаб бакавога водступу</string>
     <string name="locales_with_dict">Мовы са слоўнікамі</string>
     <string name="custom_subtype">Карыстацкі падтып</string>
@@ -362,7 +327,6 @@
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">Shift (націснута)</string>
     <string name="prefs_font_scale">Маштаб шрыфта клавіятуры</string>
     <string name="prefs_emoji_font_scale">Маштаб шрыфта адлюстравання эмодзі</string>
-    <string name="prefs_language_swipe_distance">Адлегласць змахвання для пераключэння мовы</string>
     <string name="prefs_space_bar_text">Карыстацкі тэкст на клавішы прабела</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Прабел (раскладка лічбаў)</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Пераключыць бок рэжыму адной рукой</string>
@@ -374,25 +338,19 @@
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Змяніць памер у рэжыме адной рукой</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Галасавы ўвод адключаны</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Паказаць / схаваць панэль інструментаў</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Не заўсёды паказваць падказкі для палёў уводу на вэб-старонках</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Шэраг з лічбамі (асноўны)</string>
     <string name="subtype_baishakhi_bn_IN">%s (Байсахі)</string>
     <string name="settings_category_space">Прабел</string>
-    <string name="autospace_after_gesture_typing">Аўтапрабел пасля набору слова жэстамі</string>
-    <string name="shift_removes_autospace_summary">Націск Shift прыбірае запланаваны аўтапрабел</string>
     <string name="subtype_st">Сесото</string>
     <string name="backup_restored">Рэзервовая копія адноўлена</string>
     <string name="timestamp_format_title">Фармат ключа часовай пазнакі</string>
     <string name="use_apps_dict">Выкарыстоўваць назвы праграм</string>
     <string name="use_apps_dict_summary">Выкарыстоўваць назвы ўсталяваных праграм для прапаноў і выпраўленняў</string>
     <string name="autospace_after_suggestion">Аўтапрабел пасля ручнога выбару прапановы</string>
-    <string name="shift_removes_autospace">Аўтапрабел адключаецца пры націску Shift</string>
     <string name="prefs_emoji_key_fit">Маштабаваць памер клавіш эмодзі разам з памерам шрыфта</string>
     <string name="backspace_reverts_autocorrect">Націск Backspace адмяняе аўтавыпраўленне</string>
     <string name="subtype_dag">Дагбані</string>
     <string name="subtype_with_layout_generic">%1$s (%2$s)</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Палі ўводу на вэб-старонках (у асноўным у браўзэрах) часта выклікаюць праблемы з наладай пастаяннага адлюстравання падказак</string>
-    <string name="autospace_before_gesture_typing">Аўтапрабел перад наборам слова жэстамі</string>
     <string name="show_tld_popup_keys">Паказаць усплывальныя клавішы TLD</string>
     <string name="show_tld_popup_keys_summary">Пры ўводзе URL і адрасоў электроннай пошты замяніць усплывальныя падказкі клавішы кропкі на падказкі з даменамі верхняга ўзроўню</string>
     <string name="prefs_emoji_skin_tone">Тон скуры эмоджы па змаўчанні</string>

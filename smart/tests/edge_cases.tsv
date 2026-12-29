@@ -197,3 +197,22 @@ see you tomorow. 	See you tomorrow. 	unknown-before-punct
 I like it to. 	I like it too. 	known-before-punct
 I went form the store. 	I went from the store. 	known-before-punct
 is it ture? 	Is it true? 	unknown-before-punct
+# --- its / it's: less evidence for a missing apostrophe, and sentences that start in lower case (nocaps)
+Its up there 	It's up there 	its
+I think its up there 	I think it's up there 	its
+Its raining again 	It's raining again 	its
+its up there 	it's up there 	its	nocaps
+its going to rain 	it's going to rain 	its	nocaps
+its cold today 	it's cold today 	its	nocaps
+its raining again 	it's raining again 	its	nocaps
+its my birthday 	it's my birthday 	its	nocaps
+its tail was long 	its tail was long 	its	nocaps
+its own fault 	its own fault 	its	nocaps
+Its tail was long 	Its tail was long 	its
+the cat licked its paw again 	the cat licked its paw again 	its	nocaps
+your going to love this 	you're going to love this 	its	nocaps
+your car is here 	your car is here 	its	nocaps
+were going to the park later 	we're going to the park later 	its	nocaps
+there car is over there 	their car is over there 	its	nocaps
+lets see what happens 	let's see what happens 	its	nocaps
+well see you there 	we'll see you there 	its	nocaps

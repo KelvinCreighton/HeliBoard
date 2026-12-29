@@ -3,6 +3,7 @@ package helium314.keyboard.settings
 
 import androidx.core.content.edit
 import androidx.test.core.app.ApplicationProvider
+import helium314.keyboard.keyboard.KeyboardActionListener.SwipeAction
 import helium314.keyboard.latin.App
 import helium314.keyboard.latin.AudioAndHapticFeedbackManager
 import helium314.keyboard.latin.settings.Settings
@@ -112,11 +113,16 @@ class SettingsMapTest {
         check("dark", Settings.PREF_THEME_DAY_NIGHT)
         check("glide", Settings.PREF_GESTURE_INPUT)
         check("swear", Settings.PREF_BLOCK_POTENTIALLY_OFFENSIVE)
-        check("ai", SmartCorrect.PREF_ENABLED)
+        check("ai", SmartCorrect.PREF_NEURAL)
+        check("smart autocorrect", Settings.PREF_AUTO_CORRECTION)
         check("bigger", Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX)
         check("keyboard height", Settings.PREF_KEYBOARD_HEIGHT_SCALE_PREFIX, 1)
         check("backup", SettingsWithoutKey.BACKUP_RESTORE, 1)
         check("spacebar cursor", Settings.PREF_SPACE_HORIZONTAL_SWIPE)
+        check("personal dictionary", SettingsWithoutKey.MY_WORDS, 1)
+        check("dictionary", SettingsWithoutKey.LANGUAGES)
+        check("forget", SettingsWithoutKey.SMART_CORRECT_RESET)
+        check("learned words", SettingsWithoutKey.SMART_CORRECT_STATUS)
         check("long press time", Settings.PREF_KEY_LONGPRESS_TIMEOUT)
         assertEquals(emptyList(), top("xyzzy"))
     }
@@ -125,5 +131,11 @@ class SettingsMapTest {
         val setting = container[key]!!
         if (SettingsMap.place(key)!!.item.available(context))
             assertTrue(key in container.filter(setting.title).take(2).map { it.key }, setting.title)
+    }
+
+    @Test fun `a space bar choice that was removed counts as the default`() {
+        context.prefs().edit { putString(Settings.PREF_SPACE_HORIZONTAL_SWIPE, "TOGGLE_NUMPAD"); putString(Settings.PREF_SPACE_VERTICAL_SWIPE, "TOGGLE_DPAD") }
+        assertEquals(SwipeAction.MOVE_CURSOR, Settings.readHorizontalSpaceSwipe(context.prefs()))
+        assertEquals(SwipeAction.NONE, Settings.readVerticalSpaceSwipe(context.prefs()))
     }
 }

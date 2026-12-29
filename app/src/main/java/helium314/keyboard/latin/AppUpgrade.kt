@@ -23,6 +23,7 @@ import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsSubtype
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.settings.createPrefKeyForBooleanSettings
+import helium314.keyboard.latin.smartcorrect.SmartCorrect
 import helium314.keyboard.latin.utils.DeviceProtectedUtils
 import helium314.keyboard.latin.utils.JsonUtils
 import helium314.keyboard.latin.utils.LayoutType
@@ -47,9 +48,9 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.util.EnumMap
+import kotlin.collections.set
 import kotlin.collections.component1
 import kotlin.collections.component2
-import kotlin.collections.set
 
 fun checkVersionUpgrade(context: Context) {
     val prefs = context.prefs()
@@ -626,12 +627,6 @@ private object AppUpgrade {
             }
             e.apply()
         }
-        if (oldVersion <= 3201) {
-            prefs.edit {
-                putBoolean(Settings.PREF_SUGGEST_PUNCTUATION,
-                    !prefs.getBoolean(Settings.PREF_BIGRAM_PREDICTIONS, Defaults.PREF_BIGRAM_PREDICTIONS))
-            }
-        }
         if (oldVersion <= 3901) {
             prefs.edit {
                 val prefixes2 = listOf(Settings.PREF_SPLIT_SPACER_SCALE_PREFIX, Settings.PREF_BOTTOM_PADDING_SCALE_PREFIX,
@@ -681,12 +676,12 @@ private object AppUpgrade {
             if (prefs.contains("auto_correct_threshold")) {
                 val newValue = when (prefs.getFloat("auto_correct_threshold", 0f)) {
                     in -2f..0f -> 1f
-                    in 0f..0.1f -> 0.65f
-                    else -> 0.24f
+                    in 0f..0.1f -> 0.77f
+                    else -> 0.5f
                 }
                 prefs.edit {
                     remove("auto_correct_threshold")
-                    putFloat(Settings.PREF_AUTO_CORRECT_CONFIDENCE, newValue)
+                    putFloat(SmartCorrect.PREF_AGGRESSIVENESS, newValue)
                 }
             }
             prefs.edit {

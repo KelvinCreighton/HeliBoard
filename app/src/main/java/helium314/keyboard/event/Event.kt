@@ -251,21 +251,6 @@ class Event private constructor(
             Event(eventType = EventType.SOFTWARE_GENERATED_STRING, text = text, keyCode = keyCode, nextEvent = nextEvent)
 
         /**
-         * Creates an input event representing the manual pick of a punctuation suggestion.
-         * @return an event for this suggestion pick.
-         */
-        @JvmStatic
-        fun createPunctuationSuggestionPickedEvent(suggestedWordInfo: SuggestedWordInfo) =
-            Event(
-                eventType = EventType.SUGGESTION_PICKED,
-                text = suggestedWordInfo.word,
-                codePoint = suggestedWordInfo.word[0].code,
-                x = Constants.SUGGESTION_STRIP_COORDINATE,
-                y = Constants.SUGGESTION_STRIP_COORDINATE,
-                suggestedWordInfo = suggestedWordInfo
-            )
-
-        /**
          * Creates an input event representing moving the cursor. The relative move amount is stored
          * in mX.
          * @param moveAmount the relative move amount.

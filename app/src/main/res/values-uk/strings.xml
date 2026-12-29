@@ -25,7 +25,6 @@
     <string name="use_double_space_period_summary">"Подвійне натискання пробілу вставляє крапку з пробілом після неї"</string>
     <string name="auto_cap">Починати речення з великої</string>
     <string name="auto_cap_summary">"Писати перше слово в кожному реченні з великої літери"</string>
-    <string name="edit_personal_dictionary">"Особистий словник"</string>
     <string name="main_dictionary">"Основний словник"</string>
     <string name="prefs_show_suggestions">"Варіанти виправлень"</string>
     <string name="prefs_show_suggestions_summary">"Відображати пропоновані слова під час вводу"</string>
@@ -34,17 +33,11 @@
     <string name="autocorrect">"Автовиправлення"</string>
     <string name="auto_correction_summary">"Пробіл і пунктуація автоматично виправляють слова з помилками"</string>
     <string name="auto_correction_threshold_mode_off">"Вимк."</string>
-    <string name="auto_correction_threshold_mode_modest">"Помірне"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Активне"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Дуже активне"</string>
     <string name="bigram_prediction">"Пропозиції наступного слова"</string>
     <string name="bigram_prediction_summary">"Використовувати попереднє слово, щоб надавати пропозиції"</string>
     <string name="gesture_input">"Увімкнути ввід жестами"</string>
     <string name="gesture_input_summary">"Вводьте слова, проводячи пальцем по літерах"</string>
     <string name="gesture_preview_trail">"Показувати слід жестів"</string>
-    <string name="gesture_floating_preview_text">"Показувати підказки"</string>
-    <string name="gesture_space_aware">"Безперервний ввід фраз"</string>
-    <string name="gesture_space_aware_summary">"Вставляйте пробіли, проводячи пальцем по клавіші пробілу"</string>
     <string name="subtype_en_GB">"Англійська (Велика Британія)"</string>
     <string name="subtype_en_US">"Англійська (США)"</string>
     <string name="subtype_es_US">"Іспанська (США)"</string>
@@ -85,13 +78,7 @@
     <string name="settings">Налаштування</string>
     <string name="delete">Видалити</string>
     <string name="version_text">Версія %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Ярлик:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Мова:"</string>
-    <string name="user_dict_settings_add_word_hint">Введіть слово</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Необов’язковий ярлик"</string>
     <string name="user_dict_settings_edit_dialog_title">Редагувати слово</string>
-    <string name="user_dict_settings_all_languages">Для всіх мов</string>
-    <string name="user_dict_settings_more_languages">"Інші мови…"</string>
     <string name="ime_settings">Налаштування HeliBoard</string>
     <string name="day_night_mode_summary">Вигляд наслідує системні налаштування</string>
     <string name="autospace_after_punctuation_summary">Автоматично вставляти пробіл після знаків пунктуації під час введення нового слова</string>
@@ -158,14 +145,11 @@
     <string name="button_backup">Резервне копіювання</string>
     <string name="button_restore">Відновлення</string>
     <string name="secondary_locale">Багатомовний набір тексту</string>
-    <string name="load_gesture_library">Завантажити бібліотеку введення жестами</string>
-    <string name="load_gesture_library_summary">Надайте вбудовану бібліотеку для увімкнення введення жестами</string>
     <string name="more_keys_strip_description">Більше клавіш</string>
     <string name="prefs_keyboard_height_scale">Масштабування клавіатури по висоті</string>
     <string name="number_row">Рядок цифр</string>
     <string name="key_borders">Контури клавіш</string>
     <string name="settings_category_additional_keys">Додаткові клавіші</string>
-    <string name="auto_correction_confidence">Конфіденційність автовиправлення</string>
     <string name="undo">Скасовувати</string>
     <string name="redo">"Повторити"</string>
     <string name="use_personalized_dicts_summary">"Пристрій буде запам’ятовувати, що ви пишете, надсилаєте й отримуєте"</string>
@@ -178,7 +162,6 @@
     <string name="label_pause_key">"Пауза"</string>
     <string name="label_wait_key">Чекати</string>
     <string name="language_and_layouts_title">Мови та розкладки</string>
-    <string name="add_to_personal_dictionary">Додати слова до особистого словника</string>
     <string name="split_spacer_scale">Відстань розділення</string>
     <string name="switch_language">Змінити мову</string>
     <string name="disable_personalized_dicts_message">Попередження: Вимкнення цього параметра призведе до видалення отриманих даних</string>
@@ -203,12 +186,6 @@
     <string name="more_autocorrect_summary">Автокорекція, навіть якщо це явно не запрошено у полі введення</string>
     <string name="show_popup_keys_more">Додати розповсюджені варіанти</string>
     <string name="toolbar_keys">Вибір клавіш панелі інструментів</string>
-    <string name="load_gesture_library_message">Вам знадобиться бібліотека для «%s». Несумісні бібліотеки можуть призвести до несправності при використанні набору тексту за допомогою жестів.
-\n
-\nУвага: завантаження зовнішнього коду може становити загрозу безпеці. Використовуйте бібліотеку лише з джерела, якому ви довіряєте.</string>
-    <string name="checksum_mismatch_message">Невідомий файл бібліотеки. Ви впевнені, що отримали його з надійного джерела і призначене для «%s»?</string>
-    <string name="load_gesture_library_button_load">Завантажити бібліотеку</string>
-    <string name="load_gesture_library_button_delete">Видалити бібліотеку</string>
     <string name="show_popup_keys_title">Показувати більше літер із діакритичними знаками під час утримання</string>
     <string name="show_popup_keys_normal">Показати варіанти, визначені мовами клавіатури</string>
     <string name="show_popup_keys_all">Додати усі доступні варіанти</string>
@@ -227,7 +204,6 @@
     <string name="left" tools:keep="@string/left">Ліворуч</string>
     <string name="up" tools:keep="@string/up">Вгору</string>
     <string name="subtype_xdq">Кайтазька</string>
-    <string name="add_to_personal_dictionary_summary">Використовувати особистий словник для зберігання вивчених слів</string>
     <string name="prefs_always_show_suggestions_summary">Ігнорувати запити інших застосунків про вимкнення пропозицій (може викликати проблеми)</string>
     <string name="more_autocorrect">Більше автокорекції</string>
     <string name="edit_layout">Натисніть, щоб відредагувати базову розкладку</string>
@@ -270,8 +246,6 @@
     <string name="add_dictionary">Виберіть, щоб додати словник. Словники у форматі .dict можна завантажити у %s.</string>
     <string name="dictionary_file_wrong_script">Помилка: скрипт несумісний із цією клавіатурою</string>
     <string name="dictionary_load_error">Помилка завантаження файлу словника</string>
-    <string name="user_dict_settings_add_weight_value">Вага:</string>
-    <string name="user_dict_word_already_present">Це слово вже є у словнику користувача %s. Будь ласка, введіть інше.</string>
     <string name="user_dict_add_word_button">Додати слово</string>
     <string name="select_color_gesture">Введення жестами</string>
     <string name="save_log">Зберегти журнал</string>
@@ -283,8 +257,6 @@
     <string name="replace_dictionary_message">Замінити словник користувача «%1$s»?\n\nПоточний словник:\n%2$s\n\nНовий словник:\n%3$s</string>
     <string name="no_dictionary_message">"Без словника ви отримуватимете пропозиції лише для попередньо введеного тексту.&lt;br&gt;\n        Ви можете завантажити словники %1$s або перевірити, чи може словник для «%2$s» завантажити безпосередньо %3$s."</string>
     <string name="pinned_toolbar_keys">Вибрати закріплені клавіші панелі інструментів</string>
-    <string name="gesture_fast_typing_cooldown">Час відновлення швидкого друку</string>
-    <string name="gesture_fast_typing_cooldown_instant">Завжди починати негайно</string>
     <string name="auto_show_toolbar">Показувати панель інструментів автоматично</string>
     <string name="auto_show_toolbar_summary">Показувати панель інструментів під час введення або вибору тексту</string>
     <string name="auto_hide_toolbar">Приховувати панель інструментів автоматично</string>
@@ -294,8 +266,6 @@
     <string name="toast_msg_clipboard_copy">Вміст скопійовано</string>
     <string name="language_switch_key_behavior">Поведінка клавіші зміни мови</string>
     <string name="settings_screen_toolbar">Панель інструментів</string>
-    <string name="center_suggestion_text_to_enter">Завжди використовувати середню пропозицію</string>
-    <string name="center_suggestion_text_to_enter_summary">При натисканні точки або пунктуації буде використано середню пропозицію</string>
     <string name="close_history" tools:keep="@string/close_history">Закрити буфер обміну</string>
     <string name="load">Завантажити</string>
     <string name="emoji" tools:keep="@string/emoji">Емоджі</string>
@@ -312,7 +282,6 @@
     <string name="quick_pin_toolbar_keys_summary">Це вимикає інші функції клавіш панелі інструментів при тривалому натисканні</string>
     <string name="page_start" tools:keep="@string/page_start">Початок сторінки</string>
     <string name="page_end" tools:keep="@string/page_end">Кінець сторінки</string>
-    <string name="space_swipe_toggle_numpad_entry">Перемикати цифрову клавіатуру</string>
     <string name="switch_keyboard_after">Повернутися до основної клавіатури після…</string>
     <string name="after_emoji">Вибір емоджі в режимі перегляду</string>
     <string name="after_clip">Вибір запису з історії буфера обміну</string>
@@ -330,8 +299,6 @@
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Ряд з цифрами</string>
     <string name="gesture_floating_preview_static">Плавучий передперегляд</string>
     <string name="gesture_floating_preview_static_summary">Показувати пропозицію під час вводу жестами</string>
-    <string name="gesture_floating_preview_dynamic_summary">Переміщувати передперегляд під час вводу жестами</string>
-    <string name="gesture_trail_fadeout_duration">Тривалість сліду жесту</string>
     <string name="prefs_space_bar_text">Свій текст на клавіші пробілу</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Ряд емоджі знизу</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Ряд буфера обміну внизу</string>
@@ -357,8 +324,6 @@
     <string name="subtype_dru">Даргинська (Урахі)</string>
     <string name="split" tools:keep="@string/split">Розділена клавіатура</string>
     <string name="subtype_generic_phonetic">%s (Фонетика)</string>
-    <string name="auto_correct_shortcuts">Автовиправлення комбінації клавіш</string>
-    <string name="auto_correct_shortcuts_summary">Якщо увімкнено, комбінації клавіш можуть бути розгорнуті за допомогою автокорекції</string>
     <string name="customize_background_image_landscape">Встановити фонове зображення (альбомна)</string>
     <string name="summary_customize_background_image_landscape">Якщо не встановлено, буде використано портретне зображення</string>
     <string name="prefs_key_emoji_max_sdk">Перевизначити версію емоджі</string>
@@ -366,26 +331,17 @@
     <string name="prefs_font_scale">Шкала шрифту клавіатури</string>
     <string name="prefs_emoji_font_scale">Шкала шрифту перегляду емоджі</string>
     <string name="prefs_side_padding_scale">Шкала бічного відступу</string>
-    <string name="prefs_language_swipe_distance">Відстань проведення для перемикання мови</string>
     <string name="suggest_emojis">Запропонувати емодзі</string>
     <string name="suggest_emojis_summary">Пропонувати емодзі зі словника у підказках в горі клавіатури</string>
     <string name="show_emoji_descriptions">Показати опис емодзі при тривалому натисканні</string>
     <string name="settings_category_space">Пробіл</string>
     <string name="use_apps_dict">Пропонувати назви програм</string>
     <string name="use_apps_dict_summary">Використовувати назви встановлених програм для пропозицій та виправлень</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Не завжди показувати підказки для текстових полів на вебсторінках</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Поля редагування вебсторінок (здебільшого розташовані в браузерах) є дуже поширеною причиною проблем із налаштуванням «завжди показувати пропозиції»</string>
     <string name="backspace_reverts_autocorrect">Скасовувати автовиправлення за допомогою Backspace</string>
-    <string name="suggest_punctuation">Пропозиції щодо пунктуації</string>
-    <string name="suggest_punctuation_summary">Показувати розділові знаки, коли немає інших пропозицій</string>
     <string name="backup_restored">Резервна копія відновлена успішно</string>
     <string name="timestamp_format_title">Формат дати та часу</string>
     <string name="locales_with_dict">Мови зі словниками</string>
     <string name="autospace_after_suggestion">Автоматичне додавання пробілу після вибору пропозиції</string>
-    <string name="autospace_before_gesture_typing">Автопробіл перед жестовим введенням слова</string>
-    <string name="autospace_after_gesture_typing">Автопробіл після жестового введення слова</string>
-    <string name="shift_removes_autospace">Не вставляти автопробіл коли натиснуто Shift</string>
-    <string name="shift_removes_autospace_summary">Shift видаляє запланований автопробіл</string>
     <string name="show_tld_popup_keys">Показати спливні клавіші TLD</string>
     <string name="show_tld_popup_keys_summary">При утриманні крапки під час введення в полі адреси URL або Email будуть з\'являтися такі підказки як \".com, .ua, .net\". Замість символів які спливають при натисненні крапки зазвичай</string>
     <string name="toolbar_mode">Режим панелі інструментів</string>
@@ -414,8 +370,6 @@
     <string name="space_swipe_hide_keyboard_entry">Приховати клавіатуру</string>
     <string name="space_swipe_touchpad_mode_entry">Режим сенсорної панелі</string>
     <string name="touchpad_sensitivity">Чутливість сенсорної панелі</string>
-    <string name="touchpad_edge_scroll">Прокрутка біля країв</string>
-    <string name="touchpad_edge_scroll_description">Автоматична прокрутка при проведенні до країв клавіатури</string>
     <string name="delete_confirmation">Ви насправді хочете видалити %s ?</string>
     <string name="name_invalid">Недійсне ім\'я</string>
     <string name="custom_subtype">Власний макет</string>
@@ -474,7 +428,6 @@
     <string name="gesture_data_reminder_message">Привіт!\n Раніше ви використовували збір даних жестів, але не додавали дані протягом тривалого часу. Хочете знову зробити свій внесок?</string>
     <string name="gesture_data_take_me_there">Покажи мені</string>
     <string name="gesture_data_links">Інформація про активний збір даних на:</string>
-    <string name="custom_punctuation_suggestions">Встановити пропозиції пунктуації</string>
     <string name="subtype_mhr">Марі (Східна)</string>
     <string name="subtype_khipro_bn">%s (Хіпро)</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Функціональні клавіши (Хіпро)</string>
@@ -524,12 +477,9 @@
     <string name="gesture_data_no_known_dict">Збір тла збирає лише слова, що надходять зі словників, які вбудовані або доступні у сховищі &lt;a href=%s&gt;словників&lt;/a&gt;. Наразі у вас не ввімкнено такий словник.</string>
     <string name="gesture_data_swipe_o_scope">Інструмент для візуалізації даних жестів: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="prefs_hint_font_scale">Масштаб шрифту підказки</string>
-    <string name="auto_correct_capitalized_suggestions_description">Після натискання клавіші shift для пропозицій спрацює автоматичне виправлення</string>
-    <string name="auto_correct_capitalized_suggestions">Автоматичне виправлення пропозицій з великої літери</string>
     <string name="about_community_links">Посилання спільноти</string>
     <string name="about_community_links_description">Теми, макети, обговорення, …</string>
     <string name="subtype_tok">Токі Пона</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Джойстик</string>
-    <string name="space_swipe_toggle_dpad_entry">Перемикати D-pad</string>
     <string name="recent_emojis_cleared">Очищені недавні емодзі</string>
 </resources>

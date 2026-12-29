@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +43,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import helium314.keyboard.settings.dialogs.ConfirmationDialog
-import helium314.keyboard.settings.dialogs.TextInputDialog
+import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -65,17 +63,16 @@ private enum class SortOrder(private val wordLabel: Int, private val correctionL
 private const val PREF_SORT = "smart_model_sort"
 
 /** Corrections come first: there are far fewer of them than words. */
-private enum class ModelTab { CORRECTIONS, WORDS, STATUS }
+private enum class ModelTab { CORRECTIONS, WORDS }
 
 private sealed interface ModelItem {
-    data object Overview : ModelItem
     data object Sort : ModelItem
     data class Word(val word: String, val count: Float) : ModelItem
     data class Correction(val entry: CorrectionMemory.Entry) : ModelItem
     data class Note(val text: String) : ModelItem
 }
 
-/** Everything about the smart autocorrect's language model: its state, the words it learned and the corrections it remembers. */
+/** What the keyboard learned from typing: words and corrections. Technical details of the language model are in the menu. */
 @Composable
 fun SmartModelScreen(onClickBack: () -> Unit) {
     val ctx = LocalContext.current
@@ -108,11 +105,9 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
     fun findCorrections(term: String) = if (term.isBlank()) corrections
         else corrections.filter { it.typed.contains(term.trim(), true) || it.corrected.contains(term.trim(), true) }
     var selectedTab by rememberSaveable { mutableStateOf(ModelTab.CORRECTIONS) }
-    // there is nothing to search in the status
-    fun shownTab(term: String) = if (selectedTab == ModelTab.STATUS && term.isNotBlank()) ModelTab.CORRECTIONS else selectedTab
     var deleteWord: String? by remember { mutableStateOf(null) }
     var deleteCorrection: CorrectionMemory.Entry? by remember { mutableStateOf(null) }
-    var addWord by remember { mutableStateOf(false) }
+    var details by remember { mutableStateOf(false) }
     var reset by remember { mutableStateOf(false) }
     var importUri: Uri? by remember { mutableStateOf(null) }
     var message: String? by remember { mutableStateOf(null) }
@@ -126,7 +121,7 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
 
     SearchScreen(
         onClickBack = onClickBack,
-        title = { Text(stringResource(R.string.smart_model_title)) },
+        title = { Text(stringResource(R.string.smart_correct_status)) },
         menu = listOf(
             stringResource(R.string.smart_model_save) to {
                 val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
@@ -138,52 +133,45 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
                 loadLauncher.launch(IntentUtils.getResolvableTypeIntent(ctx, "application/zip")
                     .setAction(Intent.ACTION_OPEN_DOCUMENT))
             },
+            stringResource(R.string.smart_model_details) to { details = true },
             stringResource(R.string.smart_correct_reset) to { reset = true },
         ),
         listKey = selectedTab,
         header = { term ->
-            val tabs = ModelTab.entries.filter { it != ModelTab.STATUS || term.isBlank() }
-            PrimaryTabRow(tabs.indexOf(shownTab(term))) {
-                tabs.forEach { tab ->
+            PrimaryTabRow(selectedTab.ordinal) {
+                ModelTab.entries.forEach { tab ->
                     val name = when (tab) {
                         ModelTab.CORRECTIONS -> stringResource(R.string.smart_model_corrections, findCorrections(term).size)
                         ModelTab.WORDS -> stringResource(R.string.smart_model_words, findWords(term).size)
-                        ModelTab.STATUS -> stringResource(R.string.smart_model_status)
                     }
-                    Tab(tab == shownTab(term), { selectedTab = tab },
+                    Tab(tab == selectedTab, { selectedTab = tab },
                         text = { Text(name, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis) })
                 }
             }
         },
         filteredItems = { term ->
-            val tab = shownTab(term)
-            val items = when (tab) {
+            val items = when (selectedTab) {
                 ModelTab.CORRECTIONS -> findCorrections(term).map { ModelItem.Correction(it) }
                 ModelTab.WORDS -> findWords(term).map { ModelItem.Word(it.first, it.second) }
-                ModelTab.STATUS -> listOf(ModelItem.Overview)
             }
             when {
-                tab == ModelTab.STATUS -> items
                 items.isNotEmpty() -> listOf(ModelItem.Sort) + items
                 term.isNotBlank() -> listOf(ModelItem.Note(ctx.getString(R.string.smart_model_nothing_found)))
-                tab == ModelTab.WORDS -> listOf(ModelItem.Note(ctx.getString(R.string.smart_model_no_words)))
+                selectedTab == ModelTab.WORDS -> listOf(ModelItem.Note(ctx.getString(R.string.smart_model_no_words)))
                 else -> listOf(ModelItem.Note(ctx.getString(R.string.smart_model_no_corrections)))
             }
         },
         itemContent = { item ->
             when (item) {
-                ModelItem.Overview -> Overview(version)
                 ModelItem.Sort -> Box(Modifier.fillMaxWidth().wrapContentSize(Alignment.CenterEnd).padding(end = 4.dp)) {
-                    // only the two lists have this, and searching in the status shows corrections
-                    val tab = if (selectedTab == ModelTab.WORDS) ModelTab.WORDS else ModelTab.CORRECTIONS
                     var open by remember { mutableStateOf(false) }
                     TextButton(onClick = { open = true }) {
-                        Text(stringResource(R.string.smart_model_sort, stringResource(sort.label(tab))) + " ▾")
+                        Text(stringResource(R.string.smart_model_sort, stringResource(sort.label(selectedTab))) + " ▾")
                     }
                     DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                         SortOrder.entries.forEach { s ->
                             DropdownMenuItem(
-                                text = { Text(stringResource(s.label(tab))) },
+                                text = { Text(stringResource(s.label(selectedTab))) },
                                 onClick = { open = false; setSort(s) },
                             )
                         }
@@ -225,13 +213,6 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
             }
         }
     )
-    if (selectedTab == ModelTab.WORDS) ExtendedFloatingActionButton(
-        onClick = { addWord = true },
-        text = { Text(stringResource(R.string.smart_model_add_word)) },
-        icon = { Icon(painterResource(R.drawable.ic_plus), null) },
-        modifier = Modifier.wrapContentSize(Alignment.BottomEnd).padding(all = 12.dp).then(Modifier.safeDrawingPadding())
-    )
-
     deleteWord?.let { w ->
         ConfirmationDialog(
             onDismissRequest = { deleteWord = null },
@@ -248,13 +229,14 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
             content = { Text(stringResource(R.string.smart_model_delete_correction, e.typed, e.corrected)) },
         )
     }
-    if (addWord)
-        TextInputDialog(
-            onDismissRequest = { addWord = false },
-            onConfirmed = { SmartCorrect.addWord(ctx, it); version++ },
-            title = { Text(stringResource(R.string.smart_model_add_word)) },
-            description = { Text(stringResource(R.string.smart_model_add_word_description)) },
-            checkTextValid = { it.isNotBlank() && !it.trim().contains(' ') },
+    if (details)
+        ThreeButtonAlertDialog(
+            onDismissRequest = { details = false },
+            onConfirmed = { },
+            confirmButtonText = null,
+            cancelButtonText = stringResource(android.R.string.ok),
+            title = { Text(stringResource(R.string.smart_model_details)) },
+            content = { Overview(version) },
         )
     importUri?.let { uri ->
         ConfirmationDialog(
@@ -274,7 +256,7 @@ fun SmartModelScreen(onClickBack: () -> Unit) {
     if (reset)
         ConfirmationDialog(
             onDismissRequest = { reset = false },
-            onConfirmed = { SmartCorrect.resetAll(); version++ },
+            onConfirmed = { SmartCorrect.forgetEverything(ctx); version++ },
             content = { Text(stringResource(R.string.smart_correct_reset_confirm)) },
         )
 }
@@ -290,7 +272,7 @@ private fun Overview(version: Int) {
         s.modelLoading -> stringResource(R.string.smart_model_state_loading)
         else -> stringResource(R.string.smart_model_state_waiting)
     }
-    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Line(stringResource(R.string.smart_model_label_model), model)
         if (s.checks > 0)
             Line(stringResource(R.string.smart_model_label_speed),

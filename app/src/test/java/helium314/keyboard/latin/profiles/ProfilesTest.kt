@@ -23,7 +23,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import java.io.File
-import java.util.Locale
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -163,7 +162,7 @@ class ProfilesTest {
         assertFalse(File(Profiles.filesDir(context), "blacklists").exists())
         assertFalse(Profiles.filesDir(context)!!.startsWith(context.filesDir)) // or it would be in the backup of the first
         ClipboardDao.getInstance(context)!!.addClip(System.currentTimeMillis(), true, "office")
-        PersonalWords.add(context, "invoice", 250, null, Locale.US)
+        assertTrue(PersonalWords.add(context, PersonalWord("invoice", locale = "en_US")))
         assertEquals("en_US", PersonalWords.getAll(context).single().locale)
         val home = Profiles.add(context, "Home")
         switchTo(home)
@@ -173,8 +172,55 @@ class ProfilesTest {
         switchTo(work)
         assertEquals("office", ClipboardDao.getInstance(context)!!.getAll().single().text)
         assertEquals("invoice", PersonalWords.getAll(context).single().word)
-        PersonalWords.delete(context, "word=?", arrayOf("invoice"))
+        assertTrue(PersonalWords.delete(context, PersonalWords.getAll(context).single()))
         assertEquals(emptyList(), PersonalWords.getAll(context))
+    }
+
+    @Test fun `deleting one of my words keeps those that only look the same`() {
+        switchTo(Profiles.add(context, "Work"))
+        val words = listOf(PersonalWord("Acme"), PersonalWord("Acme", locale = "de"), PersonalWord("Acme", shortcut = "ac"),
+            PersonalWord("Acme", shortcut = ""), PersonalWord("Acme", 100), PersonalWord("acme"))
+        words.forEach { assertTrue(PersonalWords.add(context, it)) }
+        assertEquals(words, PersonalWords.getAll(context))
+        assertTrue(PersonalWords.delete(context, words[1]))
+        assertTrue(PersonalWords.delete(context, words[2]))
+        assertEquals(words - words[1] - words[2], PersonalWords.getAll(context))
+        assertFalse(PersonalWords.delete(context, words[1])) // not there any more
+    }
+
+    @Test fun `forgetting removes everything learned, only in this profile, and keeps my words`() {
+        fun history(language: String) = File(Profiles.filesDir(context), "UserHistoryDictionary.$language.dict")
+        fun learn() {
+            SmartCorrect.addWord(context, "heliboard")
+            SmartCorrect.onAutoCorrected("teh", "the")
+            SmartCorrect.flush()
+            // a language not used right now
+            history("de").apply { mkdirs() }.resolve("body").writeText("typed")
+        }
+        learn()
+        val firstHistory = history("de")
+        switchTo(Profiles.add(context, "Work"))
+        learn()
+        PersonalWords.add(context, PersonalWord("Acme"))
+        TextShortcuts.change(prefs, null, TextShortcut("omw", "on my way"))
+        var waitingDropped = false
+        SmartCorrect.decoderForgetAll = { waitingDropped = true }
+        try {
+            SmartCorrect.forgetEverything(context)
+        } finally {
+            SmartCorrect.decoderForgetAll = null
+        }
+        assertTrue(waitingDropped)
+        assertEquals(emptyList(), SmartCorrect.learnedWords(context))
+        assertEquals(emptyList(), SmartCorrect.corrections(context))
+        assertFalse(history("de").exists())
+        assertEquals("Acme", PersonalWords.getAll(context).single().word)
+        assertEquals("omw", TextShortcuts.read(prefs).all.single().shortcut)
+        switchTo(first)
+        assertTrue(firstHistory.exists())
+        assertEquals(listOf("heliboard"), SmartCorrect.learnedWords(context).map { it.first })
+        assertEquals(1, SmartCorrect.corrections(context).size)
+        firstHistory.deleteRecursively()
     }
 
     @Test fun `a copy has everything and is separate from then on`() {
@@ -183,7 +229,7 @@ class ProfilesTest {
         prefs.edit { putString("a", "b") }
         SmartCorrect.addWord(context, "invoice")
         ClipboardDao.getInstance(context)!!.addClip(System.currentTimeMillis(), true, "office")
-        PersonalWords.add(context, "Acme", 250, "ac", null)
+        PersonalWords.add(context, PersonalWord("Acme", shortcut = "ac"))
         File(DeviceProtectedUtils.getFilesDir(context), "layouts/main").apply { mkdirs() }.resolve("custom.x.").writeText("q w e")
         Profiles.saveCurrent()
         val copy = Profiles.duplicate(context, work, "Copy")
@@ -196,7 +242,7 @@ class ProfilesTest {
         assertEquals(PersonalWord("Acme", 250, null, "ac"), PersonalWords.getAll(context).single())
         assertEquals("q w e", File(DeviceProtectedUtils.getFilesDir(context), "layouts/main/custom.x.").readText())
         SmartCorrect.resetAll()
-        PersonalWords.delete(context, "word=?", arrayOf("Acme"))
+        PersonalWords.delete(context, PersonalWords.getAll(context).single())
         switchTo(work)
         assertEquals("changed", prefs.getString("a", null))
         assertEquals(1, SmartCorrect.learnedWords(context).size)
@@ -218,7 +264,7 @@ class ProfilesTest {
         val work = Profiles.add(context, "Work")
         switchTo(work)
         prefs.edit { putString("a", "b") }
-        PersonalWords.add(context, "Acme", 250, null, null)
+        PersonalWords.add(context, PersonalWord("Acme"))
         SmartCorrect.addWord(context, "invoice")
         assertFailsWith<IllegalArgumentException> { Profiles.delete(context, work) }
         switchTo(first)

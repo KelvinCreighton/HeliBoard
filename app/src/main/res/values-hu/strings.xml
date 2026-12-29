@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">A szóköz kétszeri megérintése beszúr egy pontot és egy szóközt</string>
     <string name="auto_cap">Automatikus nagy kezdőbetű</string>
     <string name="auto_cap_summary">"Minden mondat első szava nagybetűvel"</string>
-    <string name="edit_personal_dictionary">"Személyes szótár"</string>
     <string name="main_dictionary">"Fő szótár"</string>
     <string name="prefs_show_suggestions">Javítási javaslatok megjelenítése</string>
     <string name="prefs_show_suggestions_summary">Javasolt szavak megjelenítése gépelés közben</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Automatikus javítás"</string>
     <string name="auto_correction_summary">A szóköz és az írásjelek automatikusan kijavítják a rosszul beírt szavakat</string>
     <string name="auto_correction_threshold_mode_off">"Ki"</string>
-    <string name="auto_correction_threshold_mode_modest">"Mérsékelt"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agresszív"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Nagyon agresszív"</string>
     <string name="bigram_prediction">"Következő szóra vonatkozó javaslatok"</string>
     <string name="bigram_prediction_summary">"Az előző szó felhasználása a javaslatoknál"</string>
     <string name="gesture_input">Kézmozdulat-gépelés engedélyezése</string>
     <string name="gesture_input_summary">Szó beírása a betűkön való csúsztatással</string>
     <string name="gesture_preview_trail">Kézmozdulat nyomának megjelenítése</string>
-    <string name="gesture_floating_preview_text">"Dinamikus lebegő előnézet"</string>
-    <string name="gesture_space_aware">Kifejezés-ujjmozdulat</string>
-    <string name="gesture_space_aware_summary">A szóköz feletti csúsztatás szóközt szúr be</string>
     <string name="subtype_en_GB">Angol (brit)</string>
     <string name="subtype_en_US">Angol (amerikai)</string>
     <string name="subtype_es_US">Spanyol (amerikai)</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Beállítások"</string>
     <string name="delete">"Törlés"</string>
     <string name="version_text">%s verzió</string>
-    <string name="user_dict_settings_add_shortcut_option_name">Gyorsbillentyű:</string>
-    <string name="user_dict_settings_add_locale_option_name">"Nyelv:"</string>
-    <string name="user_dict_settings_add_word_hint">"Írjon be egy szót"</string>
-    <string name="user_dict_settings_add_shortcut_hint">Nem kötelező gyorsbillentyű</string>
     <string name="user_dict_settings_edit_dialog_title">"Szó szerkesztése"</string>
-    <string name="user_dict_settings_all_languages">Minden nyelvhez</string>
-    <string name="user_dict_settings_more_languages">"További nyelvek…"</string>
     <string name="settings_category_clipboard_history">Vágólapelőzmények</string>
     <string name="settings_category_correction">Javítások</string>
     <string name="settings_category_suggestions">Javaslatok</string>
@@ -132,16 +119,13 @@
     <string name="label_wait_key">Várakozás</string>
     <string name="split_spacer_scale">Osztott távolság</string>
     <string name="language_switch_key_switch_both">Mindkettő váltása</string>
-    <string name="add_to_personal_dictionary">Szavak hozzáadása a személyes szótárhoz</string>
     <string name="prefs_always_show_suggestions">A javaslatok mindig jelenjenek meg</string>
     <string name="more_autocorrect">Több automatikus javítás</string>
     <string name="more_autocorrect_summary">Automatikus javítás akkor is, ha a beviteli mező nem kéri kifejezetten</string>
-    <string name="auto_correction_confidence">Automatikus javítás megbízhatósága</string>
     <string name="prefs_always_show_suggestions_summary">Más alkalmazások a javaslatok letiltására vonatkozó kérésének mellőzése (problémákat okozhat)</string>
     <string name="switch_language">Nyelvváltás</string>
     <string name="abbreviation_unit_minutes">%s perc</string>
     <string name="disable_personalized_dicts_message">Vigyázat: Ennek a beállításnak a kikapcsolása törli az eddigi megtanult adatokat</string>
-    <string name="add_to_personal_dictionary_summary">Használja az eszköz saját szótárát a megtanult szavak tárolására</string>
     <string name="backup_restore_message">Mentés vagy betöltés fájlból. Figyelem: a visszaállítás felülírja a meglévő adatokat</string>
     <string name="backup_error">Biztonsági mentési hiba: %s</string>
     <string name="restore_error">Hiba a mentés visszaállításakor: %s</string>
@@ -179,7 +163,6 @@
     <string name="dictionary_file_error">Hiba: A kiválasztott fájl nem egy érvényes szótárfájl</string>
     <string name="dictionary_file_wrong_script">Hiba: a parancsfájl nem kompatibilis a billentyűzettel</string>
     <string name="dictionary_load_error">Hiba a szótár betöltésekor</string>
-    <string name="user_dict_word_already_present">Ez a szó már benne van a(z) %s felhasználói szótárban. Írjon egy másikat.</string>
     <string name="theme_colors">Színek</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Világos</string>
     <string name="settings_screen_about">Névjegy</string>
@@ -192,12 +175,6 @@
     <string name="show_vertical_space_swipe">Függőleges csúsztatás a szóközön</string>
     <string name="button_restore">Visszaállítás</string>
     <string name="secondary_locale">Többnyelvű gépelés</string>
-    <string name="load_gesture_library_summary">Adjon meg egy natív könyvtárat a ujjmozdulat-gépeléshez</string>
-    <string name="load_gesture_library">Kézmozdulat-gépelési könyvtár betöltése</string>
-    <string name="load_gesture_library_message">Szükség lesz a(z) „%s” nevű könyvtárra. Az összeférhetetlen könyvtárak összeomlást okozhatnak a ujjmozdulat-gépelés használatakor.\n\nFigyelem: külső kód betöltése biztonsági kockázatot jelenthet. Csak olyan forrásból származó könyvtárat használjon, amelyben megbízik.</string>
-    <string name="checksum_mismatch_message">Ismeretlen könyvtárfájl. Biztos benne, hogy egy megbízható forrásból szerezte be és a következőhöz való: „%s”?</string>
-    <string name="load_gesture_library_button_load">Könyvtár betöltése</string>
-    <string name="load_gesture_library_button_delete">Könyvtár törlése</string>
     <string name="show_popup_keys_title">Több diakritikus jel megjelenítése a felugró menüben</string>
     <string name="url_detection_summary">Webcímek felismerése és egy szóként kezelése</string>
     <string name="language_and_layouts_title">Nyelvek és elrendezések</string>
@@ -233,7 +210,6 @@
     <string name="add_dictionary">Válasszon egy hozzáadandó szótárat. „.dict” formátumú szótárakat innen: %s tölthet le.</string>
     <string name="dictionary_link_text">itt</string>
     <string name="available_dictionary_experimental">%s (kísérleti)</string>
-    <string name="user_dict_settings_add_weight_value">Súly:</string>
     <string name="user_dict_add_word_button">Szó hozzáadása</string>
     <string name="theme_style">Stílus</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Lekerekített</string>
@@ -280,10 +256,8 @@
     <string name="landscape">Fekvő</string>
     <string name="prefs_space_bar_text">Egyéni szöveg a szóközbillentyűn</string>
     <string name="custom_subtype">Egyéni altípus</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Ne jelenítsen meg mindig javaslatokat a webes szerkesztőmezőkben</string>
     <string name="emoji" tools:keep="@string/emoji">Emodzsi</string>
     <string name="backspace_reverts_autocorrect">Backspace billentyű visszavonja az automatikus javítást</string>
-    <string name="gesture_fast_typing_cooldown_instant">Mindig azonnal induljon el</string>
     <string name="suggest_clipboard_content">Vágólap tartalmának javaslása</string>
     <string name="suggest_clipboard_content_summary">A közelmúltban másolt vágólaptartalom megjelenítése javaslatként</string>
     <string name="custom_font">Egyéni betűtípus beállítása fájlból</string>
@@ -291,7 +265,6 @@
     <string name="remove_redundant_popups">Felesleges felugró ablakok eltávolítása</string>
     <string name="remove_redundant_popups_summary">Elnyomja a már az alapelrendezésben szereplő felugró billentyűket</string>
     <string name="backup_restored">Biztonsági mentés visszaállítva</string>
-    <string name="space_swipe_toggle_numpad_entry">Számbillentyűzet be/ki</string>
     <string name="page_start" tools:keep="@string/page_start">Oldal tetejére</string>
     <string name="page_end" tools:keep="@string/page_end">Oldal aljára</string>
     <string name="page_up" tools:keep="@string/page_up">Felfelé lapozás</string>
@@ -307,15 +280,10 @@
     <string name="toolbar_mode">Eszköztármód</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Egykezes mód oldalának átváltása</string>
-    <string name="prefs_language_swipe_distance">Nyelvváltás húzási távolsága</string>
     <string name="prefs_emoji_skin_tone">Alapértelmezett emodzsibőrszín</string>
     <string name="suggest_emojis">Emodzsik ajánlása</string>
     <string name="suggest_emojis_summary">Emodzsiszótár használata a normál javaslatokban</string>
     <string name="language_switch_key_behavior">Nyelvválasztó billentyű viselkedése</string>
-    <string name="auto_correct_shortcuts">Gyorsbillentyűk automatikus javítása</string>
-    <string name="auto_correct_shortcuts_summary">Ha engedélyezve van, a gyorsbillentyűk kibővíthetők az automatikus javítással</string>
-    <string name="center_suggestion_text_to_enter">Mindig a középső javaslat használata</string>
-    <string name="center_suggestion_text_to_enter_summary">Szóköz vagy írásjel leütésével a középső javaslat beírása</string>
     <string name="show_tld_popup_keys_summary">Webcímek és e-mail-címek beírásakor a pont billentyű leütésére megjelenő felugró ablakokat cserélje ki felső szintű tartománynevekre</string>
     <string name="toolbar_mode_expandable">Eszköztárbillentyűk és javaslatok</string>
     <string name="toolbar_mode_toolbar_keys">Csak eszköztárbillentyűk</string>
@@ -339,19 +307,11 @@
     <string name="settings_category_space">Szóköz</string>
     <string name="use_apps_dict">Alkalmazásnevek keresése</string>
     <string name="use_apps_dict_summary">Telepített alkalmazások neveinek használata a javaslatokhoz és javításokhoz</string>
-    <string name="suggest_punctuation">Írásjel-javaslatok</string>
-    <string name="suggest_punctuation_summary">Ha nincs más javaslat, akkor jelenítse meg az írásjeleket</string>
     <string name="gesture_floating_preview_static">Lebegő előnézet</string>
     <string name="gesture_floating_preview_static_summary">Ajánlott szó megjelenítése ujjmozdulat-gépelés közben</string>
-    <string name="gesture_floating_preview_dynamic_summary">Előnézet mozgatása ujjmozdulat-gépelés közben</string>
-    <string name="gesture_trail_fadeout_duration">Mozdulat nyomának megjelenési ideje</string>
     <string name="timestamp_format_title">Időbélyeg-billentyű formátuma</string>
     <string name="locales_with_dict">Szótárral rendelkező nyelvek</string>
     <string name="autospace_after_suggestion">Automatikus szóközbeszúrás egy javaslat kiválasztása után</string>
-    <string name="autospace_before_gesture_typing">Automatikus szóközbeszúrás a ujjmozdulat-gépeléssel történő bevitel előtt</string>
-    <string name="autospace_after_gesture_typing">Automatikus szóközbeszúrás a ujjmozdulat-gépelés után</string>
-    <string name="shift_removes_autospace">Shift billentyű leütésekor nincs automatikus szóköz</string>
-    <string name="shift_removes_autospace_summary">A Shift billentyű eltávolítja a függőben lévő automatikus szóközt</string>
     <string name="show_popup_keys_main">Nagyon gyakori változatok hozzáadása (alapértelmezés)</string>
     <string name="toolbar_hiding_global">Vágólap- és emodzsisáv elrejtése</string>
     <string name="split" tools:keep="@string/split">Osztott billentyűzet</string>
@@ -404,11 +364,9 @@
     <string name="delete_confirmation">Biztosan törli a következőt: %s?</string>
     <string name="name_invalid">Érvénytelen név</string>
     <string name="subtype_mns">Mansi</string>
-    <string name="gesture_fast_typing_cooldown">Gyorsgépelési szünet</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Nulla szélességű összekötő</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Nulla szélességű nem-összekötő</string>
     <string name="prefs_side_padding_scale">Oldalsó margó mérete</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">A webes szerkesztőmezők (többnyire böngészőkben találhatók) nagyon gyakori problémákat okoznak a „javaslatok mindig jelenjenek meg” beállítással</string>
     <string name="show_tld_popup_keys">TLD felugró billentyűk megjelenítése</string>
     <string name="quick_pin_toolbar_keys_summary">Ez letiltja a többi nyomva tartásos műveletet a nem rögzített eszköztárbillentyűknél</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Emodzsi alsó sorának elrendezése</string>
@@ -471,11 +429,8 @@
     <string name="gesture_data_please_switch_keyboard">Váltson a következőre: %s</string>
     <string name="gesture_data_share_limit">A méretkorlátok túllépésének elkerülése érdekében csak az első %s szó lesz exportálva</string>
     <string name="folded">Összehajtva</string>
-    <string name="custom_punctuation_suggestions">Írásjel-javaslatok beállítása</string>
     <string name="space_swipe_touchpad_mode_entry">Érintőtábla-mód</string>
     <string name="touchpad_sensitivity">Érintőtábla érzékenysége</string>
-    <string name="touchpad_edge_scroll">Görgetés az érintőtábla szélein</string>
-    <string name="touchpad_edge_scroll_description">Automatikus görgetés a billentyűzet szélein való csúsztatáskor</string>
     <string name="spell_check_suggestions">Helyesírás-ellenőrző javaslatainak megjelenítése</string>
     <string name="spell_check_suggestions_summary">Javaslatok megjelenítése pirosan aláhúzott szavak kiválasztásakor. Az alkalmazást alapértelmezett helyesírás-ellenőrzőként kell beállítani.</string>
     <string name="prefs_key_gap_scale">Billentyűköz méretezése</string>
@@ -520,14 +475,11 @@
     <string name="gesture_data_add_key">Eszköztár-gomb hozzáadása</string>
     <string name="gesture_data_no_known_dict">A háttérben történő adatgyűjtés csak olyan szavakat rögzít, amelyek beépített, vagy a &lt;a href=%s&gt;szótár-tárhelyről&lt;/a&gt; elérhető szótárakból származnak. Jelenleg nincs ilyen szótár engedélyezve.</string>
     <string name="gesture_data_swipe_o_scope">Eszköz az ujjmozdulat-adatok megjelenítéséhez: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
-    <string name="auto_correct_capitalized_suggestions">Nagybetűs javaslatok automatikus javítása</string>
-    <string name="auto_correct_capitalized_suggestions_description">A javaslatok Shift gombbal történő nagybetűsítése után az automatikus javítás aktiválódik</string>
     <string name="prefs_hint_font_scale">Billentyűtippek betűméretének méretezése</string>
     <string name="about_community_links">Közösségi hivatkozások</string>
     <string name="about_community_links_description">Témák, elrendezésszerkesztő, beszélgetések, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="space_swipe_toggle_dpad_entry">D-pad be/ki</string>
     <string name="recent_emojis_cleared">Legutóbbi emodzsik törlése</string>
     <string name="prefs_enable_hardware_keyboard">Hardveres billentyűzet-támogatás</string>
     <string name="accent_shifted_icon">Kiemelt Shift billentyűikon</string>

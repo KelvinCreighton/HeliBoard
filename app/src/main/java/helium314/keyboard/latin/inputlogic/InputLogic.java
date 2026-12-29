@@ -45,7 +45,6 @@ import helium314.keyboard.latin.DictionaryFacilitator;
 import helium314.keyboard.latin.LastComposedWord;
 import helium314.keyboard.latin.LatinIME;
 import helium314.keyboard.latin.NgramContext;
-import helium314.keyboard.latin.R;
 import helium314.keyboard.latin.RichInputConnection;
 import helium314.keyboard.latin.SingleDictionaryFacilitator;
 import helium314.keyboard.latin.WordComposer;
@@ -67,7 +66,6 @@ import helium314.keyboard.latin.shortcuts.ShortcutMatch;
 import helium314.keyboard.latin.shortcuts.TextShortcuts;
 import helium314.keyboard.latin.smartcorrect.SmartCorrect;
 import helium314.keyboard.latin.settings.SpacingAndPunctuations;
-import helium314.keyboard.latin.suggestions.PunctuationSuggestions;
 import helium314.keyboard.latin.suggestions.Suggest;
 import helium314.keyboard.latin.suggestions.Suggest.OnGetSuggestedWordsCallback;
 import helium314.keyboard.latin.suggestions.SuggestedWords;
@@ -391,15 +389,6 @@ public final class InputLogic {
 
         SuggestedWords suggestedWords = mSuggestedWords;
         String suggestion = suggestionInfo.getWord();
-        // If this is a punctuation picked from the suggestion strip, pass it to onCodeInput
-        if (suggestion.length() == 1 && suggestedWords instanceof PunctuationSuggestions) {
-            // We still want to log a suggestion click.
-            StatsUtils.onPickSuggestionManually(mSuggestedWords, suggestionInfo, mDictionaryFacilitator);
-            // Word separators are suggested before the user inputs something.
-            // Rely on onCodeInput to do the complicated swapping/stripping logic consistently.
-            Event event = Event.createPunctuationSuggestionPickedEvent(suggestionInfo);
-            return onCodeInput(settingsValues, event, keyboardCapsMode, handler);
-        }
         if (GestureDataGatheringKt.useBackgroundGathering) {
             if (mWordComposer.isBatchMode())
                 // should only happen selecting different suggestion for gesture typed word
@@ -704,7 +693,7 @@ public final class InputLogic {
             // todo: maybe adjust this?
             boolean autoShiftHasBeenOverridden =
                 (keyboardSwitcher.getKeyboardCapsMode() == CapsMode.OFF) != (getCurrentAutoCapsState(settingsValues) == 0);
-            if (settingsValues.mAutospaceBeforeGestureTyping)
+            if (settingsValues.mAutospaceGestureTyping)
                 mSpaceState = SpaceState.PHANTOM; // influences autoCapsState
             if (!autoShiftHasBeenOverridden) {
                 // When we change the space state, we need to update the shift state of the
@@ -861,8 +850,6 @@ public final class InputLogic {
                 performRecapitalization(sv);
                 inputTransaction.requireShiftUpdate(InputTransaction.SHIFT_UPDATE_NOW);
                 inputTransaction.setRequiresUpdateSuggestions();
-                if (mSpaceState == SpaceState.PHANTOM && sv.mShiftRemovesAutospace)
-                    mSpaceState = SpaceState.NONE;
                 break;
             }
             case KeyCode.CAPS_LOCK: {
@@ -1570,9 +1557,7 @@ public final class InputLogic {
             mSpaceState = SpaceState.SWAP_PUNCTUATION;
             mSuggestionStripViewAccessor.setNeutralSuggestionStrip();
         } else if (Constants.CODE_SPACE == codePoint) {
-            if (!(mSuggestedWords instanceof PunctuationSuggestions)) {
-                mSpaceState = SpaceState.WEAK;
-            }
+            mSpaceState = SpaceState.WEAK;
 
             startDoubleSpacePeriodCountdown(inputTransaction);
             if (wasComposingWord || mSuggestedWords.isEmpty()) {
@@ -2673,12 +2658,10 @@ public final class InputLogic {
      */
     static SuggestedWords retrieveOlderSuggestions(SuggestedWordInfo typedWordInfo,
             SuggestedWords previousSuggestedWords) {
-        SuggestedWords oldSuggestedWords = previousSuggestedWords instanceof PunctuationSuggestions
-                ? SuggestedWords.getEmptyInstance() : previousSuggestedWords;
         List<SuggestedWordInfo> typedWordAndPreviousSuggestions =
-                SuggestedWords.getTypedWordAndPreviousSuggestions(typedWordInfo, oldSuggestedWords);
+                SuggestedWords.getTypedWordAndPreviousSuggestions(typedWordInfo, previousSuggestedWords);
         return new SuggestedWords(typedWordAndPreviousSuggestions, null, typedWordInfo, false,
-            false, true, oldSuggestedWords.getInputStyle(), SuggestedWords.NOT_A_SEQUENCE_NUMBER);
+            false, true, previousSuggestedWords.getInputStyle(), SuggestedWords.NOT_A_SEQUENCE_NUMBER);
     }
 
     /**
@@ -2800,7 +2783,7 @@ public final class InputLogic {
         if (mWordComposer.isComposingWord() && mWordComposer.isBatchMode()) {
             // The word of the swipe before arrived so late that this swipe had already started: keep it.
             commitTyped(settingsValues, LastComposedWord.NOT_A_SEPARATOR);
-            if (settingsValues.mAutospaceBeforeGestureTyping)
+            if (settingsValues.mAutospaceGestureTyping)
                 mSpaceState = SpaceState.PHANTOM;
         }
         if (SpaceState.PHANTOM == mSpaceState) {
@@ -2812,7 +2795,7 @@ public final class InputLogic {
         setComposingTextInternal(batchInputText, 1);
         mConnection.endBatchEdit();
         // Space state must be updated before calling updateShiftState
-        if (settingsValues.mAutospaceAfterGestureTyping)
+        if (settingsValues.mAutospaceGestureTyping)
             mSpaceState = SpaceState.PHANTOM;
         keyboardSwitcher.updateShiftState(getCurrentAutoCapsState(settingsValues), getCurrentRecapitalizeState());
 

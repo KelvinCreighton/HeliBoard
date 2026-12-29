@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Mengetuk tombol spasi dua kali akan memasukkan titik diikuti satu spasi"</string>
     <string name="auto_cap">"Kapitalisasi otomatis"</string>
     <string name="auto_cap_summary">"Kapitalisasi kata pertama di setiap kalimat"</string>
-    <string name="edit_personal_dictionary">"Kamus pribadi"</string>
     <string name="main_dictionary">"Kamus utama"</string>
     <string name="prefs_show_suggestions">"Tampilkan saran koreksi"</string>
     <string name="prefs_show_suggestions_summary">"Tampilkan kata yang disarankan ketika mengetik"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Koreksi otomatis"</string>
     <string name="auto_correction_summary">"Bilah spasi dan tanda baca secara otomatis dikoreksi pada kata yang salah ketik"</string>
     <string name="auto_correction_threshold_mode_off">"Mati"</string>
-    <string name="auto_correction_threshold_mode_modest">"Sederhana"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agresif"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Sangat agresif"</string>
     <string name="bigram_prediction">"Saran kata berikutnya"</string>
     <string name="bigram_prediction_summary">"Gunakan kata sebelumnya dalam membuat saran"</string>
     <string name="gesture_input">"Aktifkan pengetikan gestur"</string>
     <string name="gesture_input_summary">"Masukkan kata dengan menggeser huruf ke kanan/kiri"</string>
     <string name="gesture_preview_trail">"Tampilkan jejak gestur"</string>
-    <string name="gesture_floating_preview_text">"Pratinjau mengambang dinamis"</string>
-    <string name="gesture_space_aware">"Gesture frasa"</string>
-    <string name="gesture_space_aware_summary">"Masukkan spasi dalam isyarat dengan meluncur ke tombol spasi"</string>
     <string name="subtype_en_GB">"Inggris (Inggris)"</string>
     <string name="subtype_en_US">"Inggris (AS)"</string>
     <string name="subtype_es_US">"Spanyol (AS)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Setelan"</string>
     <string name="delete">"Hapus"</string>
     <string name="version_text">Versi %1$s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Pintasan:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Bahasa:"</string>
-    <string name="user_dict_settings_add_word_hint">"Ketik kata"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Pintasan opsional"</string>
     <string name="user_dict_settings_edit_dialog_title">"Edit kata"</string>
-    <string name="user_dict_settings_all_languages">"Untuk semua bahasa"</string>
-    <string name="user_dict_settings_more_languages">"Bahasa lainnya…"</string>
     <string name="prefs_keyboard_height_scale">Skala tinggi keyboard</string>
     <string name="delete_swipe">Gestur hapus</string>
     <string name="delete_swipe_summary">Sentuh dan geser ke kiri pada tombol hapus untuk menghapus beberapa huruf/kata sekaligus</string>
@@ -123,7 +110,6 @@
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
     <string name="autospace_after_punctuation">Spasi otomatis setelah tanda baca</string>
     <string name="autospace_after_punctuation_summary">Otomatis sisipkan spasi setelah tanda baca saat mengetik kata baru</string>
-    <string name="auto_correction_confidence">Tingkat ketepercayaan koreksi otomatis</string>
     <string name="select_input_method">"Pilih metode masukan"</string>
     <string name="undo">"Urungkan"</string>
     <string name="redo">"Ulangi"</string>
@@ -137,8 +123,6 @@
     <string name="label_pause_key">"Jeda"</string>
     <string name="label_wait_key">"Tunggu"</string>
     <string name="language_switch_key_switch_both">Alihkan keduanya</string>
-    <string name="add_to_personal_dictionary">Tambahkan kata ke kamus pribadi</string>
-    <string name="add_to_personal_dictionary_summary">Gunakan kamus pribadi perangkat untuk menyimpan kata yang telah dipelajari</string>
     <string name="more_autocorrect">Koreksi otomatis selengkapnya</string>
     <string name="more_autocorrect_summary">Lakukan koreksi otomatis bahkan meski tidak diminta secara langsung oleh kolom input</string>
     <string name="backup_restore_message">Simpan atau muat dari berkas. Peringatan: mengembalikan ke awal akan menimpa data yang lama</string>
@@ -148,11 +132,6 @@
     <string name="button_restore">Pulihkan</string>
     <string name="down" tools:keep="@string/down">Bawah</string>
     <string name="secondary_locale">Pengetikan multibahasa</string>
-    <string name="load_gesture_library">Muat pustaka pengetikan gestur</string>
-    <string name="load_gesture_library_summary">Tambahkan pustaka asli untuk mengaktifkan pengetikan dengan gestur</string>
-    <string name="checksum_mismatch_message">Berkas pustaka yang tak dikenal. Apakah Anda yakin telah mendapatkan pustaka ini dari sumber tepercaya dan untuk \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Muat pustaka</string>
-    <string name="load_gesture_library_button_delete">Hapus pustaka</string>
     <string name="show_popup_keys_title">Tampilkan lebih banyak huruf dengan diakritik pada layar sembulan</string>
     <string name="show_popup_keys_normal">Tampilkan varian yang ditentukan dalam bahasa keyboard</string>
     <string name="show_popup_keys_more">Tambahkan varian umum</string>
@@ -187,9 +166,6 @@
     <string name="button_title_add_custom_layout">Tambahkan tata letak kustom</string>
     <string name="split_spacer_scale">Jarak pisah</string>
     <string name="prefs_always_show_suggestions_summary">Abaikan permintaan aplikasi lain untuk menonaktifkan saran (dapat menimbulkan masalah)</string>
-    <string name="load_gesture_library_message">Anda membutuhkan pustaka untuk \'%s\'. Pustaka yang tidak cocok mungkin bisa mengeluarkan Anda dari aplikasi secara tiba-tiba saat menggunakan pengetikan gestur.
-\n
-\nPeringatan: memuat kode eksternal dapat menimbulkan resiko keamanan. Gunakan pustaka yang hanya Anda percaya.</string>
     <string name="url_detection_summary">Mencoba untuk mendeteksi URL dan sejenisnya sebagai kata tunggal</string>
     <string name="message_add_custom_layout">Pilih file dalam format yang kompatibel. Informasi tentang format tersedia %s.</string>
     <string name="switch_language">Alihkan bahasa</string>
@@ -244,8 +220,6 @@
     <string name="setup_step3_action">Mengonfigurasi papan ketik</string>
     <string name="no_dictionary_dont_show_again_button">Jangan tampilkan lagi</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Cerah</string>
-    <string name="user_dict_settings_add_weight_value">Berat:</string>
-    <string name="user_dict_word_already_present">Kata ini sudah ada dalam kamus pengguna %s. Silakan ketik kata yang lain.</string>
     <string name="theme_colors">Warna</string>
     <string name="theme_name_dark" tools:keep="@string/theme_name_dark">Gelap</string>
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Berawan</string>
@@ -287,12 +261,8 @@
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
     <string name="subtype_mns">Mansi</string>
     <string name="more_colors">Tampilkan lebih banyak warna</string>
-    <string name="gesture_fast_typing_cooldown">Pendinginan pengetikan cepat</string>
-    <string name="gesture_fast_typing_cooldown_instant">Selalu mulai secara instan</string>
     <string name="gesture_floating_preview_static">Pratinjau mengambang</string>
     <string name="gesture_floating_preview_static_summary">Lihat kata yang disarankan sambil memberi isyarat</string>
-    <string name="gesture_floating_preview_dynamic_summary">Pindahkan pratinjau selama gerakan</string>
-    <string name="gesture_trail_fadeout_duration">Umur jejak gerakan</string>
     <string name="prefs_space_bar_text">Teks khusus pada bilah spasi</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Baris nomor</string>
     <string name="customize_currencies">Sesuaikan mata uang</string>
@@ -300,8 +270,6 @@
     <string name="auto_show_toolbar">Bilah alat pertunjukan otomatis</string>
     <string name="subtype_generic_student">%s (Student)</string>
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">Tombol fungsi (Lebih banyak simbol)</string>
-    <string name="center_suggestion_text_to_enter">Selalu gunakan saran pertengahan</string>
-    <string name="center_suggestion_text_to_enter_summary">Saat menekan spasi atau tanda baca, saran tengah akan dimasukkan</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Emoji baris bawah</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Baris bawah papan klip</string>
     <string name="customize_currencies_detail">Tetapkan simbol mata uang utama dan hingga 6 simbol mata uang sekunder, dipisahkan dengan spasi</string>
@@ -325,9 +293,6 @@
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Spasi (tata letak angka)</string>
     <string name="label_stop_onehanded_mode_key" tools:keep="@string/label_stop_onehanded_mode_key">Akhiri mode satu tangan</string>
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Ubah ukuran mode satu tangan</string>
-    <string name="space_swipe_toggle_numpad_entry">Alihkan Papan nomor</string>
-    <string name="auto_correct_shortcuts">Pintasan koreksi otomatis</string>
-    <string name="auto_correct_shortcuts_summary">Saat diaktifkan, pintasan mungkin diperluas dengan koreksi otomatis</string>
     <string name="page_down" tools:keep="@string/page_down">Halaman bawah</string>
     <string name="pinned_toolbar_keys">Pilih tombol bilah alat yang disematkan</string>
     <string name="page_up" tools:keep="@string/page_up">Halaman atas</string>
@@ -379,19 +344,12 @@
     <string name="prefs_font_scale">Skala font keyboard</string>
     <string name="prefs_emoji_font_scale">Skala font tampilan emoji</string>
     <string name="prefs_side_padding_scale">Skala bantalan samping</string>
-    <string name="prefs_language_swipe_distance">Beralih Jarak Gesek Bahasa</string>
     <string name="locales_with_dict">Bahasa dengan kamus</string>
     <string name="split" tools:keep="@string/split">Keyboard terpisah</string>
     <string name="get_colors_message">Anda dapat menemukan dan berbagi warna di %s.</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Baris nomor (dasar)</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Bidang edit web (kebanyakan ditemukan di browser) adalah penyebab yang sangat umum untuk masalah dengan pengaturan saran yang selalu ditampilkan</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Jangan selalu menampilkan saran untuk bidang edit web</string>
     <string name="settings_category_space">Spasi</string>
-    <string name="shift_removes_autospace">Tidak ada spasi otomatis saat menekan shift</string>
-    <string name="shift_removes_autospace_summary">Shift menghapus spasi otomatis yang tertunda</string>
     <string name="timestamp_format_title">Format kunci stempel waktu</string>
-    <string name="autospace_before_gesture_typing">Spasi otomatis sebelum mengetik kata dengan isyarat</string>
-    <string name="autospace_after_gesture_typing">Spasi otomatis setelah mengetik kata dengan isyarat</string>
     <string name="show_tld_popup_keys">Menampilkan tombol popup TLD</string>
     <string name="show_tld_popup_keys_summary">Ganti popup tombol titik dengan domain tingkat atas saat mengetik URL dan alamat email</string>
     <string name="after_numpad_and_space">Menekan enter atau spasi setelah tombol lain di papan nomor</string>
@@ -408,8 +366,6 @@
     <string name="suggest_emojis">Sarankan emoji</string>
     <string name="toolbar_swipe_down_to_hide">Sembunyikan papan ketik dengan mengusap</string>
     <string name="toolbar_swipe_down_to_hide_summary">Usap ke bawah pada bilah alat untuk menutup papan tik</string>
-    <string name="suggest_punctuation">Saran tanda baca</string>
-    <string name="suggest_punctuation_summary">Tampilkan tanda baca ketika tidak ada saran lain yang tersedia</string>
     <string name="clipboard_history_files">Tambahkan citra dan berkas lain ke riwayat papan klip</string>
     <string name="clipboard_history_max_file_size">Batas ukuran papan klip</string>
     <string name="item_description">Deskripsi: %s</string>

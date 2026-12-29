@@ -33,6 +33,27 @@ class ContextReviserTest {
         assertEquals("I'll be there ", review("ill be there ", prefers("I'll"))?.after)
     }
 
+    /** a language model that scores the first word with [scores], exactly as written, anything else very low */
+    private fun scoring(vararg scores: Pair<String, Double>) = object : ContextLm {
+        override fun score(contextText: String, candidates: List<String>) =
+            DoubleArray(candidates.size) { i -> scores.toMap()[candidates[i].substringBefore(' ')] ?: -20.0 }
+    }
+
+    @Test fun lowercaseSentenceStartIsReadWithACapital() {
+        // the model only knows what is right with the capital; the text stays in lower case
+        val lm = scoring("It's" to -1.0, "Its" to -8.0, "its" to -1.0, "it's" to -8.0)
+        assertEquals("it's cold today ", review("its cold today ", lm)?.after)
+        assertEquals("it's cold today ", review("hello there. its cold today ", lm)?.after)
+        assertNull(review("I think its cold today ", lm)) // not the first word: read as it is
+    }
+
+    @Test fun missingApostropheInItsNeedsLessEvidenceThanAWrongOne() {
+        assertEquals("it's up there ", review("I think its up there ", scoring("it's" to -1.0, "its" to -1.8))?.after)
+        assertNull(review("I think it's up there ", scoring("its" to -1.0, "it's" to -1.8)))
+        assertNull(review("I think your up there ", scoring("you're" to -1.0, "your" to -1.8)))
+        assertNull(review("I think its up there ", scoring("it's" to -1.0, "its" to -1.3)))
+    }
+
     @Test fun looksBackAsFarAsTheSetting() {
         val lm = prefers("it's")
         assertNull(review("its up there now ", lm, count = 1))

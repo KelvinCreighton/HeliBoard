@@ -62,7 +62,8 @@ class SuggestTest {
 
     @BeforeTest fun reset() {
         // these tests check the stock suggestion logic; the smart layer is tested in SmartCorrectTest and below
-        latinIME.prefs().edit { clear(); putBoolean(helium314.keyboard.latin.smartcorrect.SmartCorrect.PREF_ENABLED, false) }
+        latinIME.prefs().edit { clear() }
+        helium314.keyboard.latin.smartcorrect.SmartCorrect.isActive = false
         currentTypingLocale = Locale.ENGLISH
         tapTypingSuggestions = suggestionResults(emptyList())
         glideTypingSuggestions = suggestionResults(emptyList())
@@ -72,7 +73,10 @@ class SuggestTest {
         JniUtils.sHaveGestureLib = true
     }
 
-    @AfterTest fun resetGestureLib() { JniUtils.sHaveGestureLib = false }
+    @AfterTest fun resetStatics() {
+        JniUtils.sHaveGestureLib = false
+        helium314.keyboard.latin.smartcorrect.SmartCorrect.isActive = true
+    }
 
     @Test fun `built-in swipe decoder is used without the closed library`() {
         JniUtils.sHaveGestureLib = false
@@ -287,27 +291,12 @@ class SuggestTest {
         assert(!result2.last()) // should not be corrected
     }
 
-    @Test fun `shortcuts are not autocorrected when setting is off`() {
-        val prefs = latinIME.prefs()
-        prefs.edit { putBoolean(Settings.PREF_AUTOCORRECT_SHORTCUTS, false) }
-        val locale = Locale.ENGLISH
-        val result = shouldBeAutoCorrected(
-            "gd",
-            listOf(suggestion("good", 12000000, locale, true)),
-            null,
-            null,
-            locale,
-            confidenceAggressive
-        )
-        assert(!result.last()) // should not be corrected
-    }
-
     @Test fun `typed word is first suggestion`() { // first suggestion will not be shown to the user
         tapTypingSuggestions = suggestionResults(listOf(suggestion("hello", 123, currentTypingLocale)))
         val results = getSuggestedWords(false, "henlo", CapsMode.OFF)
         assertEquals(listOf("henlo", "hello"), results.suggestedWordInfoList.map { it.word })
         // with smart autocorrect an unknown typed word is also shown (index 0 is never shown in the strip)
-        latinIME.prefs().edit { putBoolean(helium314.keyboard.latin.smartcorrect.SmartCorrect.PREF_ENABLED, true) }
+        helium314.keyboard.latin.smartcorrect.SmartCorrect.isActive = true
         assertEquals(listOf("henlo", "henlo", "hello"),
             getSuggestedWords(false, "henlo", CapsMode.OFF).suggestedWordInfoList.map { it.word })
 
@@ -331,21 +320,6 @@ class SuggestTest {
         assertEquals("henlo", results.suggestedWordInfoList[2].word) // if autocorrection is pending, typed word is next suggestion
         assertEquals("hell", results.suggestedWordInfoList[3].word)
         assertEquals("hem", results.suggestedWordInfoList[4].word)
-    }
-
-    @Test fun `CenterSuggestionTextToEnter has typed text or autocorrect as first suggestion`() {
-        tapTypingSuggestions = suggestionResults(listOf(
-            suggestion("surge", 1000),
-            suggestion("sure", 935),
-            suggestion("siege", 925),
-        ))
-        val results = getSuggestedWords(false, "suge", CapsMode.OFF)
-        assertEquals(listOf("suge", "surge", "sure", "siege"), results.suggestedWordInfoList.map { it.word })
-
-        latinIME.prefs().edit { putBoolean(Settings.PREF_CENTER_SUGGESTION_TEXT_TO_ENTER, true) }
-        // first suggestion duplicated because the first element in the list is not shown to the user
-        val results2 = getSuggestedWords(false, "suge", CapsMode.OFF)
-        assertEquals(listOf("suge", "suge", "surge", "sure", "siege"), results2.suggestedWordInfoList.map { it.word })
     }
 
     @Test fun `empty typed word gives next word suggestions`() {
@@ -653,10 +627,24 @@ class SuggestTest {
         )
     }
 
+    @Test fun `one slider for smart and stock autocorrect`() {
+        fun confidence(slider: Float) = helium314.keyboard.latin.smartcorrect.SmartCorrect.stockConfidence(slider)
+        assertEquals(0f, confidence(0f), 0.001f)
+        assertEquals(0.24f, confidence(0.5f), 0.001f) // the default of both
+        assertEquals(1f, confidence(1f), 0.001f)
+        enableAutocorrect(confidenceModest)
+        val limits = (0..10).map { i ->
+            latinIME.prefs().edit { putFloat(helium314.keyboard.latin.smartcorrect.SmartCorrect.PREF_AGGRESSIVENESS, i / 10f) }
+            Settings.getValues().mAutoCorrectionThreshold to Settings.getValues().mScoreLimitForAutocorrect
+        }
+        limits.zipWithNext { a, b -> assert(a.first > b.first && a.second > b.second) } // more eager, lower limits
+    }
+
     private fun enableAutocorrect(autoCorrectThreshold: Float) {
         latinIME.prefs().edit {
             putBoolean(Settings.PREF_AUTO_CORRECTION, true)
-            putFloat(Settings.PREF_AUTO_CORRECT_CONFIDENCE, autoCorrectThreshold)
+            // the slider position for this confidence, see SmartCorrect.stockConfidence
+            putFloat(helium314.keyboard.latin.smartcorrect.SmartCorrect.PREF_AGGRESSIVENESS, if (autoCorrectThreshold <= 0.24f) autoCorrectThreshold / 0.48f else 0.5f + (autoCorrectThreshold - 0.24f) / 1.52f)
             putBoolean(Settings.PREF_MORE_AUTO_CORRECTION, true)
         }
         suggest.setAutoCorrectionThreshold(Settings.getValues().mAutoCorrectionThreshold)

@@ -7,11 +7,9 @@
     <string name="settings_screen_preferences">Imenyafen</string>
     <string name="ime_settings">Iɣewwaren n HeliBoard</string>
     <string name="settings_category_miscellaneous">Wiyyaḍ</string>
-    <string name="user_dict_settings_add_locale_option_name">Tutlayt :</string>
     <string name="user_dict_settings_edit_dialog_title">Beddel awal-a</string>
     <string name="save">Sekles</string>
     <string name="add">Rnu</string>
-    <string name="user_dict_settings_more_languages">Ugar n tutlayin…</string>
     <string name="remove">Kkes</string>
     <string name="subtype_locale">Tutlayt</string>
     <string name="keyboard_layout_set">Anasiw</string>
@@ -19,9 +17,7 @@
     <string name="settings">Iɣewwaren</string>
     <string name="setup_finish_action">Yemmed</string>
     <string name="delete">Kkes</string>
-    <string name="user_dict_settings_add_word_hint">Aru yiwen n wawal</string>
     <string name="label_search_key">Nadi</string>
-    <string name="user_dict_settings_add_shortcut_option_name">Anegzum:</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Axuxi</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Aqehwi</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Lexla</string>
@@ -49,7 +45,6 @@
     <string name="select_input_method">Fren tarrayt n usekcem</string>
     <string name="abbreviation_unit_milliseconds">%s ms</string>
     <string name="settings_no_limit">Ulac tilisa</string>
-    <string name="edit_personal_dictionary">Amawal udmawan</string>
     <string name="autocorrect">Aseɣti awurman</string>
     <string name="main_dictionary">Amawal agejdan</string>
     <string name="prefs_show_suggestions">Ssken-d isumar n useɣti</string>
@@ -62,7 +57,6 @@
     <string name="day_or_night_day">Ass</string>
     <string name="show_setup_wizard_icon">Ssken-d tignit n usnas</string>
     <string name="dictionary_settings_category">Imawalen</string>
-    <string name="user_dict_settings_all_languages">I tutlayin akk</string>
     <string name="user_dict_add_word_button">Rnu awal</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Izamulen</string>
     <string name="file_read_error">Ur yezmir ara ad iɣer afaylu</string>
@@ -105,14 +99,12 @@
     <string name="dictionary_category_title">Imawalen nniḍen</string>
     <string name="emoji" tools:keep="@string/emoji">Imujit</string>
     <string name="subtype_emoji">Imujit</string>
-    <string name="user_dict_settings_add_weight_value">Taẓayt:</string>
     <string name="layout_phone" tools:keep="@string/layout_phone">Tiliɣri</string>
     <string name="settings_category_additional_keys">Tiqeffalin nniḍen</string>
     <string name="auto_correction_threshold_mode_off">Sens</string>
     <string name="gesture_data_privacy">Tabaḍnit</string>
     <string name="search_field_placeholder">Nadi</string>
     <string name="version_text">Lqem wis %s</string>
-    <string name="user_dict_settings_add_shortcut_hint">Anegzum axetṛan</string>
     <string name="select_color_background">Agilal n unasiw</string>
     <string name="select_color_key_background">Agilal n tqeffalin</string>
     <string name="license">Turagt n uɣbalu yeldin</string>
@@ -141,7 +133,6 @@
     <string name="replace_dictionary">Semselsi amawal</string>
     <string name="internal_dictionary_summary">Amawal amatu adigan</string>
     <string name="dictionary_load_error">Tuccḍa deg uɛebbi n ufaylu n umawal</string>
-    <string name="add_to_personal_dictionary">Rnu awalen ɣer umawal udmawan</string>
     <string name="language_switch_key_behavior">Tiddin n tqeffalt n ubeddel n tutlayt</string>
     <string name="toolbar_mode_hidden" tools:keep="@string/toolbar_mode_hidden">Tettwaffer</string>
     <string name="clipboard" tools:keep="@string/clipboard">Tacfawit</string>

@@ -38,15 +38,21 @@ object UserHistoryDictUtils {
         sLangUserHistoryDictCache.clear()
     }
 
+    /** empties the typing history of all languages, also those not used right now; it goes on learning from there */
+    fun clearAll(context: Context) = removeAll(context, true)
+
     @JvmStatic
-    fun removeAllUserHistoryDictionaries(context: Context) {
+    fun removeAllUserHistoryDictionaries(context: Context) = removeAll(context, false)
+
+    private fun removeAll(context: Context, keepOpen: Boolean) {
         Log.i("UserHistoryDictUtils", "remove user history dictionaries")
         synchronized(sLangUserHistoryDictCache) {
             for (entry
             in sLangUserHistoryDictCache.entries) {
                 entry.value?.get()?.clear()
             }
-            sLangUserHistoryDictCache.clear()
+            // the keyboard goes on using the open ones
+            if (!keepOpen) sLangUserHistoryDictCache.clear()
             Profiles.filesDir(context)?.listFiles { it.name.startsWith(UserHistoryDictionary.NAME) }?.forEach {
                 if (it.isDirectory) it.deleteRecursively()
                 else it.delete()

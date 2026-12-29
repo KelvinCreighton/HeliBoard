@@ -300,16 +300,6 @@ class InputLogicTest {
         chainInput("bla.c")
         assertEquals("bla.c", text)
         assertEquals("bla.c", composingText)
-        reset()
-        latinIME.prefs().edit { putBoolean(Settings.PREF_URL_DETECTION, true) }
-        latinIME.prefs().edit { putBoolean(Settings.PREF_AUTOSPACE_AFTER_PUNCTUATION, true) }
-        latinIME.prefs().edit { putBoolean(Settings.PREF_SHIFT_REMOVES_AUTOSPACE, true) }
-        input("bla")
-        input('.')
-        functionalKeyPress(KeyCode.SHIFT) // should remove the phantom space (in addition to normal effect)
-        input('c')
-        assertEquals("bla.c", text)
-        assertEquals("bla.c", composingText)
     }
 
     @Test fun stripSeparatorsBeforeAddingToHistoryWithURLDetection() {

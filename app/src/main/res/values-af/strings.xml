@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Dubbeltik op spasiebalk voeg \'n punt in, gevolg deur \'n spasie"</string>
     <string name="auto_cap">"Outohoofletters"</string>
     <string name="auto_cap_summary">"Die eerste woord van elke sin moet met \'n hoofletter begin"</string>
-    <string name="edit_personal_dictionary">"Persoonlike woordeboek"</string>
     <string name="main_dictionary">"Hoofwoordeboek"</string>
     <string name="prefs_show_suggestions">"Wys voorstelle vir korrigering"</string>
     <string name="prefs_show_suggestions_summary">"Wys voorgestelde woorde terwyl jy tik"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Outokorrigering"</string>
     <string name="auto_correction_summary">"Spasiebalk en leestekens korrigeer outomaties woorde wat verkeerd gespel is"</string>
     <string name="auto_correction_threshold_mode_off">"Af"</string>
-    <string name="auto_correction_threshold_mode_modest">"Matig"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Aggressief"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Baie aggressief"</string>
     <string name="bigram_prediction">"Stel volgende woord voor"</string>
     <string name="bigram_prediction_summary">"Gebruik die vorige woord om voorstelle te maak"</string>
     <string name="gesture_input">"Aktiveer gebaar-tik"</string>
     <string name="gesture_input_summary">"Voer \'n woord in deur te gly deur die letters"</string>
     <string name="gesture_preview_trail">"Wys gebaarspoor"</string>
-    <string name="gesture_floating_preview_text">"Dinamiese sweefvoorskou"</string>
-    <string name="gesture_space_aware">"Frasegebaar"</string>
-    <string name="gesture_space_aware_summary">"Voer spasies tydens gebare in deur na die spasiesleutel te gly"</string>
     <string name="subtype_en_GB">"Engels (VK)"</string>
     <string name="subtype_en_US">"Engels (VS)"</string>
     <string name="subtype_es_US">"Spaans (VS)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Instellings"</string>
     <string name="delete">"Vee uit"</string>
     <string name="version_text">Weergawe %1$s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Kortpad:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Taal:"</string>
-    <string name="user_dict_settings_add_word_hint">"Tik \'n woord in"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Opsionele kortpad"</string>
     <string name="user_dict_settings_edit_dialog_title">"Redigeer woord"</string>
-    <string name="user_dict_settings_all_languages">"Vir alle tale"</string>
-    <string name="user_dict_settings_more_languages">"Nog tale…"</string>
     <string name="settings_category_clipboard_history">Knipbord geskiedenis</string>
     <string name="settings_category_suggestions">Voorstelle</string>
     <string name="settings_category_experimental">Eksperimenteel</string>
@@ -142,12 +129,7 @@
     <string name="dictionary_link_text">hier</string>
     <string name="switch_language">Wissel taal</string>
     <string name="language_switch_key_switch_both">Wissel beide</string>
-    <string name="add_to_personal_dictionary">Voeg woorde toe aan persoonlike woordeboek</string>
     <string name="prefs_always_show_suggestions">Wys altyd voorstelle</string>
-    <string name="center_suggestion_text_to_enter">Gebruik altyd middelste voorstel</string>
-    <string name="suggest_punctuation">Leesteken voorstelle</string>
-    <string name="suggest_punctuation_summary">Wys leestekens wanneer geen ander voorstelle beskikbaar is nie</string>
-    <string name="gesture_fast_typing_cooldown_instant">Begin altyd onmiddelik</string>
     <string name="locales_with_dict">Tale met woordeboeke</string>
     <string name="url_detection_summary">Probeer om URLs en soortgelyk te beskou as \'n enkele woord</string>
     <string name="use_apps_dict_summary">Gebruik name van geinstalleerde apps vir voorstelle en korreksies</string>
@@ -156,6 +138,4 @@
     <string name="settings_screen_appearance">Voorkoms</string>
     <string name="gesture_floating_preview_static">Sweefvoorskou</string>
     <string name="gesture_floating_preview_static_summary">Sien die voorgestelde woord tydens gebaar-tik</string>
-    <string name="gesture_floating_preview_dynamic_summary">Beweeg die voorskou tydens gebaar-tik</string>
-    <string name="gesture_fast_typing_cooldown">Sneltik-afkoelperiode</string>
 </resources>

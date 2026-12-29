@@ -20,7 +20,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import helium314.keyboard.latin.common.LocaleUtils.constructLocale
 import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.settings.getTransitionAnimationScale
@@ -29,12 +28,11 @@ import helium314.keyboard.settings.screens.DebugScreen
 import helium314.keyboard.settings.screens.DictionaryScreen
 import helium314.keyboard.settings.screens.LanguageScreen
 import helium314.keyboard.settings.screens.MainSettingsScreen
-import helium314.keyboard.settings.screens.PersonalDictionariesScreen
+import helium314.keyboard.settings.screens.MyWordsScreen
 import helium314.keyboard.settings.screens.ProfilesScreen
 import helium314.keyboard.settings.screens.SmartModelScreen
 import helium314.keyboard.settings.screens.TextShortcutsScreen
 import helium314.keyboard.settings.screens.designer.KeyboardDesignerScreen
-import helium314.keyboard.settings.screens.PersonalDictionaryScreen
 import helium314.keyboard.settings.screens.SettingsPageScreen
 import helium314.keyboard.settings.screens.SubtypeScreen
 import helium314.keyboard.settings.screens.gesturedata.GestureDataScreen
@@ -94,13 +92,6 @@ fun SettingsNavHost(
         composable(SettingsDestination.Debug) {
             DebugScreen(onClickBack = ::goBack)
         }
-        composable(SettingsDestination.PersonalDictionary + "{locale}") {
-            val locale = it.arguments?.getString("locale")?.takeIf { loc -> loc.isNotBlank() }?.constructLocale()
-            PersonalDictionaryScreen(
-                onClickBack = ::goBack,
-                locale = locale
-            )
-        }
         composable(SettingsDestination.Profiles) {
             ProfilesScreen(onClickBack = ::goBack)
         }
@@ -113,8 +104,8 @@ fun SettingsNavHost(
         composable(SettingsDestination.SmartModel) {
             SmartModelScreen(onClickBack = ::goBack)
         }
-        composable(SettingsDestination.PersonalDictionaries) {
-            PersonalDictionariesScreen(onClickBack = ::goBack)
+        composable(SettingsDestination.MyWords) {
+            MyWordsScreen(onClickBack = ::goBack)
         }
         composable(SettingsDestination.Languages) {
             LanguageScreen(onClickBack = ::goBack)
@@ -154,12 +145,11 @@ object SettingsDestination {
     const val Debug = "debug"
     const val Colors = "colors/"
     const val ColorsNight = "colors_night/"
-    const val PersonalDictionaries = "personal_dictionaries"
+    const val MyWords = "my_words"
     const val TextShortcuts = "text_shortcuts"
     const val Profiles = "profiles"
     const val Designer = "keyboard_designer"
     const val SmartModel = "smart_model"
-    const val PersonalDictionary = "personal_dictionary/"
     const val Languages = "languages"
     const val Subtype = "subtype/"
     const val Dictionaries = "dictionaries"

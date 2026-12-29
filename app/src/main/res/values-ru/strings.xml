@@ -25,7 +25,6 @@
     <string name="use_double_space_period_summary">Двойное нажатие на клавишу пробела вставляет точку и пробел</string>
     <string name="auto_cap">"Заглавные автоматически"</string>
     <string name="auto_cap_summary">Автоматически ставить заглавную букву в начале предложений</string>
-    <string name="edit_personal_dictionary">"Личный словарь"</string>
     <string name="main_dictionary">"Основной словарь"</string>
     <string name="prefs_show_suggestions">Показывать подсказки по исправлениям</string>
     <string name="prefs_show_suggestions_summary">Показывать варианты исправлений во время ввода</string>
@@ -34,17 +33,11 @@
     <string name="autocorrect">"Автоисправление"</string>
     <string name="auto_correction_summary">"Автоматическое исправление опечаток при вводе знака препинания или пробела"</string>
     <string name="auto_correction_threshold_mode_off">Откл.</string>
-    <string name="auto_correction_threshold_mode_modest">"Умеренное"</string>
-    <string name="auto_correction_threshold_mode_aggressive">Активное</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">Агрессивное</string>
     <string name="bigram_prediction">Подсказки следующего слова</string>
     <string name="bigram_prediction_summary">Учитывать предыдущее слово при подборе подсказок</string>
     <string name="gesture_input">Включить распознавание жестов при вводе</string>
     <string name="gesture_input_summary">Набирайте текст, проводя по буквам и не отрывая палец от экрана</string>
     <string name="gesture_preview_trail">Показывать траекторию жеста</string>
-    <string name="gesture_floating_preview_text">Динамический плавающий предпросмотр</string>
-    <string name="gesture_space_aware">Непрерывный ввод фраз</string>
-    <string name="gesture_space_aware_summary">Вводите несколько слов, проводя пальцем через пробел</string>
     <string name="subtype_en_GB">Английский (Великобритания)</string>
     <string name="subtype_en_US">Английский (США)</string>
     <string name="subtype_es_US">Испанский (США)</string>
@@ -87,13 +80,7 @@
     <string name="settings">Настройки</string>
     <string name="delete">Удалить</string>
     <string name="version_text">Версия %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Быстрые клавиши:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Язык:"</string>
-    <string name="user_dict_settings_add_word_hint">Введите слово</string>
-    <string name="user_dict_settings_add_shortcut_hint">Быстрая клавиша (необязательно)</string>
     <string name="user_dict_settings_edit_dialog_title">Редактировать слово</string>
-    <string name="user_dict_settings_all_languages">Для всех языков</string>
-    <string name="user_dict_settings_more_languages">Другие языки…</string>
     <string name="number_row">Ряд с цифрами</string>
     <string name="show_hints">Показывать дополнительные символы</string>
     <string name="show_hints_summary">Показывать дополнительные символы для ввода долгим нажатием</string>
@@ -110,8 +97,6 @@
     <string name="button_backup">Сохранить</string>
     <string name="button_restore">Загрузить</string>
     <string name="secondary_locale">Многоязычный набор текста</string>
-    <string name="load_gesture_library">Загрузить библиотеку ввода жестами</string>
-    <string name="load_gesture_library_summary">Предоставьте встроенную библиотеку для обеспечения поддержки ввода с помощью жестов</string>
     <string name="more_keys_strip_description">Больше клавиш</string>
     <string name="incognito">Режим инкогнито</string>
     <string name="prefs_force_incognito_mode_summary">Отключить запоминание новых слов</string>
@@ -144,7 +129,6 @@
     <string name="settings_category_suggestions">Подсказки</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Долгое нажатие клавиши пробела вызывает меню выбора метода ввода</string>
     <string name="theme_navbar">Цвет панели навигации</string>
-    <string name="auto_correction_confidence">Точность автоисправления</string>
     <string name="theme_name_light">Светлая</string>
     <string name="theme_name_dark">Тёмная</string>
     <string name="theme_name_darker">Серая</string>
@@ -187,22 +171,17 @@
     <string name="theme_name_dynamic" tools:keep="@string/theme_name_dynamic">Динамические цвета</string>
     <string name="message_add_custom_layout">Выберите файл в поддерживаемом формате. Информация о форматах доступна %s.</string>
     <string name="subtype_generic_sebeolsik_390">%s (Себольсик 390)</string>
-    <string name="add_to_personal_dictionary_summary">Использовать личный словарь устройства для хранения изученных слов</string>
     <string name="subtype_generic_sebeolsik_final">%s (Себольсик финальная)</string>
     <string name="theme_name_chocolate" tools:keep="@string/theme_name_chocolate">Шоколад</string>
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Облачная</string>
     <string name="day_or_night_day">День</string>
-    <string name="add_to_personal_dictionary">Добавить слова в личный словарь</string>
     <string name="customize_background_image">Установить фоновое изображение</string>
     <string name="edit_layout">Нажмите, чтобы отредактировать базовую раскладку</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Розовая</string>
     <string name="language_and_layouts_title">Языки и раскладки</string>
     <string name="hidden_features_text">защищённое хранилище устройства</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Лес</string>
-    <string name="load_gesture_library_message">Вам потребуется библиотека для \"%s\". Несовместимые библиотеки могут приводить к аварийному завершению работы при вводе с помощью жестов. \n\nВнимание: загрузка внешнего кода может представлять угрозу безопасности. Используйте библиотеки только из надёжных источников.</string>
-    <string name="load_gesture_library_button_delete">Удалить</string>
     <string name="localized_number_row_summary">Предпочитать локализованные числа вместо латинских</string>
-    <string name="checksum_mismatch_message">Неизвестный файл библиотеки. Вы уверены, что получили это из надёжного источника и оно предназначено для \"%s\"?</string>
     <string name="theme_name_blue_gray" tools:keep="@string/theme_name_blue_gray">Серо-голубой</string>
     <string name="user_dict_add_word_button">Добавить слово</string>
     <string name="select_color_suggestion">Текст в строке подсказок</string>
@@ -235,7 +214,6 @@
     <string name="day_or_night_night">Ночь</string>
     <string name="no_dictionary_dont_show_again_button">Больше не показывать</string>
     <string name="disable_personalized_dicts_message">Внимание: отключение этой настройки приведёт к удалению изученных данных</string>
-    <string name="load_gesture_library_button_load">Загрузить</string>
     <string name="prefs_bottom_padding_scale">Масштаб нижнего отступа</string>
     <string name="select_color_gesture">Ввод жестами</string>
     <string name="show_popup_keys_title">Показывать больше символов с диакритическими знаками в всплывающем окне</string>
@@ -257,10 +235,8 @@
     <string name="left" tools:keep="@string/left">Влево</string>
     <string name="replace_dictionary_message">Вы действительно хотите заменить пользовательский словарь \"%1$s\"?\n\nТекущий словарь:\n%2$s\n\nНовый словарь:\n%3$s</string>
     <string name="full_right" tools:keep="@string/full_right">Полностью вправо</string>
-    <string name="user_dict_settings_add_weight_value">Вес:</string>
     <string name="button_load_custom">Загрузить файл</string>
     <string name="layout_error">Ошибка раскладки: %s</string>
-    <string name="user_dict_word_already_present">Это слово уже присутствует в пользовательском словаре %s. Введите ещё один вариант.</string>
     <string name="dictionary_file_wrong_script">Ошибка: скрипт несовместим с этой клавиатурой</string>
     <string name="dictionary_file_error">Ошибка: выбранный файл не является файлом словаря</string>
     <string name="no_dictionary_message">"Без словаря вы будете получать подсказки только для ранее введённого текста.&lt;br&gt;\n        Вы можете загрузить словари %1$s или проверить, доступен ли словарь для \"%2$s\" непосредственно [здесь] %3$s."</string>
@@ -290,8 +266,6 @@
     <string name="toast_msg_clipboard_copy">Контент скопирован</string>
     <string name="auto_show_toolbar">Показывать панель инструментов автоматически</string>
     <string name="auto_hide_toolbar">Скрывать панель инструментов автоматически</string>
-    <string name="center_suggestion_text_to_enter">Всегда использовать среднюю подсказку</string>
-    <string name="center_suggestion_text_to_enter_summary">При нажатии пробела или знака препинания будет выбран средний вариант подсказки</string>
     <string name="close_history" tools:keep="@string/close_history">Закрыть историю буфера обмена</string>
     <string name="clipboard_toolbar_keys">Выбрать клавиши панели буфера обмена</string>
     <string name="subtype_generic_extended">%s (Расширенная)</string>
@@ -303,8 +277,6 @@
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">Функциональные клавиши (Дополнительные символы)</string>
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Функциональные клавиши</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Функциональные клавиши (Символы)</string>
-    <string name="gesture_fast_typing_cooldown_instant">Всегда запускать немедленно</string>
-    <string name="gesture_fast_typing_cooldown">Время восстановления быстрой печати</string>
     <string name="customize_currencies">Настройка валют</string>
     <string name="customize_currencies_detail">Укажите основные и до 6 доп. символов валют через пробел</string>
     <string name="load">Загрузить</string>
@@ -318,7 +290,6 @@
     <string name="page_down" tools:keep="@string/page_down">Страница вниз</string>
     <string name="suggest_clipboard_content">Предложить содержимое буфера обмена</string>
     <string name="suggest_clipboard_content_summary">Показывать недавнее содержимое буфера обмена как подсказку</string>
-    <string name="space_swipe_toggle_numpad_entry">Переключить цифровую клавиатуру</string>
     <string name="switch_keyboard_after">Вернуться к основной клавиатуре после…</string>
     <string name="after_emoji">Выбора эмодзи в режиме просмотра</string>
     <string name="after_clip">Выбора элемента истории буфера обмена</string>
@@ -328,11 +299,9 @@
     <string name="remove_redundant_popups_summary">Подавлять клавиши всплывающих окон, которые уже присутствуют в базовой раскладке</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Ряд с цифрами</string>
     <string name="gesture_floating_preview_static_summary">Показывать предложенное слово во время набора жестами</string>
-    <string name="gesture_trail_fadeout_duration">Время жизни следа жеста</string>
     <string name="prefs_space_bar_text">Пользовательский текст на клавише пробела</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Строка буфера обмена внизу</string>
     <string name="gesture_floating_preview_static">Плавающий предпросмотр</string>
-    <string name="gesture_floating_preview_dynamic_summary">Перемещаемый предпросмотр при наборе жестами</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Строка эмодзи внизу</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Ввод</string>
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Изменить размер режима работы одной рукой</string>
@@ -353,16 +322,13 @@
     <string name="label_bin" tools:keep="@string/label_bin">Корзина</string>
     <string name="vibrate_in_dnd_mode">Вибрация в режиме \"Не беспокоить\"</string>
     <string name="subtype_generic_phonetic">%s (Фонетика)</string>
-    <string name="auto_correct_shortcuts">Автоисправление сокращений</string>
     <string name="custom_font">Установить пользовательский шрифт из файла</string>
     <string name="prefs_font_scale">Масштаб шрифта клавиатуры</string>
     <string name="prefs_emoji_font_scale">Масштаб шрифта отображения эмодзи</string>
     <string name="prefs_side_padding_scale">Масштаб боковых отступов</string>
-    <string name="auto_correct_shortcuts_summary">Если включено, автоисправление заменит сокращения на полные слова</string>
     <string name="prefs_key_emoji_max_sdk">Переопределить версию эмодзи</string>
     <string name="summary_customize_background_image_landscape">Если не установлено, будет использоваться портретное изображение</string>
     <string name="customize_background_image_landscape">Установить фоновое изображение (альбомный режим)</string>
-    <string name="prefs_language_swipe_distance">Дистанция смахивания для смены языка</string>
     <string name="split" tools:keep="@string/split">Разделение клавиатуры</string>
     <string name="custom_subtype">Пользовательский подтип</string>
     <string name="subtype_baishakhi_bn_IN">%s (Байсахи)</string>
@@ -378,15 +344,9 @@
     <string name="show_tld_popup_keys">Показать всплывающие клавиши TLD</string>
     <string name="show_tld_popup_keys_summary">При вводе URL и адресов электронной почты заменить всплывающие подсказки клавиши точки на подсказки с доменами верхнего уровня</string>
     <string name="after_numpad_and_space">Нажатия \"Enter\" или пробела после других клавиш на цифровой клавиатуре</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Поля ввода на веб-страницах (в основном в браузерах) - часто вызывают проблемы с постоянным показом подсказок</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Ряд с цифрами (основной)</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Не показывать подсказки в полях веб-форм постоянно</string>
     <string name="settings_category_space">Пробел</string>
     <string name="autospace_after_suggestion">Пробел автоматически после выбора подсказки</string>
-    <string name="autospace_after_gesture_typing">Пробел автоматически после набора слова жестами</string>
-    <string name="shift_removes_autospace">Пробел автоматически отключается при нажатии \"Shift\"</string>
-    <string name="shift_removes_autospace_summary">Нажатие \"Shift\" убирает запланированный автоматический пробел</string>
-    <string name="autospace_before_gesture_typing">Пробел автоматически перед набором слова жестами</string>
     <string name="backspace_reverts_autocorrect">Нажатие Backspace отменяет автоисправление</string>
     <string name="timestamp_format_title">Формат ключа временной метки</string>
     <string name="subtype_dag">Дагбани</string>
@@ -408,8 +368,6 @@
     <string name="show_emoji_descriptions">Показывать описание эмодзи при долгом нажатии</string>
     <string name="suggest_emojis">Предлагать эмодзи</string>
     <string name="suggest_emojis_summary">Использовать словарь эмодзи в обычных подсказках</string>
-    <string name="suggest_punctuation">Подсказки по пунктуации</string>
-    <string name="suggest_punctuation_summary">Показывать пунктуацию, если нет других подсказок</string>
     <string name="space_swipe_hide_keyboard_entry">Скрыть клавиатуру</string>
     <string name="about_wiki_link">Перейти на Wiki</string>
     <string name="about_wiki_link_description">Любой пользователь GitHub может улучшить Wiki!</string>
@@ -471,11 +429,8 @@
     <string name="gesture_data_please_switch_keyboard">Переключитесь на %s</string>
     <string name="gesture_data_share_limit">Чтобы не превысить лимит размера, будут экспортированы только первые слова: %s</string>
     <string name="folded">В сложенном состоянии</string>
-    <string name="custom_punctuation_suggestions">Настройка подсказок по пунктуации</string>
     <string name="space_swipe_touchpad_mode_entry">Режим тачпада</string>
     <string name="touchpad_sensitivity">Чувствительность тачпада</string>
-    <string name="touchpad_edge_scroll">Прокрутка по краю тачпада</string>
-    <string name="touchpad_edge_scroll_description">Автоматическая прокрутка при достижении края клавиатуры</string>
     <string name="spell_check_suggestions">Показывать варианты исправления правописания</string>
     <string name="spell_check_suggestions_summary">Показывать варианты исправлений при выборе слова с красным подчеркиванием. Требуется установить приложение в качестве проверки орфографии по умолчанию.</string>
     <string name="floating" tools:keep="@string/floating">Плавающая клавиатура</string>
@@ -521,13 +476,10 @@
     <string name="gesture_data_no_known_dict">Фоновый сбор данных собирает только те слова, которые поступают из встроенных словарей или доступны в &lt;a href=%s&gt;репозитории словарей&lt;/a&gt;. В данный момент у вас не включён такой словарь.</string>
     <string name="gesture_data_swipe_o_scope">Инструмент для визуализации данных жестов: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="about_community_links">Ссылки на сообщество</string>
-    <string name="auto_correct_capitalized_suggestions">Автоисправление заглавных букв в подсказках</string>
-    <string name="auto_correct_capitalized_suggestions_description">Нажатие Shift меняет регистр подсказки и активирует автоисправление</string>
     <string name="prefs_hint_font_scale">Масштаб шрифта подсказок клавиш</string>
     <string name="about_community_links_description">Темы, редактор макета, обсуждения…</string>
     <string name="subtype_tok">Токи пона</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="space_swipe_toggle_dpad_entry">Переключить D-pad</string>
     <string name="recent_emojis_cleared">Недавние эмодзи очищены</string>
     <string name="prefs_enable_hardware_keyboard">Поддержка аппаратной клавиатуры</string>
     <string name="accent_shifted_icon">Акцентный цвет значка Shift</string>

@@ -25,7 +25,6 @@
     <string name="use_double_space_period_summary">Dvojím klepnutím na mezerník vložíte tečku následovanou mezerou</string>
     <string name="auto_cap">"Velká písmena automaticky"</string>
     <string name="auto_cap_summary">"Kapitalizovat první slovo každé věty"</string>
-    <string name="edit_personal_dictionary">"Vlastní slovník"</string>
     <string name="main_dictionary">"Hlavní slovník"</string>
     <string name="prefs_show_suggestions">"Zobrazit návrhy oprav"</string>
     <string name="prefs_show_suggestions_summary">"Zobrazovat navržená slova během psaní"</string>
@@ -34,17 +33,11 @@
     <string name="autocorrect">"Automatické opravy"</string>
     <string name="auto_correction_summary">"Stisknutím mezerníku a interpunkce se automaticky opravují chybně napsaná slova"</string>
     <string name="auto_correction_threshold_mode_off">"Vypnuto"</string>
-    <string name="auto_correction_threshold_mode_modest">"Mírné"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agresivní"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Velmi agresivní"</string>
     <string name="bigram_prediction">"Návrhy dalšího slova"</string>
     <string name="bigram_prediction_summary">"Návrhy na základě předchozího slova"</string>
     <string name="gesture_input">"Aktivovat psaní gesty"</string>
     <string name="gesture_input_summary">"Zadávat slova přejetím po písmenech"</string>
     <string name="gesture_preview_trail">"Zobrazovat stopu gesta"</string>
-    <string name="gesture_floating_preview_text">"Dynamický plovoucí náhled"</string>
-    <string name="gesture_space_aware">"Frázové gesto"</string>
-    <string name="gesture_space_aware_summary">Mezery mezi gesty zadáte přejetím po klávese mezerníku</string>
     <string name="subtype_en_GB">"Angličtina (Velká Británie)"</string>
     <string name="subtype_en_US">"Angličtina (USA)"</string>
     <string name="subtype_es_US">"Španělština (USA)"</string>
@@ -85,13 +78,7 @@
     <string name="settings">"Nastavení"</string>
     <string name="delete">"Smazat"</string>
     <string name="version_text">Verze %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Zkratka:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Jazyk:"</string>
-    <string name="user_dict_settings_add_word_hint">"Napište slovo"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Volitelná zkratka"</string>
     <string name="user_dict_settings_edit_dialog_title">"Upravit slovo"</string>
-    <string name="user_dict_settings_all_languages">"Pro všechny jazyky"</string>
-    <string name="user_dict_settings_more_languages">"Další jazyky…"</string>
     <string name="settings_category_clipboard_history">Historie schránky</string>
     <string name="settings_category_correction">Opravy</string>
     <string name="select_input_method">"Vybrat metodu zadávání"</string>
@@ -137,20 +124,11 @@
     <string name="label_wait_key">"Čekat"</string>
     <string name="split_spacer_scale">Separační vzdálenost</string>
     <string name="switch_language">Přepnout jazyk</string>
-    <string name="add_to_personal_dictionary">Přidat slova do osobního slovníku</string>
-    <string name="add_to_personal_dictionary_summary">Použít osobní slovník zařízení k ukládání naučených slovíček</string>
     <string name="more_autocorrect">Další automatické opravy</string>
     <string name="more_autocorrect_summary">Automatické opravy, i když to není výslovně požadováno ve vstupním poli</string>
     <string name="day_or_night_day">Denní</string>
-    <string name="center_suggestion_text_to_enter">Vždy používat prostřední návrh</string>
-    <string name="center_suggestion_text_to_enter_summary">Po stisknutí mezery nebo interpunkčního znaménka se zadá prostřední návrh</string>
     <string name="restore_error">Chyba při obnovení zálohy: %s</string>
     <string name="backup_error">Chyba při zálohování: %s</string>
-    <string name="load_gesture_library">Načíst knihovnu pro psaní gesty</string>
-    <string name="load_gesture_library_summary">Zajistit nativní knihovnu umožňující psaní gesty</string>
-    <string name="checksum_mismatch_message">Neznámý soubor knihovny. Jste si jisti, že jste jej získali z důvěryhodného zdroje a že je určen pro \'%s\'?</string>
-    <string name="load_gesture_library_button_load">Načíst knihovnu</string>
-    <string name="load_gesture_library_button_delete">Odstranit knihovnu</string>
     <string name="show_popup_keys_title">Zobrazit další písmena s diakritikou ve vyskakovacím okně</string>
     <string name="show_popup_keys_normal">Zobrazit varianty definované v jazycích klávesnice</string>
     <string name="show_popup_keys_more">Přidat společné varianty</string>
@@ -201,7 +179,6 @@
     <string name="add_new_dictionary_title">Přidat slovník ze souboru</string>
     <string name="dictionary_settings_category">Slovníky</string>
     <string name="internal_dictionary_summary">Interní hlavní slovník</string>
-    <string name="user_dict_word_already_present">Toto slovo se již nachází v uživatelském slovníku %s. Zadejte prosím jiné.</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Lesní</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Oceánový</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Růžový</string>
@@ -217,7 +194,6 @@
     <string name="dictionary_file_error">Chyba: Vybraný soubor není platný soubor slovníku</string>
     <string name="dictionary_file_wrong_script">Chyba: skript není kompatibilní s touto klávesnicí</string>
     <string name="dictionary_load_error">Chyba při načítání souboru slovníku</string>
-    <string name="user_dict_settings_add_weight_value">Váha:</string>
     <string name="theme_style">Styl</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Zaoblený</string>
     <string name="theme_navbar">Obarvit navigační panel</string>
@@ -258,14 +234,10 @@
     <string name="disable_personalized_dicts_message">Varování: Vypnutím tohoto nastavení se vymažou naučená data</string>
     <string name="language_switch_key_switch_both">Přepínat oba</string>
     <string name="prefs_always_show_suggestions">Vždy zobrazovat návrhy</string>
-    <string name="auto_correction_confidence">Spolehlivost automatických oprav</string>
     <string name="backup_restore_title">Záloha a obnovení</string>
     <string name="backup_restore_message">Uložit nebo načíst ze souboru. Upozornění: obnovení přepíše stávající data</string>
     <string name="layout_numpad" tools:keep="@string/layout_numpad">Numerická klávesnice</string>
     <string name="no_dictionary_dont_show_again_button">Znovu nezobrazovat</string>
-    <string name="load_gesture_library_message">Budete potřebovat knihovnu pro \'%s\'. Nekompatibilní knihovny mohou při použití psaní gesty selhat.
-\n
-\nVarování: načítání externího kódu může představovat bezpečnostní riziko. Používejte pouze knihovnu ze zdroje, kterému důvěřujete.</string>
     <string name="hidden_features_title">Popis skrytých funkcí</string>
     <string name="subtype_generic_extended">%s (Rozšířené)</string>
     <string name="hidden_features_message">► Dlouhý stisk kláves na připnuté liště nástrojů vyvolá další funkce: &lt;br&gt; \n\t• schránka &amp;#65515; vložit &lt;br&gt; \n\t• pohyb doleva/doprava &amp;#65515; slovo doleva/doprava &lt;br&gt; \n\t• pohyb nahoru/dolů &amp;#65515; stránka nahoru/dolů &lt;br&gt; \n\t• slovo doleva/doprava &amp;#65515; začátek/konec řádku &lt;br&gt; \n\t• stránka nahoru/dolů &amp;#65515; začátek/konec stránky &lt;br&gt; \n\t• kopírovat &amp;#65515; vystřihnout &lt;br&gt; \n\t• vybrat slovo &amp;#8596; vybrat vše &lt;br&gt; \n\t• zrušit &amp;#8596; opakovat &lt;br&gt; &lt;br&gt; \n► Dlouhý stisk kláves v liště s návrhy je připne. &lt;br&gt; &lt;br&gt; \n► Dlouhý stisk klávesy čárky pro přístup k zobrazení schránky, zobrazení emodži, režimu pro jedno ruce, nastavení nebo přepnutí jazyka: &lt;br&gt; \n\t• Zobrazení emodži a přepnutí jazyka zmizí, pokud máte odpovídající klávesu povolenou; &lt;br&gt; \n\t• U některých rozložení to není klávesa čárky, ale klávesa na stejné pozici (např. u Dvorak rozložení je to klávesa \'q\'). &lt;br&gt; &lt;br&gt; \n► Při zapnutém inkognito režimu se nebudou učit žádná slova a žádná emodži nebudou přidána do historie. &lt;br&gt; &lt;br&gt; \n► Stiskněte ikonu inkognito pro přístup k liště nástrojů. &lt;br&gt; &lt;br&gt; \n► Posuvný vstup klávesy: Přejeďte od klávesy Shift na jinou klávesu pro napsání jednoho velkého písmene: &lt;br&gt; \n\t• Toto také funguje pro klávesu \'?123\' pro napsání jednoho symbolu z klávesnice symbolů a pro související klávesy. &lt;br&gt; &lt;br&gt; \n► Držte klávesu Shift nebo symbolu, stiskněte jednu nebo více kláves a pak uvolněte Shift nebo symbolovou klávesu pro návrat na předchozí klávesnici. &lt;br&gt; &lt;br&gt; \n► Dlouhý stisk návrhu v liště návrhů pro zobrazení více návrhů a tlačítko pro smazání tohoto návrhu. &lt;br&gt; &lt;br&gt; \n► Přejeďte prstem nahoru z návrhu pro otevření více návrhů a uvolněte prst na návrhu pro jeho výběr. &lt;br&gt; &lt;br&gt; \n► Dlouhý stisk položky v historii schránky pro její připnutí (udržení v schránce, dokud ji neodpinete). &lt;br&gt; &lt;br&gt; \n► Přejeďte prstem doleva ve zobrazení schránky pro odstranění položky (kromě případů, kdy je připnuta). &lt;br&gt; &lt;br&gt; \n► Vyberte text a stiskněte Shift pro přepínání mezi velkými písmeny, malými písmeny a velkými prvními písmeny slov. &lt;br&gt; &lt;br&gt; \n► Můžete přidat slovníky otevřením v průzkumníku souborů: &lt;br&gt; \n\t• Toto funguje pouze s &lt;i&gt;content-uris&lt;/i&gt;, nikoliv s &lt;i&gt;file-uris&lt;/i&gt;, což znamená, že to nemusí fungovat u některých průzkumníků souborů. &lt;br&gt; &lt;br&gt; \n► Pro uživatele provádějící manuální zálohy s root přístupem: &lt;br&gt; \n\t• Začínaje Androidem 7, soubor sdílených preferencí není na výchozím místě, protože aplikace používá %s. To je nutné, aby nastavení mohla být přečtena před odemknutím zařízení, např. při spuštění; &lt;br&gt; \n\t• Soubor se nachází v /data/user_de/0/package_id/shared_prefs/, i když to může záviset na zařízení a verzi Androidu. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Režim ladění / ladící APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Dlouhý stisk návrhu pro zobrazení zdrojového slovníku. &lt;br&gt; &lt;br&gt; \n► Při používání ladícího APK najdete Nastavení ladění v pokročilých preferencích, i když jejich užitečnost je omezená, kromě dumpování slovníků do logu. &lt;br&gt; \n\t• Pro vydané APK je nutné několikrát stisknout verzi v &lt;i&gt;O aplikaci&lt;/i&gt;, poté najdete nastavení ladění v &lt;i&gt;Pokročilých preferencích&lt;/i&gt;. &lt;br&gt; \n\t• Při povolení &lt;i&gt;Zobrazit informace o návrzích&lt;/i&gt; budou návrhy mít malá čísla nahoře ukazující interní skóre a zdrojový slovník. &lt;br&gt; &lt;br&gt; \n► Při pádu aplikace budete vyzváni, zda chcete získat záznamy o pádu, když otevřete Nastavení. &lt;br&gt; &lt;br&gt; \n► Při používání vícejazyčného psaní bude klávesa mezerníku zobrazovat hodnotu důvěry, která se používá k určení aktuálně používaného jazyka. &lt;br&gt; &lt;br&gt; \n► Návrhy budou mít malá čísla nahoře ukazující interní skóre a zdrojový slovník (může být vypnuto).</string>
@@ -290,8 +262,6 @@
     <string name="language_switch_key_behavior">Chování klávesy pro přepínání jazyků</string>
     <string name="vibrate_in_dnd_mode">Vibrace v režimu nerušit</string>
     <string name="settings_category_space">Mezerník</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Webová pole pro úpravu (nacházejí se převážně v prohlížečích) jsou velmi častou příčinou problémů s nastavením zobrazování návrhů</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Nezobrazovat návrhy pro webová pole pro úpravu</string>
     <string name="page_start" tools:keep="@string/page_start">Začátek stránky</string>
     <string name="page_end" tools:keep="@string/page_end">Konec stránky</string>
     <string name="page_up" tools:keep="@string/page_up">Stránka nahoru</string>
@@ -300,20 +270,10 @@
     <string name="backspace_reverts_autocorrect">Backspace vrátí automatickou opravu</string>
     <string name="gesture_floating_preview_static">Plovoucí náhled</string>
     <string name="gesture_floating_preview_static_summary">Zobrazit navržené slovo během gest</string>
-    <string name="gesture_floating_preview_dynamic_summary">Přesunout náhled během gesta</string>
-    <string name="gesture_fast_typing_cooldown_instant">Vždy okamžitě začít</string>
     <string name="show_tld_popup_keys_summary">Nahradit vyskakovací okno tečky doménami nejvyšší úrovně při zadávání adres URL a e-mailových adres</string>
     <string name="autospace_after_suggestion">Automatická mezera po výběru návrhu</string>
-    <string name="autospace_after_gesture_typing">Automatická mezera po napsání slova gestem</string>
-    <string name="shift_removes_autospace">Zakázat automatickou mezeru po stisku Shiftu</string>
-    <string name="shift_removes_autospace_summary">Shift odstraní čekající automatickou mezeru</string>
     <string name="show_tld_popup_keys">Zobrazit vyskakovací klávesy domén</string>
     <string name="timestamp_format_title">Formát pro klíč časové značky</string>
-    <string name="auto_correct_shortcuts">Automaticky opravovat zkratky</string>
-    <string name="auto_correct_shortcuts_summary">Pokud je povoleno, mohou být zkratky rozbaleny automatickým opravením</string>
-    <string name="gesture_fast_typing_cooldown">Zpomalení rychlého psaní</string>
-    <string name="gesture_trail_fadeout_duration">Doba do zmizení stopy gesta</string>
-    <string name="autospace_before_gesture_typing">Automatická mezera před napsáním slova gestem</string>
     <string name="suggest_clipboard_content">Navrhovat obsah schránky</string>
     <string name="suggest_clipboard_content_summary">Zobrazit nedávno zkopírovaný obsah jako návrh</string>
     <string name="word_left" tools:keep="@string/word_left">Slovo doleva</string>
@@ -349,7 +309,6 @@
     <string name="label_shift_key_locked" tools:keep="@string/label_shift_key_locked">Caps Lock</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Zobrazit / skrýt panel nástrojů</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Nespojovač s nulovou šířkou</string>
-    <string name="space_swipe_toggle_numpad_entry">Přepnout numerickou klávesnici</string>
     <string name="auto_show_toolbar">Automaticky zobrazit panel nástrojů</string>
     <string name="auto_show_toolbar_summary">Zobrazit panel nástrojů, když je spuštěn vstup nebo vybrán text</string>
     <string name="auto_hide_toolbar">Automaticky skrýt panel nástrojů</string>
@@ -384,7 +343,6 @@
     <string name="label_bin" tools:keep="@string/label_bin">Koš</string>
     <string name="label_delete_key" tools:keep="@string/label_delete_key">Delete</string>
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Shift</string>
-    <string name="prefs_language_swipe_distance">Přepnout vzdálenost přejetí jazyka</string>
     <string name="pinned_toolbar_keys">Vyberte připnuté klávesy v panelu nástrojů</string>
     <string name="quick_pin_toolbar_keys_summary">Toto zakáže další akce dlouhého stisknutí pro klávesy panelu nástrojů, které nejsou připnuty</string>
     <string name="remove_redundant_popups_summary">Zakázat vyskakovací klávesy, které se již nacházejí v základním rozložení klávesnice</string>
@@ -410,9 +368,7 @@
     <string name="show_emoji_descriptions">Při dlouhém podržení zobrazit popis emodži</string>
     <string name="suggest_emojis">Navrhovat emodži</string>
     <string name="suggest_emojis_summary">Použít slovník emodži v normálních návrzích</string>
-    <string name="suggest_punctuation">Návrhy interpunkce</string>
     <string name="space_swipe_hide_keyboard_entry">Skrýt klávesnici</string>
-    <string name="suggest_punctuation_summary">Zobrazit interpunkci, pokud nejsou dostupné žádné jiné návrhy</string>
     <string name="about_wiki_link">Přejít na wiki</string>
     <string name="about_wiki_link_description">Wiki může vylepšit jakýkoli uživatel GitHubu!</string>
     <string name="save_subtype_per_app">Zapamatovat jazyk dle aplikace</string>
@@ -473,11 +429,8 @@
     <string name="gesture_data_please_switch_keyboard">Přepněte prosím na %s</string>
     <string name="gesture_data_share_limit">Pro zabránění překročení limitů velikosti bude exportováno pouze prvních %s slov</string>
     <string name="folded">Složený</string>
-    <string name="custom_punctuation_suggestions">Nastavit návrhy interpunkce</string>
     <string name="space_swipe_touchpad_mode_entry">Režim touchpadu</string>
     <string name="touchpad_sensitivity">Citlivost touchpadu</string>
-    <string name="touchpad_edge_scroll">Posouvání po kraji dotykové plochy</string>
-    <string name="touchpad_edge_scroll_description">Automaticky posouvat při přesunu na kraj klávesnice</string>
     <string name="spell_check_suggestions">Zobrazit návrhy kontroly pravopisu</string>
     <string name="spell_check_suggestions_summary">Při výběru slova s červeným podtržením zobrazit návrhy. Je nutné nastavit aplikaci jako výchozí pro kontrolu pravopisu.</string>
     <string name="prefs_key_gap_scale">Velikost mezery mezi klávesami</string>
@@ -522,14 +475,11 @@
     <string name="gesture_data_swipe_o_scope">Nástroj pro vizualizaci dat o gestech: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="gesture_data_background_gathering_control_message">Nezávisle na nastavení je shromažďování dat na pozadí při používání anonymního režimu zakázáno. Je také zakázáno u vstupních polí označených jako citlivá (hesla, e-maily nebo kdykoli vstupní pole požaduje, aby se klávesnice neučila slova). Shromažďována budou pouze slova, která jsou v hlavním slovníku (vestavěném nebo z &lt;a href=%5$s&gt;repozitáře slovníků&lt;/a&gt;). &lt;br&gt;&lt;br&gt; Pomocí volby &lt;i&gt;%1$s&lt;/i&gt; můžete vybrat, ve kterých aplikacích chcete povolit shromažďování dat na pozadí. Výchozí nastavení zakazuje všechny aplikace s možností povolení pro jednotlivé aplikace. Můžete se rozhodnout místo toho povolit všechny aplikace a zakázat je jednotlivě. Tento postup je pohodlnější, ale automaticky povolí shromažďování dat z nově nainstalovaných aplikací. To by mohlo způsobit shromažďování dat, která jste neočekávali. &lt;br&gt;&lt;br&gt; Pomocí volby &lt;i&gt;%2$s&lt;/i&gt; můžete vyloučit konkrétní citlivá slova. Při zadávání vyloučeného slova gestem indikátor stále zobrazí vyplněnou ikonu („data čekají na uložení“), ale data budou zahozena v okamžiku, kdy by se normálně uložila. Veškerá zablokovaná slova, která již byla uložena před jejich zablokováním, budou při exportu dat zahozena.&lt;br&gt; Upozorňujeme, že shromažďování na pozadí bude shromažďovat pouze slova, která již jsou v hlavním slovníku, takže jediná slova, která pravděpodobně budete muset zablokovat, jsou běžná slova, která by mohla sloužit k vaší osobní identifikaci, jako jsou: vaše jméno, ulice, město, oblast atd. &lt;br&gt;&lt;br&gt; Když je povolena volba &lt;i&gt;%3$s&lt;/i&gt;, data se uloží pouze v případě, že se tak rozhodnete ručně pomocí tlačítka na panelu nástrojů &lt;i&gt;%4$s&lt;/i&gt; (viz níže). Pokud data nejsou uložena, čekající data budou smazána při změně vstupního pole nebo zavření klávesnice.&lt;br&gt; I v tomto režimu nadále platí výjimky pro aplikace a slova. &lt;br&gt;&lt;br&gt; Tlačítko na panelu nástrojů &lt;i&gt;%4$s&lt;/i&gt; lze použít k ovládání shromažďování dat. Účinek stisknutí závisí na aktuálním stavu: Když je shromažďování na pozadí zakázáno, bude povoleno.&lt;br&gt; Dlouhé stisknutí zakáže shromažďování na pět minut.&lt;br&gt; Shromažďování dat na pozadí můžete dříve znovu povolit běžným stisknutím tlačítka.&lt;br&gt; Když je povolena volba &lt;i&gt;%3$s&lt;/i&gt;, čekající data se uloží.&lt;br&gt; V opačném případě budou čekající data zahozena.&lt;br&gt;</string>
     <string name="gesture_data_background_gathering_review_message">Na obrazovce &lt;i&gt;%1$s&lt;/i&gt; můžete kontrolovat a filtrovat shromážděná data, smazat data, která považujete za příliš citlivá, a data sdílet. Tlačítka pro smazání a sdílení se použijí na filtrovaná data nebo na výběr, pokud k označení slov použijete dlouhé stisknutí. (Vezměte na vědomí, že „běžná“ ikona sdílení mimo obrazovku &lt;i&gt;%1$s&lt;/i&gt; bude sdílet pouze data z aktivního shromažďování.)&lt;br&gt; Pořadí sdílených dat je náhodné, takže nelze odvodit nic víc než jen jednotlivá slova.&lt;br&gt; Pokud si chcete prohlédnout kompletní data, která jsou pro dané gesto uložena, můžete je sdílet do souboru a ten načíst v aplikaci &lt;a href=%2$s&gt;Swipe-O-Scope&lt;/a&gt;.</string>
-    <string name="auto_correct_capitalized_suggestions">Automaticky opravit návrhy s velkými písmeny</string>
-    <string name="auto_correct_capitalized_suggestions_description">Po stisknutí klávesy Shift pro použití velkých písmen bude spuštěna automatická oprava</string>
     <string name="prefs_hint_font_scale">Velikost písma nápovědy klávesy</string>
     <string name="about_community_links">Komunitní odkazy</string>
     <string name="about_community_links_description">Motivy, úprava rozložení, diskuze, …</string>
     <string name="subtype_tok">Toki pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Směrové klávesy</string>
-    <string name="space_swipe_toggle_dpad_entry">Přepnout směrové klávesy</string>
     <string name="recent_emojis_cleared">Vymazané nedávné emodži</string>
     <string name="prefs_enable_hardware_keyboard">Podpora hardwarové klávesnice</string>
     <string name="accent_shifted_icon">Zvýrazněná ikona Shift</string>

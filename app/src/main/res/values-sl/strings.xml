@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Z dvojnim dotikom preslednice vstavite piko in za njo presledek"</string>
     <string name="auto_cap">"Samod. velike začetnice"</string>
     <string name="auto_cap_summary">"Prvo besedo stavka piši z veliko začetnico"</string>
-    <string name="edit_personal_dictionary">"Osebni slovar"</string>
     <string name="main_dictionary">"Glavni slovar"</string>
     <string name="prefs_show_suggestions">"Pokaži predloge popravkov"</string>
     <string name="prefs_show_suggestions_summary">"Pokaži predlagane besede med tipkanjem"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Samodejni popravek"</string>
     <string name="auto_correction_summary">"Preslednica in ločila samodejno popravijo napačno vtipkane besede"</string>
     <string name="auto_correction_threshold_mode_off">"Izklopljeno"</string>
-    <string name="auto_correction_threshold_mode_modest">"Zmerno"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agresivno"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Zelo agresivno"</string>
     <string name="bigram_prediction">"Predlogi za naslednjo besedo"</string>
     <string name="bigram_prediction_summary">"Pri predlogu upoštevaj prejšnjo besedo"</string>
     <string name="gesture_input">"Omogoči vnos s potezo"</string>
     <string name="gesture_input_summary">"Vnos besede s podrsavanjem od črke do črke"</string>
     <string name="gesture_preview_trail">"Prikaži pot poteze"</string>
-    <string name="gesture_floating_preview_text">"Dinamični plavajoči predogled"</string>
-    <string name="gesture_space_aware">"Vnos besed s potezami"</string>
-    <string name="gesture_space_aware_summary">"Vnos presledkov pri vnašanju s potezami z drsenjem po preslednici"</string>
     <string name="subtype_en_GB">"angleščina (Združeno kraljestvo)"</string>
     <string name="subtype_en_US">"angleščina (ZDA)"</string>
     <string name="subtype_es_US">"španščina (ZDA)"</string>
@@ -84,15 +77,8 @@
     <string name="settings">"Nastavitve"</string>
     <string name="delete">"Izbriši"</string>
     <string name="version_text">"Različica %1$s"</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Bližnjica:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Jezik:"</string>
-    <string name="user_dict_settings_add_word_hint">"Vnesite besedo"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Izbirna bližnjica"</string>
     <string name="user_dict_settings_edit_dialog_title">"Uredi besedo"</string>
-    <string name="user_dict_settings_all_languages">"Za vse jezike"</string>
-    <string name="user_dict_settings_more_languages">"Več jezikov …"</string>
     <string name="select_input_method">"Izberite način vnosa"</string>
-    <string name="auto_correction_confidence">Interval zaupanja samodejnih popravkov</string>
     <string name="delete_swipe_summary">Podrsaj z vračalke, da izbereš in izbrišeš večje dele besedila naenkrat</string>
     <string name="incognito">Vsiljen prikriti način</string>
     <string name="show_hints">Prikaži namige tipk</string>
@@ -145,6 +131,4 @@
     <string name="use_apps_dict">Poglej imena aplikacij</string>
     <string name="use_apps_dict_summary">Uporabite imena nameščenih aplikacij za predloge in popravke</string>
     <string name="disable_personalized_dicts_message">Opozorilo: Onemogočanje te nastavitve bo izbrisalo naučene podatke</string>
-    <string name="add_to_personal_dictionary_summary">Uporabite osebni slovar naprave za shranjevanje naučenih besed</string>
-    <string name="add_to_personal_dictionary">Dodaj besede v osebni slovar</string>
 </resources>

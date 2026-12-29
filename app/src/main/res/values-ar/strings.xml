@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"يؤدي النقر مرّتين على مفتاح المسافة إلى إدخال نقطة متبوعة بمسافة"</string>
     <string name="auto_cap">"أحرف كبيرة تلقائيًا"</string>
     <string name="auto_cap_summary">"كتابة الحرف الأول من كل جملة بحرف كبير"</string>
-    <string name="edit_personal_dictionary">"القاموس الشخصي"</string>
     <string name="main_dictionary">"القاموس الرئيسي"</string>
     <string name="prefs_show_suggestions">أظهِر اقتراحات التصحيح</string>
     <string name="prefs_show_suggestions_summary">أظهِر الكلمات المقترحة أثناء الكتابة</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"التصحيح التلقائي"</string>
     <string name="auto_correction_summary">"تؤدي المسافة والترقيم إلى تصحيح الكلمات المكتوبة بشكل غير صحيح"</string>
     <string name="auto_correction_threshold_mode_off">أوقف</string>
-    <string name="auto_correction_threshold_mode_modest">"معتدل"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"صارم"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"شديد الصرامة"</string>
     <string name="bigram_prediction">"اقتراحات الكلمات التالية"</string>
     <string name="bigram_prediction_summary">استخدم الكلمة السابقة لتقديم الاقتراحات</string>
     <string name="gesture_input">فعّل الكتابة بالإيماءة</string>
     <string name="gesture_input_summary">"إدخال كلمة من خلال التمرير على الأحرف"</string>
     <string name="gesture_preview_trail">اعرض مسار الإيماءة</string>
-    <string name="gesture_floating_preview_text">"معاينة نصوص متحركة ديناميكية"</string>
-    <string name="gesture_space_aware">عبارة الإيماءة</string>
-    <string name="gesture_space_aware_summary">"إدخال مسافات خلال الإيماءات من خلال تمرير مفتاح المسافة"</string>
     <string name="subtype_en_GB">"الإنجليزية (المملكة المتحدة)"</string>
     <string name="subtype_en_US">"الإنجليزية (الولايات المتحدة)"</string>
     <string name="subtype_es_US">"الإسبانية (الأميركية)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"إعدادات"</string>
     <string name="delete">احذف</string>
     <string name="version_text">الإصدار %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"الاختصار:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"اللغة:"</string>
-    <string name="user_dict_settings_add_word_hint">"اكتب كلمة"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"اختصار اختياري"</string>
     <string name="user_dict_settings_edit_dialog_title">"تعديل كلمة"</string>
-    <string name="user_dict_settings_all_languages">"لجميع اللغات"</string>
-    <string name="user_dict_settings_more_languages">"مزيد من اللغات…"</string>
     <string name="settings_no_limit">بلا حدود</string>
     <string name="ime_settings">إعدادات HeliBoard</string>
     <string name="settings_category_input">الإدخال</string>
@@ -124,7 +111,6 @@
     <string name="autospace_after_punctuation_summary">أدرج مسافةً تلقائيًا بعد علامة الترقيم عند كتابة كلمة جديدة</string>
     <string name="incognito">افرض وضع التخفي</string>
     <string name="abbreviation_unit_minutes">%s د</string>
-    <string name="auto_correction_confidence">ثقة التصحيح التلقائي</string>
     <string name="undo">"تراجع"</string>
     <string name="redo">"إعادة"</string>
     <string name="use_personalized_dicts_summary">"التعلم من اتصالاتك والبيانات التي تكتبها لتحسين الاقتراحات"</string>
@@ -162,7 +148,6 @@
     <string name="select_color_spacebar_text">نص زر المسافة البيضاء</string>
     <string name="about_github_link">الرابط إلى جت هب</string>
     <string name="backup_restore_title">النسخ الاحتياطي والإسترجاع</string>
-    <string name="user_dict_settings_add_weight_value">الوزن:</string>
     <string name="settings_screen_about">عن</string>
     <string name="select_color_spacebar_background">خلفية زر المسافة البيضاء</string>
     <string name="split_spacer_scale">مسافة التقسيم</string>
@@ -172,9 +157,6 @@
     <string name="button_backup">حفظ</string>
     <string name="button_restore">استرجاع</string>
     <string name="secondary_locale">الكتابة متعددة اللغات</string>
-    <string name="load_gesture_library_button_load">حمّل المكتبة</string>
-    <string name="load_gesture_library_button_delete">احذف المكتبة</string>
-    <string name="load_gesture_library">حمّل مكتبة الإيماءة</string>
     <string name="clipboard" tools:keep="@string/clipboard">الحافظة</string>
     <string name="left" tools:keep="@string/left">يسار</string>
     <string name="right" tools:keep="@string/right">يمين</string>
@@ -204,11 +186,9 @@
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">محيط</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">وردي</string>
     <string name="disable_personalized_dicts_message">تحذير: سيؤدي تعطيل هذا الإعداد إلى محُ البيانات التي تم تعلمها</string>
-    <string name="add_to_personal_dictionary">أضف كلمات إلى القاموس الشخصي</string>
     <string name="select_color_key_hint">نص تلميح رئيسي</string>
     <string name="var_toolbar_direction_summary">اعكس الاتجاه عند تحديد نوع فرعي من لوحة المفاتيح من اليمين إلى اليسار</string>
     <string name="var_toolbar_direction">اتجاه شريط الأدوات المتغير</string>
-    <string name="add_to_personal_dictionary_summary">استخدم القاموس الشخصي للجهاز لتخزين الكلمات التي تم تعلمها</string>
     <string name="more_autocorrect_summary">التصحيح التلقائي حتى عندما لا يطلبه حقل الإدخال بشكل صريح</string>
     <string name="backup_restore_message">حفظ أو تحميل من الملف. تحذير: ستؤدي الاستعادة إلى استبدال البيانات الموجودة</string>
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">النيلي</string>
@@ -230,11 +210,6 @@
     <string name="space_swipe_move_cursor_entry">حرّك المؤشر</string>
     <string name="backup_error">خطأ النسخ الاحتياطي: %s</string>
     <string name="restore_error">خطأ في استعادة النسخة الاحتياطية: %s</string>
-    <string name="load_gesture_library_summary">وفّر مكتبة أصلية لتمكين الكتابة بالإيماءات</string>
-    <string name="load_gesture_library_message">ستحتاج إلى مكتبة \'%s\'. قد تتعطل المكتبات غير المتوافقة عند استخدام الكتابة بالإيماءات.
-\n
-\nتحذير: تحميل التعليمات البرمجية الخارجية يمكن أن يشكل خطراً أمنياً. استخدم فقط مكتبة من مصدر تثق به.</string>
-    <string name="checksum_mismatch_message">ملف مكتبة مجهولة. أمتأكد أنك حصلت عليه من مصدر موثوق به وأنه مخصص لـ \'%s\'؟</string>
     <string name="show_popup_keys_title">اعرض المزيد من الحروف مع علامات التشكيل في النافذة المنبثقة</string>
     <string name="show_popup_keys_more">أضف المتغيرات المشتركة</string>
     <string name="show_popup_keys_all">أضف جميع المتغيرات المتاحة</string>
@@ -281,7 +256,6 @@
     <string name="prefs_bottom_padding_scale">مقياس الحشو السفلي</string>
     <string name="hidden_features_message">"► يؤدي الضغط لفترة طويلة على مفاتيح شريط الأدوات المثبتة إلى وظائف إضافية: &lt;br&gt;\n\n • الحافظة ← لصق &lt;br&gt;\n\n • تحرك لليسار/ لليمين ← كلمة يسار/يمين &lt;br&gt;\n\n • التحرك لأعلى/لأسفل ← الصفحة لأعلى/لأسفل &lt;br&gt;\n\n • كلمة يسار/يمين ← بداية/نهاية السطر &lt;br&gt;\n\n • صفحة لأعلى/لأسفل ← بداية/نهاية الصفحة &lt;br&gt;\n\n • نسخة ← قطع &lt;br&gt;\n\n • حدّد كلمة &amp;#8596; حدّد الكل &lt;br&gt;\n\n • تراجع &amp;#8596; إعادة &lt;br&gt; &lt;br&gt;\n\n► يؤدي الضغط لفترة طويلة على المفاتيح في شريط أدوات شريط الاقتراحات إلى تثبيتها على شريط الاقتراحات. &lt;br&gt;&lt;br&gt;\n\n► اضغط لفترة طويلة على مفتاح الفاصلة للوصول إلى عرض الحافظة، أو عرض الرموز التعبيرية، أو الوضع بيد واحدة، أو الإعدادات، أو تبديل اللغة: &lt;br&gt;\n\n • سيختفي عرض الرموز التعبيرية وتبديل اللغة إذا كان لديك المفتاح المقابل ممكّنًا. &lt;ر&gt;\n\n • بالنسبة لبعض التخطيطات، فهو ليس مفتاح الفاصلة، ولكنه المفتاح الموجود في نفس الموضع (على سبيل المثال، إنه \\\'q\\\' لتخطيط Dvorak). &lt;br&gt;&lt;br&gt;\n\n► عند تمكين وضع التصفح المتخفي، لن يتم تعلم أي كلمات، ولن تتم إضافة أي رموز تعبيرية إلى الرسائل الأخيرة. &lt;br&gt;&lt;br&gt;\n\n► اضغط على أيقونة التصفح المتخفي للوصول إلى شريط الأدوات. &lt;br&gt;&lt;br&gt;\n\n► إدخال مفتاح منزلق: اسحب من مفتاح Shift إلى مفتاح آخر لكتابة مفتاح واحد كبير: &lt;br&gt;\n\n  • يعمل هذا أيضًا مع المفتاح \\\'?123\\\' لكتابة رمز واحد من لوحة مفاتيح الرموز، وللمفاتيح ذات الصلة. &lt;br&gt;&lt;br&gt;\n\n► اضغط مع الاستمرار على مفتاح Shift أو مفتاح الرمز، واضغط على مفتاح واحد أو أكثر، ثم حرّر مفتاح Shift أو مفتاح الرمز للعودة إلى لوحة المفاتيح السابقة. &lt;br&gt;&lt;br&gt;\n\n► اضغط لفترة طويلة على أحد الاقتراحات في شريط الاقتراحات لإظهار المزيد من الاقتراحات، ثم اضغط على زر الحذف لإزالة هذا الاقتراح. &lt;br&gt;&lt;br&gt;\n\n► اسحب لأعلى من أحد الاقتراحات لفتح المزيد من الاقتراحات، ثم حرر الاقتراح لتحديده. &lt;br&gt;&lt;br&gt;\n\n► اضغط لفترة طويلة على أحد الإدخالات في سجل الحافظة لتثبيته (احتفظ به في الحافظة حتى تقوم بإلغاء تثبيته). &lt;br&gt;&lt;br&gt;\n\n► اسحب لليسار في عرض الحافظة لإزالة إدخال (باستثناء عندما يكون مثبتًا) &lt;br&gt; &lt;br&gt;\n\n► حدّد النص واضغط على مفتاح Shift للتبديل بين الكلمات الكبيرة والصغيرة والأحرف الكبيرة. &lt;br&gt;&lt;br&gt;\n\n► يمكنك إضافة قواميس عن طريق فتحها في مستكشف الملفات: &lt;br&gt;\n\n  • يعمل هذا فقط مع &lt;i&gt;content-uris&lt;/i&gt; وليس مع &lt;i&gt;file-uris&lt;/i&gt;، مما يعني أنه قد لا يعمل مع بعض مستكشفات الملفات. &lt;br&gt;&lt;br&gt;\n\n► بالنسبة للمستخدمين الذين يقومون بالنسخ الاحتياطي اليدوي مع الوصول إلى الجذر: &lt;br&gt;\n\n  • بدءًا من أندرويد 7، لا يكون ملف التفضيلات المشتركة في الموقع الافتراضي، لأن التطبيق يستخدم %s. يعد ذلك ضروريًا حتى يمكن قراءة الإعدادات قبل إلغاء قفل الجهاز، على سبيل المثال. في التمهيد؛ &lt;ر&gt;\n\n  • الملف موجود في /data/user_de/0/package_id/shared_prefs/ على الرغم من أن هذا قد يعتمد على الجهاز وإصدار Android. &lt;br&gt;&lt;br&gt;\n\n&lt;i&gt;&lt;b&gt;وضع التصحيح / تصحيح APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt;\n\n► اضغط لفترة طويلة على اقتراح لإظهار القاموس المصدر. &lt;br&gt;&lt;br&gt;\n\n► عند استخدام debug APK، يمكنك العثور على إعدادات Debug ضمن التفضيلات المتقدمة، على الرغم من أن الفائدة محدودة باستثناء تفريغ القواميس في السجل. &lt;ر&gt;\n\n  • بالنسبة لإصدار APK، تحتاج إلى النقر على الإصدار في &lt;i&gt;حول&lt;/i&gt; عدة مرات، ثم يمكنك العثور على إعدادات تصحيح الأخطاء في &lt;i&gt;التفضيلات المتقدمة&lt;/i&gt;. &lt;br&gt;\n\n  • عند تمكين &lt;i&gt;إظهار معلومات الاقتراح&lt;/i&gt;، ستحتوي الاقتراحات على بعض الأرقام الصغيرة في الأعلى لإظهار بعض النتائج الداخلية وقاموس المصدر. &lt;br&gt;&lt;br&gt;\n\n► في حالة تعطل التطبيق، سيُطلب منك ما إذا كنت تريد سجلات التعطل عند فتح الإعدادات. &lt;br&gt;&lt;br&gt;\n\n► عند استخدام الكتابة متعددة اللغات، سيُظهر شريط المسافة قيمة الثقة المستخدمة لتحديد اللغة المستخدمة حاليًا. &lt;br&gt;&lt;br&gt;\n\n► ستحتوي الاقتراحات على بعض الأرقام الصغيرة في الأعلى لإظهار بعض النتائج الداخلية وقاموس المصدر (يمكن تعطيله)."</string>
     <string name="gnu_gpl">رخصة جنو العامة v3.0</string>
-    <string name="user_dict_word_already_present">هذه الكلمة موجودة بالفعل في قاموس المستخدم %s. الرجاء كتابة واحدة أخرى.</string>
     <string name="localized_number_row_summary">تفضيل المحلية على الأرقام اللاتينية</string>
     <string name="no_dictionary_message">"بدون قاموس، ستحصل فقط على اقتراحات للنص الذي أدخلته من قبل.&lt;br&gt;\n         يمكنك تنزيل القواميس %1$s، أو التحقق مما إذا كان يمكن تنزيل قاموس لـ \"%2$s\" مباشرةً %3$s."</string>
     <string name="subtype_probhat_bn_BD">%s (بروبهات)</string>
@@ -289,8 +263,6 @@
     <string name="prefs_long_press_symbol_for_numpad">اضغط لفترة طويلة على مفتاح الرموز للوحة الرقمية</string>
     <string name="cut" tools:keep="@string/cut">قصّ</string>
     <string name="subtype_generic_student">%s (طالب)</string>
-    <string name="center_suggestion_text_to_enter">استخدم دائمًا الاقتراح الأوسط</string>
-    <string name="center_suggestion_text_to_enter_summary">عند الضغط على مسافة أو علامات الترقيم، سيتم إدخال الاقتراح الأوسط</string>
     <string name="close_history" tools:keep="@string/close_history">أغلِق سجل الحافظة</string>
     <string name="clipboard_toolbar_keys">حدد مفاتيح شريط أدوات الحافظة</string>
     <string name="subtype_generic_extended">%s (ممتدة)</string>
@@ -311,8 +283,6 @@
     <string name="auto_hide_toolbar_summary">أخفِ شريط الأدوات عندما تصبح الاقتراحات متاحة</string>
     <string name="settings_screen_toolbar">شريط الأدوات</string>
     <string name="emoji" tools:keep="@string/emoji">رمز تعبيري</string>
-    <string name="gesture_fast_typing_cooldown">التباطؤ السريع في الكتابة</string>
-    <string name="gesture_fast_typing_cooldown_instant">ابدأ دائمًا على الفور</string>
     <string name="customize_currencies">تخصيص العملات</string>
     <string name="customize_currencies_detail">عيّن رموز العملة الرئيسية وما يصل إلى 6 رموز عملة ثانوية، مفصولة بمسافة</string>
     <string name="load">حمّل</string>
@@ -328,14 +298,11 @@
     <string name="suggest_clipboard_content">اقترح محتوى الحافظة</string>
     <string name="after_emoji">اختيار الرموز التعبيرية في عرض الرموز التعبيرية</string>
     <string name="after_clip">تحديد إدخال سجل الحافظة</string>
-    <string name="space_swipe_toggle_numpad_entry">بدّل لوحة الأرقام</string>
     <string name="after_symbol_and_space">الضغط على مفتاح الإدخال أو مسافة بعد المفاتيح الأخرى في عرض الرموز</string>
     <string name="switch_keyboard_after">التبديل إلى لوحة المفاتيح الرئيسية بعد…</string>
     <string name="show_popup_keys_main">أضف متغيرات شائعة جدًا (افتراضي)</string>
     <string name="remove_redundant_popups_summary">منع المفاتيح المنبثقة الموجودة بالفعل في التخطيط الأساسي</string>
     <string name="remove_redundant_popups">إزالة النوافذ المنبثقة الزائدة عن الحاجة</string>
-    <string name="gesture_floating_preview_dynamic_summary">نقل المعاينة أثناء الإيماءة</string>
-    <string name="gesture_trail_fadeout_duration">عمر مسار الإيماءة</string>
     <string name="gesture_floating_preview_static_summary">انظر الكلمة المقترحة اثناء الايماء</string>
     <string name="gesture_floating_preview_static">معاينة عائمة</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">صف الأرقام</string>
@@ -358,8 +325,6 @@
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">مسافة (تخطيط الأرقام)</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">الفاصلة المجازية</string>
     <string name="subtype_dru">درغوة (أوراخي)</string>
-    <string name="auto_correct_shortcuts">اختصار التصحيح التلقائي</string>
-    <string name="auto_correct_shortcuts_summary">قد يتم توسيع الاختصارات عند تفعيلها بواسطة التصحيح التلقائي</string>
     <string name="custom_font">تعيين خط مخصص من الملف</string>
     <string name="vibrate_in_dnd_mode">اهتزاز في وضع عدم الازعاج</string>
     <string name="subtype_generic_phonetic">%s (صوتي)</string>
@@ -373,7 +338,6 @@
     <string name="prefs_side_padding_scale">مقياس الحشو الجانبي</string>
     <string name="delete_confirmation">هل تريد حذف %s حقًا؟</string>
     <string name="split" tools:keep="@string/split">تقسيم لوحة المفاتيح</string>
-    <string name="prefs_language_swipe_distance">بدّل مسافة التمرير للغة</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">المفاتيح الوظيفية (شاشة كبيرة)</string>
     <string name="name_invalid">اسم غير صالح</string>
     <string name="settings_screen_secondary_layouts">تخطيطات ثانوية</string>
@@ -387,16 +351,10 @@
     <string name="show_tld_popup_keys">أظهِر مفاتيح TLD المنبثقة</string>
     <string name="show_tld_popup_keys_summary">استبدل مفتاح الفترة المنبثقة مع مجالات المستوى الأعلى عند كتابة عناوين URL وعناوين البريد الإلكتروني</string>
     <string name="after_numpad_and_space">الضغط على إدخال أو مساحة بعد مفاتيح أخرى في لوحة الأرقام</string>
-    <string name="prefs_always_show_suggestions_except_web_text">لا تعرض دائمًا اقتراحات لحقول تحرير الويب</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">صف الرقم (أساسي)</string>
     <string name="settings_category_space">المسافة</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">تعتبر حقول تحرير الويب (الموجودة في غالب المتصفحات) سببًا شائعًا جدًا للمشكلات المتعلقة بإعداد اقتراحات العرض دائمًا</string>
-    <string name="autospace_before_gesture_typing">مسافة تلقائية قبل إيماءة كتابة كلمة</string>
-    <string name="autospace_after_gesture_typing">مسافة تلقائية بعد إيماءة كتابة كلمة</string>
-    <string name="shift_removes_autospace_summary">يقوم التحويل بإزالة المسافة تلقائية المعلقة</string>
     <string name="autospace_after_suggestion">مسافة تلقائية بعد اختيار اقتراح</string>
     <string name="backspace_reverts_autocorrect">يعود المسافة الخلفية إلى التصحيح التلقائي</string>
-    <string name="shift_removes_autospace">لا مسافة تلقائية عند الضغط على تحويل</string>
     <string name="timestamp_format_title">تنسيق لمفتاح الطابع الزمني</string>
     <string name="subtype_dag">دغبانية</string>
     <string name="subtype_st">السوتية</string>
@@ -417,8 +375,6 @@
     <string name="show_emoji_descriptions">أظهر وصف الرموز التعبيرية عند الضغط مطولاً</string>
     <string name="suggest_emojis">اقترح رموز التعبيرية</string>
     <string name="suggest_emojis_summary">استخدم قاموس الرموز التعبيرية في الاقتراحات العادية</string>
-    <string name="suggest_punctuation">اقتراحات علامات الترقيم</string>
-    <string name="suggest_punctuation_summary">أظهر علامات الترقيم عندما لا تتوفر اقتراحات أخرى</string>
     <string name="space_swipe_hide_keyboard_entry">أخفِ لوحة مفاتيح</string>
     <string name="about_wiki_link">اذهب إلى Github</string>
     <string name="about_wiki_link_description">يمكن تحسين الويكي من خلال أي مستخدم Github!</string>
@@ -480,11 +436,8 @@
     <string name="gesture_data_please_switch_keyboard">يُرجى التبديل إلى %s</string>
     <string name="gesture_data_share_limit">لتجنب تجاوز حدود الحجم، سيتم تصدير أول %s كلمة فقط</string>
     <string name="folded">مطوي</string>
-    <string name="custom_punctuation_suggestions">عيّن اقتراحات علامات الترقيم</string>
     <string name="space_swipe_touchpad_mode_entry">وضع لوحة اللمس</string>
     <string name="touchpad_sensitivity">حساسية لوحة اللمس</string>
-    <string name="touchpad_edge_scroll_description">مرّر تلقائيًا عند السحب إلى حافة لوحة المفاتيح</string>
-    <string name="touchpad_edge_scroll">تمرير حافة لوحة اللمس</string>
     <string name="spell_check_suggestions">أظهر اقتراحات التدقيق الإملائي</string>
     <string name="spell_check_suggestions_summary">أظهر الاقتراحات عند تحديد كلمة تحتها خط أحمر. يتطلب تعيين التطبيق كمدقق إملائي افتراضي.</string>
     <string name="prefs_key_gap_scale">مقياس مسافة المفاتيح</string>
@@ -529,14 +482,11 @@
     <string name="gesture_data_add_key">أضف شريط الأدوات</string>
     <string name="gesture_data_no_known_dict">يقتصر جمع المعلومات في الخلفية على الكلمات الواردة من القواميس المدمجة أو المتوفرة في &lt;a href=%s&gt;مستودع القواميس&lt;/a&gt;. ولا يوجد لديك حاليًا أي قاموس من هذا النوع مُفعّل.</string>
     <string name="gesture_data_swipe_o_scope">أداة لتصور بيانات الإيماءات: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
-    <string name="auto_correct_capitalized_suggestions">اقتراحات التصحيح التلقائي للأحرف الكبيرة</string>
-    <string name="auto_correct_capitalized_suggestions_description">بعد الضغط على مفتاح «Shift» لتحويل الاقتراحات إلى أحرف كبيرة، ستُفعَّل ميزة التصحيح التلقائي</string>
     <string name="prefs_hint_font_scale">مقياس خط التلميحات الرئيسية</string>
     <string name="about_community_links">روابط المجتمع</string>
     <string name="about_community_links_description">السمات، محرِّر التخطيط، المناقشات، …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">لوحة الاتجاهات</string>
-    <string name="space_swipe_toggle_dpad_entry">بدّل لوحة الاتجاهات</string>
     <string name="recent_emojis_cleared">مُحت الرموز التعبيرية الحديثة</string>
     <string name="prefs_enable_hardware_keyboard">دعم لوحات المفاتيح المادية</string>
     <string name="accent_shifted_icon">رمز «shift» مع علامة التشديد</string>

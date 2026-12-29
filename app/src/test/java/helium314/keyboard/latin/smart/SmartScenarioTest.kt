@@ -5,6 +5,8 @@ import helium314.keyboard.latin.smartcorrect.ContextReviser
 import helium314.keyboard.latin.smartcorrect.CorrectionMemory
 import helium314.keyboard.latin.smartcorrect.PersonalNgram
 import org.junit.Assume.assumeTrue
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.fail
@@ -13,6 +15,7 @@ import kotlin.test.fail
  * The whole smart autocorrect with the real language model, on the edge cases in smart/tests/edge_cases.tsv.
  * Skipped unless the real model is available (see [RealLm]). Writes a report to build/smart-report/.
  */
+@RunWith(RobolectricTestRunner::class) // the model loader writes to the Android log
 class SmartScenarioTest {
     private val root = generateSequence(File("").absoluteFile) { it.parentFile }.first { File(it, "smart/tests").isDirectory }
     private val reportDir = File(root, "app/build/smart-report").apply { mkdirs() }
@@ -30,6 +33,7 @@ class SmartScenarioTest {
     fun sim(setup: String): TypingSim {
         val personal = PersonalNgram()
         var rev = 3
+        var caps = true
         val pre = ArrayList<String>()
         for (part in setup.split(' ').filter { it.isNotEmpty() }) {
             when {
@@ -37,6 +41,7 @@ class SmartScenarioTest {
                     val (word, n) = w.split('*').let { it[0] to (it.getOrNull(1)?.toInt() ?: 1) }
                     repeat(n) { personal.learn(emptyList(), word) }
                 }
+                part == "nocaps" -> caps = false // no automatic capitals, like in a search box
                 part.startsWith("rev:") -> rev = part.removePrefix("rev:").toInt()
                 // typed before, with symbol fixes switched off ('_' for a space), learning as usual
                 part.startsWith("off:") -> pre += part.removePrefix("off:").replace('_', ' ')
@@ -44,7 +49,7 @@ class SmartScenarioTest {
         }
         val memory = CorrectionMemory()
         for (t in pre) TypingSim(RealLm.lm!!, RealLm.dict, personal, memory, reviseCount = rev, symbolsOn = false).type(t)
-        return TypingSim(RealLm.lm!!, RealLm.dict, personal, memory, reviseCount = rev)
+        return TypingSim(RealLm.lm!!, RealLm.dict, personal, memory, reviseCount = rev, autoCaps = caps)
     }
 
     @Test fun edgeCases() {

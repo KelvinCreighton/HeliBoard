@@ -25,7 +25,6 @@
     <string name="use_double_space_period_summary">"স্পেচবাৰত দুবাৰ টিপিলে এডাল দাড়ি বহুৱাই তাৰ পিছত এটা স্পেচ ভৰায়"</string>
     <string name="auto_cap">"স্বয়ং-বৰফলাকৰণ"</string>
     <string name="auto_cap_summary">"প্ৰতিটো বাক্যৰ প্ৰথমটো শব্দৰ প্ৰথম আখৰটো বৰফলাৰ কৰক"</string>
-    <string name="edit_personal_dictionary">"ব্যক্তিগত অভিধান"</string>
     <string name="main_dictionary">"মুখ্য অভিধান"</string>
     <string name="prefs_show_suggestions">"শুধৰণিৰ পৰামৰ্শবোৰ দেখুৱাওক"</string>
     <string name="prefs_show_suggestions_summary">"টাইপ কৰি থাকোঁতে পৰামৰ্শৰ শব্দবোৰ দেখুৱাওক"</string>
@@ -34,17 +33,11 @@
     <string name="autocorrect">"স্বয়ং-সংশোধন"</string>
     <string name="auto_correction_summary">"স্পেচবাৰ আৰু যতিচিহ্নই ভুলকৈ টাইপ কৰা শব্দবোৰ স্বয়ংক্ৰিয়ভাৱে শুদ্ধ কৰে"</string>
     <string name="auto_correction_threshold_mode_off">"অফ কৰক"</string>
-    <string name="auto_correction_threshold_mode_modest">"পৰিমিত"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"আগ্ৰাসী"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"অতি আগ্ৰাসী"</string>
     <string name="bigram_prediction">"পৰৱৰ্তী শব্দৰ পৰামৰ্শসমূহ"</string>
     <string name="bigram_prediction_summary">"পৰামৰ্শ প্ৰদান কৰিবলৈ পূৰ্বৱৰ্তী শব্দটো ব্যৱহাৰ কৰক"</string>
     <string name="gesture_input">"স্পৰ্শ লিখন সক্ষম কৰক"</string>
     <string name="gesture_input_summary">"আখৰৰ ওপৰেৰে আঙুলি পিছলাই শব্দ লিখক"</string>
     <string name="gesture_preview_trail">"আঙুলি পিছলাই দিয়া নিৰ্দেশসমূহৰ গতিপথৰ চিহ্ন দেখুৱাওক"</string>
-    <string name="gesture_floating_preview_text">"গতিশীল প্ৰবাহিত পূৰ্বদৰ্শন"</string>
-    <string name="gesture_space_aware">"আঙুলি পিছলাই দিয়া নিৰ্দেশেৰে বাক্যাংশ লিখক"</string>
-    <string name="gesture_space_aware_summary">"আঙুলি পিছলাই দিয়া নিৰ্দেশ দিওঁতে স্পেচ কীটোৰ ওপৰেৰে আঙুলি পিছলাই স্পেচ দিয়ক"</string>
     <string name="add">"যোগ কৰক"</string>
     <string name="remove">"আঁতৰাওক"</string>
     <string name="save">"ছেভ কৰক"</string>
@@ -64,13 +57,7 @@
     <string name="dictionary_available">"অভিধান উপলব্ধ"</string>
     <string name="settings">"ছেটিংসমূহ"</string>
     <string name="delete">"মচক"</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"শ্বৰ্টকাট:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"ভাষা:"</string>
-    <string name="user_dict_settings_add_word_hint">"কোনো শব্দ লিখক"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"ঐচ্ছিক শ্বৰ্টকাট"</string>
     <string name="user_dict_settings_edit_dialog_title">"শব্দ সম্পাদনা কৰক"</string>
-    <string name="user_dict_settings_all_languages">"সকলো ভাষাৰ বাবে"</string>
-    <string name="user_dict_settings_more_languages">"অধিক ভাষা…"</string>
     <string name="undo">"আনডু কৰক"</string>
     <string name="redo">"ৰিডু"</string>
 </resources>

@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"സ്‌പെയ്‌സ് ബാറിൽ ഇരട്ട ടാപ്പുചെയ്യുന്നത്, ഒരു സ്‌പെയ്‌സിന് മുമ്പായി വിരാമം ഇടുന്നു"</string>
     <string name="auto_cap">"സ്വയം വലിയക്ഷരമാക്കുക"</string>
     <string name="auto_cap_summary">"ഓരോ വാക്യത്തിന്റെയും ആദ്യ പദം വലിയക്ഷരമാക്കുക"</string>
-    <string name="edit_personal_dictionary">"വ്യക്തിഗത നിഘണ്ടു"</string>
     <string name="main_dictionary">"പ്രധാന നിഘണ്ടു"</string>
     <string name="prefs_show_suggestions">"തിരുത്തലുകൾ കാണിക്കുക"</string>
     <string name="prefs_show_suggestions_summary">"ടൈപ്പുചെയ്യുമ്പോൾ നിർദ്ദേശിച്ച വാക്കുകൾ പ്രദർശിപ്പിക്കുക"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"സ്വയം തിരുത്തൽ"</string>
     <string name="auto_correction_summary">"തെറ്റായി ടൈപ്പുചെയ്‌ത വാക്കുകളിൽ സ്‌പെയ്‌സ് ബാറും ചിഹ്‌നവും സ്വയമേവ തിരുത്തുന്നു"</string>
     <string name="auto_correction_threshold_mode_off">"ഓഫാക്കുക"</string>
-    <string name="auto_correction_threshold_mode_modest">"മിതമായി"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"നിർബന്ധിതമായി"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"വളരെ നിർബന്ധിതമായി"</string>
     <string name="bigram_prediction">"അടുത്ത-പദ നിർദ്ദേശങ്ങൾ"</string>
     <string name="bigram_prediction_summary">"നിർദ്ദേശങ്ങൾ സൃഷ്‌ടിക്കാൻ മുമ്പത്തെ പദം ഉപയോഗിക്കുക"</string>
     <string name="gesture_input">"ജെസ്റ്റർടൈപ്പിംഗ് സജീവമാക്കുക"</string>
     <string name="gesture_input_summary">"അക്ഷരങ്ങളിലൂടെ സ്ലൈഡ് ചെയ്‌തുകൊണ്ട് ഒരു പദം ടൈപ്പുചെയ്യുക"</string>
     <string name="gesture_preview_trail">"വിരൽചലന ട്രെയിൽ കാണിക്കുക"</string>
-    <string name="gesture_floating_preview_text">"ചലനാത്മക ഫ്ലോട്ടിംഗ് പ്രിവ്യൂ"</string>
-    <string name="gesture_space_aware">"ഫ്രെയ്‌സ് വിരൽചലനം"</string>
-    <string name="gesture_space_aware_summary">"വിരൽചലിത ടൈപ്പിംഗിൽ, സ്പെയ്‌സ് കീയിലേക്ക് വിരലുകൾ ചലിപ്പിച്ച് സ്‌പെയ്‌സുകൾ നൽകുക"</string>
     <string name="subtype_en_GB">"ഇംഗ്ലീഷ് (യുകെ)"</string>
     <string name="subtype_en_US">"ഇംഗ്ലീഷ് (യുഎസ്)"</string>
     <string name="subtype_es_US">"സ്‌പാനിഷ് (യുഎസ്)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"ക്രമീകരണം"</string>
     <string name="delete">"ഇല്ലാതാക്കുക"</string>
     <string name="version_text">വേർഷൻ %1$s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"കുറുക്കുവഴി:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"ഭാഷ:"</string>
-    <string name="user_dict_settings_add_word_hint">"ഒരു പദം ടൈപ്പുചെയ്യുക"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"ഓപ്‌ഷണൽ കുറുക്കുവഴി"</string>
     <string name="user_dict_settings_edit_dialog_title">"പദം എഡിറ്റുചെയ്യുക"</string>
-    <string name="user_dict_settings_all_languages">"എല്ലാ ഭാഷകൾക്കുമായി"</string>
-    <string name="user_dict_settings_more_languages">"കൂടുതൽ ഭാഷകൾ…"</string>
     <string name="settings_category_miscellaneous">വിവിധ</string>
     <string name="settings_no_limit">പരിധിയില്ല</string>
     <string name="clipboard_history_retention_time">ചരിത്രം സൂക്ഷിക്കുന്ന സമയം</string>
@@ -123,7 +110,6 @@
     <string name="settings_category_input">ഇൻപുട്ട്</string>
     <string name="settings_category_additional_keys">അധിക കീകൾ</string>
     <string name="settings_category_correction">തിരുത്തലുകൾ</string>
-    <string name="auto_correction_confidence">യാന്ത്രിക-തിരുത്തൽ ആത്മവിശ്വാസം</string>
     <string name="select_input_method">"ഇൻപുട്ട് രീതി തിരഞ്ഞെടുക്കുക"</string>
     <string name="undo">"പഴയപടിയാക്കുക"</string>
     <string name="redo">"വീണ്ടും ചെയ്യുക"</string>

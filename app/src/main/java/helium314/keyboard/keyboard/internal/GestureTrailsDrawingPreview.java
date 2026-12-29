@@ -25,6 +25,9 @@ import helium314.keyboard.keyboard.PointerTracker;
  * Draw preview graphics of multiple gesture trails during gesture input.
  */
 public final class GestureTrailsDrawingPreview extends AbstractDrawingPreview implements Runnable {
+    /** how long the line takes to fade */
+    public static final int FADEOUT_DURATION = 800; // millisecond
+
     private final SparseArray<GestureTrailDrawingPoints> mGestureTrails = new SparseArray<>();
     private final GestureTrailDrawingParams mDrawingParams;
     private final Paint mGesturePaint;

@@ -20,35 +20,28 @@
     <string name="settings_no_limit">کوئی حد نہیں</string>
     <string name="use_personalized_dicts">نجی بݨاۓ سجھا</string>
     <string name="main_dictionary">مکھ لغت</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">بہت پرجوش</string>
     <string name="subtype_hi_Latn">ہِنگریزی</string>
     <string name="subtype_emoji">ایموجی</string>
     <string name="keyboard_layout_set">کیبورڈ دی چوݨ</string>
     <string name="delete">مٹاؤ</string>
-    <string name="user_dict_settings_add_locale_option_name">بولی</string>
     <string name="auto_cap">خود بخود اکھر کیپیٹل ورتݨ</string>
     <string name="auto_correction_threshold_mode_off">بند</string>
-    <string name="auto_correction_threshold_mode_aggressive">بہت</string>
     <string name="add">شامل کرو</string>
     <string name="autocorrect">خود بخود درستی</string>
-    <string name="auto_correction_threshold_mode_modest">مدھ</string>
     <string name="remove">ہٹاؤ</string>
     <string name="save">سامبھو</string>
     <string name="button_default">مول</string>
     <string name="setup_finish_action">پورا ہویا</string>
     <string name="subtype_locale">بولی</string>
     <string name="settings">سیٹنگاں</string>
-    <string name="user_dict_settings_add_shortcut_option_name">شورٹکٹ:</string>
     <string name="use_double_space_period">دو خالی تھاں ڈنڈی</string>
     <string name="settings_screen_gesture">سنکیت نال اینپُٹ کرن</string>
-    <string name="edit_personal_dictionary">نجی لغت</string>
     <string name="layout_number" tools:keep="@string/layout_number">نمبر</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">ہلکا</string>
     <string name="label_done_key">نبڑیا</string>
     <string name="action_none">کوئی نہیں</string>
     <string name="dictionary_settings_category">لغات</string>
     <string name="dictionary_link_text">اتھے</string>
-    <string name="user_dict_settings_add_weight_value">وزن:؜</string>
     <string name="theme_name_user" tools:keep="@string/theme_name_user">ورتݨ والے دی چوݨ</string>
     <string name="label_send_key">بھیجو</string>
     <string name="label_search_key">کھوجو</string>

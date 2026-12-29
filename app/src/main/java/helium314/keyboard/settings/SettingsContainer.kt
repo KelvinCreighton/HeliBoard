@@ -75,8 +75,7 @@ private fun createSettings(context: Context) = createAboutSettings(context) + cr
 object SettingsWithoutKey {
     const val LANGUAGES = "languages"
     const val DESIGNER = "keyboard_designer"
-    const val DICTIONARIES = "dictionaries"
-    const val EDIT_PERSONAL_DICTIONARY = "edit_personal_dictionary"
+    const val MY_WORDS = "my_words_screen"
     const val PROFILES = "profiles_screen"
     const val TEXT_SHORTCUTS = "text_shortcuts_screen"
     const val SMART_CORRECT_RESET = "smart_correct_reset"
@@ -91,7 +90,6 @@ object SettingsWithoutKey {
     const val SAVE_LOG = "save_log"
     const val BACKUP_RESTORE = "backup_restore"
     const val DEBUG_SETTINGS = "screen_debug"
-    const val LOAD_GESTURE_LIB = "load_gesture_library"
     const val BACKGROUND_IMAGE = "background_image"
     const val BACKGROUND_IMAGE_LANDSCAPE = "background_image_landscape"
     const val CUSTOM_FONT = "custom_font"

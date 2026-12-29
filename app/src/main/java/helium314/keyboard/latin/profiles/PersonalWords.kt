@@ -12,11 +12,15 @@ import helium314.keyboard.latin.dictionary.UserBinaryDictionary
 import helium314.keyboard.latin.utils.Log
 import kotlinx.serialization.Serializable
 import java.io.File
-import java.util.Locale
 import java.util.concurrent.CopyOnWriteArraySet
 
 @Serializable
-data class PersonalWord(val word: String, val frequency: Int, val locale: String?, val shortcut: String?)
+data class PersonalWord(val word: String, val frequency: Int = DEFAULT_FREQUENCY, val locale: String? = null, val shortcut: String? = null) {
+    companion object {
+        /** what Android's own editor uses */
+        const val DEFAULT_FREQUENCY = 250
+    }
+}
 
 /**
  * The personal dictionary of the current profile. The first profile uses the one of Android, like the keyboard always did.
@@ -66,32 +70,34 @@ object PersonalWords {
         return store.readableDatabase.query(TABLE, projection, selection, args, null, null, sort)
     }
 
-    fun delete(context: Context, selection: String, args: Array<String>) {
+    /** false if it could not be deleted: Android lets only the keyboard in use change its dictionary */
+    fun delete(context: Context, word: PersonalWord): Boolean = runCatching {
+        val args = mutableListOf(word.word, word.frequency.toString())
+        val locale = if (word.locale == null) "${Words.LOCALE} IS NULL" else { args.add(word.locale); "${Words.LOCALE}=?" }
+        val shortcut = if (word.shortcut.isNullOrEmpty()) "(${Words.SHORTCUT} IS NULL OR ${Words.SHORTCUT}='')"
+            else { args.add(word.shortcut); "${Words.SHORTCUT}=?" }
+        val selection = "${Words.WORD}=? AND ${Words.FREQUENCY}=? AND $locale AND $shortcut"
         val store = store(context, Profiles.currentId)
-        if (store == null) context.contentResolver.delete(Words.CONTENT_URI, selection, args)
-        else {
-            store.writableDatabase.delete(TABLE, selection, args)
-            onChanged()
-        }
+        if (store == null) context.contentResolver.delete(Words.CONTENT_URI, selection, args.toTypedArray()) > 0
+        else (store.writableDatabase.delete(TABLE, selection, args.toTypedArray()) > 0).also { onChanged() }
+    }.getOrElse { Log.w(TAG, "can't delete word", it); false }
+
+    /** false if it could not be added, see [delete] */
+    fun add(context: Context, word: PersonalWord): Boolean = runCatching {
+        val store = store(context, Profiles.currentId)
+        // some devices have no personal dictionary: that throws
+        if (store == null) context.contentResolver.insert(Words.CONTENT_URI, word.toValues()) != null
+        else (store.add(word) >= 0).also { onChanged() }
+    }.getOrElse { Log.w(TAG, "can't add word", it); false }
+
+    private fun PersonalWord.toValues() = ContentValues(4).also {
+        it.put(Words.WORD, word)
+        it.put(Words.FREQUENCY, frequency.coerceIn(0, 255))
+        it.put(Words.LOCALE, locale)
+        it.put(Words.SHORTCUT, shortcut)
     }
 
-    fun add(context: Context, word: String, frequency: Int, shortcut: String?, locale: Locale?) {
-        val store = store(context, Profiles.currentId)
-        if (store == null) Words.addWord(context, word, frequency, shortcut, locale)
-        else {
-            store.add(PersonalWord(word, frequency, locale?.toString(), shortcut))
-            onChanged()
-        }
-    }
-
-    private fun Store.add(word: PersonalWord) {
-        val values = ContentValues(4)
-        values.put(Words.WORD, word.word)
-        values.put(Words.FREQUENCY, word.frequency.coerceIn(0, 255))
-        values.put(Words.LOCALE, word.locale)
-        values.put(Words.SHORTCUT, word.shortcut)
-        writableDatabase.insert(TABLE, null, values)
-    }
+    private fun Store.add(word: PersonalWord): Long = writableDatabase.insert(TABLE, null, word.toValues())
 
     fun getAll(context: Context, profileId: String = Profiles.currentId): List<PersonalWord> = try {
         val words = mutableListOf<PersonalWord>()
@@ -114,12 +120,7 @@ object PersonalWords {
         if (store == null) {
             val existing = getAll(context, profileId).mapTo(HashSet()) { Triple(it.word, it.locale, it.shortcut.orEmpty()) }
             words.filter { Triple(it.word, it.locale, it.shortcut.orEmpty()) !in existing }.forEach {
-                val values = ContentValues(4)
-                values.put(Words.WORD, it.word)
-                values.put(Words.FREQUENCY, it.frequency)
-                values.put(Words.LOCALE, it.locale)
-                values.put(Words.SHORTCUT, it.shortcut)
-                runCatching { context.contentResolver.insert(Words.CONTENT_URI, values) }
+                runCatching { context.contentResolver.insert(Words.CONTENT_URI, it.toValues()) }
             }
         } else {
             val db = store.writableDatabase

@@ -81,7 +81,7 @@ public class TouchpadHandler {
         }
 
         // Edge Scrolling
-        if (sv.mTouchpadEdgeScroll && handleEdgeScrolling(x, y)) {
+        if (handleEdgeScrolling(x, y)) {
             return;
         }
 

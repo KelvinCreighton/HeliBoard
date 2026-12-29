@@ -23,7 +23,7 @@
     <!-- Option to suggest emojis -->
     <string name="suggest_emojis">Suggest emojis</string>
     <!-- Description for option to suggest emojis -->
-    <string name="suggest_emojis_summary">Use emoji dictionary in normal suggestions</string>
+    <string name="suggest_emojis_summary">Show matching emojis while you type</string>
     <!-- Option to perform inline emoji search -->
     <string name="inline_emoji_search">Inline emoji search</string>
     <!-- Description for option to perform inline emoji search -->
@@ -97,11 +97,7 @@
     <!-- Option name for enabling the use by the keyboards of sent/received messages, e-mail and typing history to improve suggestion accuracy -->
     <string name="use_personalized_dicts">Learn from your typing</string>
     <!-- Dialog message informing that dictionaries will be deleted on changing the setting -->
-    <string name="disable_personalized_dicts_message">Warning: Disabling this setting will clear learned data</string>
-    <!-- Option name for adding learned words to personal dictionary -->
-    <string name="add_to_personal_dictionary">Add learned words to the personal dictionary</string>
-    <!-- Description for option to add learned words to system-wide user dictionary -->
-    <string name="add_to_personal_dictionary_summary">Other apps and keyboards on this phone can use them too</string>
+    <string name="disable_personalized_dicts_message">This also deletes the words and corrections learned so far. My words and your shortcuts stay.</string>
     <!-- Option name for enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space -->
     <string name="use_double_space_period">Double space for a period</string>
     <!-- Description for option enabling or disabling the double-space period feature that lets double tap on spacebar insert a period followed by a space -->
@@ -110,8 +106,6 @@
     <string name="auto_cap">Capitalize sentences</string>
     <!-- Description for option to enable auto capitalization of sentences -->
     <string name="auto_cap_summary">Start each sentence with a capital letter</string>
-    <!-- Option to edit personal dictionary.-->
-    <string name="edit_personal_dictionary">Personal dictionary</string>
     <!-- Name of the main dictionary, as opposed to auxiliary dictionaries (medical/entertainment/sports...) -->
     <string name="main_dictionary">Main dictionary</string>
     <!-- Option to enable showing suggestions -->
@@ -121,11 +115,7 @@
     <!-- Option to override app flag to not show suggestions -->
     <string name="prefs_always_show_suggestions">Show suggestions in every app</string>
     <!-- Description for override app flag to not show suggestions -->
-    <string name="prefs_always_show_suggestions_summary">Even if the app asks for none. This can cause problems in some apps.</string>
-    <!-- Option to not override the above flags for InputType.WEB_EDIT_TEXT -->
-    <string name="prefs_always_show_suggestions_except_web_text">Except on web pages</string>
-    <!-- Description for prefs_always_show_suggestions_except_web_text -->
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Web pages are where this most often causes problems</string>
+    <string name="prefs_always_show_suggestions_summary">Even if the app asks for none, but not on web pages. This can cause problems in some apps.</string>
     <!-- Option to block potentially offensive words to be shown -->
     <string name="prefs_block_potentially_offensive_title">Block offensive words</string>
     <!-- Summary for option to block potentially offensive words to be shown -->
@@ -133,59 +123,26 @@
     <!-- Option to enable auto correction -->
     <string name="autocorrect">Autocorrect</string>
     <!-- Description for auto correction -->
-    <string name="auto_correction_summary">Spacebar and punctuation automatically correct mistyped words</string>
+    <string name="auto_correction_summary">Fixes typos when you press space or punctuation</string>
     <!-- Option to enable auto correction for many fields that do not request auto correction -->
     <string name="more_autocorrect">Autocorrect in more places</string>
     <!-- Description for more_autocorrect -->
     <string name="more_autocorrect_summary">Also correct in text fields that don’t ask for it</string>
-    <!-- Option to change the confidence level of the auto correction -->
-    <string name="auto_correction_confidence">How readily basic autocorrect corrects</string>
-    <!-- Option to enable auto correction for shortcuts (will correct shortcut to the actual word) -->
-    <string name="auto_correct_shortcuts">Expand shortcuts</string>
-    <!-- Description for auto_correct_shortcuts -->
-    <string name="auto_correct_shortcuts_summary">Autocorrect can replace the shortcuts from your personal dictionary</string>
-    <!-- Option to enable auto correction for for capitalized suggestions (by pressing shift) -->
-    <string name="auto_correct_capitalized_suggestions">Keep capitals chosen with shift</string>
-    <!-- Description for auto_correct_capitalized_suggestions -->
-    <string name="auto_correct_capitalized_suggestions_description">If you press shift to capitalize the suggestions, autocorrect uses the capitalized word</string>
     <!-- Option to undo auto correction with backspace -->
     <string name="smart_correct_previous_word">Fix earlier words</string>
-    <string name="smart_correct_previous_word_summary">Keeps rechecking the last words as the sentence goes on, e.g. its up there → it\'s up there</string>
-    <string name="smart_correct_previous_word_count">Words to recheck</string>
-    <string name="smart_correct_symbol_fix">Fix symbols typed for letters</string>
-    <string name="smart_correct_symbol_fix_summary">A symbol hit instead of a letter is corrected like a typo, e.g. mo.ent → moment, tha5s → that\'s. Punctuation waits for the space to see if the word goes on</string>
+    <string name="smart_correct_previous_word_summary">Keeps rechecking the last words as the sentence goes on, e.g. we left there bags → we left their bags</string>
     <string name="smart_correct_cautious" translatable="false">Cautious: only when very sure</string>
     <string name="smart_correct_balanced" translatable="false">Balanced</string>
     <string name="smart_correct_eager" translatable="false">Eager: corrects more, sometimes wrongly</string>
-    <string name="smart_correct_reset_confirm" translatable="false">Forget everything the smart autocorrect learned from your typing?</string>
-    <plurals name="smart_correct_words">
-        <item quantity="one">The last word</item>
-        <item quantity="other">The last %d words</item>
-    </plurals>
+    <string name="smart_correct_reset_confirm" translatable="false">Delete every word and correction the keyboard learned from your typing? This can\'t be undone. My words, your shortcuts and all settings stay.</string>
     <string name="backspace_reverts_autocorrect">Undo a correction with delete</string>
     <string name="backspace_reverts_autocorrect_summary">Pressing delete right after a correction brings back what you typed, including fixes to earlier words</string>
     <!-- Option to disable auto correction. -->
     <string name="auto_correction_threshold_mode_off">Off</string> <!-- todo: rename to generic_off or sth -->
-    <!-- Option to suggest auto correction suggestions modestly. Auto-corrects only to a word which has small edit distance from typed word. -->
-    <string name="auto_correction_threshold_mode_modest">Modest</string>
-    <!-- Option to suggest auto correction suggestions aggressively. Auto-corrects to a word which has even large edit distance from typed word. -->
-    <string name="auto_correction_threshold_mode_aggressive">Aggressive</string>
-    <!-- Option to suggest auto correction suggestions very aggressively. Auto-corrects to a word which has even large edit distance from typed word. -->
-    <string name="auto_correction_threshold_mode_very_aggressive">Very aggressive</string>
-    <!-- Option to show the text to be entered as the middle middle suggestion -->
-    <string name="center_suggestion_text_to_enter">Always use the middle suggestion</string>
-    <!-- Description for the center text to enter setting -->
-    <string name="center_suggestion_text_to_enter_summary">Space or punctuation types the suggestion in the middle</string>
     <!-- Option to enable using next word suggestions. After the user types a space, with this option on, the keyboard will try to predict the next word. -->
     <string name="bigram_prediction">Suggest the next word</string>
     <!-- Description for "next word suggestion" option. This displays suggestions even when there is no input, based on the previous word. -->
     <string name="bigram_prediction_summary">Use the words before to guess what comes next</string>
-    <!-- Option to enable using punctuation suggestions. -->
-    <string name="suggest_punctuation">Suggest punctuation</string>
-    <!-- Description for "suggest_punctuation" option. -->
-    <string name="suggest_punctuation_summary">Show punctuation marks when there are no words to suggest</string>
-    <!-- Option to customize punctuation suggestions. -->
-    <string name="custom_punctuation_suggestions">Which punctuation to suggest</string>
     <!-- Option to enable the suggestion of clipboard content. -->
     <string name="suggest_clipboard_content">Suggest what you just copied</string>
     <!-- Description for the "suggest clipboard content" option. This makes the primary clipboard content visible in the suggestion strip view. -->
@@ -200,20 +157,10 @@
     <string name="gesture_floating_preview_static">Show the word while swiping</string>
     <!-- Description for "gesture_floating_preview_static" option. The user can see a suggested word floating above the keyboard during a gesture input.-->
     <string name="gesture_floating_preview_static_summary">See the guessed word above your finger</string>
-    <!-- Option to enable gesture dynamic floating preview. The user can see a suggested word floating above the moving finger during a gesture input.-->
-    <string name="gesture_floating_preview_text">Word follows your finger</string>
-    <!-- Description for "gesture_floating_preview_text" option. The user can see a suggested word floating above the moving finger during a gesture input.-->
-    <string name="gesture_floating_preview_dynamic_summary">Move the shown word along while you swipe</string>
-    <!-- Option to enable space aware gesture input. The user can input multiple words by gliding through the space key during a gesture input.-->
-    <string name="gesture_space_aware">Several words in one swipe</string>
-    <!-- Description for "gesture_space_aware" option. The user can input multiple words by gliding through the space key during a gesture input.-->
-    <string name="gesture_space_aware_summary">Slide over the space bar between words</string>
-    <!-- Title of the setting to adjust the fast-typing gesture cooldown-->
-    <string name="gesture_fast_typing_cooldown">Ignore swipes right after tapping</string>
-    <!-- The text that represents no cooldown-->
-    <string name="gesture_fast_typing_cooldown_instant">Always start instantly</string>
-    <!-- Title of the setting to adjust the gesture trail fadeout duration-->
-    <string name="gesture_trail_fadeout_duration">How long the line stays visible</string>
+    <!-- Option to put spaces between words entered with gesture typing -->
+    <string name="autospace_gesture_typing">Add spaces automatically</string>
+    <!-- Description for "autospace_gesture_typing" option -->
+    <string name="autospace_gesture_typing_summary">Puts a space between the words you swipe</string>
     <!-- Preferences item for enabling clipboard history -->
     <string name="enable_clipboard_history">Remember copied texts</string>
     <!-- Description for enabling/disabling clipboard history mentioning that if disabled, clipboard content is pasted -->
@@ -235,7 +182,7 @@
     <!-- Preferences item for enabling swipe deletion -->
     <string name="delete_swipe">Swipe on the delete key</string>
     <!-- Description for "delete_swipe" option. -->
-    <string name="delete_swipe_summary">Perform a swipe from the delete key to select and remove bigger portions of text at once</string>
+    <string name="delete_swipe_summary">Slide left from the delete key to select text, then let go to delete it</string>
     <!-- "delete_swipe" option to delete letters by swiping. -->
     <string name="delete_swipe_letters">Letters</string>
     <!-- "delete_swipe" option to delete entire words by swiping. -->
@@ -262,19 +209,6 @@
     <string name="secondary_locale">Multilingual typing</string>
     <!-- Clarification which locales are available for multilingual typing -->
     <string name="locales_with_dict">Languages with dictionaries</string>
-    <!-- Preferences item for loading an external gesture typing library -->
-    <string name="load_gesture_library">Load gesture typing library</string>
-    <!-- Description for "load_gesture_library" option -->
-    <string name="load_gesture_library_summary">Provide a native library to enable gesture typing</string>
-    <!-- Message in load gesture library dialog -->
-    <string name="load_gesture_library_message">You will need the library for \'%s\'. Incompatible libraries may crash when using gesture typing.
-        \n\nWarning: loading external code can be a security risk. Only use a library from a source you trust.</string>
-    <!-- Message when the library checksum doesn't match -->
-    <string name="checksum_mismatch_message">Unknown library file. Are you sure you got it from a trusted source and it is for \'%s\'?</string>
-    <!-- Button text for loading gesture library -->
-    <string name="load_gesture_library_button_load">Load library</string>
-    <!-- Button text for deleting gesture library -->
-    <string name="load_gesture_library_button_delete">Delete library</string>
     <!-- Preferences item for inserting space after punctuation -->
     <string name="autospace_after_punctuation">Space after punctuation</string>
     <!-- Description for "autospace_after_punctuation" setting -->
@@ -283,14 +217,6 @@
     <string name="punctuation_before_space_summary">If you type a space before a comma, period or other punctuation, the punctuation moves next to the word. Press backspace right after to undo it.</string>
     <!-- Preferences item for inserting space after manualle picking a suggestion -->
     <string name="autospace_after_suggestion">Space after picking a suggestion</string>
-    <!-- Preferences item for inserting space before entering a word using gesture typing -->
-    <string name="autospace_before_gesture_typing">Space before a swiped word</string>
-    <!-- Preferences item for inserting space after entering a word using gesture typing -->
-    <string name="autospace_after_gesture_typing">Space after a swiped word</string>
-    <!-- Preferences item for avoiding automatic space insertion by pressing shift -->
-    <string name="shift_removes_autospace">Shift cancels the automatic space</string>
-    <!-- Description for "autospace_after_punctuation" setting -->
-    <string name="shift_removes_autospace_summary">Press shift if you don’t want the space that would be added</string>
     <!-- Preferences item for showing popup keys in long-press popup -->
     <string name="show_popup_keys_title">Accented letters on long press</string>
     <!-- Option for showing only letters defined in the current language file in long-press popup -->
@@ -308,7 +234,7 @@
     <!-- Preferences item for disabling word learning -->
     <string name="incognito">Incognito mode</string>
     <!-- Description for "prefs_force_incognito_mode" option. -->
-    <string name="prefs_force_incognito_mode_summary">Never learn anything from what you type</string>
+    <string name="prefs_force_incognito_mode_summary">Stops learning while it’s on. What was already learned stays.</string>
     <!-- Content description for "popup keys" suggestions view -->
     <string name="more_keys_strip_description">More keys</string>
     <!-- Title for input language & layout selection screen -->
@@ -682,24 +608,8 @@ New dictionary:
     <string name="delete">Delete</string>
     <!-- Text for application version -->
     <string name="version_text">Version %s</string>
-    <!-- User dictionary settings. Label to put before the shortcut field (once a shortcut is registered, the user can type the shortcut and get the word it points to in the suggestions). -->
-    <string name="user_dict_settings_add_shortcut_option_name">Shortcut:</string>
-    <!-- User dictionary settings. Label to put before the weight field -->
-    <string name="user_dict_settings_add_weight_value">Weight:</string>
-    <!-- User dictionary settings. Label to put before the language field. -->
-    <string name="user_dict_settings_add_locale_option_name">Language:</string>
-    <!-- User dictionary settings. Hint for the text field to type the word to add to the user dictionary. -->
-    <string name="user_dict_settings_add_word_hint">Type a word</string>
-    <!-- User dictionary settings. Hint for the text field to type the optional shortcut to add to the user dictionary. -->
-    <string name="user_dict_settings_add_shortcut_hint">Optional shortcut</string>
     <!-- User dictionary settings. The title of the dialog to edit an existing word in the user dictionary. -->
     <string name="user_dict_settings_edit_dialog_title">Edit word</string>
-    <!-- User dictionary settings. The list item to choose to insert a word into the user dictionary for all languages -->
-    <string name="user_dict_settings_all_languages">For all languages</string>
-    <!-- User dictionary settings. The text to show for the option that shows the entire list of supported locales to choose one -->
-    <string name="user_dict_settings_more_languages">More languages…</string> <!-- todo: use it or remove it -->
-    <!-- Message in user dictionary dialog -->
-    <string name="user_dict_word_already_present">This word is already present in the %s user dictionary. Please type another one.</string>
     <!-- User dictionary settings. Text button to add a word -->
     <string name="user_dict_add_word_button">Add a word</string>
     <!-- Option for choosing theme style -->
@@ -931,20 +841,12 @@ New dictionary:
     <string name="action_none">None</string>
     <!-- Option to move the cursor when swiping the spacebar -->
     <string name="space_swipe_move_cursor_entry">Move cursor</string>
-    <!-- Option to toggle the numpad when swiping the spacebar -->
-    <string name="space_swipe_toggle_numpad_entry">Toggle numpad</string>
-    <!-- Option to toggle the D-pad when swiping the spacebar -->
-    <string name="space_swipe_toggle_dpad_entry">Toggle D-pad</string>
     <!-- Option to hide the keyboard when swiping the spacebar -->
     <string name="space_swipe_hide_keyboard_entry">Hide keyboard</string>
     <!-- Option to use touchpad when swiping the spacebar -->
     <string name="space_swipe_touchpad_mode_entry">Touchpad mode</string>
     <!-- Option to adjust spacebar-touchpad sensitivity -->
     <string name="touchpad_sensitivity">Touchpad speed</string>
-    <!-- Option to enable or disable automatic scrolling when the cursor reaches the keyboard edges -->
-    <string name="touchpad_edge_scroll">Keep moving at the edge</string>
-    <!-- Description for the touchpad edge scrolling option -->
-    <string name="touchpad_edge_scroll_description">The cursor keeps moving while your finger is at the edge of the keyboard</string>
     <!-- Title of the setting for variable toolbar direction -->
     <string name="var_toolbar_direction">Flip for right-to-left languages</string>
     <!-- Description of the variable toolbar direction setting -->
@@ -953,8 +855,6 @@ New dictionary:
     <string name="toolbar_only_with_hw_keyboard">Show only the toolbar</string>
     <!-- Description of the setting for showing toolbar only when a hardware keyboard is connected -->
     <string name="toolbar_only_with_hw_keyboard_summary">While a physical keyboard is connected. The on-screen keyboard must also be allowed in your phone’s settings.</string>
-    <!-- Title of the settings for adjusting the language swipe gesture distance -->
-    <string name="prefs_language_swipe_distance">Swipe distance to switch language</string>
     <!-- Title of the setting for showing the toolbar automatically -->
     <string name="auto_show_toolbar">Open automatically</string>
     <!-- Description of the setting for showing the toolbar automatically -->
@@ -1318,25 +1218,28 @@ New dictionary:
 
     <!-- new strings should go above the section for gesture data gathering -->
 
-    <!-- Smart autocorrect (fork additions) -->
-    <string name="smart_correct" translatable="false">Smart autocorrect</string>
-    <string name="smart_correct_summary" translatable="false">Uses the whole sentence and learns from the corrections you keep or undo. Everything stays on this device.</string>
     <string name="smart_correct_aggressiveness" translatable="false">How eagerly to correct</string>
     <string name="smart_correct_neural" translatable="false">Understand the sentence</string>
-    <string name="smart_correct_neural_summary" translatable="false">An on-device language model tells their / there and form / from apart. Turn off to save battery.</string>
-    <string name="smart_correct_reset" translatable="false">Forget learned corrections</string>
-    <string name="smart_correct_reset_summary" translatable="false">Forgets the words and corrections learned from your typing.</string>
-    <string name="smart_correct_status" translatable="false">Learned words and AI status</string>
-    <string name="smart_model_title" translatable="false">Language model</string>
+    <string name="smart_correct_neural_summary" translatable="false">An on-device language model tells their / there and form / from apart, and fixes symbols hit instead of letters (mo.ent → moment). Turn off to save battery.</string>
+    <string name="smart_correct_reset" translatable="false">Forget everything learned</string>
+    <string name="smart_correct_reset_summary" translatable="false">Deletes the words and corrections learned from your typing</string>
+    <string name="smart_correct_status" translatable="false">What the keyboard learned</string>
+    <string name="smart_correct_status_empty" translatable="false">Nothing yet</string>
+    <plurals name="smart_correct_words" translatable="false">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <plurals name="smart_correct_corrections" translatable="false">
+        <item quantity="one">%d correction</item>
+        <item quantity="other">%d corrections</item>
+    </plurals>
+    <string name="smart_model_details" translatable="false">Technical details</string>
     <string name="smart_model_words" translatable="false">Learned words (%d)</string>
     <string name="smart_model_corrections" translatable="false">Remembered corrections (%d)</string>
-    <string name="smart_model_status" translatable="false">Status</string>
     <string name="smart_model_no_words" translatable="false">Nothing learned yet. Words are learned as you type.</string>
     <string name="smart_model_no_corrections" translatable="false">None yet. Corrections you keep, undo or pick by hand show up here.</string>
     <string name="smart_model_nothing_found" translatable="false">Nothing found.</string>
     <string name="smart_model_correction_detail" translatable="false">kept %1$d · undone %2$d · picked by hand %3$d</string>
-    <string name="smart_model_add_word" translatable="false">Add word</string>
-    <string name="smart_model_add_word_description" translatable="false">Autocorrect will treat it as one of your words and leave it alone.</string>
     <string name="smart_model_delete_word" translatable="false">Forget \"%s\"? It is also removed from the keyboard\'s typing history.</string>
     <string name="smart_model_delete_correction" translatable="false">Forget the correction %1$s → %2$s? Whether you kept or undid it no longer counts.</string>
     <string name="smart_model_label_model" translatable="false">Language model</string>
@@ -1393,7 +1296,7 @@ New dictionary:
     <string name="settings_page_swiping">Swiping</string>
     <string name="settings_page_swiping_summary">Swipe typing, space bar, delete key</string>
     <string name="settings_page_words">Your words &amp; privacy</string>
-    <string name="settings_page_words_summary">Learned words, dictionaries, incognito</string>
+    <string name="settings_page_words_summary">My words, shortcuts, learning, incognito</string>
     <string name="settings_page_system">Backup &amp; about</string>
     <string name="settings_page_system_summary">Backup, physical keyboard, help</string>
     <string name="settings_group_languages">Your keyboard</string>
@@ -1411,7 +1314,16 @@ New dictionary:
     <string name="settings_group_delete_key">Delete key</string>
     <string name="settings_group_clipboard">Clipboard</string>
     <string name="settings_group_your_words">Your words</string>
-    <string name="settings_group_learning">Learning and privacy</string>
+    <string name="settings_group_privacy">Privacy</string>
+    <string name="my_words">My words</string>
+    <string name="my_words_summary">Names and words autocorrect should leave alone</string>
+    <string name="my_words_empty">No words yet. Add names or words the keyboard should know: it suggests them and doesn’t correct them.</string>
+    <string name="my_words_add_description">The keyboard suggests it and doesn’t correct it.</string>
+    <!-- a word that is only used in one language -->
+    <string name="my_words_only_language">Only for %s</string>
+    <string name="my_words_shortcut">Shortcut: %s</string>
+    <string name="my_words_delete">Delete “%s” from your words?</string>
+    <string name="my_words_failed">Your phone didn’t allow this change. Make sure this keyboard is the one you are using, then try again.</string>
     <string name="settings_group_backup">Backup</string>
     <string name="settings_group_physical_keyboard">Physical keyboard</string>
     <string name="settings_group_help">Help</string>
@@ -1469,7 +1381,7 @@ New dictionary:
     <string name="profile_button_summary">Switch profiles from the keyboard. Open the toolbar with the arrow above the keys.</string>
     <string name="profile_shared_setting">Same in all profiles</string>
     <string name="profiles_shared_title">Same in all profiles</string>
-    <string name="profiles_shared">The AI language model file, the swipe library, physical keyboard settings, the app icon, the emoji version and debug settings.</string>
+    <string name="profiles_shared">The AI language model file, physical keyboard settings, the app icon, the emoji version and debug settings.</string>
     <string name="profile_picker_title">Switch profile</string>
     <string name="profiles_manage">Manage</string>
     <string name="profile_backup_message">Only the current profile “%s” is saved or restored.</string>

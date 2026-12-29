@@ -36,6 +36,7 @@ import helium314.keyboard.latin.dictionary.MissingDictionaryDialog
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.utils.Log
+import helium314.keyboard.latin.utils.NextScreenIcon
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.ownDisplayName
@@ -48,6 +49,7 @@ import helium314.keyboard.settings.SettingsActivity
 import helium314.keyboard.settings.SettingsDestination
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.settings.initPreview
+import helium314.keyboard.settings.preferences.Preference
 import helium314.keyboard.latin.utils.previewDark
 import java.util.Locale
 
@@ -61,6 +63,7 @@ fun LanguageScreen(
     if ((b?.value ?: 0) < 0)
         Log.v("irrelevant", "stupid way to trigger recomposition on preference change")
     val enabledSubtypes = SubtypeSettings.getEnabledSubtypes()
+    val dictionaries = stringResource(R.string.dictionary_settings_category)
     SearchScreen(
         onClickBack = onClickBack,
         title = {
@@ -74,13 +77,19 @@ fun LanguageScreen(
             }
         },
         filteredItems = { term ->
-            sortedSubtypes.filter { subtype ->
+            // null is the row that opens the dictionaries
+            (if (term.isBlank() || dictionaries.startsWith(term, true)) listOf(null) else emptyList()) + sortedSubtypes.filter { subtype ->
                 // both names can be searched
                 "${subtype.ownDisplayName()} ${subtype.displayName()}".replace("(", "")
                     .splitOnWhitespace().any { it.startsWith(term, true) }
             }
         },
-        itemContent = { SubtypeRow(it, it in enabledSubtypes) }
+        itemContent = {
+            if (it == null)
+                Preference(name = dictionaries, description = stringResource(R.string.settings_dictionaries_summary),
+                    onClick = { SettingsDestination.navigateTo(SettingsDestination.Dictionaries) }) { NextScreenIcon() }
+            else SubtypeRow(it, it in enabledSubtypes)
+        }
     )
 }
 

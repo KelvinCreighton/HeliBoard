@@ -10,7 +10,6 @@ import android.text.Spannable
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.SuggestionSpan
-import helium314.keyboard.latin.suggestions.PunctuationSuggestions
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo
 import helium314.keyboard.latin.suggestions.SuggestedWords
 import java.util.*
@@ -26,7 +25,7 @@ fun getTextWithAutoCorrectionIndicatorUnderline(context: Context?, text: String,
 
 fun getTextWithSuggestionSpan(context: Context, pickedWord: String, suggestedWords: SuggestedWords, locale: Locale): CharSequence {
     if (pickedWord.isEmpty() || suggestedWords.isEmpty()
-        || suggestedWords.isPrediction || suggestedWords is PunctuationSuggestions
+        || suggestedWords.isPrediction
     ) {
         return pickedWord
     }

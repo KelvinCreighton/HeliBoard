@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Двукр. докосване на клав. за интервал вмъква точка, следвана от интервал"</string>
     <string name="auto_cap">"Авт. поставяне на главни букви"</string>
     <string name="auto_cap_summary">"Главна буква за първата дума от всяко изречение"</string>
-    <string name="edit_personal_dictionary">"Личен речник"</string>
     <string name="main_dictionary">"Основен речник"</string>
     <string name="prefs_show_suggestions">"Показване на предложения"</string>
     <string name="prefs_show_suggestions_summary">"Показване на предложения, докато пишете"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Автоматична поправка"</string>
     <string name="auto_correction_summary">"Клавишът за интервал и пунктуация авт. поправя сгрешени думи"</string>
     <string name="auto_correction_threshold_mode_off">"Изкл."</string>
-    <string name="auto_correction_threshold_mode_modest">"Умерено"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Агресивно"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Много агресивно"</string>
     <string name="bigram_prediction">"Предл. за следваща дума"</string>
     <string name="bigram_prediction_summary">"Използване на предишната дума при даване на предложения"</string>
     <string name="gesture_input">"Актив. на въвеждане чрез жест"</string>
     <string name="gesture_input_summary">"Въвеждане на дума чрез плъзгане на пръст през буквите"</string>
     <string name="gesture_preview_trail">"Следа от жестовете"</string>
-    <string name="gesture_floating_preview_text">Динамична плаваща визуализация</string>
-    <string name="gesture_space_aware">"Жест за фрази"</string>
-    <string name="gesture_space_aware_summary">"При жестове въвеждaйте интервали чрез плъзгане през съотв. клавиш"</string>
     <string name="subtype_en_GB">"английски (Великобритания)"</string>
     <string name="subtype_en_US">"английски (САЩ)"</string>
     <string name="subtype_es_US">"испански (САЩ)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Настройки"</string>
     <string name="delete">"Изтриване"</string>
     <string name="version_text">Версия %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Пряк път:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Език:"</string>
-    <string name="user_dict_settings_add_word_hint">"Напишете дума"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Незадължителен пряк път"</string>
     <string name="user_dict_settings_edit_dialog_title">"Редактиране на дума"</string>
-    <string name="user_dict_settings_all_languages">"За всички езици"</string>
-    <string name="user_dict_settings_more_languages">"Още езици…"</string>
     <string name="settings_category_input">въвеждане</string>
     <string name="select_input_method">"Избор на метод на въвеждане"</string>
     <string name="undo">"Отмяна"</string>
@@ -115,28 +102,19 @@
     <string name="switch_language">Превключване на езика</string>
     <string name="settings_category_additional_keys">Допълнителни бутони</string>
     <string name="settings_no_limit">Без ограничение</string>
-    <string name="add_to_personal_dictionary">Добавяне на думи към личния речник</string>
     <string name="prefs_always_show_suggestions">Винаги показвайте предложения</string>
-    <string name="add_to_personal_dictionary_summary">Използвайте личния речник на устройството, за да съхранявате научени думи</string>
     <string name="gesture_floating_preview_static">Плаващ преглед</string>
     <string name="gesture_floating_preview_static_summary">Вижте предложената дума, докато жестикулирате</string>
-    <string name="gesture_floating_preview_dynamic_summary">Преместете визуализацията по време на жест</string>
-    <string name="gesture_trail_fadeout_duration">Продължителност на живота на следата на жеста</string>
     <string name="delete_swipe">Изтриване с плъзгане</string>
     <string name="backup_restore_title">Архивиране и възстановяване</string>
-    <string name="load_gesture_library_summary">Осигурете собствена библиотека, за да активирате писането с жестове</string>
     <string name="split_spacer_scale">Разделено разстояние</string>
     <string name="language_switch_key_switch_both">Превключване и на двете</string>
     <string name="disable_personalized_dicts_message">Предупреждение: Деактивирането на тази настройка ще изчисти научените данни</string>
     <string name="prefs_always_show_suggestions_summary">Игнорирайте искането на други приложения за деактивиране на предложенията (може да причини проблеми)</string>
     <string name="more_autocorrect">Повече автоматична корекция</string>
-    <string name="load_gesture_library_button_delete">Изтриване на библиотека</string>
     <string name="language_switch_key_behavior">Поведение на клавиша за превключване на език</string>
     <string name="more_autocorrect_summary">Автоматично коригиране, дори когато не е изрично поискано от полето за въвеждане</string>
-    <string name="auto_correction_confidence">Доверие за автоматично коригиране</string>
     <string name="backup_error">Грешка при архивиране: %s</string>
-    <string name="center_suggestion_text_to_enter_summary">При натискане на интервал или пунктуация ще бъде въведено средното предложение</string>
-    <string name="center_suggestion_text_to_enter">Винаги използвайте средно предложение</string>
     <string name="button_backup">Архивиране</string>
     <string name="restore_error">Грешка при възстановяване на архива: %s</string>
     <string name="button_restore">Възстановяване</string>
@@ -152,15 +130,12 @@
     <string name="clipboard_history_retention_time">Време за запазване на историята</string>
     <string name="suggest_clipboard_content">Предложете съдържание на клипборда</string>
     <string name="suggest_clipboard_content_summary">Показване на наскоро копирано съдържание на клипборда като предложение</string>
-    <string name="gesture_fast_typing_cooldown_instant">Винаги започвайте веднага</string>
     <string name="autospace_after_punctuation_summary">Автоматично вмъкване на интервал след препинателни знаци, когато пишете нова дума</string>
-    <string name="checksum_mismatch_message">Неизвестен библиотечен файл. Сигурни ли сте, че сте го получили от доверен източник и е за \'%s\'?</string>
     <string name="show_popup_keys_title">Покажи повече букви с диакритични знаци в изскачащ прозорец</string>
     <string name="show_popup_keys_normal">Покажи вариантите, дефинирани в езиците на клавиатурата</string>
     <string name="show_popup_keys_more">Добавяне на общи варианти</string>
     <string name="language_and_layouts_title">Езици и оформления</string>
     <string name="number_row">Ред с числа</string>
-    <string name="load_gesture_library_button_load">Заредете библиотеката</string>
     <string name="autospace_after_punctuation">Автоматичен интервал след препинателни знаци</string>
     <string name="show_popup_keys_main">Добавете много често срещани варианти (по подразбиране)</string>
     <string name="localized_number_row_summary">Предпочитайте локализирани пред латински цифри</string>
@@ -169,11 +144,6 @@
     <string name="localized_number_row">Локализиране на ред с числа</string>
     <string name="delete_swipe_summary">Извършете плъзгане от клавиша за изтриване, за да изберете и премахнете по-големи части от текст наведнъж</string>
     <string name="backup_restore_message">Запазете или заредете от файл. Предупреждение: възстановяването ще презапише съществуващите данни</string>
-    <string name="gesture_fast_typing_cooldown">Бързо изчакване при писане</string>
-    <string name="load_gesture_library">Заредете библиотеката за писане с жестове</string>
-    <string name="load_gesture_library_message">Ще ви трябва библиотеката за „%s“. Несъвместимите библиотеки може да се сринат при използване на писане с жестове.
-\n
-\nПредупреждение: зареждането на външен код може да представлява риск за сигурността. Използвайте само библиотека от източник, на който имате доверие.</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Ред с цифри</string>
     <string name="full_left" tools:keep="@string/full_left">Напълно вляво</string>
     <string name="full_right" tools:keep="@string/full_right">Напълно вдясно</string>
@@ -252,7 +222,6 @@
     <string name="pinned_toolbar_keys">Избиране на прикрепени клавиши от лентата с инструменти</string>
     <string name="quick_pin_toolbar_keys_summary">Това ще деактивира други действия с дълго натискане за клавишите от лентата с инструменти, които не са закачени</string>
     <string name="internal_dictionary_summary">Вътрешен основен речник</string>
-    <string name="space_swipe_toggle_numpad_entry">Превключване на цифровата клавиатура</string>
     <string name="select_color_gesture">Въвеждане с жестове</string>
     <string name="text_tap_languages">Докоснете езика, за да отворите настройките</string>
     <string name="select_color_spacebar_text">Текст с интервал</string>
@@ -334,8 +303,6 @@
     <string name="customize_icons">Персонализиране на икони</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Гласовото въвеждане е деактивирано</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Несъединител с нулева ширина</string>
-    <string name="user_dict_settings_add_weight_value">Тегло:</string>
-    <string name="user_dict_word_already_present">Тази дума вече присъства в %s потребителския речник на. Моля, въведете друга.</string>
     <string name="auto_hide_toolbar_summary">Скрийте лентата с инструменти, когато предложенията станат налични</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Пространство (оформление с числа)</string>
     <string name="theme_name_sand" tools:keep="@string/theme_name_sand">Пясък</string>
@@ -356,15 +323,12 @@
     <string name="subtype_generic_phonetic">%s (Фонетичен)</string>
     <string name="prefs_key_emoji_max_sdk">Замяна на версията на емотиконите</string>
     <string name="subtype_dru">Даргва (Уракски)</string>
-    <string name="auto_correct_shortcuts">Преки пътища за автоматично коригиране</string>
-    <string name="auto_correct_shortcuts_summary">Когато са активирани, преките пътища може да бъдат разширени чрез автоматично коригиране</string>
     <string name="customize_background_image_landscape">Задаване на фоново изображение (пейзаж)</string>
     <string name="custom_font">Задайте персонализиран шрифт от файл</string>
     <string name="summary_customize_background_image_landscape">Ако не е зададено, ще се използва портретно изображение</string>
     <string name="prefs_font_scale">Мащаб на шрифта на клавиатурата</string>
     <string name="prefs_emoji_font_scale">Мащаб на шрифта за изглед на емотикони</string>
     <string name="prefs_side_padding_scale">Мащаб на страничната подложка</string>
-    <string name="prefs_language_swipe_distance">Разстояние на плъзгане за превключване на езика</string>
     <string name="split" tools:keep="@string/split">Разделена клавиатура</string>
     <string name="delete_confirmation">Наистина ли изтривате %s?</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Функционални клавиши (голям екран)</string>
@@ -380,16 +344,10 @@
     <string name="show_tld_popup_keys">Показване на TLD изскачащи клавиши</string>
     <string name="show_tld_popup_keys_summary">Заместване на изскачащите прозорци с клавиши за период с домейни от първо ниво при въвеждане на URL и имейл адреси</string>
     <string name="after_numpad_and_space">Натискане на въвеждане или интервал след други клавиши в цифровата клавиатура</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Не винаги показвай предложения за полета за уеб редактиране</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Полетата за уеб редактиране (най-вече в браузърите) са много честа причина за проблеми с настройката за винаги показване на предложения</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Числов ред (основен)</string>
     <string name="settings_category_space">Интервал</string>
-    <string name="autospace_before_gesture_typing">Автоматичен интервал преди въвеждане на дума с жест</string>
     <string name="autospace_after_suggestion">Автоматичен интервал след избиране на предложение</string>
-    <string name="autospace_after_gesture_typing">Автоматичен интервал след въвеждане на дума с жест</string>
-    <string name="shift_removes_autospace">Без автоматичен интервал при натискане на Shift</string>
     <string name="backspace_reverts_autocorrect">Обратен интервал връща автоматичното коригиране</string>
-    <string name="shift_removes_autospace_summary">Shift премахва чакащия автоматичен интервал</string>
     <string name="timestamp_format_title">Формат на клавиша за времево клеймо</string>
     <string name="subtype_st">Сото</string>
     <string name="subtype_dag">Дагбани</string>
@@ -410,8 +368,6 @@
     <string name="show_emoji_descriptions">Показване на описание на емотикони при продължително натискане</string>
     <string name="suggest_emojis">Предлагане на емотикони</string>
     <string name="suggest_emojis_summary">Използване на речник за емотикони в нормални предложения</string>
-    <string name="suggest_punctuation">Предложения за пунктуация</string>
-    <string name="suggest_punctuation_summary">Показване на пунктуационни знаци, когато няма други предложения</string>
     <string name="space_swipe_hide_keyboard_entry">Скриване на клавиатурата</string>
     <string name="about_wiki_link">Отидете на Уики</string>
     <string name="about_wiki_link_description">Уикито може да бъде подобрено от всеки потребител на GitHub!</string>
@@ -473,11 +429,8 @@
     <string name="gesture_data_please_switch_keyboard">Моля, превключете към %s</string>
     <string name="gesture_data_share_limit">За да се избегне превишаване на ограниченията за размер, ще бъдат експортирани само първите %s думи</string>
     <string name="folded">Сгънат</string>
-    <string name="custom_punctuation_suggestions">Задаване на предложения за пунктуация</string>
     <string name="space_swipe_touchpad_mode_entry">Режим на тъчпада</string>
     <string name="touchpad_sensitivity">Чувствителност на тъчпада</string>
-    <string name="touchpad_edge_scroll">Превъртане по ръба на тъчпада</string>
-    <string name="touchpad_edge_scroll_description">Автоматично превъртане при плъзгане до края на клавиатурата</string>
     <string name="spell_check_suggestions">Показване на предложения от програмата за проверка на правописа</string>
     <string name="spell_check_suggestions_summary">Показване на предложения при избиране на дума с червено подчертаване. Изисква се задаване на приложението като програма за проверка на правописа по подразбиране.</string>
     <string name="prefs_key_gap_scale">Съотношение на разстояние между клавишите</string>
@@ -522,13 +475,10 @@
     <string name="gesture_data_add_key">Добавяне на клавиш за лентата с инструменти</string>
     <string name="gesture_data_no_known_dict">Събирането на фонова информация събира само думи, идващи от речници, които са вградени или налични в &lt;a href=%s&gt;хранилището на речници&lt;/a&gt;. В момента нямате активиран такъв речник.</string>
     <string name="gesture_data_swipe_o_scope">Инструмент за визуализиране на данни за жестове: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
-    <string name="auto_correct_capitalized_suggestions">Автоматично коригиране на предложения с главни букви</string>
-    <string name="auto_correct_capitalized_suggestions_description">След натискане на Shift за изписване на предложения с главни букви, ще се задейства автоматичното коригиране</string>
     <string name="prefs_hint_font_scale">Мащаб на шрифта за ключови подсказки</string>
     <string name="about_community_links">Връзки към общността</string>
     <string name="about_community_links_description">Теми, редактор на оформление, дискусии, …</string>
     <string name="subtype_tok">Токи Пона</string>
-    <string name="space_swipe_toggle_dpad_entry">Превключване на D-pad</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="recent_emojis_cleared">Изчистени са скорошни емоджита</string>
     <string name="prefs_enable_hardware_keyboard">Поддръжка на хардуерна клавиатура</string>

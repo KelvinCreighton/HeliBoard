@@ -9,12 +9,13 @@ doubled letters, apostrophes) + your personal n-grams + correction memory (what 
 + dictionary-whitelist bonus + **SmolLM2-135M** (llama.cpp, Q8, on-device, async off the UI thread) log-prob of the word
 given the last ~160 characters. The correction is applied only if it beats the typed word by a margin
 (small for non-words, larger for valid words, larger still for capitalised names). The settings
-(Autocorrect & suggestions) have an eagerness slider, a neural on/off switch, a status line (LM latency) and a reset button.
+(Autocorrect & suggestions) have an eagerness slider and a neural on/off switch. The smart layer is always on, and the slider is also used for the
+stock autocorrect (`SmartCorrect.stockConfidence`), which decides while the model is off, loading or too slow.
 Learning is disabled in incognito mode / when personalised dictionaries are off / in password fields.
 Everything is offline; the model is bundled in the APK. Installs beside normal HeliBoard (`helium314.keyboard.smart`).
 
 ## Fixing earlier words (1.0)
-After every space the last 1–5 words (setting "Words to recheck") are scored again, now with the words that came after
+After every space the last 3 words are scored again, now with the words that came after
 them: same candidates as the autocorrect saw (plus confusables: its/it's, their/there/they're, your/you're, …), same
 scoring, plus the language model on the whole rest of the sentence. A word still as typed needs the same evidence an
 autocorrection would, minus a little for dictionary words (the right-hand context makes the model far more reliable);
@@ -39,8 +40,8 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
 * A word that only the keyboard's typing history knows no longer counts as a dictionary word.
 * Undoing an earlier-word fix (backspace, or going back and writing the word differently) is remembered as a rejected
   correction, and the word counts the fix moved are moved back.
-* Settings → Your words & privacy → Learned words and AI status: tabs for remembered corrections, learned words, and
-  language model state and speed, with search, delete, "Add word", and in the menu: save / load learned words as a zip
+* Settings → Your words & privacy → What the keyboard learned: tabs for remembered corrections and learned words,
+  with search and delete; in the menu: technical details (model state and speed), save / load learned words as a zip
   (`ngram.tsv` + `corrections.tsv`; loading replaces what is on the device) and "Forget everything".
 * The bin on a long-pressed suggestion only unlearns the word (language model + typing history), it never blocks it.
 * Symbols inside a word ("co.e", "h3llo", "tha5s") are fixed like typos (`ContextReviser.symbolFix`, also for earlier
@@ -67,7 +68,11 @@ HeliBoard's own swipe typing needs Google's closed library. Without it, the fork
   the text before the word while the finger still moves, and runs on 2 threads: with 4 it stalled for seconds while the
   swipe was drawn (emulator), and never answered in time.
 * A new swipe or key first puts in the word of the last swipe (`LatinIME.finishPendingSwipe`), or it would be lost.
-* Settings → Swiping. One word per swipe; double letters and apostrophes are not swiped ("dont" -> don't).
+* Settings → Swiping has only what people change (2026-12-29). Fixed: the line fades in 800 ms, swipes within 500 ms after
+  a tap are ignored, 5 steps on the space bar for the next language, the touchpad keeps moving at the edge, the word
+  follows the finger unless animations are off. The user can't load Google's library anymore (a file loaded earlier stays
+  on the phone but is not used). One switch for the spaces around swiped words.
+* One word per swipe; double letters and apostrophes are not swiped ("dont" -> don't).
 
 Measured offline with real swipes of volunteers (https://huggingface.co/datasets/futo-org/swipe.futo.org, MIT, not part
 of the app), about 1250 swipes not used for tuning, recordings that clearly are not a swipe of the word left out:
@@ -151,6 +156,20 @@ keyboard. It searches the keys of `KeyCatalog` that write text, and returns the 
 the characters used last (not stored in incognito mode), then all groups. Enter takes the first result.
 * A new toolbar key is added to customized toolbars by `upgradeToolbarPref`, which only runs when the version code changes.
 
+## Your words & privacy
+* "My words" (`MyWordsScreen`) is the personal dictionary as one list of all languages. New words are for all languages, with Android's
+  usual weight. Words added earlier keep their language, weight and shortcut, also when edited; the list says so where it matters.
+* "Forget everything learned" (`SmartCorrect.forgetEverything`) deletes the learned words and corrections, HeliBoard's typing history of
+  all languages, and the words of the last seconds that are not in it yet. Switching off "Learn from your typing" does the same.
+  My words, text shortcuts and other profiles stay.
+* Learned words are never added to the personal dictionary any more (was a setting, off by default).
+* "Dictionaries" is the first row of the list of languages.
+
+## Fewer autocorrect settings
+Not settings any more, always as HeliBoard's default: shortcuts of the personal dictionary are expanded, capitals chosen with shift are kept,
+the middle suggestion is not forced, shift doesn't cancel the automatic space, no punctuation suggestions, and "Show suggestions in
+every app" leaves out web pages.
+
 ## Text shortcuts
 Settings → Your words & privacy → Text shortcuts. Added by hand only: a short word that is written out as a longer text
 when a space or punctuation follows (`latin/shortcuts/TextShortcuts.kt`, used in `InputLogic`).
@@ -163,7 +182,7 @@ when a space or punctuation follows (`latin/shortcuts/TextShortcuts.kt`, used in
 Settings → Current profile. Each profile is its own keyboard: settings, languages, look, learned words and corrections,
 personal dictionary, shortcuts, clipboard. New (empty), duplicate, rename, delete; switch in the settings or with the
 toolbar button (`PROFILE`, can be turned off there). Code: `latin/profiles/`.
-* The same in all profiles: the language model file, swipe library, physical keyboard settings, app icon, emoji version,
+* The same in all profiles: the language model file, physical keyboard settings, app icon, emoji version,
   debug settings (`Profiles.globalSettings`).
 * The first profile keeps its data where it was before; the others have `profiles/<id>/` and their own preferences file.
   It uses Android's personal dictionary, the others have their own (`PersonalWords`).
@@ -223,8 +242,8 @@ Run them: `smart/tools/build_native_lm.sh host` (builds `libsmartlm.so` for this
 * **A symbol at the start of a word ("The .oment", ",ebra")** is fixed like one inside a word. Only a key shown on the
   layout, and only before letters; before a dictionary word the fix must beat reading it as punctuation (",and"
   stays, ".ore" -> "more"); "#tbt", "@mike", "$5", "2nd", ".NET", "...maybe" stay. At a sentence start it gets the capital.
-* **Setting "Fix symbols typed for letters"** (Autocorrect & suggestions) switches symbol fixes off; then punctuation no longer
-  waits for the space and glued words are autocorrected as usual.
+* Symbol fixes have no switch of their own: with "Understand the sentence" off, punctuation doesn't wait for the space and glued
+  words are autocorrected as usual.
 * **Typed in capitals**: earlier words are fixed when the whole sentence is in capitals (caps lock: "I THINK ITS
   GOING" -> "IT'S"); a word in capitals among normal words (USB, ASAP) stays. The language model reads capitals badly,
   so it gets them in lower case (`CapsFold`), with a capital where a sentence starts.
@@ -234,11 +253,18 @@ Run them: `smart/tools/build_native_lm.sh host` (builds `libsmartlm.so` for this
   ("stay oh." stays, "like it to." -> "too."), a misspelling as before.
 * **A word the model had no time for while typing** (slow phone, long word, model still loading) is judged at the space.
 * **Switches mean off**: with "Understand the sentence" off the model is unloaded at once (214 -> 62 MB on the
-  emulator) and nothing calls it; it is not loaded at all while smart autocorrect is off. With "Fix earlier words" off
+  emulator) and nothing calls it. With "Fix earlier words" off
   only the word just finished is looked at, and only for symbols. A pending check is dropped when a switch changes.
-Known misses (the model does not want them): "its okay I guess", "its best to wait", "the dog lost its ball and its
-sad", "its an FYI"; "give me a mo." -> "most."; and with the test word list "I am going hom." (the real decoder ranks
-"home" higher).
+Known misses (the model does not want them): "the dog lost its ball and its sad"; "give me a mo." -> "most."; and with
+the test word list "I am going hom." (the real decoder ranks "home" higher).
+
+"its" -> "it's" (2026-12-29): needs 0.5 nats instead of 1.5 (`ContextReviser.itsMargin`; the other direction and the other
+pairs still 1.5), and the first word of a sentence typed in lower case is shown to the model with a capital (the text
+stays as typed). Measured on 1332 real uses (book, /usr/share/doc, SMS), sentences starting with a capital: missing
+apostrophes fixed 258 -> 304 of 321, correct "its" changed 4 -> 10 of 903 (1 of 572 in the book, two of the 10 are
+mistakes in the text itself). Lower-case starts: 0% fixed before in book and doc text, now like with a capital. New known
+harm: "I said its name twice" -> "it's name" (as close for the model as "I think its up there").
+`SmartScenarioTest` must run alone (`--tests '*SmartScenarioTest'` only): the native library loads once per process.
 
 Faster runs on another computer (e.g. one with AVX2): `smart/tools/remote_test.sh <host> SmartScenarioTest
 SMART_CASES=...` builds nothing there but `libsmartlm.so` (see the script) and copies the test classes over. On the
@@ -264,7 +290,7 @@ use the eagerness slider; personal learning adapts to you over time.
 
 ## Caveats
 * Pixel 8a (arm64) LM latency is **not measured** (only an x86 emulator was available, ~200 ms/query there).
-  Settings → Your words & privacy → Learned words and AI status shows the live average/worst. If it feels slow, switch the neural option off.
+  Settings → Your words & privacy → What the keyboard learned shows the live average/worst. If it feels slow, switch the neural option off.
 * Slang/abbreviations in casual text are the weakest area (a kept-typed word is learned after use).
 * Upstream fix: `InputTest.kt` had a nullable compile error; fixed.
 

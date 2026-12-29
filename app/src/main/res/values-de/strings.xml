@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"Doppeltippen auf Leertaste fügt Punkt und Leerzeichen ein"</string>
     <string name="auto_cap">"Autom. Groß-/Kleinschreibung"</string>
     <string name="auto_cap_summary">Erstes Wort jedes Satzes großschreiben</string>
-    <string name="edit_personal_dictionary">Persönliches Wörterbuch</string>
     <string name="main_dictionary">Hauptwörterbuch</string>
     <string name="prefs_show_suggestions">"Änderungsvorschläge"</string>
     <string name="prefs_show_suggestions_summary">"Vorgeschlagene Wörter während des Tippens anzeigen"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"Autokorrektur"</string>
     <string name="auto_correction_summary">Leertaste und Satzzeichen korrigieren automatisch fehlerhafte Wörter</string>
     <string name="auto_correction_threshold_mode_off">"Aus"</string>
-    <string name="auto_correction_threshold_mode_modest">Mittel</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Stark"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Sehr stark"</string>
     <string name="bigram_prediction">"Vorschläge für nächstes Wort"</string>
     <string name="bigram_prediction_summary">"Anhand des vorherigen Wortes Vorschläge machen"</string>
     <string name="gesture_input">Gesten-Tippen aktivieren</string>
     <string name="gesture_input_summary">Wörter durch Wischen über die Buchstaben eingeben</string>
     <string name="gesture_preview_trail">Gestenspur anzeigen</string>
-    <string name="gesture_floating_preview_text">Schwebender Echtzeit-Vorschlag</string>
-    <string name="gesture_space_aware">"Phrasengeste"</string>
-    <string name="gesture_space_aware_summary">"Leerzeichen durch Bewegung über die Leertaste einfügen"</string>
     <string name="subtype_en_GB">"Englisch (UK)"</string>
     <string name="subtype_en_US">"Englisch (USA)"</string>
     <string name="subtype_es_US">"Spanisch (USA)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"Einstellungen"</string>
     <string name="delete">"Löschen"</string>
     <string name="version_text">Version %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Tastaturkürzel:"</string>
-    <string name="user_dict_settings_add_locale_option_name">"Sprache:"</string>
-    <string name="user_dict_settings_add_word_hint">"Wort eingeben"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Optionales Tastaturkürzel"</string>
     <string name="user_dict_settings_edit_dialog_title">"Wort bearbeiten"</string>
-    <string name="user_dict_settings_all_languages">"Für alle Sprachen"</string>
-    <string name="user_dict_settings_more_languages">Weitere Sprachen …</string>
     <string name="select_input_method">"Eingabemethode wählen"</string>
     <string name="settings_category_clipboard_history">Zwischenablage-Verlauf</string>
     <string name="settings_category_correction">Korrekturen</string>
@@ -124,7 +111,6 @@
     <string name="key_borders">Tastenränder</string>
     <string name="day_night_mode">Automatischer Tag-/Nachtmodus</string>
     <string name="subtype_akkhor_bn_BD">%s (Bengali)</string>
-    <string name="auto_correction_confidence">Vertrauen in die Autokorrektur</string>
     <string name="undo">Rückgängig</string>
     <string name="redo">"Wiederholen"</string>
     <string name="use_personalized_dicts_summary">"Vorschläge anhand bisheriger Nachrichten und Eingaben verbessern"</string>
@@ -150,8 +136,6 @@
     <string name="theme_colors">Farben</string>
     <string name="select_color_functional_key_background">Funktionstastenhintergrund</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
-    <string name="add_to_personal_dictionary_summary">Persönliches Wörterbuch des Gerätes verwenden, um gelernte Wörter zu speichern</string>
-    <string name="user_dict_word_already_present">Dieses Wort ist bereits im Benutzerwörterbuch %s vorhanden. Bitte ein anderes Wort eingeben.</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Abgerundet</string>
     <string name="button_backup">Sicherung</string>
     <string name="theme_name_black" tools:keep="@string/theme_name_black">Schwarz</string>
@@ -163,7 +147,6 @@
     <string name="day_or_night_day">Tag</string>
     <string name="dictionary_file_wrong_script">Fehler: Skript ist nicht kompatibel mit dieser Tastatur</string>
     <string name="hidden_features_title">Beschreibung ausgeblendeter Funktionen</string>
-    <string name="add_to_personal_dictionary">Wörter zum persönlichen Wörterbuch hinzufügen</string>
     <string name="customize_background_image">Hintergrundbild festlegen</string>
     <string name="edit_layout">Tippen, um das Rohlayout zu bearbeiten</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Pink</string>
@@ -174,13 +157,10 @@
     <string name="hidden_features_text">gerätegeschützter Speicher</string>
     <string name="theme_navbar">Navigationsleiste einfärben</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Wald</string>
-    <string name="load_gesture_library_message">Für „%s“ wird eine Bibliothek benötigt. Inkompatible Bibliotheken können bei der Gesteneingabe zu Abstürzen führen.\n\nWarnung: Das Laden externen Codes kann ein Sicherheitsrisiko darstellen. Nur Bibliotheken aus vertrauenswürdigen Quellen verwenden.</string>
     <string name="add_dictionary">Wörterbuch zum Hinzufügen auswählen. Wörterbücher im .dict-Format können %s heruntergeladen werden.</string>
-    <string name="load_gesture_library_button_delete">Bibliothek löschen</string>
     <string name="right" tools:keep="@string/right">Rechts</string>
     <string name="dictionary_load_error">Fehler beim Laden der Wörterbuchdatei</string>
     <string name="localized_number_row_summary">Lokalisierte Ziffern gegenüber lateinischen bevorzugen</string>
-    <string name="checksum_mismatch_message">Unbekannte Bibliotheksdatei. Wurde sie aus einer vertrauenswürdigen Quelle bezogen und ist sie für „%s“ bestimmt?</string>
     <string name="theme_name_blue_gray" tools:keep="@string/theme_name_blue_gray">Blaugrau</string>
     <string name="select_color_spacebar_text">Leertastenbeschriftung</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Hell</string>
@@ -197,12 +177,10 @@
     <string name="about_github_link">Auf GitHub ansehen</string>
     <string name="button_restore">Wiederherstellen</string>
     <string name="version">Version</string>
-    <string name="load_gesture_library_summary">Native Bibliothek bereitstellen, um Gesten-Tippen zu aktivieren</string>
     <string name="layout_symbols_shifted">Mehr Symbole</string>
     <string name="url_detection_summary">Versuchen, URLs und Ähnliches als einzelnes Wort zu erkennen</string>
     <string name="button_select_language">Sprache auswählen</string>
     <string name="select_color_key">Tastenbeschriftung</string>
-    <string name="load_gesture_library">Gesten-Tippen-Bibliothek laden</string>
     <string name="select_color_spacebar_background">Leertastenhintergrund</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Dunkler</string>
     <string name="day_or_night_image">Bild für den Tag- oder Nachtmodus festlegen?</string>
@@ -237,7 +215,6 @@
     <string name="show_popup_keys_all">Alle verfügbaren Varianten hinzufügen</string>
     <string name="more_autocorrect">Mehr Autokorrektur</string>
     <string name="split_spacer_scale">Teilungsabstand</string>
-    <string name="user_dict_settings_add_weight_value">Gewichtung:</string>
     <string name="prefs_always_show_suggestions_summary">Anfragen anderer Apps zum Deaktivieren der Vorschläge ignorieren (kann Problemen verursachen)</string>
     <string name="switch_language">Sprache wechseln</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Zwischenablage löschen</string>
@@ -245,7 +222,6 @@
     <string name="prefs_narrow_key_gaps">Enge Tastenlücken</string>
     <string name="no_dictionary_dont_show_again_button">Nicht noch einmal zeigen</string>
     <string name="disable_personalized_dicts_message">Warnung: Deaktivieren dieser Einstellung löscht gelernte Daten</string>
-    <string name="load_gesture_library_button_load">Bibliothek laden</string>
     <string name="button_load_custom">Datei laden</string>
     <string name="dialog_close">Schließen</string>
     <string name="prefs_bottom_padding_scale">Randabstand unten</string>
@@ -280,9 +256,7 @@
     <string name="var_toolbar_direction_summary">Richtung umkehren, wenn die Tastatur einer Rechts-nach-links-Sprache ausgewählt ist</string>
     <string name="subtype_generic_student">%s (Student)</string>
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
-    <string name="center_suggestion_text_to_enter_summary">Bei Eingabe eines Leerzeichens oder eines Punktes wird der mittlere Vorschlag gewählt</string>
     <string name="close_history" tools:keep="@string/close_history">Zwischenablage-Verlauf schließen</string>
-    <string name="center_suggestion_text_to_enter">Immer mittleren Vorschlag verwenden</string>
     <string name="clipboard_toolbar_keys">Tasten der Symbolleiste für die Zwischenablage auswählen</string>
     <string name="subtype_generic_extended">%s (erweitert)</string>
     <string name="pinned_toolbar_keys">Angeheftete Tasten der Symbolleiste auswählen</string>
@@ -302,8 +276,6 @@
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Funktionstasten</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Funktionstasten (Symbole)</string>
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">Funktionstasten (Weitere Symbole)</string>
-    <string name="gesture_fast_typing_cooldown">­Abkühlzeit für schnelles Tippen</string>
-    <string name="gesture_fast_typing_cooldown_instant">Immer direkt starten</string>
     <string name="customize_currencies">Währungen anpassen</string>
     <string name="customize_currencies_detail">Haupt- und bis zu 6 zusätzliche Währungssymbole festlegen, durch Leerzeichen getrennt</string>
     <string name="load">Laden</string>
@@ -321,14 +293,11 @@
     <string name="after_clip">Auswählen eines Eintrags des Zwischenablagenverlaufs</string>
     <string name="after_emoji">Auswählen eines Emojis in der Emojiansicht</string>
     <string name="switch_keyboard_after">Zur Haupttastatur zurückkehren nach …</string>
-    <string name="space_swipe_toggle_numpad_entry">Ziffernblock umschalten</string>
     <string name="show_popup_keys_main">Sehr häufige Varianten hinzufügen (Standard)</string>
     <string name="remove_redundant_popups">Redundante Popups entfernen</string>
     <string name="remove_redundant_popups_summary">Popup-Tasten unterdrücken, die bereits im Basislayout vorhanden sind</string>
     <string name="gesture_floating_preview_static">Schwebende Vorschau</string>
     <string name="gesture_floating_preview_static_summary">Das vorgeschlagene Wort während der Geste anzeigen</string>
-    <string name="gesture_floating_preview_dynamic_summary">Die Vorschau während einer Geste mitbewegen</string>
-    <string name="gesture_trail_fadeout_duration">Anzeigedauer der Gestenspur</string>
     <string name="prefs_space_bar_text">Benutzerdefinierter Text auf der Leertaste</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Ziffernzeile</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Untere Emoji-Zeile</string>
@@ -352,15 +321,12 @@
     <string name="customize_icons_reset_message">Wirklich alle benutzerdefinierten Symbole zurücksetzen?</string>
     <string name="vibrate_in_dnd_mode">Vibrieren im Nicht-stören-Modus</string>
     <string name="prefs_key_emoji_max_sdk">Emoji-Version überschreiben</string>
-    <string name="auto_correct_shortcuts">Abkürzungen automatisch korrigieren</string>
-    <string name="auto_correct_shortcuts_summary">Wenn aktiviert, können Abkürzungen von der Autokorrektur erweitert werden</string>
     <string name="custom_font">Benutzerdefinierte Schriftart aus Datei festlegen</string>
     <string name="summary_customize_background_image_landscape">Wenn nicht festgelegt, wird das Hochformatbild verwendet</string>
     <string name="customize_background_image_landscape">Hintergrundbild festlegen (Querformat)</string>
     <string name="split" tools:keep="@string/split">Getrennte Tastatur</string>
     <string name="prefs_font_scale">Tastatur-Schriftgrad</string>
     <string name="prefs_emoji_font_scale">Emoji-Ansicht-Schriftgrad</string>
-    <string name="prefs_language_swipe_distance">Wischabstand zum Wechseln der Sprache</string>
     <string name="locales_with_dict">Sprachen mit Wörterbüchern</string>
     <string name="get_colors_message">Du kannst Farben im %s finden und teilen.</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
@@ -377,15 +343,9 @@
     <string name="subtype_baishakhi_bn_IN">%s (Baisakhi)</string>
     <string name="show_tld_popup_keys">TLD-Popup-Tasten anzeigen</string>
     <string name="show_tld_popup_keys_summary">Punkt-Tastenpopups durch Top-Level-Domains ersetzen, wenn URLs und Mailadressen eingegeben werden</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Vorschläge in Web-Eingabefeldern nicht immer anzeigen</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Ziffernzeile (Einfach)</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Web-Eingabefelder (meist in Browsern) verursachen häufig Probleme mit der Einstellung „Vorschläge immer anzeigen“</string>
     <string name="after_numpad_and_space">Drücken der Eingabetaste oder der Leertaste nach anderen Tasten im Ziffernblock</string>
     <string name="settings_category_space">Leertaste</string>
-    <string name="shift_removes_autospace_summary">Shift entfernt anstehende automatische Leerzeichen</string>
-    <string name="autospace_after_gesture_typing">Leerzeichen nach Wörtern bei Gesten-Tippen</string>
-    <string name="shift_removes_autospace">Kein automatisches Leerzeichen beim Drücken von Shift</string>
-    <string name="autospace_before_gesture_typing">Leerzeichen vor Wörtern bei Gesten-Tippen</string>
     <string name="timestamp_format_title">Format der Zeitstempel-Taste</string>
     <string name="subtype_dag">Dagbani</string>
     <string name="subtype_st">Sesotho</string>
@@ -409,8 +369,6 @@
     <string name="suggest_emojis">Emojis vorschlagen</string>
     <string name="suggest_emojis_summary">Emoji-Wörterbuch in normalen Vorschlägen verwenden</string>
     <string name="space_swipe_hide_keyboard_entry">Tastatur verstecken</string>
-    <string name="suggest_punctuation">Satzzeichenvorschläge</string>
-    <string name="suggest_punctuation_summary">Satzzeichen anzeigen, wenn keine anderen Vorschläge verfügbar sind</string>
     <string name="about_wiki_link_description">Das Wiki kann von jedem GitHub-Nutzer verbessert werden!</string>
     <string name="about_wiki_link">Zum Wiki gehen</string>
     <string name="inline_emoji_search">Inline-Emoji-Suche</string>
@@ -430,9 +388,6 @@
     <string name="search_field_placeholder">Suchen</string>
     <string name="folded">Eingeklappt</string>
     <string name="emoji_search_title">Emojis suchen</string>
-    <string name="auto_correct_capitalized_suggestions">Vorgeschlagene Großschreibung automatisch korrigieren</string>
-    <string name="auto_correct_capitalized_suggestions_description">Nachdem die Umschalttaste für die Großschreibung gedrückt wurde, wird die Autokorrektur aktiviert</string>
-    <string name="custom_punctuation_suggestions">Satzzeichenvorschläge festlegen</string>
     <string name="clipboard_history_files">Bilder und andere Dateien zum Zwischenablage-Verlauf hinzufügen</string>
     <string name="clipboard_history_max_file_size">Größenlimit der Zwischenablage</string>
     <string name="item_description">Beschreibung: %s</string>
@@ -448,11 +403,8 @@
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Steuerkreuz</string>
     <string name="about_community_links">Community-Links</string>
     <string name="about_community_links_description">Designs, Layouteditor, Diskussionen, …</string>
-    <string name="space_swipe_toggle_dpad_entry">Steuerkreuz umschalten</string>
     <string name="space_swipe_touchpad_mode_entry">Touchpad-Modus</string>
     <string name="touchpad_sensitivity">Touchpad-Empfindlichkeit</string>
-    <string name="touchpad_edge_scroll">Scrollen am Touchpad-Rand</string>
-    <string name="touchpad_edge_scroll_description">Beim Gleiten an den Rand der Tastatur automatisch scrollen</string>
     <string name="toolbar_only_with_hw_keyboard">Bei physischer Tastatur nur Symbolleiste anzeigen</string>
     <string name="toolbar_only_with_hw_keyboard_summary">Die Anzeige der Bildschirmtastatur muss trotzdem in den Systemeinstellungen aktiviert werden</string>
     <string name="spell_check_suggestions">Vorschläge der Rechtschreibprüfung anzeigen</string>

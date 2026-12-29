@@ -25,7 +25,6 @@
     <string name="use_double_space_period_summary">"Tocar duas vezes na barra de espaço insere um ponto seguido de espaço"</string>
     <string name="auto_cap">"Letras maiúsculas automáticas"</string>
     <string name="auto_cap_summary">"Maiúscula no início da frase"</string>
-    <string name="edit_personal_dictionary">"Dicionário pessoal"</string>
     <string name="main_dictionary">"Dicionário principal"</string>
     <string name="prefs_show_suggestions">Mostrar sugestões de correção</string>
     <string name="prefs_show_suggestions_summary">"Apresentar sugestões de palavras ao escrever"</string>
@@ -34,17 +33,11 @@
     <string name="autocorrect">"Correção automática"</string>
     <string name="auto_correction_summary">Correção automática de palavras mal escritas c/ barra de espaço e pontuação</string>
     <string name="auto_correction_threshold_mode_off">"Desligar"</string>
-    <string name="auto_correction_threshold_mode_modest">"Moderada"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"Agressiva"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"Muito agressiva"</string>
     <string name="bigram_prediction">"Sugestões da palavra seguinte"</string>
     <string name="bigram_prediction_summary">Usar palavra anterior para fazer sugestões</string>
     <string name="gesture_input">Ativar escrita ao deslizar</string>
     <string name="gesture_input_summary">Introduzir uma palavra ao deslizar pelas letras</string>
     <string name="gesture_preview_trail">"Mostrar percurso do gesto"</string>
-    <string name="gesture_floating_preview_text">"Pré-visual. flutuante dinâmica"</string>
-    <string name="gesture_space_aware">Gesto multi-termo</string>
-    <string name="gesture_space_aware_summary">Deslize p/ a barra de espaço p/ introduzir espaços durante toques</string>
     <string name="subtype_en_GB">Inglês (Reino Unido)</string>
     <string name="subtype_en_US">"Inglês (EUA)"</string>
     <string name="subtype_es_US">"Espanhol (EUA)"</string>
@@ -85,13 +78,7 @@
     <string name="settings">"Definições"</string>
     <string name="delete">Eliminar</string>
     <string name="version_text">Versão %s</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"Atalho:"</string>
-    <string name="user_dict_settings_add_locale_option_name">Idioma:</string>
-    <string name="user_dict_settings_add_word_hint">Digite uma palavra</string>
-    <string name="user_dict_settings_add_shortcut_hint">"Atalho opcional"</string>
     <string name="user_dict_settings_edit_dialog_title">"Editar palavra"</string>
-    <string name="user_dict_settings_all_languages">"Em todos os idiomas"</string>
-    <string name="user_dict_settings_more_languages">Mais idiomas…</string>
     <string name="show_hints_summary">Mostrar dicas com toque longo</string>
     <string name="delete_swipe">Deslizar para eliminar</string>
     <string name="delete_swipe_summary">Deslize desde a tecla Apagar para selecionar e remover grandes porções de texto de uma vez</string>
@@ -115,7 +102,6 @@
     <string name="prefs_keyboard_height_scale">Altura do teclado</string>
     <string name="key_borders">Limite das teclas</string>
     <string name="android_spell_checker_settings">Definições do corretor ortográfico HeliBoard</string>
-    <string name="auto_correction_confidence">Confiança da correção automática</string>
     <string name="enable_clipboard_history_summary">Se desativado, a tecla da área de transferência colará o conteúdo disponível</string>
     <string name="select_input_method">"Escolher o método de entrada"</string>
     <string name="clipboard_history_retention_time">Tempo de retenção de histórico</string>
@@ -137,21 +123,12 @@
     <string name="label_search_key">"Pesquisar"</string>
     <string name="label_pause_key">"Pausa"</string>
     <string name="label_wait_key">"Esp."</string>
-    <string name="gesture_floating_preview_dynamic_summary">Mover a pré-visualização durante um gesto</string>
     <string name="secondary_locale">Escrita em vários idiomas</string>
-    <string name="load_gesture_library">Carregar biblioteca de escrita ao deslizar</string>
-    <string name="load_gesture_library_summary">Fornecer uma biblioteca nativa para permitir a escrita por gestos</string>
-    <string name="load_gesture_library_button_load">Carregar biblioteca</string>
-    <string name="gesture_fast_typing_cooldown">Tempo de espera da escrita rápida</string>
     <string name="language_switch_key_behavior">Ação da tecla de alteração de idioma</string>
-    <string name="add_to_personal_dictionary">Adicionar palavras ao dicionário pessoal</string>
-    <string name="add_to_personal_dictionary_summary">Usar o dicionário pessoal do dispositivo para guardar novas palavras</string>
     <string name="more_autocorrect">Mais correção automática</string>
     <string name="split_spacer_scale">Distância de separação</string>
     <string name="language_switch_key_switch_both">Mudar ambos</string>
     <string name="disable_personalized_dicts_message">Aviso: Desativar esta definição irá apagar todos os dados aprendidos</string>
-    <string name="center_suggestion_text_to_enter">Usar sempre a sugestão do meio</string>
-    <string name="center_suggestion_text_to_enter_summary">Ao pressionar espaço ou pontuação, a sugestão do meio será introduzida</string>
     <string name="backup_error">Erro na cópia de segurança: %s</string>
     <string name="show_popup_keys_normal">Mostrar variantes definidas nos idiomas do teclado</string>
     <string name="show_popup_keys_title">Mostrar mais letras com acentos em menu</string>
@@ -163,26 +140,18 @@
     <string name="button_backup">Fazer cópia de segurança</string>
     <string name="suggest_clipboard_content">Sugerir conteúdo da área de transferência</string>
     <string name="suggest_clipboard_content_summary">Mostrar o conteúdo da área de transferência recentemente copiado como uma sugestão</string>
-    <string name="gesture_fast_typing_cooldown_instant">Iniciar sempre instantaneamente</string>
-    <string name="load_gesture_library_message">Necessita da biblioteca para \'%s\'. As bibliotecas incompatíveis podem falhar ao usar a escrita por gestos. \n\nAviso: carregar código externo pode ser um risco de segurança. Use apenas uma biblioteca de uma fonte fiável.</string>
     <string name="gesture_floating_preview_static">Pré-visualização flutuante</string>
     <string name="gesture_floating_preview_static_summary">Ver a palavra sugerida ao usar gestos</string>
     <string name="prefs_always_show_suggestions">Mostrar sempre sugestões</string>
     <string name="restore_error">Erro ao restaurar a cópia de segurança: %s</string>
-    <string name="load_gesture_library_button_delete">Eliminar biblioteca</string>
     <string name="more_autocorrect_summary">Correção automática mesmo sem solicitação explícita do campo de entrada</string>
-    <string name="gesture_trail_fadeout_duration">Tempo de vida do rasto do gesto</string>
-    <string name="checksum_mismatch_message">Ficheiro de biblioteca desconhecido. Tem a certeza de que o obteve de uma fonte fiável e que é para \'%s\'?</string>
     <string name="vibrate_in_dnd_mode">Vibrar no modo \'Não Incomodar\'</string>
     <string name="subtype_generic_phonetic">%s (Fonético)</string>
     <string name="prefs_key_emoji_max_sdk">Substituir a versão de Emoji</string>
     <string name="subtype_dru">Dargínico (Urakhi)</string>
-    <string name="auto_correct_shortcuts">Atalhos de correção automática</string>
-    <string name="auto_correct_shortcuts_summary">Quando ativado, os atalhos podem ser expandidos pela correção automática</string>
     <string name="customize_background_image_landscape">Definir imagem de fundo (horizontal)</string>
     <string name="custom_font">Definir fonte a partir de ficheiro</string>
     <string name="summary_customize_background_image_landscape">Se não for definido, será usada a imagem vertical</string>
-    <string name="prefs_language_swipe_distance">Mudar a distância de deslizamento do idioma</string>
     <string name="show_popup_keys_more">Adicionar variantes comuns</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="show_popup_keys_all">Adicionar todas as variantes disponíveis</string>
@@ -228,8 +197,6 @@
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Fila inferior de emojis</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Fila inferior da área de transferência</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">Violeta</string>
-    <string name="prefs_always_show_suggestions_except_web_text">Não mostrar sempre sugestões para campos de edição web</string>
-    <string name="prefs_always_show_suggestions_except_web_text_summary">Os campos de edição na Web (encontrados principalmente nos navegadores) são uma causa muito comum de problemas com a configuração de mostrar sempre sugestões</string>
     <string name="url_detection_title">Deteção de URL</string>
     <string name="url_detection_summary">Tenta detetar URLs e similares como uma única palavra</string>
     <string name="prefs_bottom_padding_scale">Escala do espaço inferior</string>
@@ -259,7 +226,6 @@
     <string name="remove_dictionary_message">Eliminar mesmo o dicionário \"%s\" adicionado pelo utilizador?</string>
     <string name="no_dictionary_message">"Sem um dicionário, irá receber apenas sugestões para o texto introduzido antes.&lt;br&gt;\n        Pode descarregar dicionários %1$s, ou verifique se um dicionário para \"%2$s\" pode ser descarregado diretamente %3$s."</string>
     <string name="dictionary_file_error">Erro: O ficheiro selecionado não é um ficheiro de dicionário válido</string>
-    <string name="user_dict_settings_add_weight_value">Peso:</string>
     <string name="select_color_spacebar_background">Fundo da barra de espaço</string>
     <string name="hidden_features_message">► Premir sem soltar teclas fixadas da barra de ferramentas resulta em funcionalidades adicionais: &lt;br&gt; \n\t• área de transferência &amp;#65515; colar &lt;br&gt; \n\t• mover para esquerda/direita &amp;#65515; palavra para esquerda/direita &lt;br&gt; \n\t• mover para cima/baixo &amp;#65515; página para cima/baixo &lt;br&gt; \n\t• palavra para esquerda/direita &amp;#65515; linha início/fim &lt;br&gt; \n\t• página para cima/baixo &amp;#65515; página início/fim &lt;br&gt; \n\t• copiar &amp;#65515; cortar &lt;br&gt; \n\t• selecionar palavra &amp;#8596; selecionar tudo &lt;br&gt; \n\t• desfazer &amp;#8596; refazer &lt;br&gt; &lt;br&gt; \n► Premir sem soltar as teclas da barra de sugestões fixam as mesmas. &lt;br&gt; &lt;br&gt; \n► Premir sem soltar a tecla da vírgula para aceder ao ecrã da área de transferência, ecrã de emojis, modo de uma mão, definições, ou mudar de idioma: &lt;br&gt; \n\t• Vista de emojis e Alterar idioma vão desaparecer se tiver a tecla correspondente ativada; &lt;br&gt; \n\t• Para alguns esquemas, não é a tecla de vírgula, mas a tecla que seria no mesmo sítio. (ex: \\\'q\'\\ para o esquema Dvorak). &lt;br&gt; &lt;br&gt; \n► Quando o modo privado está ativado, nenhuma palavra será aprendida, e nenhum emoji será adicionado aos recentes. &lt;br&gt; &lt;br&gt; \n► Prima o botão do modo privado para aceder à barra de ferramentas. &lt;br&gt; &lt;br&gt; \n► Entrada por gestos: Deslize do shift até outra tecla para escrevê-la em maiúscula: &lt;br&gt; \n\t• Funciona também para as tecla \\\'?123\\\' para escrever um único símbolo do teclado de símbolos, e para teclas relacionadas. &lt;br&gt; &lt;br&gt; \n► Mantenha premida a tecla shift ou de símbolos, prima uma ou mais teclas, e depois solte a tecla shift ou de símbolos para voltar ao teclado anterior. &lt;br&gt; &lt;br&gt; \n► Prima sem soltar uma sugestão na barra de sugestões para mostrar mais sugestões, e um botão para apagar essa sugestão. &lt;br&gt; &lt;br&gt; \n► Deslize para cima a partir de uma sugestão para abrir mais sugestões, e solte na sugestão que selecionar para usá-la. &lt;br&gt; &lt;br&gt; \n► Prima sem soltar um item no histórico da área de transferência para fixá-lo (mantem na área de transferência até o desafixar). &lt;br&gt; &lt;br&gt; \n► Deslize para a esquerda na visualização da área de transferência para remover um item (exceto quando estiver fixado). &lt;br&gt; &lt;br&gt; \n► Selecione texto e pressione shift para alternar entre maiúscula, minúscula, e escrever palavras com letra maiúscula. &lt;br&gt; &lt;br&gt; \n► Pode adicionar dicionários abrindo-os em um explorador de ficheiros: &lt;br&gt; \n\t• Suporta apenas &lt;i&gt;content-uri&lt;/i&gt;, não &lt;i&gt;file-uri&lt;/i&gt;: pode não funcionar com alguns exploradores de ficheiros. &lt;br&gt; &lt;br&gt; \n► Para utilizadores a fazer backups manuais com acesso root: &lt;br&gt; \n\t• A partir do Android 7, o ficheiro de preferências compartilhadas não está na localização padrão, porque a app usa o %s. Para que as definições sejam lidas antes do dispositivo ser desbloqueado, como por exemplo no boot; &lt;br&gt; \n\t• O ficheiros está localizado em /data/user_de/0/package_id/shared_prefs/ porém pode depender do dispositivo e versão do Android. &lt;br&gt; &lt;br&gt;\n&lt;i&gt;&lt;b&gt;Modo de depuração / APK de depuração&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Prima sem soltar uma sugestão para mostrar o dicionário de origem. &lt;br&gt; &lt;br&gt; \n► Ao usar o APK de depuração, pode encontrar definições de depuração dentro das opções avançadas, porém a utilidade é limitada exceto a exportar dicionários para o log. &lt;br&gt; \n\t• Para o APK de lançamento, é preciso tocar na versão em &lt;i&gt;Sobre&lt;/i&gt; várias vezes, assim irá encontrar as opções de depuração em &lt;i&gt;Preferências Avançadas&lt;/i&gt;. &lt;br&gt; \n\t• Ao ativar &lt;i&gt;Mostrar informações de sugestão&lt;/i&gt;, as sugestões terão pequenos números em cima a mostrar a sua pontuação interna e dicionário de origem. &lt;br&gt; &lt;br&gt; \n► Num eventual crash da aplicação, é perguntado caso queira o log do crash quando abrir as Definições. &lt;br&gt; &lt;br&gt; \n► Ao usar digitação multi-linguagem, a barra de espaço irá mostrar um número de confiança para determinar a linguagem atualmente em uso. &lt;br&gt; &lt;br&gt; \n► Sugestões terão pequenos números em cima a mostrar a sua pontuação interna e dicionário de origem (pode ser desativado).</string>
     <string name="dictionary_settings_category">Dicionários</string>
@@ -279,10 +245,6 @@
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">Mais símbolos</string>
     <string name="timestamp_format_title">Formato de data e hora</string>
     <string name="autospace_after_suggestion">Espaço automático após escolher uma sugestão</string>
-    <string name="shift_removes_autospace">Sem espaço automático ao premir Maiús</string>
-    <string name="shift_removes_autospace_summary">Maiús elimina o espaço automático pendente</string>
-    <string name="autospace_before_gesture_typing">Espaço automático antes de digitar uma palavra ao deslizar</string>
-    <string name="autospace_after_gesture_typing">Espaço automática após digitar uma palavra com gestos</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Linha de números</string>
     <string name="show_tld_popup_keys">Mostrar menu de TLD</string>
     <string name="show_tld_popup_keys_summary">Substituir menu do ponto final por domínios de topo ao digitar URLs e endereços de e-mail</string>
@@ -302,7 +264,6 @@
     <string name="available_dictionary_experimental">%s (experimental)</string>
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">Shift (ativado)</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Foresta</string>
-    <string name="user_dict_word_already_present">Esta palavra já está presente no dicionário do utilizador %s. Digite outra.</string>
     <string name="select_color_spacebar_text">Texto da barra de espaço</string>
     <string name="auto_show_toolbar_summary">Mostrar a barra de ferramentas ao introduzir texto ou selecionar</string>
     <string name="delete_confirmation">Apagar mesmo %s?</string>
@@ -358,7 +319,6 @@
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Rosa</string>
     <string name="action_none">Nenhuma</string>
     <string name="space_swipe_move_cursor_entry">Mover cursor</string>
-    <string name="space_swipe_toggle_numpad_entry">Mudar para teclado numérico</string>
     <string name="customize_icons">Personalizar ícones</string>
     <string name="name_invalid">Nome inválido</string>
     <string name="more_colors">Mostrar mais cores</string>
@@ -386,8 +346,6 @@
     <string name="get_layouts_message">Pode encontrar e partilhar esquemas em %s.</string>
     <string name="setup_step3_action">Configurar o teclado</string>
     <string name="prefs_emoji_key_fit">Escalar tamanho da tecla emoji com a fonte</string>
-    <string name="suggest_punctuation">Sugestões de pontuação</string>
-    <string name="suggest_punctuation_summary">Mostrar pontuação quando não há outras sugestões</string>
     <string name="backup_restored">A cópia de segurança foi restaurada</string>
     <string name="toolbar_mode_toolbar_keys">Apenas teclas da barra de ferramentas</string>
     <string name="toolbar_mode_suggestion_strip">Apenas sugestões</string>
@@ -471,12 +429,9 @@
     <string name="toolbar_swipe_down_to_hide_summary">Deslize para baixo na barra de ferramentas para fechar o teclado</string>
     <string name="gesture_data_share_limit">Para evitar exceder os limites de tamanho, apenas as primeiras %s palavras serão exportadas</string>
     <string name="folded">Dobrado</string>
-    <string name="custom_punctuation_suggestions">Definir sugestões de pontuação</string>
     <string name="prefs_key_gap_scale">Escala entre teclas</string>
     <string name="space_swipe_touchpad_mode_entry">Modo Painel tátil</string>
     <string name="touchpad_sensitivity">Sensibilidade do Painel tátil</string>
-    <string name="touchpad_edge_scroll">Rolagem na borda do Painel tátil</string>
-    <string name="touchpad_edge_scroll_description">Deslocar automaticamente ao deslizar até à borda do teclado</string>
     <string name="toolbar_only_with_hw_keyboard">Mostrar apenas a barra de ferramentas com teclado físico</string>
     <string name="toolbar_only_with_hw_keyboard_summary">Ainda precisa de ativar a exibição do teclado virtual nas definições do sistema</string>
     <string name="spell_check_suggestions">Mostrar sugestões do corretor ortográfico</string>
@@ -519,15 +474,12 @@
     <string name="gesture_data_add_key">Adicionar botão à barra de ferramentas</string>
     <string name="gesture_data_no_known_dict">A recolha em segundo plano recolhe apenas palavras provenientes de dicionários que estão integrados ou disponíveis no &lt;a href=%s&gt;repositório de dicionários&lt;/a&gt;. Atualmente, não tem nenhum dicionário deste tipo ativado.</string>
     <string name="gesture_data_swipe_o_scope">Ferramenta para visualizar dados de gestos: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
-    <string name="auto_correct_capitalized_suggestions">Correção automática de sugestões em maiúsculas</string>
-    <string name="auto_correct_capitalized_suggestions_description">Após pressionar Maiús. para capitalizar sugestões, a correção automática será ativada</string>
     <string name="prefs_hint_font_scale">Escala de fonte das dicas</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="subtype_generic_4row">%s (4 filas)</string>
     <string name="about_community_links">Ligações da comunidade</string>
     <string name="about_community_links_description">Temas, editor de esquema, discussões…</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Teclas direcionais</string>
-    <string name="space_swipe_toggle_dpad_entry">Mudar para teclas direcionais</string>
     <string name="recent_emojis_cleared">Apagou emojis recentes</string>
     <string name="prefs_enable_hardware_keyboard">Suporte para teclado físico</string>
     <string name="accent_shifted_icon">Ícone de Maiús destacado</string>

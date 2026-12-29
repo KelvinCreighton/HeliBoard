@@ -24,7 +24,6 @@
     <string name="use_double_space_period_summary">"輕觸兩下空格鍵可插入句號另加一個空格"</string>
     <string name="auto_cap">"自動大寫"</string>
     <string name="auto_cap_summary">"句首字詞大寫"</string>
-    <string name="edit_personal_dictionary">"個人字典"</string>
     <string name="main_dictionary">"主要字典"</string>
     <string name="prefs_show_suggestions">"顯示修正建議"</string>
     <string name="prefs_show_suggestions_summary">"輸入時顯示建議字詞"</string>
@@ -33,17 +32,11 @@
     <string name="autocorrect">"自動修正"</string>
     <string name="auto_correction_summary">"按空白鍵或標點符號時，自動修正前面的錯字"</string>
     <string name="auto_correction_threshold_mode_off">"關閉"</string>
-    <string name="auto_correction_threshold_mode_modest">"更正範圍小"</string>
-    <string name="auto_correction_threshold_mode_aggressive">"大幅更正"</string>
-    <string name="auto_correction_threshold_mode_very_aggressive">"極大幅度更正"</string>
     <string name="bigram_prediction">"建議下一個字詞"</string>
     <string name="bigram_prediction_summary">"根據前一個字詞提供建議"</string>
     <string name="gesture_input">"啟用滑行輸入"</string>
     <string name="gesture_input_summary">"以滑動方式寫出字詞中字母來輸入字詞"</string>
     <string name="gesture_preview_trail">"顯示手勢軌跡"</string>
-    <string name="gesture_floating_preview_text">"動態浮動預覽"</string>
-    <string name="gesture_space_aware">"詞組手勢"</string>
-    <string name="gesture_space_aware_summary">"手勢輸入時，滑過空格鍵即可輸入空格"</string>
     <string name="subtype_en_GB">"英文 (英國)"</string>
     <string name="subtype_en_US">"英文 (美國)"</string>
     <string name="subtype_es_US">"西班牙文 (美國)"</string>
@@ -84,13 +77,7 @@
     <string name="settings">"設定"</string>
     <string name="delete">"刪除"</string>
     <string name="version_text">"版本 %1$s"</string>
-    <string name="user_dict_settings_add_shortcut_option_name">"快速鍵："</string>
-    <string name="user_dict_settings_add_locale_option_name">"語言："</string>
-    <string name="user_dict_settings_add_word_hint">"輸入字詞"</string>
-    <string name="user_dict_settings_add_shortcut_hint">"可選用的快速鍵"</string>
     <string name="user_dict_settings_edit_dialog_title">"編輯字詞"</string>
-    <string name="user_dict_settings_all_languages">"所有語言"</string>
-    <string name="user_dict_settings_more_languages">"更多語言…"</string>
     <string name="select_input_method">"選擇輸入法"</string>
     <string name="undo">"復原"</string>
     <string name="redo">"重做"</string>
@@ -149,7 +136,6 @@
     <string name="right" tools:keep="@string/right">右</string>
     <string name="down" tools:keep="@string/down">下</string>
     <string name="clipboard" tools:keep="@string/clipboard">剪貼簿</string>
-    <string name="user_dict_settings_add_weight_value">權重：</string>
     <string name="dictionary_link_text">此處</string>
     <string name="settings_screen_about">關於</string>
     <string name="settings_screen_toolbar">工具列</string>

@@ -57,7 +57,6 @@ import helium314.keyboard.latin.settings.Settings;
 import helium314.keyboard.latin.smartcorrect.SmartCorrect;
 import helium314.keyboard.latin.settings.SettingsSubtype;
 import helium314.keyboard.latin.settings.SettingsValues;
-import helium314.keyboard.latin.suggestions.PunctuationSuggestions;
 import helium314.keyboard.latin.suggestions.SuggestedWords;
 import helium314.keyboard.latin.suggestions.SuggestedWordInfo;
 import helium314.keyboard.latin.suggestions.SuggestionStripView;
@@ -531,6 +530,11 @@ public class LatinIME extends InputMethodService implements
             mDictionaryFacilitator.removeFromUserHistory(word);
             return kotlin.Unit.INSTANCE;
         });
+        SmartCorrect.INSTANCE.setDecoderForgetAll(() -> {
+            mDictionaryFacilitator.dropWaitingWords();
+            mInputLogic.mSuggest.clearNextWordSuggestionsCache();
+            return kotlin.Unit.INSTANCE;
+        });
         KeyboardIconsSet.Companion.getInstance().loadIcons(this);
         mRichImm = RichInputMethodManager.getInstance();
         AudioAndHapticFeedbackManager.init(this);
@@ -571,7 +575,9 @@ public class LatinIME extends InputMethodService implements
 
     private void refreshPersonalizationDictionarySession(SettingsValues currentSettingsValues) {
         if (!currentSettingsValues.mUsePersonalizedDicts) {
-            // Remove user history dictionaries.
+            // Learning is off: remove everything learned
+            mDictionaryFacilitator.dropWaitingWords();
+            SmartCorrect.INSTANCE.resetAll();
             UserHistoryDictUtils.removeAllUserHistoryDictionaries(this);
             mDictionaryFacilitator.clearUserHistoryDictionary(this);
         }
@@ -1380,7 +1386,6 @@ public class LatinIME extends InputMethodService implements
         }
 
         boolean noSuggestionsFromDictionaries = suggestedWords.isEmpty()
-                || suggestedWords instanceof PunctuationSuggestions
                 || suggestedWords.getInputStyle() == InputStyle.APPLICATION_SPECIFIED;
 
         if (currentSettingsValues.mSuggestionsEnabled
@@ -1461,10 +1466,7 @@ public class LatinIME extends InputMethodService implements
                 mSuggestionStripView.setToolbarVisibility(false);
             return;
         }
-        final SuggestedWords neutralSuggestions = currentSettings.mSuggestPunctuation
-                ? currentSettings.mPunctuationSuggestions
-                : SuggestedWords.getEmptyInstance();
-        setSuggestedWords(neutralSuggestions);
+        setSuggestedWords(SuggestedWords.getEmptyInstance());
         // This is also called after every space, just before the next words are predicted, so wait for them
         mHandler.removeCallbacks(mShowIdleToolbar);
         if (hasSuggestionStripView() && currentSettings.mAutoShowToolbar)
