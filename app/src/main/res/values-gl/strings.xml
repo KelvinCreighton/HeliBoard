@@ -348,7 +348,6 @@
     <string name="gesture_trail_fadeout_duration">Duración do xesto</string>
     <string name="gesture_floating_preview_static">Vista previa aboiando</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Número de fila</string>
-    <string name="icon_style">Estilo da icona</string>
     <string name="prefs_space_bar_text">Texto persoal na barra de espazo</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Liña inferior de emoji</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Liña inferior de portapapeis</string>

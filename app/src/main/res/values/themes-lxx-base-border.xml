@@ -26,18 +26,20 @@
         name="KeyboardView.LXX_Base_Border"
         parent="KeyboardView.LXX_Base">
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
-        <item name="spacebarBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
+        <item name="spacebarBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style
         name="MainKeyboardView.LXX_Base_Border"
         parent="MainKeyboardView.LXX_Base">
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
-        <item name="spacebarBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
+        <item name="spacebarBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style
@@ -45,17 +47,19 @@
         parent="EmojiPalettesView.LXX_Base">
         <item name="categoryPageIndicatorBackground">@color/emoji_tab_page_indicator_background_lxx_base_border</item>
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
-        <item name="spacebarBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
+        <item name="spacebarBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style
         name="ClipboardHistoryView.LXX_Base_Border"
         parent="ClipboardHistoryView.LXX_Base">
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_lxx_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style

@@ -366,7 +366,6 @@
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Majs.</string>
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">MAJS.</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Intro</string>
-    <string name="icon_style">Estil d\'icona</string>
     <string name="theme_colors_night">Colors (nit)</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Clar</string>
     <string name="license">Llicència de codi obert</string>

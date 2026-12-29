@@ -354,7 +354,6 @@
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Arbelaren beheko errenkada</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Emojien beheko errenkada</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Zenbakien errenkada</string>
-    <string name="icon_style">Ikonoen estiloa</string>
     <string name="label_shift_key_locked" tools:keep="@string/label_shift_key_locked">Block Maius</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Sartu</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tab</string>

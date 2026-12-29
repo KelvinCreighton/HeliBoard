@@ -392,7 +392,6 @@
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Funkční klávesy (znaky)</string>
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">Funkční klávesy (další znaky)</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Enter</string>
-    <string name="icon_style">Styl ikon</string>
     <string name="prefs_font_scale">Měřítko písma klávesnice</string>
     <string name="prefs_emoji_font_scale">Měřítko písma v zobrazení emodži</string>
     <string name="prefs_side_padding_scale">Měřítko postranního odsazení</string>

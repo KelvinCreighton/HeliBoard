@@ -380,7 +380,6 @@
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Tampilkan sembunyikan bilah alat</string>
     <string name="customize_toolbar_key_codes">Sesuaikan kode tombol bilah alat</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Beralih ke sisi mode satu tangan</string>
-    <string name="icon_style">Ikon style</string>
     <string name="label_bin" tools:keep="@string/label_bin">bin</string>
     <string name="custom_subtype">Subtipe khusus</string>
     <string name="settings_screen_secondary_layouts">Tata letak sekunder</string>

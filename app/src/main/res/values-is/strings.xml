@@ -191,7 +191,6 @@
     <string name="layout_phone_symbols" tools:keep="@string/layout_phone_symbols">Símatákn</string>
     <string name="layout_numpad" tools:keep="@string/layout_numpad">Talnaborð</string>
     <string name="layout_numpad_landscape" tools:keep="@string/layout_numpad_landscape">Talnaborð (lárétt)</string>
-    <string name="icon_style">Stíll táknmynda</string>
     <string name="full_left" tools:keep="@string/full_left">Alveg til vinstri</string>
     <string name="full_right" tools:keep="@string/full_right">Alveg til hægri</string>
     <string name="page_start" tools:keep="@string/page_start">Upphaf síðu</string>

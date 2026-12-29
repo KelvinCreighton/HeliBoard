@@ -365,7 +365,6 @@
     <string name="customize_toolbar_key_code_reset_message">Вы сапраўды хочаце выдаліць усе настроеныя коды клавіш?</string>
     <string name="settings_screen_secondary_layouts">Дадатковыя раскладкі</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Функцыянальныя клавішы (вялікі экран)</string>
-    <string name="icon_style">Стыль значкоў</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Злучальнік нулявой шырыні</string>
     <string name="label_bin" tools:keep="@string/label_bin">Сметніца</string>
     <string name="name_invalid">Недапушчальнае імя</string>

@@ -47,6 +47,10 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         const val STYLE_MATERIAL = "Material"
         const val STYLE_HOLO = "Holo"
         const val STYLE_ROUNDED = "Rounded"
+        const val STYLE_PILL = "Pill"
+        const val STYLE_SQUARE = "Square"
+        const val STYLE_OUTLINE = "Outline"
+        const val STYLE_RAISED = "Raised"
 
         // new themes that are just colors
         const val THEME_LIGHT = "light"
@@ -82,7 +86,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             if (!isNight) THEME_SAND else null,
             THEME_VIOLETTE
         )
-        val STYLES = arrayOf(STYLE_MATERIAL, STYLE_HOLO, STYLE_ROUNDED)
+        val STYLES = arrayOf(STYLE_MATERIAL, STYLE_ROUNDED, STYLE_PILL, STYLE_SQUARE, STYLE_OUTLINE, STYLE_RAISED, STYLE_HOLO)
 
         // These should be aligned with Keyboard.themeId and Keyboard.Case.keyboardTheme
         // attributes' values in attrs.xml.
@@ -91,6 +95,15 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         private const val THEME_ID_LXX_BASE_BORDER = 2
         private const val THEME_ID_ROUNDED_BASE = 3
         private const val THEME_ID_ROUNDED_BASE_BORDER = 4
+        // these use the Keyboard.themeId of the style they are derived from
+        private const val THEME_ID_PILL_BASE = 5
+        private const val THEME_ID_PILL_BASE_BORDER = 6
+        private const val THEME_ID_SQUARE_BASE = 7
+        private const val THEME_ID_SQUARE_BASE_BORDER = 8
+        private const val THEME_ID_OUTLINE_BASE = 9
+        private const val THEME_ID_OUTLINE_BASE_BORDER = 10
+        private const val THEME_ID_RAISED_BASE = 11
+        private const val THEME_ID_RAISED_BASE_BORDER = 12
         private const val DEFAULT_THEME_ID = THEME_ID_LXX_BASE
 
         private val KEYBOARD_THEMES = arrayOf(
@@ -98,7 +111,15 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             KeyboardTheme(THEME_ID_LXX_BASE, R.style.KeyboardTheme_LXX_Base),
             KeyboardTheme(THEME_ID_LXX_BASE_BORDER, R.style.KeyboardTheme_LXX_Base_Border),
             KeyboardTheme(THEME_ID_ROUNDED_BASE, R.style.KeyboardTheme_Rounded_Base),
-            KeyboardTheme(THEME_ID_ROUNDED_BASE_BORDER, R.style.KeyboardTheme_Rounded_Base_Border)
+            KeyboardTheme(THEME_ID_ROUNDED_BASE_BORDER, R.style.KeyboardTheme_Rounded_Base_Border),
+            KeyboardTheme(THEME_ID_PILL_BASE, R.style.KeyboardTheme_Pill_Base),
+            KeyboardTheme(THEME_ID_PILL_BASE_BORDER, R.style.KeyboardTheme_Pill_Base_Border),
+            KeyboardTheme(THEME_ID_SQUARE_BASE, R.style.KeyboardTheme_Square_Base),
+            KeyboardTheme(THEME_ID_SQUARE_BASE_BORDER, R.style.KeyboardTheme_Square_Base_Border),
+            KeyboardTheme(THEME_ID_OUTLINE_BASE, R.style.KeyboardTheme_Outline_Base),
+            KeyboardTheme(THEME_ID_OUTLINE_BASE_BORDER, R.style.KeyboardTheme_Outline_Base_Border),
+            KeyboardTheme(THEME_ID_RAISED_BASE, R.style.KeyboardTheme_Raised_Base),
+            KeyboardTheme(THEME_ID_RAISED_BASE_BORDER, R.style.KeyboardTheme_Raised_Base_Border),
         )
 
         // named colors, with names from old settings
@@ -121,6 +142,10 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
             val matchingId = when (style) {
                 STYLE_HOLO -> THEME_ID_HOLO_BASE
                 STYLE_ROUNDED -> if (borders) THEME_ID_ROUNDED_BASE_BORDER else THEME_ID_ROUNDED_BASE
+                STYLE_PILL -> if (borders) THEME_ID_PILL_BASE_BORDER else THEME_ID_PILL_BASE
+                STYLE_SQUARE -> if (borders) THEME_ID_SQUARE_BASE_BORDER else THEME_ID_SQUARE_BASE
+                STYLE_OUTLINE -> if (borders) THEME_ID_OUTLINE_BASE_BORDER else THEME_ID_OUTLINE_BASE
+                STYLE_RAISED -> if (borders) THEME_ID_RAISED_BASE_BORDER else THEME_ID_RAISED_BASE
                 else -> if (borders) THEME_ID_LXX_BASE_BORDER else THEME_ID_LXX_BASE
             }
             return KEYBOARD_THEMES.firstOrNull { it.themeId == matchingId } ?: KEYBOARD_THEMES[DEFAULT_THEME_ID]
@@ -183,9 +208,9 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     "#282828".toColorInt(),
                     Color.WHITE, // drawable is transparent
                     "#444444".toColorInt(), // should be 222222, but the key drawable is already grey
+                    if (hasBorders) Color.WHITE else "#444444".toColorInt(), // the drawable is only grey with borders
                     Color.WHITE,
-                    Color.WHITE,
-                    "#282828".toColorInt(),
+                    "#B3FFFFFF".toColorInt(),
                     Color.WHITE,
                     "#80FFFFFF".toColorInt(),
                     keyboardBackground = backgroundImage

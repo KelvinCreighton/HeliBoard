@@ -26,18 +26,20 @@
         name="KeyboardView.Rounded_Base_Border"
         parent="KeyboardView.Rounded_Base">
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_rounded_base_border</item>
-        <item name="spacebarBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
+        <item name="spacebarBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style
         name="MainKeyboardView.Rounded_Base_Border"
         parent="MainKeyboardView.Rounded_Base">
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_rounded_base_border</item>
-        <item name="spacebarBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
+        <item name="spacebarBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style
@@ -45,17 +47,19 @@
         parent="EmojiPalettesView.Rounded_Base">
         <item name="categoryPageIndicatorBackground">@color/emoji_tab_page_indicator_background_lxx_base_border</item>
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_rounded_base_border</item>
-        <item name="spacebarBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
+        <item name="spacebarBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style
         name="ClipboardHistoryView.Rounded_Base_Border"
         parent="ClipboardHistoryView.Rounded_Base">
         <item name="android:background">@drawable/keyboard_background_lxx_base_border</item>
-        <item name="keyBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
-        <item name="functionalKeyBackground">@drawable/btn_keyboard_key_functional_rounded_base_border</item>
+        <item name="keyBackground">?attr/borderedKeyBackground</item>
+        <item name="actionKeyBackground">?attr/borderedActionKeyBackground</item>
+        <item name="functionalKeyBackground">?attr/borderedKeyBackground</item>
     </style>
 
     <style

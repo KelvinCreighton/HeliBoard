@@ -361,7 +361,6 @@
     <string name="user_dict_word_already_present">Toto slovo sa už nachádza v užívateľskom slovníku %s. Zadajte prosím iné slovo.</string>
     <string name="user_dict_add_word_button">Pridať slovo</string>
     <string name="theme_style">Štýl</string>
-    <string name="icon_style">Štýl ikony</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Zaoblené</string>
     <string name="theme_colors">Farby</string>
     <string name="theme_colors_night">Farby (v noci)</string>

@@ -29,7 +29,17 @@
         <attr name="suggestionWordStyle" format="reference" />
     </declare-styleable>
 
+    <!-- What makes the difference between the styles (KeyboardTheme.STYLE_*). Used in the key drawables. -->
+    <attr name="keyCornerRadius" format="dimension" />
+    <attr name="keyPopupCornerRadius" format="dimension" />
+    <!-- height of the darker lower edge of keys with borders -->
+    <attr name="keyEdgeHeight" format="dimension" />
+    <attr name="borderedKeyBackground" format="reference" />
+    <attr name="borderedActionKeyBackground" format="reference" />
+
     <declare-styleable name="KeyboardView">
+        <!-- Background image for the action key, keyBackground is used if not set -->
+        <attr name="actionKeyBackground" format="reference" />
         <!-- Background image for the key. This image needs to be a
             {@link android.graphics.drawable.StateListDrawable}, with the following possible states:
              normal, pressed, checkable, checkable+pressed, checkable+checked,

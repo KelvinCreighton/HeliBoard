@@ -176,7 +176,7 @@ object SettingsMap {
         page(LOOK, R.string.settings_page_look, R.string.settings_page_look_summary, R.drawable.ic_settings_appearance,
             groups = listOf(
                 group(R.string.settings_screen_theme,
-                    item(Settings.PREF_THEME_STYLE, "theme design look"),
+                    item(Settings.PREF_THEME_STYLE, "theme design look shape round pill square outline raised icons"),
                     item(Settings.PREF_THEME_COLORS, "colours theme dark light black"),
                     item(Settings.PREF_THEME_DAY_NIGHT, "dark light automatic theme", available = dayNightSupported),
                     item(Settings.PREF_THEME_COLORS_NIGHT, "colours dark black theme", dayNight, available = dayNightSupported),
@@ -196,7 +196,6 @@ object SettingsMap {
             ),
             more = listOf(
                 group(R.string.settings_screen_theme,
-                    item(Settings.PREF_ICON_STYLE, "symbols"),
                     item(Settings.PREF_CUSTOM_ICON_NAMES, "symbols change"),
                     item(Settings.PREF_ACCENT_SHIFTED_ICON, "color caps"),
                     item(Settings.PREF_NAVBAR_COLOR, "buttons bottom system bar"),

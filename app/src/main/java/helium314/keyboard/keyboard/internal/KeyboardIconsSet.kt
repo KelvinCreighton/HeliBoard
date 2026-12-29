@@ -21,12 +21,7 @@ class KeyboardIconsSet private constructor() {
 
     fun loadIcons(context: Context) {
         val prefs = context.prefs()
-        val iconStyle = prefs.getString(Settings.PREF_ICON_STYLE, Defaults.PREF_ICON_STYLE(prefs))
-        val defaultIds = when (iconStyle) {
-            KeyboardTheme.STYLE_HOLO -> keyboardIconsHolo
-            KeyboardTheme.STYLE_ROUNDED -> keyboardIconsRounded
-            else -> keyboardIconsMaterial
-        }
+        val defaultIds = getIconsForStyle(prefs.getString(Settings.PREF_THEME_STYLE, Defaults.PREF_THEME_STYLE))
         val overrideIds = customIconIds(context, prefs)
         val ids = if (overrideIds.isEmpty()) defaultIds else defaultIds + overrideIds
         if (!needsReload && ids == iconIds) return
@@ -97,6 +92,7 @@ class KeyboardIconsSet private constructor() {
         )
 
         // todo: incognito and force incognito should not be the same? or not the same as toolbar key?
+        // not used by a style because it's incomplete and has different sizes, but the icons can be selected
         private val keyboardIconsHolo by lazy { hashMapOf(
             NAME_SHIFT_KEY to                   R.drawable.sym_keyboard_shift_holo,
             NAME_SHIFT_KEY_SHIFTED to           R.drawable.sym_keyboard_shifted_holo,
@@ -173,13 +169,13 @@ class KeyboardIconsSet private constructor() {
             NAME_ENTER_KEY to                   R.drawable.sym_keyboard_return_lxx,
             NAME_GO_KEY to                      R.drawable.sym_keyboard_go_lxx,
             NAME_SEARCH_KEY to                  R.drawable.sym_keyboard_search_lxx,
-            NAME_SEND_KEY to                    R.drawable.sym_keyboard_send_lxx,
+            NAME_SEND_KEY to                    R.drawable.ic_send_outlined,
             NAME_DONE_KEY to                    R.drawable.sym_keyboard_done_lxx,
             NAME_NEXT_KEY to                    R.drawable.ic_arrow_right,
             NAME_PREVIOUS_KEY to                R.drawable.ic_arrow_left,
             NAME_TAB_KEY to                     R.drawable.sym_keyboard_tab_lxx,
             NAME_SPACE_KEY_FOR_NUMBER_LAYOUT to R.drawable.sym_keyboard_space_lxx,
-            NAME_SHORTCUT_KEY_DISABLED to       R.drawable.sym_keyboard_voice_off_lxx,
+            NAME_SHORTCUT_KEY_DISABLED to       R.drawable.ic_voice_off_outlined,
             NAME_LANGUAGE_SWITCH_KEY to         R.drawable.sym_keyboard_language_switch_lxx,
             NAME_ZWNJ_KEY to                    R.drawable.sym_keyboard_zwnj_lxx,
             NAME_ZWJ_KEY to                     R.drawable.sym_keyboard_zwj_lxx,
@@ -187,27 +183,27 @@ class KeyboardIconsSet private constructor() {
             NAME_SWITCH_ONEHANDED_KEY to        R.drawable.ic_arrow_left,
             NAME_RESIZE_ONEHANDED_KEY to        R.drawable.ic_arrow_horizontal,
             NAME_TOOLBAR_KEY to                 R.drawable.ic_arrow_right,
-            NAME_BIN to                         R.drawable.ic_bin,
+            NAME_BIN to                         R.drawable.ic_bin_outlined,
         ).apply {
             ToolbarKey.entries.forEach {
                 put(it.name.lowercase(Locale.US), when (it) {
-                    ToolbarKey.VOICE -> R.drawable.sym_keyboard_voice_lxx
+                    ToolbarKey.VOICE -> R.drawable.ic_voice_outlined
                     ToolbarKey.CLIPBOARD -> R.drawable.sym_keyboard_clipboard_lxx
                     ToolbarKey.NUMPAD -> R.drawable.sym_keyboard_numpad_key_lxx
                     ToolbarKey.DPAD -> R.drawable.ic_dpad
-                    ToolbarKey.UNDO -> R.drawable.ic_undo
-                    ToolbarKey.REDO -> R.drawable.ic_redo
-                    ToolbarKey.SETTINGS -> R.drawable.sym_keyboard_settings_lxx
+                    ToolbarKey.UNDO -> R.drawable.ic_undo_outlined
+                    ToolbarKey.REDO -> R.drawable.ic_redo_outlined
+                    ToolbarKey.SETTINGS -> R.drawable.ic_settings_outlined
                     ToolbarKey.SELECT_ALL -> R.drawable.ic_select_all
                     ToolbarKey.SELECT_WORD -> R.drawable.ic_select
-                    ToolbarKey.COPY -> R.drawable.sym_keyboard_copy
+                    ToolbarKey.COPY -> R.drawable.ic_copy_outlined
                     ToolbarKey.CUT -> R.drawable.sym_keyboard_cut
-                    ToolbarKey.PASTE -> R.drawable.sym_keyboard_paste
-                    ToolbarKey.ONE_HANDED -> R.drawable.sym_keyboard_start_onehanded_lxx
+                    ToolbarKey.PASTE -> R.drawable.ic_paste_outlined
+                    ToolbarKey.ONE_HANDED -> R.drawable.ic_one_handed_outlined
                     ToolbarKey.FLOATING -> R.drawable.ic_drag_indicator
-                    ToolbarKey.INCOGNITO -> R.drawable.sym_keyboard_incognito_lxx
+                    ToolbarKey.INCOGNITO -> R.drawable.ic_incognito_outlined
                     ToolbarKey.AUTOCORRECT -> R.drawable.ic_autocorrect
-                    ToolbarKey.CLEAR_CLIPBOARD -> R.drawable.sym_keyboard_clear_clipboard_lxx
+                    ToolbarKey.CLEAR_CLIPBOARD -> R.drawable.ic_clear_clipboard_outlined
                     ToolbarKey.CLOSE_HISTORY -> R.drawable.ic_close
                     ToolbarKey.EMOJI -> R.drawable.sym_keyboard_smiley_lxx
                     ToolbarKey.LEFT -> R.drawable.ic_dpad_left
@@ -222,7 +218,7 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.FULL_RIGHT -> R.drawable.ic_to_end
                     ToolbarKey.PAGE_START -> R.drawable.ic_page_start
                     ToolbarKey.PAGE_END -> R.drawable.ic_page_end
-                    ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
+                    ToolbarKey.SPLIT -> R.drawable.ic_split_outlined
                     ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
                     ToolbarKey.PROFILE -> R.drawable.ic_profile
                     ToolbarKey.CHARACTER_SEARCH -> R.drawable.ic_character_search
@@ -267,14 +263,14 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.SETTINGS -> R.drawable.sym_keyboard_settings_rounded
                     ToolbarKey.SELECT_ALL -> R.drawable.ic_select_all_rounded
                     ToolbarKey.SELECT_WORD -> R.drawable.ic_select_rounded
-                    ToolbarKey.COPY -> R.drawable.sym_keyboard_copy_rounded
+                    ToolbarKey.COPY -> R.drawable.ic_copy_round
                     ToolbarKey.CUT -> R.drawable.sym_keyboard_cut_rounded
                     ToolbarKey.PASTE -> R.drawable.sym_keyboard_paste_rounded
                     ToolbarKey.ONE_HANDED -> R.drawable.sym_keyboard_start_onehanded_rounded
                     ToolbarKey.FLOATING -> R.drawable.ic_drag_indicator
-                    ToolbarKey.INCOGNITO -> R.drawable.sym_keyboard_incognito_lxx
+                    ToolbarKey.INCOGNITO -> R.drawable.ic_incognito_round
                     ToolbarKey.AUTOCORRECT -> R.drawable.ic_autocorrect_rounded
-                    ToolbarKey.CLEAR_CLIPBOARD -> R.drawable.sym_keyboard_clear_clipboard_rounded
+                    ToolbarKey.CLEAR_CLIPBOARD -> R.drawable.ic_clear_clipboard_round
                     ToolbarKey.CLOSE_HISTORY -> R.drawable.ic_close_rounded
                     ToolbarKey.EMOJI -> R.drawable.sym_keyboard_smiley_rounded
                     ToolbarKey.LEFT -> R.drawable.ic_dpad_left_rounded
@@ -289,24 +285,50 @@ class KeyboardIconsSet private constructor() {
                     ToolbarKey.FULL_RIGHT -> R.drawable.ic_to_end_rounded
                     ToolbarKey.PAGE_START -> R.drawable.ic_page_start_rounded
                     ToolbarKey.PAGE_END -> R.drawable.ic_page_end_rounded
-                    ToolbarKey.SPLIT -> R.drawable.ic_ime_switcher
-                    ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_settings_gesture
-                    ToolbarKey.PROFILE -> R.drawable.ic_profile
-                    ToolbarKey.CHARACTER_SEARCH -> R.drawable.ic_character_search
+                    ToolbarKey.SPLIT -> R.drawable.ic_split_round
+                    ToolbarKey.BACKGROUND_GATHERING -> R.drawable.ic_gesture_round
+                    ToolbarKey.PROFILE -> R.drawable.ic_profile_round
+                    ToolbarKey.CHARACTER_SEARCH -> R.drawable.ic_character_search_round
                     ToolbarKey.LANGUAGE_SWITCH -> R.drawable.sym_keyboard_language_switch_lxx
                 })
             }
         } }
 
+        /** every style uses one complete set, so all icons on a keyboard have the same look */
+        private fun getIconsForStyle(style: String?) =
+            if (style == KeyboardTheme.STYLE_ROUNDED || style == KeyboardTheme.STYLE_PILL || style == KeyboardTheme.STYLE_OUTLINE) keyboardIconsRounded
+            else keyboardIconsMaterial
+
+        /** icons that are not used by any style (any more), but can still be selected */
+        private val otherIcons by lazy { hashMapOf(
+            NAME_SEND_KEY to listOf(R.drawable.sym_keyboard_send_lxx),
+            NAME_SHORTCUT_KEY_DISABLED to listOf(R.drawable.sym_keyboard_voice_off_lxx),
+            NAME_BIN to listOf(R.drawable.ic_bin),
+        ).apply {
+            mapOf(
+                ToolbarKey.VOICE to listOf(R.drawable.sym_keyboard_voice_lxx),
+                ToolbarKey.UNDO to listOf(R.drawable.ic_undo),
+                ToolbarKey.REDO to listOf(R.drawable.ic_redo),
+                ToolbarKey.SETTINGS to listOf(R.drawable.sym_keyboard_settings_lxx),
+                ToolbarKey.COPY to listOf(R.drawable.sym_keyboard_copy, R.drawable.sym_keyboard_copy_rounded),
+                ToolbarKey.PASTE to listOf(R.drawable.sym_keyboard_paste),
+                ToolbarKey.ONE_HANDED to listOf(R.drawable.sym_keyboard_start_onehanded_lxx),
+                ToolbarKey.INCOGNITO to listOf(R.drawable.sym_keyboard_incognito_lxx),
+                ToolbarKey.CLEAR_CLIPBOARD to listOf(R.drawable.sym_keyboard_clear_clipboard_lxx, R.drawable.sym_keyboard_clear_clipboard_rounded),
+                ToolbarKey.SPLIT to listOf(R.drawable.ic_ime_switcher),
+                ToolbarKey.BACKGROUND_GATHERING to listOf(R.drawable.ic_settings_gesture),
+                ToolbarKey.PROFILE to listOf(R.drawable.ic_profile),
+                ToolbarKey.CHARACTER_SEARCH to listOf(R.drawable.ic_character_search),
+            ).forEach { put(it.key.name.lowercase(Locale.US), it.value) }
+        } }
+
         fun getAllIcons(context: Context): Map<String, List<Int>> {
             // currently active style first
-            val iconStyle = context.prefs().getString(Settings.PREF_ICON_STYLE, Defaults.PREF_ICON_STYLE(context.prefs()))
-            val iconsMap = keyboardIconsMaterial.entries.associateTo(HashMap()) { (name, id) ->
-                name to when (iconStyle) {
-                    KeyboardTheme.STYLE_HOLO -> listOfNotNull(keyboardIconsHolo[name], keyboardIconsRounded[name], id)
-                    KeyboardTheme.STYLE_ROUNDED -> listOfNotNull(keyboardIconsRounded[name], id, keyboardIconsHolo[name])
-                    else -> listOfNotNull(id, keyboardIconsRounded[name], keyboardIconsHolo[name])
-                }
+            val prefs = context.prefs()
+            val current = getIconsForStyle(prefs.getString(Settings.PREF_THEME_STYLE, Defaults.PREF_THEME_STYLE))
+            val iconsMap = keyboardIconsMaterial.keys.associateWithTo(HashMap()) { name ->
+                (listOfNotNull(current[name], keyboardIconsMaterial[name], keyboardIconsRounded[name], keyboardIconsHolo[name])
+                    + otherIcons[name].orEmpty()).distinct()
             }
 
             // add legacy shift icons

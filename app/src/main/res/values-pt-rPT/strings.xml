@@ -384,7 +384,6 @@
     <string name="label_delete_key" tools:keep="@string/label_delete_key">Delete</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Entrada de voz desativada</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Mostrar / ocultar barra de ferramentas</string>
-    <string name="icon_style">Estilo do ícone</string>
     <string name="prefs_font_scale">Escala de fonte do teclado</string>
     <string name="prefs_emoji_font_scale">Escala de fonte dos emojis</string>
     <string name="replace_dictionary">Substituir dicionário</string>

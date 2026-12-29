@@ -316,7 +316,6 @@
     <string name="gesture_trail_fadeout_duration">Duración del rastro del gesto</string>
     <string name="suggest_clipboard_content">Sugerencias del portapapeles</string>
     <string name="suggest_clipboard_content_summary">Muestra el contenido copiado recientemente en la barra de sugerencias</string>
-    <string name="icon_style">Estilo de iconos</string>
     <string name="gesture_floating_preview_dynamic_summary">Mueve la vista previa mientras escribes con gestos</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Fila numérica</string>
     <string name="gesture_fast_typing_cooldown">Intervalo de escritura rápida</string>

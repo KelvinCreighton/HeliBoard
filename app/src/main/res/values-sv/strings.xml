@@ -347,7 +347,6 @@
     <string name="gesture_floating_preview_static_summary">Se det föreslagna ordet under gestinmatning</string>
     <string name="gesture_floating_preview_dynamic_summary">Flytta förhandsvisningen under en gest</string>
     <string name="gesture_trail_fadeout_duration">Visningstid för gestspår</string>
-    <string name="icon_style">Ikonstil</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Sifferrad</string>
     <string name="prefs_space_bar_text">Egen text på blankstegstangenten</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Emojivyns nedre rad</string>

@@ -326,7 +326,6 @@
     <string name="customize_icons">Personalizează pictogramele</string>
     <string name="prefs_key_emoji_max_sdk">Suprascrie versiunea Emoji</string>
     <string name="gesture_floating_preview_static">Previzualizare plutitoare</string>
-    <string name="icon_style">Stilul pictogramei</string>
     <string name="customize_toolbar_key_codes">Personalizează codurile tastelor din bara de instrumente</string>
     <string name="suggest_clipboard_content">Sugerează conținut din clipboard</string>
     <string name="suggest_clipboard_content_summary">Afișează conținutul clipboardului copiat recent ca sugestie</string>

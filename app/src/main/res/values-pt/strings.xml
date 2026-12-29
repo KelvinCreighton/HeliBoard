@@ -372,7 +372,6 @@
     <string name="version">Versão</string>
     <string name="about_github_link">Ver no GitHub</string>
     <string name="about_wiki_link">Ir para a Wiki</string>
-    <string name="icon_style">Estilo do ícone</string>
     <string name="user_dict_settings_add_weight_value">Peso:</string>
     <string name="theme_name_chocolate" tools:keep="@string/theme_name_chocolate">Chocolate</string>
     <string name="user_dict_word_already_present">Essa palavra já existe no dicionário do utilizador %s. Por favor digite outra.</string>

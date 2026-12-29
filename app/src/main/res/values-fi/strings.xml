@@ -230,7 +230,6 @@
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">Violetti</string>
     <string name="theme_name_user" tools:keep="@string/theme_name_user">Käyttäjän määrittämä</string>
     <string name="auto_user_color">Valitse väri automaattisesti</string>
-    <string name="icon_style">Kuvaketyyli</string>
     <string name="select_color_spacebar_background">Välilyönnin tausta</string>
     <string name="hidden_features_summary">Näytä mahdollisesti huomaamatta jäävät ominaisuudet</string>
     <string name="settings_screen_toolbar">Työkalupalkki</string>

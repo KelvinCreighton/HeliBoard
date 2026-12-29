@@ -348,7 +348,6 @@
     <string name="gesture_floating_preview_dynamic_summary">Przesuń podgląd podczas gestu</string>
     <string name="gesture_trail_fadeout_duration">Czas trwania śladu gestu</string>
     <string name="gesture_floating_preview_static">Pływający podgląd</string>
-    <string name="icon_style">Styl ikon</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Rząd numeryczny</string>
     <string name="prefs_space_bar_text">Własny tekst na klawiszu spacji</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Dolny rząd w widoku emotikonów</string>

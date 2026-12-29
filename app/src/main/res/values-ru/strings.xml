@@ -344,7 +344,6 @@
     <string name="gesture_floating_preview_static">Плавающий предпросмотр</string>
     <string name="gesture_floating_preview_dynamic_summary">Перемещаемый предпросмотр при наборе жестами</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Строка эмодзи внизу</string>
-    <string name="icon_style">Стиль значков</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Ввод</string>
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Изменить размер режима работы одной рукой</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Переключить сторону режима работы одной рукой</string>

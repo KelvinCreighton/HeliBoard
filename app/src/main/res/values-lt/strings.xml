@@ -341,7 +341,6 @@
     <string name="user_dict_word_already_present">Šis žodis jau yra %s naudotojo žodyne. Įrašykite kitą.</string>
     <string name="user_dict_add_word_button">Pridėti žodį</string>
     <string name="theme_style">Stilius</string>
-    <string name="icon_style">Piktogramų stilius</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Apvalinta</string>
     <string name="theme_colors">Spalvos</string>
     <string name="theme_colors_night">Spalvos (nakties)</string>

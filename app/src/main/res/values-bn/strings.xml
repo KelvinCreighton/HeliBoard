@@ -342,7 +342,6 @@
     <string name="gesture_trail_fadeout_duration">অঙ্গুলিহেলনের শেষাংশের স্থিতিকাল</string>
     <string name="gesture_floating_preview_static">ভাসমান প্রাগ্‌দর্শন</string>
     <string name="gesture_floating_preview_dynamic_summary">অঙ্গুলিহেলনের সময় প্রাগ্‌দর্শন স্থানান্তর</string>
-    <string name="icon_style">আইকনের শৈলী</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">নম্বর সারি</string>
     <string name="prefs_space_bar_text">স্পেসবারে নিজস্বীকৃত লেখা</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">ইমোজির নিম্ন সারি</string>

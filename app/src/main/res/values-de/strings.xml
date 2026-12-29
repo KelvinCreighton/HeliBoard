@@ -343,7 +343,6 @@
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Ziffernzeile</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Untere Emoji-Zeile</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Untere Zwischenablage-Zeile</string>
-    <string name="icon_style">Symbolstil</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Eingabe</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tabulator</string>
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Umschalttaste</string>

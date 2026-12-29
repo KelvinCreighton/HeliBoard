@@ -121,7 +121,6 @@
     <string name="select_color_key_background">Agilal n tqeffalin</string>
     <string name="license">Turagt n uɣbalu yeldin</string>
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">Ugar n izamulen</string>
-    <string name="icon_style">Aɣanib n tignit</string>
     <string name="subtype_with_layout_generic">%1$s (%2$s)</string>
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
     <string name="toolbar_mode">Askar n tfeggagt n yifecka</string>

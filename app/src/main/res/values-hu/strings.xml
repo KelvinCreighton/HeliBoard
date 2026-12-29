@@ -302,7 +302,6 @@
     <string name="remove_redundant_popups">Felesleges felugró ablakok eltávolítása</string>
     <string name="remove_redundant_popups_summary">Elnyomja a már az alapelrendezésben szereplő felugró billentyűket</string>
     <string name="backup_restored">Biztonsági mentés visszaállítva</string>
-    <string name="icon_style">Ikonstílus</string>
     <string name="space_swipe_toggle_numpad_entry">Számbillentyűzet be/ki</string>
     <string name="page_start" tools:keep="@string/page_start">Oldal tetejére</string>
     <string name="page_end" tools:keep="@string/page_end">Oldal aljára</string>

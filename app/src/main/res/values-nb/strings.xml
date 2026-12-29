@@ -411,7 +411,6 @@
     <string name="after_symbol_and_space">Trykk på enter eller mellomrom etter andre taster i symbolvisning</string>
     <string name="after_numpad_and_space">Trykk på enter eller mellomrom etter andre taster i numerisk tastatur</string>
     <string name="prefs_key_emoji_max_sdk">Overstyr emoji-versjon</string>
-    <string name="icon_style">Ikonstil</string>
     <string name="more_colors">Vis flere farger</string>
     <string name="all_colors_warning">Denne innstillingen viser alle farger som brukes internt. Listen kan endres når som helst. Standard er basert på vanlige farger, og navnene vil ikke bli oversatt.</string>
     <string name="select_color_key_hint">Hjelpetekst for tast</string>

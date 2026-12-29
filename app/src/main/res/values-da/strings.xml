@@ -269,7 +269,6 @@
     <string name="no_dictionary_message">"Uden en ordbog får du kun forslag til tekst, du har indtastet før.&lt;br&gt;\n        Du kan hente ordbøger %1$s eller tjekke, om en ordbog for \"%2$s\" kan hentes direkte %3$s."</string>
     <string name="message_add_custom_layout">Vælg en fil i et kompatibelt format. Oplysninger om formaterne er tilgængelige %s.</string>
     <string name="add_new_dictionary_title">Tilføj ordbog fra fil</string>
-    <string name="icon_style">Ikonstil</string>
     <string name="toast_msg_clipboard_copy">Indhold kopieret</string>
     <string name="theme_name_user" tools:keep="@string/theme_name_user">Brugerdefineret</string>
     <string name="auto_show_toolbar">Auto-vis værktøjslinje</string>

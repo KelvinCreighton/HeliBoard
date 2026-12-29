@@ -347,7 +347,6 @@
     <string name="user_dict_word_already_present">Ova riječ već postoji u korisničkom rječniku „%s”. Upišite drugu.</string>
     <string name="user_dict_add_word_button">Dodaj riječ</string>
     <string name="theme_style">Stil</string>
-    <string name="icon_style">Stil ikona</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Okruglo</string>
     <string name="theme_colors">Boje</string>
     <string name="theme_colors_night">Boje (noćno)</string>

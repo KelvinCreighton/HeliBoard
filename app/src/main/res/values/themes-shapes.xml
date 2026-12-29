@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Styles that only differ from Material or Rounded in the shape of the keys -->
+<resources>
+    <style name="KeyboardTheme.Square_Base" parent="KeyboardTheme.LXX_Base">
+        <item name="keyCornerRadius">0dp</item>
+        <item name="keyPopupCornerRadius">0dp</item>
+        <item name="keyEdgeHeight">0dp</item>
+        <item name="popupKeysKeyboardViewStyle">@style/PopupKeysKeyboardView.Square_Base</item>
+    </style>
+    <style name="KeyboardTheme.Square_Base_Border" parent="KeyboardTheme.LXX_Base_Border">
+        <item name="keyCornerRadius">0dp</item>
+        <item name="keyPopupCornerRadius">0dp</item>
+        <item name="keyEdgeHeight">0dp</item>
+        <item name="popupKeysKeyboardViewStyle">@style/PopupKeysKeyboardView.Square_Base</item>
+    </style>
+
+    <style name="KeyboardTheme.Raised_Base" parent="KeyboardTheme.LXX_Base">
+        <item name="keyCornerRadius">6dp</item>
+    </style>
+    <style name="KeyboardTheme.Raised_Base_Border" parent="KeyboardTheme.LXX_Base_Border">
+        <item name="keyCornerRadius">6dp</item>
+        <item name="keyEdgeHeight">3dp</item>
+        <item name="borderedKeyBackground">@drawable/btn_keyboard_key_raised_border</item>
+    </style>
+
+    <style name="KeyboardTheme.Outline_Base" parent="KeyboardTheme.Rounded_Base">
+        <item name="keyCornerRadius">8dp</item>
+        <item name="keyPopupCornerRadius">10dp</item>
+    </style>
+    <style name="KeyboardTheme.Outline_Base_Border" parent="KeyboardTheme.Rounded_Base_Border">
+        <item name="keyCornerRadius">8dp</item>
+        <item name="keyPopupCornerRadius">10dp</item>
+        <item name="keyEdgeHeight">0dp</item>
+        <item name="borderedKeyBackground">@drawable/btn_keyboard_key_outline_border</item>
+        <item name="borderedActionKeyBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
+    </style>
+
+    <style name="KeyboardTheme.Pill_Base" parent="KeyboardTheme.Rounded_Base">
+        <item name="keyCornerRadius">500dp</item>
+    </style>
+    <style name="KeyboardTheme.Pill_Base_Border" parent="KeyboardTheme.Rounded_Base_Border">
+        <item name="keyCornerRadius">500dp</item>
+        <item name="mainKeyboardViewStyle">@style/MainKeyboardView.Pill_Base_Border</item>
+        <item name="keyboardViewStyle">@style/KeyboardView.Pill_Base_Border</item>
+    </style>
+
+    <style name="PopupKeysKeyboardView.Square_Base" parent="PopupKeysKeyboardView.LXX_Base">
+        <item name="android:background">@drawable/keyboard_popup_panel_background_square</item>
+    </style>
+
+    <!-- hints further inside, there is no corner to put them -->
+    <style name="KeyboardView.Pill_Base_Border" parent="KeyboardView.Rounded_Base_Border">
+        <item name="keyHintLetterPadding">10dp</item>
+        <item name="keyHintLabelVerticalAdjustment">10%p</item>
+    </style>
+    <style name="MainKeyboardView.Pill_Base_Border" parent="MainKeyboardView.Rounded_Base_Border">
+        <item name="keyHintLetterPadding">10dp</item>
+        <item name="keyHintLabelVerticalAdjustment">10%p</item>
+    </style>
+</resources>

@@ -347,7 +347,6 @@
     <string name="gesture_floating_preview_static_summary">Veja a palavra sugerida ao usar os gestos</string>
     <string name="gesture_floating_preview_dynamic_summary">Mover a pré-visualização durante um gesto</string>
     <string name="gesture_trail_fadeout_duration">Tempo de vida do percurso do gesto</string>
-    <string name="icon_style">Estilo do ícone</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Linha de números</string>
     <string name="prefs_space_bar_text">Texto customizado na barra de espaço</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Linha inferior de emojis</string>

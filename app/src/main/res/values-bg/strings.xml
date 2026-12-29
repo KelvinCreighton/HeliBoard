@@ -345,7 +345,6 @@
     <string name="long_press_code">Продължително натискане на код</string>
     <string name="toast_msg_clipboard_copy">Съдържанието е копирано</string>
     <string name="customize_icons">Персонализиране на икони</string>
-    <string name="icon_style">Стил на иконата</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Гласовото въвеждане е деактивирано</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Несъединител с нулева ширина</string>
     <string name="user_dict_settings_add_weight_value">Тегло:</string>

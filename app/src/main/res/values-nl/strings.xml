@@ -348,7 +348,6 @@
     <string name="gesture_trail_fadeout_duration">Levensduur van het veegspoor</string>
     <string name="gesture_floating_preview_static">Zwevend voorbeeld</string>
     <string name="gesture_floating_preview_static_summary">Zie het voorgestelde woord tijdens het gebaar</string>
-    <string name="icon_style">Pictogramstijl</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Cijferregel</string>
     <string name="prefs_space_bar_text">Aangepaste tekst op spatiebalk</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Klembord onderste regel</string>

@@ -120,6 +120,14 @@ Settings → Autocorrect & suggestions, off by default: punctuation typed after 
   punctuation that has a space before it in the language (French ?).
 * Backspace right after undoes it. ` :)`, ` ;D`, ` .5` and ` ./` stay as typed (`undoMovedPunctuationIfWrong`).
 
+## Key styles
+Settings → Look & size → Key style (`KeyStylePreference`): Material, Rounded, Pill, Square, Outline, Raised, Holo.
+* Pill, Square, Outline and Raised are in `values/themes-shapes.xml`. They only set a few attributes (`keyCornerRadius`,
+  `keyEdgeHeight`, `borderedKeyBackground`...) that are used in the key drawables of Material and Rounded.
+* There is no setting for the icon style. Every style uses one complete set in `KeyboardIconsSet` (square or round corners).
+  The old icons, including the incomplete Holo set, can still be selected in "Change icons".
+* A drawable without `<solid>` gets filled when it has a color filter, that's why the outline has a transparent one.
+
 ## Toolbar settings
 The buttons are changed in the designer, the rest is on the page "Keyboard setup", like the clipboard settings.
 The language button always goes to the next language, never to another keyboard app (HeliBoard has a setting for that). Hold it to choose a keyboard.

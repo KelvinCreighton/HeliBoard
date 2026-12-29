@@ -349,7 +349,6 @@
     <string name="no_dictionary_message">"Sözlük olmadan yalnızca daha önce girdiğin metin için öneriler alırsın.&lt;br&gt;
 \n        %1$s sözlüklerini indirebilir veya \"%2$s\" için bir sözlüğün doğrudan %3$s indirilip indirilemeyeceğini kontrol edebilirsin."</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Sayı satırı</string>
-    <string name="icon_style">Simge stili</string>
     <string name="prefs_space_bar_text">Boşluk çubuğu özel metni</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Emoji alt satırı</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Pano alt satırı</string>

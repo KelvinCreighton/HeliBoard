@@ -730,10 +730,18 @@ New dictionary:
     <string name="user_dict_add_word_button">Add a word</string>
     <!-- Option for choosing theme style -->
     <string name="theme_style">Key style</string>
-    <!-- Option for choosing icon style (same options as theme_style) -->
-    <string name="icon_style">Icon style</string>
     <!-- Style name for Rounded style -->
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Rounded</string>
+    <!-- Style name for a style of the keys -->
+    <string name="style_name_Pill" tools:keep="@string/style_name_Pill">Pill</string>
+    <!-- Style name for a style of the keys -->
+    <string name="style_name_Square" tools:keep="@string/style_name_Square">Square</string>
+    <!-- Style name for a style of the keys -->
+    <string name="style_name_Outline" tools:keep="@string/style_name_Outline">Outline</string>
+    <!-- Style name for a style of the keys -->
+    <string name="style_name_Raised" tools:keep="@string/style_name_Raised">Raised</string>
+    <!-- Shown when choosing the key style while "Key borders" is off -->
+    <string name="key_style_needs_borders">The shape is visible when key borders are on.</string>
     <!-- Option for choosing colors -->
     <string name="theme_colors">Colors</string>
     <!-- Option for choosing colors for night mode -->

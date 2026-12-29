@@ -366,7 +366,6 @@
     <string name="key_code">Código de la tecla</string>
     <string name="long_press_code">Código de pulsación prolongada</string>
     <string name="customize_icons">Personalizar iconos</string>
-    <string name="icon_style">Estilo del icono</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Intro</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Espacio (diseño numérico)</string>
 </resources>

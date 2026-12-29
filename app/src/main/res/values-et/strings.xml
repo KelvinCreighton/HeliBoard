@@ -260,7 +260,6 @@
     <string name="remove_dictionary_message">Kas kindlasti tahad eemaldada enda lisatud sõnastiku „%s“?</string>
     <string name="no_dictionary_message">"Ilma sõnastikuta sisaldavad soovitused vaid neid sõnu, mida oled varem sisestanud.&lt;br&gt;\n        Sa saad laadida sõnastikke %1$s või kontrolli, kas „%2$s“ sõnastiku saad siit otse alla laadida %3$s."</string>
     <string name="available_dictionary_experimental">%s (katseline)</string>
-    <string name="icon_style">Ikooni stiil</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Numbririda</string>
     <string name="toast_msg_clipboard_copy">Sisu on kopeeritud</string>
     <string name="subtype_generic_student">%s (Õpilaste)</string>

@@ -367,7 +367,6 @@
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Maiuscolo</string>
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">Maiuscolo (attivo)</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tab (tabulazione)</string>
-    <string name="icon_style">Stile delle icone</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Zero-width joiner</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Zero-width non-joiner</string>
     <string name="customize_icons_reset_message">Vuoi davvero resettare tutte le icone personalizzate?</string>

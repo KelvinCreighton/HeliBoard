@@ -335,7 +335,6 @@
     <string name="dictionary_load_error">사전 파일 불러오기 오류</string>
     <string name="user_dict_add_word_button">단어 추가</string>
     <string name="theme_style">스타일</string>
-    <string name="icon_style">아이콘 스타일</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">둥글게</string>
     <string name="theme_colors">색상</string>
     <string name="theme_colors_night">색상 (밤)</string>

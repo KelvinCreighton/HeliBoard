@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- the key goes down, so there is only a small edge left -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#888A8C" />
+            <corners android:radius="?attr/keyCornerRadius" />
+        </shape>
+    </item>
+    <item android:top="2dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/white" />
+            <corners android:radius="?attr/keyCornerRadius" />
+        </shape>
+    </item>
+</layer-list>

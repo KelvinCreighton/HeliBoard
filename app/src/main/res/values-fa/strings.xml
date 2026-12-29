@@ -354,7 +354,6 @@
     <string name="user_dict_word_already_present">این کلمه از قبل در واژه‌نامه کاربر %s وجود دارد. لطفاً کلمه دیگری تایپ کنید.</string>
     <string name="user_dict_add_word_button">افزودن یک کلمه</string>
     <string name="theme_style">سبک (Style)</string>
-    <string name="icon_style">سبک آیکون‌ها</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">گرد</string>
     <string name="theme_colors">رنگ‌ها</string>
     <string name="theme_colors_night">رنگ‌ها (شب)</string>

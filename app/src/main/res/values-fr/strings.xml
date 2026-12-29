@@ -344,7 +344,6 @@ Nouveau dictionnaire:
     <string name="gesture_floating_preview_dynamic_summary">Déplacer l\'aperçu pendant un geste</string>
     <string name="gesture_floating_preview_static">Aperçu flottant</string>
     <string name="gesture_trail_fadeout_duration">Durée du tracé du geste</string>
-    <string name="icon_style">Style de l\'icône</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Rangée de chiffres</string>
     <string name="prefs_space_bar_text">Texte personnalisé sur la barre d\'espace</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Rangée inférieure du presse-papier</string>

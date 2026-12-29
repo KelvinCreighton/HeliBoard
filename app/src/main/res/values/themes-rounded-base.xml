@@ -6,6 +6,9 @@
 -->
 <resources xmlns:android="http://schemas.android.com/apk/res/android">
     <style name="KeyboardTheme.Rounded_Base" parent="Keyboard">
+        <item name="keyCornerRadius">10dp</item>
+        <item name="keyPopupCornerRadius">10dp</item>
+        <item name="borderedKeyBackground">@drawable/btn_keyboard_key_rounded_base_border</item>
         <item name="keyboardStyle">@style/Keyboard.Rounded_Base</item>
         <item name="keyboardViewStyle">@style/KeyboardView.Rounded_Base</item>
         <item name="mainKeyboardViewStyle">@style/MainKeyboardView.Rounded_Base</item>
