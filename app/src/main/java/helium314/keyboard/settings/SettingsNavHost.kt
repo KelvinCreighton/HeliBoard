@@ -71,7 +71,7 @@ fun SettingsNavHost(
     ) {
         composable(SettingsDestination.Settings) {
             MainSettingsScreen(
-                onClickPage = { navController.navigate(SettingsDestination.Page + it) },
+                onClickPage = { navController.navigate(it.opens ?: (SettingsDestination.Page + it.id)) },
                 onClickDataGathering = { navController.navigate(SettingsDestination.DataGathering) },
                 onClickBack = ::goBack,
             )

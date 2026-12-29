@@ -113,6 +113,7 @@ object SmartCorrect {
     /** frees the language model (memory, and no thread computes anything anymore) */
     private fun unloadModel() {
         val lm = neuralLm ?: return
+        appContext?.let { saveSpeed(it) }
         neuralLm = null // stops the scorer
         io.execute { (lm as? LlamaLm)?.close() } // waits for a computation still running, then frees
         Log.i(TAG, "language model unloaded")
@@ -344,6 +345,7 @@ object SmartCorrect {
             Thread.sleep(5000)
             savePending = false
             flush()
+            appContext?.let { saveSpeed(it) }
         }
     }
 
@@ -361,12 +363,37 @@ object SmartCorrect {
         val modelFailed: Boolean, val checks: Int, val avgMs: Double, val maxMs: Long, val modelName: String?,
     )
 
+    /** How fast the language model is on this device. Kept over restarts, as the model has checked nothing yet after one. */
+    internal data class Speed(val checks: Int, val avgMs: Double, val maxMs: Long)
+    private var savedSpeed: Speed? = null
+
+    // not a setting (the keyboard reloads when one changes), and never in a backup: another phone has another speed
+    private fun speedFile(context: Context) = File(context.noBackupFilesDir, "language_model_speed.txt")
+
+    @Synchronized internal fun speed(context: Context): Speed? {
+        val sc = corrector.neural
+        val now = if (sc != null && sc.calls > 0) Speed(sc.calls, sc.avgMs, sc.maxMs) else null
+        if (now != null && now.checks >= 10) return now // the first few after a start say little
+        if (savedSpeed == null) savedSpeed = runCatching {
+            val (checks, avg, max) = speedFile(context).readText().split(' ')
+            Speed(checks.toInt(), avg.toDouble(), max.toLong())
+        }.getOrNull()
+        return savedSpeed ?: now
+    }
+
+    @Synchronized internal fun saveSpeed(context: Context) {
+        val speed = speed(context)?.takeIf { it != savedSpeed } ?: return
+        runCatching { speedFile(context).writeText("${speed.checks} ${speed.avgMs} ${speed.maxMs}") }
+            .onSuccess { savedSpeed = speed }
+            .onFailure { Log.w(TAG, "saving the speed failed: $it") }
+    }
+
     fun stats(context: Context): Stats {
         init(context)
-        val sc = corrector.neural
+        val speed = speed(context)
         return Stats(personal.vocabularySize(), personal.sequenceCount(), personal.totalCount(),
             personal.totalCount() >= personal.activeFrom, memory.size(), neuralEnabled, neuralLm != null, loading,
-            loadFailed, sc?.calls ?: 0, sc?.avgMs ?: 0.0, sc?.maxMs ?: 0L, NeuralLmLoader.loadedName)
+            loadFailed, speed?.checks ?: 0, speed?.avgMs ?: 0.0, speed?.maxMs ?: 0L, NeuralLmLoader.loadedName)
     }
 
     /** the words learned from the user's typing, most frequent first, with how often they were written */

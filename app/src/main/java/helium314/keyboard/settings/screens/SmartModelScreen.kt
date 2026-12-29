@@ -274,9 +274,13 @@ private fun Overview(version: Int) {
     }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Line(stringResource(R.string.smart_model_label_model), model)
-        if (s.checks > 0)
+        if (s.neuralOn) {
             Line(stringResource(R.string.smart_model_label_speed),
-                stringResource(R.string.smart_model_speed, s.avgMs.roundToInt(), s.maxMs, s.checks))
+                if (s.checks > 0) stringResource(R.string.smart_model_speed, s.avgMs.roundToInt().coerceAtLeast(1))
+                else stringResource(R.string.smart_model_speed_unknown))
+            if (s.checks > 0)
+                Line(stringResource(R.string.smart_model_label_slowest), stringResource(R.string.smart_model_slowest, s.maxMs))
+        }
         Line(stringResource(R.string.smart_model_label_learning),
             if (s.personalActive) stringResource(R.string.smart_model_learning_active)
             else stringResource(R.string.smart_model_learning_soon))
@@ -288,8 +292,8 @@ private fun Overview(version: Int) {
 
 @Composable
 private fun Line(label: String, value: String) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(label, style = MaterialTheme.typography.bodyLarge)
-        Text(value, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Text(value, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium, textAlign = TextAlign.End)
     }
 }

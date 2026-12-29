@@ -703,7 +703,7 @@ New dictionary:
     <string name="version">Version</string>
     <!-- github repo link for about screen -->
     <string name="about_github_link">View on GitHub</string>
-    <string name="about_github_summary">Source code of HeliBoard, which this keyboard is based on</string>
+    <string name="about_github_summary">Source code of this keyboard, which is based on HeliBoard</string>
     <!-- license for about screen-->
     <string name="license">Open-source license</string>
     <!-- license link for about screen-->
@@ -1178,7 +1178,10 @@ New dictionary:
     <string name="smart_model_delete_correction" translatable="false">Forget the correction %1$s → %2$s? Whether you kept or undid it no longer counts.</string>
     <string name="smart_model_label_model" translatable="false">Language model</string>
     <string name="smart_model_label_speed" translatable="false">Speed</string>
-    <string name="smart_model_speed" translatable="false">%1$d ms on average, slowest %2$d ms (%3$d checks)</string>
+    <string name="smart_model_speed" translatable="false">%1$d ms per check</string>
+    <string name="smart_model_speed_unknown" translatable="false">Shown after you type</string>
+    <string name="smart_model_label_slowest" translatable="false">Slowest check</string>
+    <string name="smart_model_slowest" translatable="false">%1$d ms</string>
     <string name="smart_model_label_learning" translatable="false">Learning from your typing</string>
     <string name="smart_model_learning_active" translatable="false">Active</string>
     <string name="smart_model_learning_soon" translatable="false">Starts after about 20 words</string>
@@ -1220,7 +1223,7 @@ New dictionary:
     <string name="settings_needs_on">Only works with “%s” turned on. Tap to go there.</string>
     <string name="settings_needs_other">Only works with another choice for “%s”. Tap to go there.</string>
     <string name="settings_page_languages">Keyboard setup</string>
-    <string name="settings_page_languages_summary">Languages, layout, toolbar, clipboard</string>
+    <string name="settings_page_languages_summary">Languages, keys, toolbar, clipboard</string>
     <string name="settings_page_look">Look &amp; size</string>
     <string name="settings_page_look_summary">Theme, keyboard size, fonts, emoji</string>
     <string name="settings_page_keys">Keys</string>
@@ -1366,6 +1369,7 @@ New dictionary:
     <string name="profiles_manage">Manage</string>
     <!-- keyboard designer -->
     <string name="designer">Design your keyboard</string>
+    <string name="designer_summary">Keys, rows, symbols, toolbar buttons</string>
     <string name="designer_title">Your keyboard</string>
     <string name="designer_section">Section</string>
     <string name="designer_section_main">Main</string>

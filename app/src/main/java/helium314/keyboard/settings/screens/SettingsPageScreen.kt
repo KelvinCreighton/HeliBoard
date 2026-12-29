@@ -217,7 +217,7 @@ fun SettingSearchResult(setting: Setting) {
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error
                     )
                 Text(
-                    listOfNotNull(place.page.title, place.group.title).map { stringResource(it) }.joinToString(" › "),
+                    listOfNotNull(place.page.parent?.let { SettingsMap.page(it)?.title }, place.page.title, place.group.title).map { stringResource(it) }.joinToString(" › "),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary
                 )
             }
@@ -235,8 +235,12 @@ fun createLinkSettings(context: Context) = listOf(
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Languages) }
         ) { NextScreenIcon() }
     },
-    Setting(context, SettingsWithoutKey.DESIGNER, R.string.designer) {
-        Preference(name = it.title,
+    Setting(context, SettingsWithoutKey.KEYS, R.string.settings_page_keys, R.string.settings_page_keys_summary) {
+        Preference(name = it.title, description = it.description,
+            onClick = { SettingsDestination.navigateTo(SettingsDestination.Page + SettingsMap.KEYS) }) { NextScreenIcon() }
+    },
+    Setting(context, SettingsWithoutKey.DESIGNER, R.string.designer, R.string.designer_summary) {
+        Preference(name = it.title, description = it.description,
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Designer) }) { NextScreenIcon() }
     },
 )
@@ -244,7 +248,7 @@ fun createLinkSettings(context: Context) = listOf(
 /** opens the page of the setting and shows it there */
 fun SettingsDestination.openSetting(key: String) {
     val place = SettingsMap.place(key) ?: return
-    navigateTo(Page + place.page.id + "?show=" + Uri.encode(key))
+    navigateTo(place.page.opens ?: (Page + place.page.id + "?show=" + Uri.encode(key)))
 }
 
 @Preview

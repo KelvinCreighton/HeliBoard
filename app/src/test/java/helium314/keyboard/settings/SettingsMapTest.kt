@@ -93,6 +93,20 @@ class SettingsMapTest {
         assertTrue(!item.available(context))
     }
 
+    @Test fun `the designer is on the main screen, the keys are a part of the keyboard setup`() {
+        val design = SettingsMap.place(SettingsWithoutKey.DESIGNER)!!.page
+        assertNull(design.parent)
+        assertEquals(SettingsDestination.Designer, design.opens)
+        assertEquals(SettingsMap.LANGUAGES, SettingsMap.page(SettingsMap.KEYS)!!.parent)
+        assertEquals(SettingsMap.LANGUAGES, SettingsMap.place(SettingsWithoutKey.KEYS)!!.page.id)
+    }
+
+    @Test fun `the speed of the language model is kept`() {
+        val file = java.io.File(context.noBackupFilesDir, "language_model_speed.txt")
+        file.writeText("12 34.5 78")
+        assertEquals(SmartCorrect.Speed(12, 34.5, 78), SmartCorrect.speed(context))
+    }
+
     @Test fun `sub pages have a parent page`() =
         SettingsMap.pages.forEach { page -> page.parent?.let { assertNotNull(SettingsMap.page(it)) } }
 

@@ -64,6 +64,8 @@ class Page(
     val groups: List<Group>,
     /** rarely needed settings, folded away at the end of the page */
     val more: List<Group>,
+    /** the screen that the main screen opens for it (one of [SettingsDestination]), if that is not a list of settings */
+    val opens: String?,
 ) {
     val allGroups get() = groups + more
 }
@@ -72,6 +74,7 @@ class Place(val page: Page, val group: Group, val item: Item, val isMore: Boolea
 
 object SettingsMap {
     const val LANGUAGES = "keyboard_setup"
+    const val DESIGN = "design"
     const val LOOK = "look"
     const val KEYS = "keys"
     const val CORRECTION = "correction"
@@ -132,7 +135,7 @@ object SettingsMap {
             groups = listOf(
                 group(R.string.settings_group_languages,
                     item(SettingsWithoutKey.LANGUAGES, "accents diacritics umlaut foreign add keyboard qwerty azerty dvorak multilingual dictionary dictionaries word list download"),
-                    item(SettingsWithoutKey.DESIGNER, "show language key globe number row digits top show emoji key smiley arrow keys extra keys symbols layout functional keys custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order toolbar bar buttons pinned always visible profile character search button in the toolbar clipboard view numbers number pad numpad phone dpad emoji clipboard bottom row pages"),
+                    item(SettingsWithoutKey.KEYS, "key press typing feedback"),
                     item(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, "digits caps", available = { ctx ->
                         SubtypeSettings.getEnabledSubtypes(true).any { DesignStore.hasNumberRow(ctx, it) }
                     }),
@@ -160,6 +163,13 @@ object SettingsMap {
                 group(R.string.settings_group_switching,
                     item(Settings.PREF_SPACE_TO_CHANGE_LANG, "spacebar hold input method"),
                     item(Settings.PREF_SAVE_SUBTYPE_PER_APP, "each application"),
+                ),
+            )
+        ),
+        page(DESIGN, R.string.designer, R.string.designer_summary, R.drawable.ic_settings_layout, opens = SettingsDestination.Designer,
+            groups = listOf(
+                group(null,
+                    item(SettingsWithoutKey.DESIGNER, "show language key globe number row digits top show emoji key smiley arrow keys extra keys symbols layout functional keys custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order toolbar bar buttons pinned always visible profile character search button in the toolbar clipboard view numbers number pad numpad phone dpad emoji clipboard bottom row pages"),
                 ),
             )
         ),
@@ -204,39 +214,6 @@ object SettingsMap {
                     item(Settings.PREF_EMOJI_KEY_FIT, "bigger emojis", emojiSize),
                     item(Settings.PREF_EMOJI_MAX_SDK, "android missing new emojis"),
                     item(Settings.PREF_EMOJI_SKIN_TONE, "color emojis hand", emojiVersion),
-                ),
-            )
-        ),
-        page(KEYS, R.string.settings_page_keys, R.string.settings_page_keys_summary, R.drawable.ic_settings_layout,
-            groups = listOf(
-                group(R.string.settings_group_key_press,
-                    item(Settings.PREF_VIBRATE_ON, "buzz haptic feedback", available = hasVibrator),
-                    item(Settings.PREF_VIBRATION_DURATION_SETTINGS, "buzz haptic strength length", vibration, available = hasVibrator),
-                    item(Settings.PREF_VIBRATE_IN_DND_MODE, "buzz haptic silent dnd", vibration, available = hasVibrator),
-                    item(Settings.PREF_SOUND_ON, "click noise audio"),
-                    item(Settings.PREF_KEYPRESS_SOUND_VOLUME, "loud quiet click noise", sound),
-                    item(Settings.PREF_POPUP_ON, "preview bubble enlarge letter"),
-                ),
-                group(R.string.settings_group_long_press,
-                    item(Settings.PREF_KEY_LONGPRESS_TIMEOUT, "hold time duration speed"),
-                    item(Settings.PREF_SHOW_HINTS, "small letters corner symbols number row digits"),
-                ),
-            ),
-            more = listOf(
-                group(R.string.settings_group_long_press,
-                    item(Settings.PREF_REMOVE_REDUNDANT_POPUPS, "duplicate"),
-                    item(Settings.PREF_SHOW_TLD_POPUP_KEYS, "web address tld com org email domain"),
-                    item(Settings.PREFS_LONG_PRESS_SYMBOLS_FOR_NUMPAD, "hold number pad digits"),
-                    item(Settings.PREF_SHOW_EMOJI_DESCRIPTIONS, "name meaning hold"),
-                ),
-                group(R.string.settings_group_back_to_letters,
-                    item(Settings.PREF_ABC_AFTER_SYMBOL_SPACE, "abc return main switch"),
-                    item(Settings.PREF_ABC_AFTER_NUMPAD_SPACE, "abc return main switch number pad"),
-                    item(Settings.PREF_ABC_AFTER_EMOJI, "abc return main switch close"),
-                    item(Settings.PREF_ABC_AFTER_CLIP, "abc return main switch close paste"),
-                ),
-                group(R.string.settings_group_special_keys,
-                    item(Settings.PREF_TIMESTAMP_FORMAT, "date time clock"),
                 ),
             )
         ),
@@ -334,6 +311,39 @@ object SettingsMap {
                 ),
             )
         ),
+        page(KEYS, R.string.settings_page_keys, null, null, LANGUAGES,
+            groups = listOf(
+                group(R.string.settings_group_key_press,
+                    item(Settings.PREF_VIBRATE_ON, "buzz haptic feedback", available = hasVibrator),
+                    item(Settings.PREF_VIBRATION_DURATION_SETTINGS, "buzz haptic strength length", vibration, available = hasVibrator),
+                    item(Settings.PREF_VIBRATE_IN_DND_MODE, "buzz haptic silent dnd", vibration, available = hasVibrator),
+                    item(Settings.PREF_SOUND_ON, "click noise audio"),
+                    item(Settings.PREF_KEYPRESS_SOUND_VOLUME, "loud quiet click noise", sound),
+                    item(Settings.PREF_POPUP_ON, "preview bubble enlarge letter"),
+                ),
+                group(R.string.settings_group_long_press,
+                    item(Settings.PREF_KEY_LONGPRESS_TIMEOUT, "hold time duration speed"),
+                    item(Settings.PREF_SHOW_HINTS, "small letters corner symbols number row digits"),
+                ),
+            ),
+            more = listOf(
+                group(R.string.settings_group_long_press,
+                    item(Settings.PREF_REMOVE_REDUNDANT_POPUPS, "duplicate"),
+                    item(Settings.PREF_SHOW_TLD_POPUP_KEYS, "web address tld com org email domain"),
+                    item(Settings.PREFS_LONG_PRESS_SYMBOLS_FOR_NUMPAD, "hold number pad digits"),
+                    item(Settings.PREF_SHOW_EMOJI_DESCRIPTIONS, "name meaning hold"),
+                ),
+                group(R.string.settings_group_back_to_letters,
+                    item(Settings.PREF_ABC_AFTER_SYMBOL_SPACE, "abc return main switch"),
+                    item(Settings.PREF_ABC_AFTER_NUMPAD_SPACE, "abc return main switch number pad"),
+                    item(Settings.PREF_ABC_AFTER_EMOJI, "abc return main switch close"),
+                    item(Settings.PREF_ABC_AFTER_CLIP, "abc return main switch close paste"),
+                ),
+                group(R.string.settings_group_special_keys,
+                    item(Settings.PREF_TIMESTAMP_FORMAT, "date time clock"),
+                ),
+            )
+        ),
         page(PHYSICAL_KEYBOARD, R.string.settings_group_physical_keyboard, null, null, SYSTEM,
             groups = listOf(
                 group(null,
@@ -378,4 +388,5 @@ private fun item(key: String, words: String, vararg needs: Need, available: (Con
 private fun group(@StringRes title: Int?, vararg items: Item) = Group(title, items.toList())
 
 private fun page(id: String, @StringRes title: Int, @StringRes summary: Int?, @DrawableRes icon: Int?, parent: String? = null,
-                 groups: List<Group>, more: List<Group> = emptyList()) = Page(id, title, summary, icon, parent, groups, more)
+                 groups: List<Group>, more: List<Group> = emptyList(), opens: String? = null) =
+    Page(id, title, summary, icon, parent, groups, more, opens)

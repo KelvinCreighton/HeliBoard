@@ -41,7 +41,7 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
 * Undoing an earlier-word fix (backspace, or going back and writing the word differently) is remembered as a rejected
   correction, and the word counts the fix moved are moved back.
 * Settings → Your words & privacy → What the keyboard learned: tabs for remembered corrections and learned words,
-  with search and delete; in the menu: technical details (model state and speed), save / load learned words as a zip
+  with search and delete; in the menu: technical details (model state, and its speed on this device, kept over restarts), save / load learned words as a zip
   (`ngram.tsv` + `corrections.tsv`; loading replaces what is on the device) and "Forget everything".
 * The bin on a long-pressed suggestion only unlearns the word (language model + typing history), it never blocks it.
 * Symbols inside a word ("co.e", "h3llo", "tha5s") are fixed like typos (`ContextReviser.symbolFix`, also for earlier
@@ -81,7 +81,7 @@ of the misses are words the dictionary does not have.
 On the emulator: `smart/tools/swipe_e2e.py test.jsonl 10` replays recorded sentences on the real keyboard.
 
 ## Design your keyboard
-Settings → Keyboard setup → Design your keyboard. A picture of the keyboard on which every key can be changed, moved
+Settings → Design your keyboard. A picture of the keyboard on which every key can be changed, moved
 (hold and drag), resized, added or deleted. Rows are added above and below, and removed with the − next to them. The main
 section is per language.
 * The toolbar is above the keyboard in the designer and works the same way (`ToolbarDesign`, `DemoToolbar`, `ToolbarPanel`): the toolbar and the
@@ -151,7 +151,7 @@ nothing to suggest (`LatinIME.mShowIdleToolbar`, a moment later so that it doesn
 word is started. Opened with the arrow or in use (`isToolbarHeld`), it stays until something is typed.
 
 ## Character search
-A button in the toolbar (on by default, Settings → Keyboard setup → Design your keyboard) opens `CharacterSearchActivity` between app and
+A button in the toolbar (on by default, Settings → Design your keyboard) opens `CharacterSearchActivity` between app and
 keyboard. It searches the keys of `KeyCatalog` that write text, and returns the result like the emoji search. Empty search:
 the characters used last (not stored in incognito mode), then all groups. Enter takes the first result.
 * A new toolbar key is added to customized toolbars by `upgradeToolbarPref`, which only runs when the version code changes.
