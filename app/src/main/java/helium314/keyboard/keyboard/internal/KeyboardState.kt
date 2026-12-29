@@ -14,6 +14,7 @@ import helium314.keyboard.keyboard.internal.LayoutDirective.Utility
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
 import helium314.keyboard.latin.common.Constants
 import helium314.keyboard.latin.define.DebugFlags
+import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.CapsModeUtils
 import helium314.keyboard.latin.utils.Log
@@ -39,6 +40,10 @@ class KeyboardState(private val switchActions: SwitchActions) {
         fun setDpadKeyboard()
         fun setSymbolsKeyboard()
         fun setSymbolsShiftedKeyboard()
+        fun setSectionKeyboard(id: Int)
+
+        /** ids of the sections that can be opened, see [Sections] */
+        fun getSections(): List<Int>
 
         fun startDoubleTapShiftKeyTimer()
         fun popDoubleTapShiftKeyTimer(): Boolean
@@ -62,7 +67,9 @@ class KeyboardState(private val switchActions: SwitchActions) {
     private var isInLayoutSlide = false
 
     private var mode = Mode.ALPHABET
+    private var section = 0 // which one, only for Mode.SECTION
     private val prevLayouts = WeakStack(Mode.entries)
+    private val prevSections = ArrayDeque<Int>() // one for each Mode.SECTION in prevLayouts
     private var isInSpaceToAlpha = false
     private var recapitalizeMode: RecapitalizeMode? = null
 
@@ -74,6 +81,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
     private class SavedKeyboardState {
         var isValid = false
         var mode = Mode.ALPHABET
+        var section = 0
         var shiftMode = ShiftMode.UNSHIFT
 
         override fun toString(): String {
@@ -94,7 +102,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
         prevShiftMode = null
         isInShiftSlide = false
         isInLayoutSlide = false
-        prevLayouts.wipe()
+        wipePrevLayouts()
         isInSpaceToAlpha = false
         shiftKeyState = ModifierKeyState.RELEASED
         symbolKeyState = ModifierKeyState.RELEASED
@@ -112,6 +120,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
 
     fun onSaveKeyboardState() {
         savedKeyboardState.mode = mode
+        savedKeyboardState.section = section
         savedKeyboardState.shiftMode = shiftMode
         savedKeyboardState.isValid = true
         if (DEBUG_EVENT) {
@@ -124,8 +133,8 @@ class KeyboardState(private val switchActions: SwitchActions) {
             Log.d(TAG, "onRestoreKeyboardState: saved=$savedKeyboardState ${stateToString(autoCapsFlags, recapitalizeMode)}")
         }
         // don't save previous layout if reloading from orientation change, etc.
-        prevLayouts.wipe()
-        loadLayout(savedKeyboardState.mode.directive(savedKeyboardState.shiftMode, autoCapsFlags, recapitalizeMode))
+        wipePrevLayouts()
+        loadLayout(savedKeyboardState.mode.directive(savedKeyboardState.shiftMode, autoCapsFlags, recapitalizeMode, savedKeyboardState.section))
     }
 
     private fun setShifted(shiftMode: ShiftMode) {
@@ -143,7 +152,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
         if (DebugFlags.DEBUG_ENABLED) {
             Log.d(TAG, "resetToAlpha: ${stateToString(autoCapsFlags, recapitalizeMode)}")
         }
-        prevLayouts.wipe()
+        wipePrevLayouts()
         if (mode == Mode.ALPHABET) {
             return
         }
@@ -157,10 +166,39 @@ class KeyboardState(private val switchActions: SwitchActions) {
 
     fun setLayout(layout: LayoutDirective) {
         prevLayouts.push(mode)
+        if (mode == Mode.SECTION) prevSections.addLast(section)
         loadLayout(layout)
     }
 
-    private fun loadLayout(layout: LayoutDirective) {
+    private fun popPrevLayout(): Pair<Mode, Int> {
+        val prevMode = prevLayouts.pop()
+        return prevMode to if (prevMode == Mode.SECTION) prevSections.removeLastOrNull() ?: 0 else 0
+    }
+
+    private fun wipePrevLayouts() {
+        prevLayouts.wipe()
+        prevSections.clear()
+    }
+
+    /** the user can remove sections. Without symbols the next one takes their place, if there is none it's the alphabet */
+    private fun existing(layout: LayoutDirective): LayoutDirective {
+        val id = when (layout) {
+            Utility.SYMBOLS -> Sections.SYMBOLS
+            Utility.SYMBOLS_SHIFTED -> Sections.MORE_SYMBOLS
+            is LayoutDirective.Section -> layout.id
+            else -> return layout
+        }
+        val sections = switchActions.getSections()
+        if (id in sections) return if (id == Sections.MORE_SYMBOLS) Utility.SYMBOLS_SHIFTED else layout
+        return when (val first = if (id == Sections.SYMBOLS) sections.getOrNull(1) else null) {
+            null -> Alphabet(shiftMode, Constants.TextUtils.CAP_MODE_OFF, null)
+            Sections.MORE_SYMBOLS -> Utility.SYMBOLS_SHIFTED
+            else -> LayoutDirective.Section(first)
+        }
+    }
+
+    private fun loadLayout(requested: LayoutDirective) {
+        val layout = existing(requested)
         if (DebugFlags.DEBUG_ENABLED) {
             Log.d(TAG, "loadLayout($layout)")
         }
@@ -168,12 +206,14 @@ class KeyboardState(private val switchActions: SwitchActions) {
             is Alphabet -> switchActions.setAlphabetKeyboard(layout.shiftMode)
             Utility.SYMBOLS -> switchActions.setSymbolsKeyboard()
             Utility.SYMBOLS_SHIFTED -> switchActions.setSymbolsShiftedKeyboard()
+            is LayoutDirective.Section -> switchActions.setSectionKeyboard(layout.id)
             Utility.EMOJI -> switchActions.setEmojiKeyboard()
             Utility.CLIPBOARD -> switchActions.setClipboardKeyboard()
             Utility.NUMPAD -> switchActions.setNumpadKeyboard()
             Utility.DPAD -> switchActions.setDpadKeyboard()
         }
         mode = layout.mode()
+        if (layout is LayoutDirective.Section) section = layout.id
         if (layout is Alphabet) shiftMode = layout.shiftMode
         recapitalizeMode = null
         isInSpaceToAlpha = false
@@ -188,23 +228,25 @@ class KeyboardState(private val switchActions: SwitchActions) {
         loadLayout(Utility.NUMPAD)
     }
 
-    fun toggleLayout(layout: Utility, autoCapsFlags: Int, recapitalizeMode: RecapitalizeMode?) {
+    fun toggleLayout(requested: LayoutDirective, autoCapsFlags: Int, recapitalizeMode: RecapitalizeMode?) {
+        val layout = existing(requested)
         if (DebugFlags.DEBUG_ENABLED) {
             Log.d(TAG, "toggleLayout(layout=$layout, autoCapsFlags=${CapsModeUtils.flagsToString(autoCapsFlags)}, recapitalizeMode=$recapitalizeMode)")
         }
-        if (mode == layout.mode()) {
+        if (mode == layout.mode() && (layout !is LayoutDirective.Section || layout.id == section)) {
             loadPreviousLayout(autoCapsFlags, recapitalizeMode)
         } else {
             setLayout(layout)
         }
         if (isInLayoutSlide) {
-            prevLayouts.pop()
+            popPrevLayout()
             isInLayoutSlide = false
         }
     }
 
     private fun loadPreviousLayout(autoCapsFlags: Int, recapitalizeMode: RecapitalizeMode?) {
-        loadLayout(prevLayouts.pop().directive(shiftMode, autoCapsFlags, recapitalizeMode))
+        val (prevMode, prevSection) = popPrevLayout()
+        loadLayout(prevMode.directive(shiftMode, autoCapsFlags, recapitalizeMode, prevSection))
     }
 
     fun onPressKey(code: Int, pointerCount: Int, autoCapsFlags: Int, recapitalizeMode: RecapitalizeMode?) {
@@ -220,7 +262,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
             KeyCode.SHIFT -> onPressShift()
             KeyCode.CAPS_LOCK -> {} // Nothing to do here. See onReleaseKey.
             KeyCode.SYMBOL_ALPHA -> onPressAlphaSymbol(autoCapsFlags, recapitalizeMode)
-            KeyCode.ALPHA, KeyCode.SYMBOL, KeyCode.NUMPAD, KeyCode.DPAD -> {} // don't start sliding, causes issues with fully customizable layouts (also does not allow chording, but can be fixed later)
+            KeyCode.ALPHA, KeyCode.SYMBOL, KeyCode.NUMPAD, KeyCode.DPAD, in KeyCode.SECTIONS -> {} // don't start sliding, causes issues with fully customizable layouts (also does not allow chording, but can be fixed later)
             else -> {
                 shiftKeyState = shiftKeyState.chordIfPressing()
                 symbolKeyState = symbolKeyState.chordIfPressing()
@@ -270,6 +312,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
             KeyCode.ALPHA        -> if (withSliding) slideInto(Alphabet(shiftMode, autoCapsFlags, recapitalizeMode))
             KeyCode.NUMPAD       -> if (withSliding) slideInto(Utility.NUMPAD)
             KeyCode.DPAD         -> if (withSliding) slideInto(Utility.DPAD)
+            in KeyCode.SECTIONS  -> if (withSliding) slideInto(LayoutDirective.Section(Sections.idOfCode(code)))
         }
     }
 
@@ -477,6 +520,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
             KeyCode.NUMPAD -> toggleLayout(Utility.NUMPAD, autoCapsFlags, recapitalizeMode)
             KeyCode.DPAD -> toggleLayout(Utility.DPAD, autoCapsFlags, recapitalizeMode)
             KeyCode.SYMBOL -> toggleLayout(Utility.SYMBOLS, autoCapsFlags, recapitalizeMode)
+            in KeyCode.SECTIONS -> toggleLayout(LayoutDirective.Section(Sections.idOfCode(code)), autoCapsFlags, recapitalizeMode)
             KeyCode.TOGGLE_ONE_HANDED_MODE -> switchActions.setOneHandedModeEnabled(!Settings.getValues().mOneHandedModeEnabled)
             KeyCode.SWITCH_ONE_HANDED_MODE -> switchActions.switchOneHandedMode()
             KeyCode.TOGGLE_FLOATING_WINDOW -> {
@@ -505,8 +549,10 @@ class KeyboardState(private val switchActions: SwitchActions) {
         CLIPBOARD,
         NUMPAD,
         DPAD,
+        SECTION,
     ;
-        fun directive(shiftMode: ShiftMode, autoCapsFlags: Int, recapitalizeMode: RecapitalizeMode?): LayoutDirective {
+        /** [section] is only for [SECTION] */
+        fun directive(shiftMode: ShiftMode, autoCapsFlags: Int, recapitalizeMode: RecapitalizeMode?, section: Int): LayoutDirective {
             return when (this) {
                 ALPHABET -> Alphabet(shiftMode, autoCapsFlags, recapitalizeMode)
                 SYMBOLS -> Utility.SYMBOLS
@@ -515,6 +561,7 @@ class KeyboardState(private val switchActions: SwitchActions) {
                 CLIPBOARD -> Utility.CLIPBOARD
                 NUMPAD -> Utility.NUMPAD
                 DPAD -> Utility.DPAD
+                SECTION -> LayoutDirective.Section(section)
             }
         }
     }

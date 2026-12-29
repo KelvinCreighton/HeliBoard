@@ -15,6 +15,7 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyLabel
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.common.LocaleUtils.localizedDisplayName
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
+import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.ToolbarKey
@@ -24,7 +25,7 @@ import java.util.Locale
 
 /** One key that can be chosen. Without [name] it's a character, and called by its Unicode name. [meaning] is shown next to it. */
 class CatalogKey(val action: KeyAction, @StringRes val name: Int? = null, val icon: String? = null, val words: String = "",
-    val onlyLongPress: Boolean = false, @StringRes val meaning: Int? = null)
+    val onlyLongPress: Boolean = false, @StringRes val meaning: Int? = null, /** for names with a placeholder */ val nameArg: String = action.label)
 
 /** [ownTitle] is used for groups named after a language or script, Android has the translations for these */
 class CatalogGroup(@StringRes private val title: Int, val keys: List<CatalogKey>, private val ownTitle: ((Context) -> String)? = null) {
@@ -342,6 +343,36 @@ object KeyCatalog {
         return functions + visible(languages(context)) + same
     }
 
+    /** keys that open other sections. Main and symbols are not in here, they have keys in the group for keyboard functions */
+    fun sections(context: Context): CatalogGroup = CatalogGroup(R.string.designer_group_sections,
+        Sections.current().filter { it.id >= Sections.MORE_SYMBOLS }.map { sectionKey(it.id, sectionName(context, it)) })
+
+    private fun sectionKey(id: Int, name: String) =
+        CatalogKey(KeyAction(Sections.label(id)), R.string.designer_key_section, words = "page switch layout", nameArg = name)
+
+    fun sectionName(context: Context, section: Section): String = section.name ?: context.getString(when (section.id) {
+        Sections.MAIN -> R.string.designer_section_main
+        Sections.SYMBOLS -> R.string.designer_section_symbols
+        else -> R.string.designer_section_more_symbols
+    })
+
+    fun pageName(context: Context, page: DesignPage, sections: List<Section>): String =
+        if (page.isOther) context.getString(otherPages[page.type]!!.first) else sectionName(context, sections.first { it.id == page.section })
+
+    /** when one of [DesignPage.others] is shown */
+    fun pageDescription(context: Context, page: DesignPage): String = context.getString(otherPages[page.type]!!.second)
+
+    private val otherPages = mapOf(
+        LayoutType.NUMPAD to (R.string.designer_page_numpad to R.string.designer_page_numpad_about),
+        LayoutType.NUMPAD_LANDSCAPE to (R.string.designer_page_numpad_landscape to R.string.designer_page_numpad_landscape_about),
+        LayoutType.NUMBER to (R.string.designer_page_number to R.string.designer_page_number_about),
+        LayoutType.PHONE to (R.string.designer_page_phone to R.string.designer_page_phone_about),
+        LayoutType.PHONE_SYMBOLS to (R.string.designer_page_phone_symbols to R.string.designer_page_phone_symbols_about),
+        LayoutType.DPAD to (R.string.designer_page_dpad to R.string.designer_page_dpad_about),
+        LayoutType.EMOJI_BOTTOM to (R.string.designer_page_emoji to R.string.designer_page_emoji_about),
+        LayoutType.CLIPBOARD_BOTTOM to (R.string.designer_page_clipboard to R.string.designer_page_clipboard_about),
+    )
+
     /** ∃! are two characters, and there is no glyph for both together */
     private fun canShow(key: CatalogKey): Boolean {
         val text = key.action.text
@@ -396,8 +427,10 @@ object KeyCatalog {
     fun find(spec: String): CatalogKey? = find(KeyAction(spec))
 
     fun name(context: Context, action: KeyAction): String {
+        Sections.current().firstOrNull { it.id == Sections.idOf(action.label) }
+            ?.let { return context.getString(R.string.designer_key_section, sectionName(context, it)) }
         val key = find(action)
-        if (key?.name != null) return context.getString(key.name, key.action.label)
+        if (key?.name != null) return context.getString(key.name, key.nameArg)
         return action.text ?: shownText(action, true)
     }
 
@@ -414,7 +447,7 @@ object KeyCatalog {
     /** what is written on the key, if there is no icon */
     fun shownText(action: KeyAction, isLetters: Boolean): String = when (action.label) {
         KeyLabel.SPACE -> "␣"
-        KeyLabel.SYMBOL_ALPHA -> if (isLetters) "?123" else "ABC"
+        KeyLabel.SYMBOL_ALPHA -> if (isLetters) Sections.first()?.let { shownText(it.id) } ?: "?123" else "ABC"
         KeyLabel.SYMBOL -> "?123"
         KeyLabel.ALPHA -> "ABC"
         KeyLabel.COMMA -> ","
@@ -424,8 +457,10 @@ object KeyCatalog {
         KeyLabel.CURRENCY -> "$"
         KeyLabel.CURRENCY1, KeyLabel.CURRENCY2, KeyLabel.CURRENCY3, KeyLabel.CURRENCY4, KeyLabel.CURRENCY5 -> "¤" + action.label.last()
         KeyLabel.CTRL, KeyLabel.ALT, KeyLabel.FN, KeyLabel.META, KeyLabel.ESCAPE -> action.label.uppercase(Locale.US)
-        else -> runCatching { KeySpecParser.getLabel(action.label) }.getOrNull() ?: action.label
+        else -> Sections.idOf(action.label)?.let { shownText(it) } ?: runCatching { KeySpecParser.getLabel(action.label) }.getOrNull() ?: action.label
     }
+
+    private fun shownText(section: Int) = if (section == Sections.MORE_SYMBOLS) "=\\<" else Sections.shownText(section)
 
     fun iconName(action: KeyAction): String? =
         runCatching { KeySpecParser.getIconName(action.label) }.getOrNull() ?: find(action)?.takeIf { it.action.label == action.label }?.icon
@@ -473,7 +508,7 @@ object KeyCatalog {
     fun describe(context: Context, key: CatalogKey): String {
         val text = key.action.text.orEmpty()
         val ownName = key.name ?: key.meaning?.takeIf { text.codePointCount(0, text.length) > 1 }
-        if (ownName != null) return context.getString(ownName, key.action.label)
+        if (ownName != null) return context.getString(ownName, key.nameArg)
         return characterName(text)?.replace("latin ", "")?.replace("small letter ", "") ?: text
     }
 
@@ -482,7 +517,7 @@ object KeyCatalog {
         val text = term.trim()
         if (text.isEmpty()) return emptyList()
         val words = text.lowercase(Locale.getDefault()).split(' ').filter { it.isNotEmpty() }
-        val known = all(context).flatMap { it.keys }
+        val known = sections(context).keys + all(context).flatMap { it.keys }
         val result = ArrayList<CatalogKey>()
         "(?:u\\+|0x|\\\\u)([0-9a-f]{2,6})".toRegex().matchEntire(words.first())?.let { match ->
             val char = match.groupValues[1].toInt(16)
@@ -492,11 +527,11 @@ object KeyCatalog {
         fun rank(key: CatalogKey): Int {
             if (key.action.text == text) return 0
             val ownName = key.name ?: key.meaning
-            val name = (if (ownName != null) context.getString(ownName, key.action.label) else characterName(key.action.text.orEmpty()).orEmpty())
+            val name = (if (ownName != null) context.getString(ownName, key.nameArg) else characterName(key.action.text.orEmpty()).orEmpty())
                 .lowercase(Locale.getDefault())
             return when {
                 name == words.joinToString(" ") -> 1
-                ownName != null && words.all { word -> name.split(' ', '-').any { it.startsWith(word) } } -> 2
+                ownName != null && words.all { word -> name.split(' ', '-', '“', '”').any { it.startsWith(word) } } -> 2
                 ownName != null && words.all { word -> "$name ${key.words}".split(' ', '-').any { it.startsWith(word) } } -> 3
                 words.all { word -> name.split(' ', '-').any { it.startsWith(word) } } -> 4
                 text.length > 2 && words.all { name.contains(it) } -> 5

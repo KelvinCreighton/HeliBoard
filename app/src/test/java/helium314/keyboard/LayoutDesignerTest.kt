@@ -81,7 +81,7 @@ class DesignerCaptureTest : DesignerTestBase() {
     private fun compare(tag: String, layout: String) {
         val original = subtype(tag, layout)
         var current = original
-        DesignPage.entries.forEach { page ->
+        DesignPage.standard.forEach { page ->
             val elements = if (page == DesignPage.LETTERS) alphabet else listOf(page.element)
             val before = elements.associateWith { build(original, it).real() }
             val rows = DesignStore.load(ime, original, page)
@@ -103,7 +103,7 @@ class DesignerCaptureTest : DesignerTestBase() {
                     "${a.describe()} ${a.x} ${a.width} ${a.y} ${a.backgroundType()}   -> ${b.describe()} ${b.x} ${b.width} ${b.y} ${b.backgroundType()}" })
             }
         }
-        DesignPage.entries.forEach { current = DesignStore.reset(ime, current, it); assertTrue(!DesignStore.isDesigned(ime, current, it)) }
+        DesignPage.standard.forEach { current = DesignStore.reset(ime, current, it); assertTrue(!DesignStore.isDesigned(ime, current, it)) }
         assertEquals(layout, RichInputMethodSubtype.get(current).mainLayoutName)
         LayoutType.entries.forEach { assertTrue(LayoutUtilsCustom.getLayoutFiles(it, ime).isEmpty()) }
     }
@@ -111,7 +111,7 @@ class DesignerCaptureTest : DesignerTestBase() {
     private fun Key.backgroundType() = Key::class.java.getDeclaredField("mBackgroundType").apply { isAccessible = true }.getInt(this)
 
     @Test fun english() = compare("en-US", "qwerty")
-    @Test fun englishNumberRow() { prefs.edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, true) }; compare("en-US", "qwerty") }
+    @Test fun englishNoNumberRow() { prefs.edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, false) }; compare("en-US", "qwerty") }
     @Test fun englishLanguageAndEmojiKey() {
         prefs.edit { putBoolean(Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY, true); putBoolean(Settings.PREF_SHOW_EMOJI_KEY, true) }
         compare("en-US", "qwerty")
@@ -368,14 +368,14 @@ class DesignerEditTest : DesignerTestBase() {
 
     @Test fun missingKeys() {
         val english = subtype("en-US", "qwerty")
-        DesignPage.entries.forEach { page ->
+        DesignPage.standard.forEach { page ->
             assertEquals(emptyList(), LayoutDesign.missingKeys(DesignStore.load(ime, english, page), page == DesignPage.LETTERS))
         }
         assertEquals(listOf("delete", "action", "shift", "symbol_alpha"), LayoutDesign.missingKeys(rows, true))
     }
 
     private fun showNumberRow(show: Boolean) = prefs.edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, show) }
-    private fun isShown() = prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, false)
+    private fun isShown() = prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, helium314.keyboard.latin.settings.Defaults.PREF_SHOW_NUMBER_ROW)
     private fun InputMethodSubtype.labels(element: KeyboardElement = KeyboardElement.ALPHABET) = build(this, element).real().map { it.label }
     private val digits = "1234567890".map { it.toString() }
 
@@ -393,7 +393,7 @@ class DesignerEditTest : DesignerTestBase() {
         listOf(false, true).forEach { atStart ->
             showNumberRow(atStart)
             var s = subtype("en-US", "qwerty")
-            DesignPage.entries.forEach { page ->
+            DesignPage.standard.forEach { page ->
                 build(s, page.element) // loads the settings
                 val rows = DesignStore.load(ime, s, page)
                 s = DesignStore.save(ime, s, page, LayoutDesign.change(rows, Position(rows.lastIndex, 0)) { it.copy(width = 0.12f) })

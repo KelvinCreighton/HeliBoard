@@ -3,24 +3,18 @@ package helium314.keyboard.settings.screens
 
 import android.annotation.SuppressLint
 import android.content.Context
-import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import helium314.keyboard.keyboard.KeyboardActionListener
-import helium314.keyboard.keyboard.KeyboardLayoutSet
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.keyboard.emoji.SupportedEmojis
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.SystemBroadcastReceiver
-import helium314.keyboard.latin.common.splitOnWhitespace
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.checkTimestampFormat
-import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.NextScreenIcon
 import helium314.keyboard.settings.preferences.ListPreference
 import helium314.keyboard.settings.SettingsWithoutKey
@@ -29,12 +23,9 @@ import helium314.keyboard.settings.preferences.Preference
 import helium314.keyboard.settings.SettingsDestination
 import helium314.keyboard.settings.preferences.SliderPreference
 import helium314.keyboard.settings.preferences.SwitchPreference
-import helium314.keyboard.settings.dialogs.TextInputDialog
 import helium314.keyboard.settings.preferences.BackupRestorePreference
 import helium314.keyboard.settings.preferences.LoadGestureLibPreference
 import helium314.keyboard.settings.preferences.TextInputPreference
-import androidx.core.content.edit
-import helium314.keyboard.keyboard.internal.keyboard_parser.LocaleKeyboardInfos
 
 @SuppressLint("ApplySharedPref")
 fun createAdvancedSettings(context: Context) = listOf(
@@ -136,37 +127,6 @@ fun createAdvancedSettings(context: Context) = listOf(
     },
     Setting(context, Settings.PREF_ABC_AFTER_CLIP, R.string.settings_abc_after_clip, R.string.settings_abc_after_clip_summary) {
         SwitchPreference(it, Defaults.PREF_ABC_AFTER_EMOJI)
-    },
-    Setting(context, Settings.PREF_CUSTOM_CURRENCY_KEY, R.string.customize_currencies) { setting ->
-        var showDialog by rememberSaveable { mutableStateOf(false) }
-        Preference(
-            name = setting.title,
-            onClick = { showDialog = true }
-        )
-        if (showDialog) {
-            val prefs = LocalContext.current.prefs()
-            TextInputDialog(
-                onDismissRequest = { showDialog = false },
-                textInputLabel = { Text(stringResource(R.string.customize_currencies_detail)) },
-                initialText = prefs.getString(setting.key, Defaults.PREF_CUSTOM_CURRENCY_KEY)!!,
-                onConfirmed = { prefs.edit { putString(setting.key, it) }; KeyboardLayoutSet.onSystemLocaleChanged() },
-                title = { Text(stringResource(R.string.customize_currencies)) },
-                neutralButtonText = if (prefs.contains(setting.key)) stringResource(R.string.button_default) else null,
-                onNeutral = { prefs.edit { remove(setting.key)}; KeyboardLayoutSet.onSystemLocaleChanged() },
-                checkTextValid = { text -> text.splitOnWhitespace().none { it.length > 8 } }
-            )
-        }
-    },
-    Setting(context, Settings.PREF_MORE_POPUP_KEYS, R.string.show_popup_keys_title) {
-        val items = listOf(
-            LocaleKeyboardInfos.POPUP_KEYS_NORMAL,
-            LocaleKeyboardInfos.POPUP_KEYS_MAIN,
-            LocaleKeyboardInfos.POPUP_KEYS_MORE,
-            LocaleKeyboardInfos.POPUP_KEYS_ALL
-        ).map { setting ->
-            stringResource(LocaleKeyboardInfos.morePopupKeysResId(setting)) to setting
-        }
-        ListPreference(it, items, Defaults.PREF_MORE_POPUP_KEYS) { KeyboardLayoutSet.onSystemLocaleChanged() }
     },
     Setting(context, SettingsWithoutKey.BACKUP_RESTORE, R.string.backup_restore_title) {
         BackupRestorePreference(it)

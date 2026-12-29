@@ -77,7 +77,7 @@
     <!-- Option to show language switch key -->
     <string name="show_language_switch_key">Show language key</string>
     <!-- Option for setting whether language switch key should switch internal layouts only, or also to other keyboards -->
-    <string name="language_switch_key_behavior">What the language key does</string>
+    <string name="language_switch_key_behavior">What the language button does</string>
     <!-- Option to show shortcut key to emoji palettes -->
     <string name="show_emoji_key">Show emoji key</string>
     <!-- Option to show shortcut key to d-pad -->
@@ -398,6 +398,7 @@
     <string name="undo" tools:keep="@string/undo">Undo</string>
     <string name="redo" tools:keep="@string/redo">Redo</string>
     <string name="close_history" tools:keep="@string/close_history">Close clipboard history</string>
+    <string name="language_switch" tools:keep="@string/language_switch">Next language</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="floating" tools:keep="@string/floating">Floating Keyboard</string>
     <!-- Title of the setting to set clipboard toolbar keys -->
@@ -1423,8 +1424,6 @@ New dictionary:
     <string name="settings_page_system_summary">Backup, physical keyboard, help</string>
     <string name="settings_group_languages">Your keyboard</string>
     <string name="settings_group_switching">Switching language</string>
-    <string name="settings_group_special_characters">Special characters</string>
-    <string name="settings_group_layouts">Layouts</string>
     <string name="settings_group_size">Size and shape</string>
     <string name="settings_group_text_emoji">Text and emoji</string>
     <string name="settings_group_extra_keys">Extra keys</string>
@@ -1437,7 +1436,6 @@ New dictionary:
     <string name="settings_group_swipe_typing">Swipe typing</string>
     <string name="settings_group_space_bar">Space bar</string>
     <string name="settings_group_delete_key">Delete key</string>
-    <string name="settings_group_toolbar_opening">When the toolbar opens and closes</string>
     <string name="settings_group_clipboard">Clipboard</string>
     <string name="settings_group_your_words">Your words</string>
     <string name="settings_group_learning">Learning and privacy</string>
@@ -1449,7 +1447,6 @@ New dictionary:
     <string name="settings_navbar_summary">Give the system’s navigation bar the color of the keyboard</string>
     <string name="settings_languages">Languages</string>
     <string name="settings_languages_summary">Choose languages and their key layouts</string>
-    <string name="settings_layouts_summary">Change the symbol, number and emoji pages</string>
     <string name="settings_dictionaries_summary">Word lists for each language, add more</string>
     <string name="settings_abc_after_symbols">After a symbol</string>
     <string name="settings_abc_after_symbols_summary">Go back to the letters when you press space or enter after a symbol</string>
@@ -1506,12 +1503,23 @@ New dictionary:
     <!-- keyboard designer -->
     <string name="designer">Design your keyboard</string>
     <string name="designer_title">Your keyboard</string>
-    <string name="designer_summary">Put every key where you want it, and choose the buttons of the toolbar</string>
-    <string name="designer_page_letters">Letters</string>
-    <string name="designer_page_symbols">Symbols</string>
-    <string name="designer_page_more_symbols">More symbols</string>
-    <string name="designer_hint">Tap a key to change it. Hold a key and drag it to move it.</string>
-    <string name="designer_hint_dragging">Drop it on a key to swap both, or between two keys to put it there</string>
+    <string name="designer_section">Section</string>
+    <string name="designer_section_main">Main</string>
+    <string name="designer_section_symbols">Symbols</string>
+    <string name="designer_section_more_symbols">More symbols</string>
+    <string name="designer_section_add">Add section</string>
+    <string name="designer_section_new">New section</string>
+    <string name="designer_section_name">Name</string>
+    <string name="designer_section_rename">Rename</string>
+    <string name="designer_section_remove">Remove section</string>
+    <string name="designer_section_remove_title">Remove “%s”?</string>
+    <string name="designer_section_remove_message">The section and its keys are deleted. Keys that open it disappear.</string>
+    <string name="designer_section_remove_message_standard">Keys that open it disappear. You can bring the section back with +.</string>
+    <string name="designer_section_no_key">No key opens this section yet.</string>
+    <string name="designer_section_add_key">Add a key to Main</string>
+    <string name="designer_section_no_space">There is no space for another key on Main.</string>
+    <string name="designer_hint">Tap to change it, hold and drag to move it</string>
+    <string name="designer_hint_dragging">Drop it on a key to swap, or between two keys</string>
     <string name="designer_undo">Undo the last change</string>
     <string name="designer_redo">Redo the change</string>
     <string name="designer_saved">Saved. Your keyboard is ready.</string>
@@ -1521,11 +1529,47 @@ New dictionary:
     <string name="designer_unsaved">You changed the keyboard, but didn’t save it yet.</string>
     <string name="designer_discard">Don’t save</string>
     <string name="designer_reset">Back to the standard keyboard</string>
-    <string name="designer_reset_message">The page “%s” will look like before you designed it. Your design of this page is deleted.</string>
+    <string name="designer_reset_message">The section “%s” will look like before you designed it. Your design of it is deleted.</string>
     <string name="designer_missing">Missing: %s. The keyboard still works, but is harder to use without.</string>
+    <!-- the toolbar that is shown in the clipboard view -->
+    <string name="designer_toolbar_clipboard">Clipboard toolbar</string>
+    <string name="designer_toolbar_reset">Reset toolbar</string>
+    <string name="designer_toolbar_clipboard_reset">Reset clipboard toolbar</string>
+    <string name="designer_toolbar_add">Add a button to the toolbar</string>
+    <string name="designer_toolbar_choose">Choose a toolbar button</string>
+    <string name="designer_toolbar_change">Change button</string>
+    <string name="designer_toolbar_remove">Remove button</string>
+    <!-- switch for a toolbar button that is shown next to the suggestions, without opening the toolbar -->
+    <string name="designer_toolbar_pinned">Always visible</string>
+    <string name="designer_toolbar_held_nothing">Nothing</string>
+    <!-- what a toolbar button does while it is held -->
+    <string name="designer_toolbar_held_repeat">Repeat</string>
+    <string name="designer_toolbar_held_other">Something else</string>
+    <string name="designer_toolbar_hidden">The toolbar is hidden. Change this</string>
     <string name="designer_note">The number row can also be switched on and off in the settings for keys. Other settings that add keys, such as the emoji key, don’t change your design. More rows make the keyboard taller.</string>
-    <string name="designer_note_symbols">All languages use this page.</string>
-    <string name="designer_add_row">Add row</string>
+    <string name="designer_pages">Other pages</string>
+    <string name="designer_page_numpad">Number pad</string>
+    <string name="designer_page_numpad_about">Opens with the number pad key or button.</string>
+    <string name="designer_page_numpad_landscape">Number pad, phone sideways</string>
+    <string name="designer_page_numpad_landscape_about">The number pad when you hold the phone sideways.</string>
+    <string name="designer_page_number">Numbers</string>
+    <string name="designer_page_number_about">Shown when an app asks for a number, like an amount or a code.</string>
+    <string name="designer_page_phone">Phone number</string>
+    <string name="designer_page_phone_about">Shown when an app asks for a phone number.</string>
+    <string name="designer_page_phone_symbols">Phone number, symbols</string>
+    <string name="designer_page_phone_symbols_about">Opens with ＊＃ when an app asks for a phone number.</string>
+    <string name="designer_page_dpad">Arrow keys</string>
+    <string name="designer_page_dpad_about">Opens with the key or button for arrow keys.</string>
+    <string name="designer_page_emoji">Row below emojis</string>
+    <string name="designer_page_emoji_about">The keyboard shows the search key only if it has a dictionary for emojis.</string>
+    <string name="designer_page_clipboard">Row below copied texts</string>
+    <string name="designer_page_clipboard_about">Shown when the clipboard history is open.</string>
+    <string name="designer_note_page">All languages use this page.</string>
+    <string name="designer_reset_message_page">“%s” will look like it did at first. Your design of it is deleted.</string>
+    <string name="designer_note_symbols">All languages use this section.</string>
+    <string name="designer_add_row_top">Add row on top</string>
+    <string name="designer_add_row_bottom">Add row at the bottom</string>
+    <string name="designer_remove_row">Remove row %d</string>
     <string name="designer_change">Change key</string>
     <string name="designer_choose">Choose a key</string>
     <string name="designer_choose_long_press">Choose a key for holding</string>
@@ -1556,10 +1600,10 @@ New dictionary:
     <string name="designer_add_row_above">Row above</string>
     <string name="designer_add_row_below">Row below</string>
     <string name="designer_delete_key">Delete key</string>
-    <string name="designer_delete_row">Delete row</string>
     <string name="designer_add">Add</string>
     <string name="designer_gap">Empty space</string>
     <string name="designer_not_shown">Nothing found</string>
+    <string name="designer_group_sections">Open a section</string>
     <string name="designer_group_missing">Not on the keyboard now</string>
     <string name="designer_group_typing">Typing</string>
     <string name="designer_group_editing">Copy, paste and editing</string>
@@ -1580,6 +1624,7 @@ New dictionary:
     <string name="designer_group_greek">Greek</string>
     <string name="designer_group_cyrillic">Cyrillic</string>
     <string name="designer_group_phonetic">Phonetic</string>
+    <string name="designer_key_section">Open “%s”</string>
     <string name="designer_key_space">Space</string>
     <string name="designer_key_shift">Shift</string>
     <string name="designer_key_caps_lock">Caps lock</string>
@@ -1638,8 +1683,8 @@ New dictionary:
     <string name="designer_key_settings">Keyboard settings</string>
     <string name="designer_key_profile">Switch profile</string>
     <string name="designer_key_numpad">Number pad</string>
-    <string name="designer_key_only_symbols">Symbols page</string>
-    <string name="designer_key_only_letters">Letters page</string>
+    <string name="designer_key_only_symbols">Open “Symbols”</string>
+    <string name="designer_key_only_letters">Open “Main”</string>
     <string name="designer_key_one_handed_side">One-handed: other side</string>
     <string name="designer_key_floating">Floating keyboard</string>
     <string name="designer_key_autocorrect">Autocorrect on or off</string>
@@ -1746,7 +1791,5 @@ New dictionary:
     <string name="character_search_hint">Name, e.g. arrow, or U+20AC</string>
     <string name="character_search_nothing">Nothing found. Try another word, like “arrow”, “root” or “e acute”.</string>
     <string name="character_search_recent">Used last</string>
-    <string name="character_search_button">Character search button in the toolbar</string>
-    <string name="character_search_button_summary">Find and type any character, also those that are not on your keyboard</string>
     <string name="designer_key_character_search">Search any character</string>
 </resources>

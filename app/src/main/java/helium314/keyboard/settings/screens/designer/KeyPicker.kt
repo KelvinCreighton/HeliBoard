@@ -56,11 +56,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyLabel
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.designer.CatalogGroup
 import helium314.keyboard.latin.designer.CatalogKey
 import helium314.keyboard.latin.designer.KeyAction
 import helium314.keyboard.latin.designer.KeyCatalog
+import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.utils.SearchIcon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -74,6 +76,8 @@ fun KeyPicker(
     missing: List<KeyAction>,
     isLetters: Boolean,
     forLongPress: Boolean,
+    /** id of the section the key is for, null for other pages */
+    section: Int?,
     onDismissRequest: () -> Unit,
     onGap: (() -> Unit)?,
     onPicked: (KeyAction) -> Unit,
@@ -81,16 +85,20 @@ fun KeyPicker(
     val ctx = LocalContext.current
     var term by rememberSaveable { mutableStateOf("") }
     val catalog by produceState<List<CatalogGroup>?>(null) { value = withContext(Dispatchers.Default) { KeyCatalog.all(ctx) } }
+    fun canUse(key: CatalogKey) = (forLongPress || !key.onlyLongPress) && !Sections.isDead(key.action.label, section)
+        && (if (section == null) key.action.label != KeyLabel.SHIFT else key.action.label != Sections.label(section))
     val groups = remember(catalog, missing) {
-        val all = catalog?.map { group -> group.withKeys(group.keys.filter { forLongPress || !it.onlyLongPress }) } ?: return@remember null
+        val sections = KeyCatalog.sections(ctx)
+        val all = catalog?.let { listOf(sections) + it }?.map { group -> group.withKeys(group.keys.filter(::canUse)) }?.filter { it.keys.isNotEmpty() }
+            ?: return@remember null
         if (missing.isEmpty()) all
-        else listOf(CatalogGroup(R.string.designer_group_missing, missing.map { KeyCatalog.find(it) ?: CatalogKey(it) })) + all
+        else listOf(CatalogGroup(R.string.designer_group_missing, missing.map { action -> sections.keys.firstOrNull { it.action == action } ?: KeyCatalog.find(action) ?: CatalogKey(action) })) + all
     }
     var found: List<CatalogKey>? by remember { mutableStateOf(null) }
     LaunchedEffect(term) {
         if (term.isBlank()) { found = null; return@LaunchedEffect }
         delay(150)
-        found = withContext(Dispatchers.Default) { KeyCatalog.search(ctx, term).filter { forLongPress || !it.onlyLongPress } }
+        found = withContext(Dispatchers.Default) { KeyCatalog.search(ctx, term).filter(::canUse) }
     }
     fun pick(action: KeyAction) { onDismissRequest(); onPicked(action) }
 
@@ -179,7 +187,7 @@ private val fourColumns = object : GridCells {
 private fun androidx.compose.foundation.lazy.grid.LazyGridScope.keys(keys: List<CatalogKey>, isLetters: Boolean, onPicked: (KeyAction) -> Unit) {
     items(keys, span = { GridItemSpan(if (it.name == null && it.meaning == null) 1 else 4) }) { key ->
         val name = key.name ?: key.meaning
-        if (name != null) WideKey(key.action, stringResource(name, key.action.label), isLetters) { onPicked(key.action) }
+        if (name != null) WideKey(key.action, stringResource(name, key.nameArg), isLetters) { onPicked(key.action) }
         else {
             val description = remember(key) { KeyCatalog.characterName(key.action.text.orEmpty()) ?: key.action.text.orEmpty() }
             Surface(

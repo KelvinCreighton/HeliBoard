@@ -648,7 +648,8 @@ public final class InputLogic {
                 && processedEvent.getKeyCode() != KeyCode.CAPS_LOCK
                 && processedEvent.getKeyCode() != KeyCode.SYMBOL_ALPHA
                 && processedEvent.getKeyCode() != KeyCode.ALPHA
-                && processedEvent.getKeyCode() != KeyCode.SYMBOL)
+                && processedEvent.getKeyCode() != KeyCode.SYMBOL
+                && !KeyCode.isSection(processedEvent.getKeyCode()))
             mLastComposedWord.deactivate();
         mConnection.endBatchEdit();
         return inputTransaction;

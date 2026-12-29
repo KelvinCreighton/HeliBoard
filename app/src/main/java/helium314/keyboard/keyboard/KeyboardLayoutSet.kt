@@ -43,7 +43,12 @@ class KeyboardLayoutSet internal constructor(private val mContext: Context, priv
      */
     data class InternalAction(val code: Int, val label: String)
 
-    fun getKeyboard(baseKeyboardLayoutSetElement: KeyboardElement): Keyboard {
+    /** phone and number keyboards have no sections */
+    val hasSections get() = mParams.mode !in listOf(KeyboardMode.PHONE, KeyboardMode.NUMBER, KeyboardMode.DATE, KeyboardMode.TIME, KeyboardMode.DATETIME)
+
+    /** [section] is only for [KeyboardElement.SECTION] */
+    @JvmOverloads
+    fun getKeyboard(baseKeyboardLayoutSetElement: KeyboardElement, section: Int = 0): Keyboard {
         val keyboardLayoutSetElementId = when (mParams.mode) {
             KeyboardMode.PHONE -> {
                 if (baseKeyboardLayoutSetElement == KeyboardElement.SYMBOLS) KeyboardElement.PHONE_SYMBOLS
@@ -57,7 +62,7 @@ class KeyboardLayoutSet internal constructor(private val mContext: Context, priv
         // attribute in a keyboard_layout_set XML file. Also each keyboard layout XML resource is
         // specified as an elementKeyboard attribute in the file.
         // The KeyboardId is an internal key for a Keyboard object.
-        val id = KeyboardId(keyboardLayoutSetElementId, mParams)
+        val id = KeyboardId(keyboardLayoutSetElementId, mParams, section)
         try {
             return getKeyboard(id)
         } catch (e: RuntimeException) {

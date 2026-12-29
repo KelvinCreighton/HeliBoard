@@ -121,7 +121,7 @@ data class SettingsSubtype(val locale: Locale, val extraValues: String) {
             var subtype = SettingsSubtype("zz".constructLocale(), "")
                 .with(ExtraValue.MORE_POPUPS, LocaleKeyboardInfos.POPUP_KEYS_ALL)
                 .with(ExtraValue.POPUP_ORDER, POPUP_KEYS_ORDER_DEFAULT)
-            LayoutType.entries.forEach { subtype = subtype.withLayout(it, it.default) }
+            (LayoutType.secondary + LayoutType.MAIN).forEach { subtype = subtype.withLayout(it, it.default) }
             subtype
         }
     }

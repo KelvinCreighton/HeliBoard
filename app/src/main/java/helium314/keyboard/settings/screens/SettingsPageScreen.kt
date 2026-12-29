@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.utils.NextScreenIcon
-import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
+import helium314.keyboard.latin.utils.SubtypeLocaleUtils.ownDisplayName
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.latin.utils.getActivity
@@ -153,7 +153,6 @@ private fun SettingsGroup(group: Group, show: String?, change: Int) {
 
 /** changing it changes it for all profiles */
 private fun isSharedByProfiles(key: String) = Profiles.isGlobal(key) || key == SettingsWithoutKey.LOAD_GESTURE_LIB
-        || key == SettingsWithoutKey.PROFILE_BUTTON
 
 /** scrolls to the content and marks it for a moment */
 @Composable
@@ -231,17 +230,13 @@ fun createLinkSettings(context: Context) = listOf(
     Setting(context, SettingsWithoutKey.LANGUAGES, R.string.settings_languages, R.string.settings_languages_summary) { setting ->
         Preference(
             name = setting.title,
-            description = SubtypeSettings.getEnabledSubtypes(true).joinToString(", ") { it.displayName() },
+            description = SubtypeSettings.getEnabledSubtypes(true).joinToString(", ") { it.ownDisplayName() },
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Languages) }
         ) { NextScreenIcon() }
     },
-    Setting(context, SettingsWithoutKey.DESIGNER, R.string.designer, R.string.designer_summary) {
-        Preference(name = it.title, description = it.description,
+    Setting(context, SettingsWithoutKey.DESIGNER, R.string.designer) {
+        Preference(name = it.title,
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Designer) }) { NextScreenIcon() }
-    },
-    Setting(context, SettingsWithoutKey.LAYOUTS, R.string.settings_screen_secondary_layouts, R.string.settings_layouts_summary) {
-        Preference(name = it.title, description = it.description,
-            onClick = { SettingsDestination.navigateTo(SettingsDestination.Page + SettingsMap.LAYOUTS) }) { NextScreenIcon() }
     },
     Setting(context, SettingsWithoutKey.DICTIONARIES, R.string.dictionary_settings_category, R.string.settings_dictionaries_summary) {
         Preference(name = it.title, description = it.description,
@@ -252,8 +247,7 @@ fun createLinkSettings(context: Context) = listOf(
 /** opens the page of the setting and shows it there */
 fun SettingsDestination.openSetting(key: String) {
     val place = SettingsMap.place(key) ?: return
-    val screen = if (place.page.id == SettingsMap.TOOLBAR) Designer else Page + place.page.id
-    navigateTo(screen + "?show=" + Uri.encode(key))
+    navigateTo(Page + place.page.id + "?show=" + Uri.encode(key))
 }
 
 @Preview

@@ -246,9 +246,7 @@ class RichInputMethodManager private constructor() {
 
         fun canSwitchLanguage(): Boolean {
             if (!isInitialized()) return false
-            if (Settings.getValues().mLanguageSwitchKeyToOtherSubtypes && instance.hasMultipleEnabledSubtypesInThisIme(false)) return true
-            if (Settings.getValues().mLanguageSwitchKeyToOtherImes && instance.imm.enabledInputMethodList.size > 1) return true
-            return false
+            return instance.hasMultipleEnabledSubtypesInThisIme(false)
         }
     }
 }

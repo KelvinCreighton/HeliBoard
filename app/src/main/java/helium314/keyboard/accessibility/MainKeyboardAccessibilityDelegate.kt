@@ -14,6 +14,7 @@ import android.view.MotionEvent
 import helium314.keyboard.accessibility.AccessibilityLongPressTimer.LongPressTimerCallback
 import helium314.keyboard.keyboard.*
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
 
 /**
@@ -64,7 +65,7 @@ class MainKeyboardAccessibilityDelegate(
                 return
             }
             // Announce the keyboard type only when the type is changed.
-            if (keyboard.mId.element != lastKeyboard.mId.element) {
+            if (keyboard.mId.element != lastKeyboard.mId.element || keyboard.mId.section != lastKeyboard.mId.section) {
                 announceKeyboardType(keyboard, lastKeyboard)
                 return
             }
@@ -135,6 +136,7 @@ class MainKeyboardAccessibilityDelegate(
             KeyboardElement.ALPHABET_SHIFT_LOCKED -> R.string.spoken_description_shiftmode_locked
             KeyboardElement.SYMBOLS -> R.string.spoken_description_mode_symbol
             KeyboardElement.SYMBOLS_SHIFTED -> R.string.spoken_description_mode_symbol_shift
+            KeyboardElement.SECTION -> return sendWindowStateChanged(Sections.current().firstOrNull { it.id == keyboard.mId.section }?.name)
             KeyboardElement.PHONE -> R.string.spoken_description_mode_phone
             KeyboardElement.PHONE_SYMBOLS -> R.string.spoken_description_mode_phone_shift
             else -> return

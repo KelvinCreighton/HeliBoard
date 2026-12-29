@@ -6,6 +6,7 @@ import helium314.keyboard.keyboard.internal.KeyboardCodesSet
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet
 import helium314.keyboard.keyboard.internal.KeyboardParams
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyData.Companion.replaceIconWithLabelIfNoDrawable
+import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.InputTypeUtils
 import helium314.keyboard.latin.utils.ToolbarKey
@@ -94,7 +95,7 @@ object KeyLabel {
     fun keyLabelToActualLabel(label: String, params: KeyboardParams): String {
         val newLabel = when (label) {
             SYMBOL_ALPHA -> if (params.mId.element.isAlphabet) {
-                params.mLocaleKeyboardInfos.labelSymbol
+                getFirstSectionLabel(params)
             } else {
                 params.mLocaleKeyboardInfos.labelAlphabet
             }
@@ -119,9 +120,10 @@ object KeyLabel {
             TAB -> "!icon/tab_key|!code/${KeyCode.TAB}"
             TIMESTAMP -> "⌚"
             EMOJI_SEARCH -> "!icon/search_key|!code/key_emoji_search"
+            Sections.label(Sections.MORE_SYMBOLS) -> params.mLocaleKeyboardInfos.getShiftSymbolLabel(Settings.getInstance().isTablet)
             else -> if (label in toolbarKeyStrings.values)
                 "!icon/$label|!code/${getCodeForToolbarKey(ToolbarKey.valueOf(label.uppercase(Locale.US)))}"
-            else label
+            else Sections.idOf(label)?.let { Sections.keyLabel(it) } ?: label
         }
         val code = when (label) { // maybe a bit lazy to not assemble the entire string above
             SYMBOL_ALPHA -> KeyCode.SYMBOL_ALPHA
@@ -133,10 +135,17 @@ object KeyLabel {
             META         -> KeyCode.META
             ESCAPE       -> KeyCode.ESCAPE
             TIMESTAMP    -> KeyCode.TIMESTAMP
-            else         -> null
+            else         -> Sections.idOf(label)?.let { Sections.codeOf(it) }
         }
         return if (code == null) newLabel
         else "$newLabel|!code/$code"
+    }
+
+    /** ?123, except if the user removed the symbols */
+    private fun getFirstSectionLabel(params: KeyboardParams) = when (val id = Sections.first()?.id) {
+        null, Sections.SYMBOLS -> params.mLocaleKeyboardInfos.labelSymbol
+        Sections.MORE_SYMBOLS -> params.mLocaleKeyboardInfos.getShiftSymbolLabel(Settings.getInstance().isTablet)
+        else -> Sections.keyLabel(id)!!
     }
 
     private fun getShiftLabel(params: KeyboardParams) = when (params.mId.element) {

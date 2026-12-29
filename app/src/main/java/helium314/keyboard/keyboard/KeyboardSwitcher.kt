@@ -40,6 +40,7 @@ import helium314.keyboard.latin.RichInputMethodManager
 import helium314.keyboard.latin.RichInputMethodSubtype
 import helium314.keyboard.latin.common.InsetsOutlineProvider
 import helium314.keyboard.latin.databinding.InputViewBinding
+import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.settings.SettingsValues
 import helium314.keyboard.latin.settings.setFloatingKeyboardEnabled
@@ -559,6 +560,10 @@ class KeyboardSwitcher private constructor() {
             setKeyboard(KeyboardElement.SYMBOLS_SHIFTED, KeyboardSwitchState.SYMBOLS_SHIFTED)
         }
 
+        override fun setSectionKeyboard(id: Int) = setKeyboard(KeyboardElement.SECTION, KeyboardSwitchState.OTHER, id)
+
+        override fun getSections() = (if (keyboardLayoutSet?.hasSections == false) Sections.standard else Sections.current()).map { it.id }
+
         override fun setEmojiKeyboard() {
             val inputView = inputView ?: return
             if (KeyboardState.SwitchActions.DEBUG_ACTION) {
@@ -656,7 +661,7 @@ class KeyboardSwitcher private constructor() {
         }
 
         // not a SwitchAction, but should only be called from a SwitchAction to avoid inconsistent state / actual layout
-        fun setKeyboard(keyboardElement: KeyboardElement, toggleState: KeyboardSwitchState) {
+        fun setKeyboard(keyboardElement: KeyboardElement, toggleState: KeyboardSwitchState, section: Int = 0) {
             // with a hardware keyboard we might get here without ever calling onCreateInputView, so don't crash
             val inputView = inputView ?: return
 
@@ -665,7 +670,7 @@ class KeyboardSwitcher private constructor() {
             setMainKeyboardFrame(currentSettingsValues, toggleState)
             // TODO: pass this object to setKeyboard instead of getting the current values.
             val oldKeyboard = inputView.keyboardView.keyboard
-            val newKeyboard = keyboardLayoutSet!!.getKeyboard(keyboardElement)
+            val newKeyboard = keyboardLayoutSet!!.getKeyboard(keyboardElement, section)
             inputView.keyboardView.setKeyboard(newKeyboard)
             inputView.root.setKeyboardTopPadding(newKeyboard.mTopPadding)
             inputView.keyboardView.setKeyPreviewPopupEnabled(currentSettingsValues.mKeyPreviewPopupOn)

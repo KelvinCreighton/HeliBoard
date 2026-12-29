@@ -155,7 +155,7 @@ object LayoutUtilsCustom {
             Log.w(TAG, "removing custom layout ${getDisplayName(name)} / $name without file")
             SubtypeSettings.onRenameLayout(type, name, null, context)
         }
-        LayoutType.entries.forEach { type ->
+        (LayoutType.secondary + LayoutType.MAIN).forEach { type ->
             val name = Settings.readDefaultLayoutName(type, prefs)
             if (!isCustomLayout(name) || getLayoutFiles(type, context).any { it.name.startsWith(name) })
                 return@forEach

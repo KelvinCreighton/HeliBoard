@@ -114,6 +114,7 @@ object SubtypeLocaleUtils {
     @JvmStatic
     fun clearSubtypeDisplayNameCache() {
         resourceSubtypeDisplayNameCache.clear()
+        ownNameCache.clear()
     }
 
     @JvmStatic
@@ -123,6 +124,12 @@ object SubtypeLocaleUtils {
         }
         return subtype.locale().toString() + "/" + subtype.mainLayoutNameOrQwerty()
     }
+
+    private val ownNameCache = HashMap<InputMethodSubtype, String>()
+
+    /** [displayName] in the language of the subtype, like "Deutsch" */
+    fun InputMethodSubtype.ownDisplayName(): String =
+        ownNameCache.getOrPut(this) { displayName(getDisplayLocaleOfSubtypeLocale(locale())) }
 
     /**
      *  Subtype display name is <Locale> when using the default layout, or <Locale> (<Layout>) otherwise
@@ -135,7 +142,7 @@ object SubtypeLocaleUtils {
         if (layoutName != null && LayoutUtilsCustom.isCustomLayout(layoutName)) {
             return resources.getString(
                 R.string.subtype_with_layout_generic,
-                locale().localizedDisplayName(resources, displayLocale),
+                if (displayLocale == null) locale().localizedDisplayName(resources) else getSubtypeLocaleDisplayNameInternal(locale(), displayLocale),
                 LayoutUtilsCustom.getDisplayName(layoutName)
             )
         }
@@ -144,7 +151,7 @@ object SubtypeLocaleUtils {
             && SubtypeSettings.getResourceSubtypesForLocale(locale()).none { it.mainLayoutName() == layoutName }) {
             return resources.getString(
                 R.string.subtype_with_layout_generic,
-                locale().localizedDisplayName(resources, displayLocale),
+                if (displayLocale == null) locale().localizedDisplayName(resources) else getSubtypeLocaleDisplayNameInternal(locale(), displayLocale),
                 keyboardLayoutToDisplayName[layoutName]
             )
         }

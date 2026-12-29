@@ -128,7 +128,7 @@ public class Key implements Comparable<Key> {
     public static final String POPUP_KEYS_FIXED_COLUMN_ORDER = "!fixedColumnOrder!";
     public static final String POPUP_KEYS_HAS_LABELS = "!hasLabels!";
     private static final String POPUP_KEYS_NEEDS_DIVIDERS = "!needsDividers!";
-    private static final String POPUP_KEYS_NO_PANEL_AUTO_POPUP_KEY = "!noPanelAutoPopupKey!";
+    public static final String POPUP_KEYS_NO_PANEL_AUTO_POPUP_KEY = "!noPanelAutoPopupKey!";
 
     /** Background type that represents different key background visual than normal one. */
     private final int mBackgroundType;
@@ -1202,6 +1202,8 @@ public class Key implements Comparable<Key> {
                     KeyCode.EMOJI_SEARCH:
                 actionFlags |= ACTION_FLAGS_NO_KEY_PREVIEW; // no preview even if icon!
             }
+            if (KeyCode.isSection(mCode))
+                actionFlags |= ACTION_FLAGS_NO_KEY_PREVIEW;
             if (mCode == KeyCode.SETTINGS || mCode == KeyCode.LANGUAGE_SWITCH)
                 actionFlags |= ACTION_FLAGS_ALT_CODE_WHILE_TYPING;
             mActionFlags = actionFlags;

@@ -29,6 +29,14 @@ public sealed interface LayoutDirective {
         }
     }
 
+    /** made by the user, see Sections */
+    record Section(int id) implements LayoutDirective {
+        @Override
+        public KeyboardState.Mode mode() {
+            return KeyboardState.Mode.SECTION;
+        }
+    }
+
     enum Utility implements LayoutDirective {
         SYMBOLS(KeyboardState.Mode.SYMBOLS),
         SYMBOLS_SHIFTED(KeyboardState.Mode.SYMBOLS_SHIFTED),

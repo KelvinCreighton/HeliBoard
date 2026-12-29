@@ -10,11 +10,13 @@ import helium314.keyboard.keyboard.Key
 import helium314.keyboard.keyboard.KeyboardElement
 import helium314.keyboard.keyboard.KeyboardId
 import helium314.keyboard.keyboard.KeyboardLayoutSet
+import helium314.keyboard.keyboard.KeyboardMode
 import helium314.keyboard.keyboard.KeyboardSwitcher
 import helium314.keyboard.keyboard.internal.KeyboardBuilder
 import helium314.keyboard.keyboard.internal.KeyboardParams
 import helium314.keyboard.keyboard.internal.keyboard_parser.KeyboardParser
 import helium314.keyboard.keyboard.internal.keyboard_parser.LayoutParser
+import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyLabel
 import helium314.keyboard.latin.RichInputMethodSubtype
 import helium314.keyboard.latin.common.Constants.Subtype.ExtraValue
 import helium314.keyboard.latin.common.StringUtils
@@ -34,16 +36,57 @@ import helium314.keyboard.latin.utils.locale
 import helium314.keyboard.latin.utils.prefs
 import kotlin.math.abs
 
-/** The pages of the keyboard that can be designed */
-enum class DesignPage(val type: LayoutType, val element: KeyboardElement) {
-    LETTERS(LayoutType.MAIN, KeyboardElement.ALPHABET),
-    SYMBOLS(LayoutType.SYMBOLS, KeyboardElement.SYMBOLS),
-    MORE_SYMBOLS(LayoutType.MORE_SYMBOLS, KeyboardElement.SYMBOLS_SHIFTED),
+/** The pages of the keyboard that can be designed: one for each [Section], and [others] that are not opened like a section */
+data class DesignPage private constructor(val section: Int, private val other: LayoutType?) {
+    constructor(section: Int) : this(section, null)
+
+    val type get() = other ?: when (section) {
+        Sections.MAIN -> LayoutType.MAIN
+        Sections.SYMBOLS -> LayoutType.SYMBOLS
+        Sections.MORE_SYMBOLS -> LayoutType.MORE_SYMBOLS
+        else -> LayoutType.SECTION
+    }
+    val element get() = when (other) {
+        LayoutType.NUMBER -> KeyboardElement.NUMBER
+        LayoutType.NUMPAD, LayoutType.NUMPAD_LANDSCAPE -> KeyboardElement.NUMPAD
+        LayoutType.PHONE -> KeyboardElement.PHONE
+        LayoutType.PHONE_SYMBOLS -> KeyboardElement.PHONE_SYMBOLS
+        LayoutType.DPAD -> KeyboardElement.DPAD
+        LayoutType.EMOJI_BOTTOM -> KeyboardElement.EMOJI_BOTTOM_ROW
+        LayoutType.CLIPBOARD_BOTTOM -> KeyboardElement.CLIPBOARD_BOTTOM_ROW
+        else -> sectionElement
+    }
+    private val sectionElement get() = when (section) {
+        Sections.MAIN -> KeyboardElement.ALPHABET
+        Sections.SYMBOLS -> KeyboardElement.SYMBOLS
+        Sections.MORE_SYMBOLS -> KeyboardElement.SYMBOLS_SHIFTED
+        else -> KeyboardElement.SECTION
+    }
+    /** made by the user, so there is no standard layout and all languages share it */
+    val isOwn get() = section > Sections.MORE_SYMBOLS
+    /** not a section, one of [others] */
+    val isOther get() = other != null
+    /** null if it's not a section */
+    val sectionId get() = section.takeIf { other == null }
+    val isNumbers get() = isOther && element.isNumberLayout
+    /** the view above a bottom row has a fixed place, so there is only one row */
+    val maxRows get() = if (element.isBottomRow) 1 else LayoutDesign.MAX_ROWS
+
+    companion object {
+        val LETTERS = DesignPage(Sections.MAIN)
+        val SYMBOLS = DesignPage(Sections.SYMBOLS)
+        val MORE_SYMBOLS = DesignPage(Sections.MORE_SYMBOLS)
+        val standard = listOf(LETTERS, SYMBOLS, MORE_SYMBOLS)
+        val others = listOf(LayoutType.NUMPAD, LayoutType.NUMPAD_LANDSCAPE, LayoutType.NUMBER, LayoutType.PHONE, LayoutType.PHONE_SYMBOLS,
+            LayoutType.DPAD, LayoutType.EMOJI_BOTTOM, LayoutType.CLIPBOARD_BOTTOM).map { DesignPage(-1, it) }
+        fun of(type: LayoutType) = others.first { it.type == type }
+    }
 }
 
 /** Reads what the keyboard looks like now, and makes a changed one the layout that is used */
 object DesignStore {
     fun layoutName(context: Context, subtype: InputMethodSubtype, page: DesignPage): String {
+        if (page.isOwn) return Sections.layoutName(page.section)
         val rich = RichInputMethodSubtype.get(subtype)
         return if (page == DesignPage.LETTERS) rich.mainLayoutName
         else rich.layouts[page.type] ?: Settings.readDefaultLayoutName(page.type, context.prefs())
@@ -52,6 +95,10 @@ object DesignStore {
     fun isDesigned(context: Context, subtype: InputMethodSubtype, page: DesignPage) =
         readDesign(context, layoutName(context, subtype, page), page) != null
 
+    /** for the other pages also a layout that was chosen in another way */
+    fun canReset(context: Context, subtype: InputMethodSubtype, page: DesignPage) = !page.isOwn && (isDesigned(context, subtype, page)
+            || page.isOther && layoutName(context, subtype, page) != page.type.default)
+
     private fun readDesign(context: Context, name: String, page: DesignPage): String? {
         if (!LayoutUtilsCustom.isCustomLayout(name)) return null
         val file = LayoutUtilsCustom.getLayoutFile(name, page.type, context)
@@ -59,13 +106,58 @@ object DesignStore {
     }
 
     /** the design if there is one, otherwise all keys of the keyboard as it is now */
-    fun load(context: Context, subtype: InputMethodSubtype, page: DesignPage): Rows {
+    fun load(context: Context, subtype: InputMethodSubtype, page: DesignPage): Rows =
+        Sections.withoutDeadKeys(loadAll(context, subtype, page), page.sectionId)
+
+    private fun loadAll(context: Context, subtype: InputMethodSubtype, page: DesignPage): Rows {
         readDesign(context, layoutName(context, subtype, page), page)?.let { content ->
             val rows = runCatching { LayoutDesign.read(content) }.getOrNull()?.takeIf { it.isNotEmpty() } ?: return@let
             val change = LayoutDesign.numberRowInfo(content, rows).change(isNumberRowOn(context, page))
             return LayoutDesign.withNumberRow(rows, change, { usualNumberRow(context, subtype, page) }, page == DesignPage.LETTERS)
         }
-        return capture(context, subtype, page)
+        return if (page.isOwn) newSection(context, subtype) else capture(context, subtype, page)
+    }
+
+    /** a new section starts with the symbols, so it has all keys that are needed. Shift would do nothing there. */
+    private fun newSection(context: Context, subtype: InputMethodSubtype): Rows = capture(context, subtype, DesignPage.SYMBOLS).map { row ->
+        row.map { if (it.action?.label == KeyLabel.SHIFT) it.withAction(KeyAction("…")) else it }
+    }
+
+    /** @return the page of the new section */
+    fun addSection(context: Context, subtype: InputMethodSubtype, name: String): DesignPage {
+        val rows = newSection(context, subtype)
+        val page = DesignPage(Sections.add(context.prefs(), name))
+        writeSection(context, page, rows)
+        return page
+    }
+
+    /** the design of a section that was not made by the user is kept for [restoreSection] */
+    fun removeSection(context: Context, page: DesignPage) {
+        Sections.remove(context.prefs(), page.section)
+        if (page.isOwn) LayoutUtilsCustom.getLayoutFile(Sections.layoutName(page.section), page.type, context).delete()
+        onSectionsChanged()
+    }
+
+    fun restoreSection(context: Context, page: DesignPage) {
+        Sections.restore(context.prefs(), page.section)
+        onSectionsChanged()
+    }
+
+    fun renameSection(context: Context, page: DesignPage, name: String) {
+        Sections.rename(context.prefs(), page.section, name)
+        onSectionsChanged()
+    }
+
+    private fun writeSection(context: Context, page: DesignPage, rows: Rows) {
+        LayoutUtilsCustom.getLayoutFile(Sections.layoutName(page.section), page.type, context)
+            .writeText(LayoutDesign.write(rows, page.type.default, LayoutDesign.NumberRowMode.OWN))
+        onSectionsChanged()
+    }
+
+    private fun onSectionsChanged() {
+        LayoutUtilsCustom.onLayoutFileChanged()
+        LayoutParser.clearCache()
+        KeyboardSwitcher.getInstance().setThemeNeedsReload()
     }
 
     private fun isNumberRowOn(context: Context, page: DesignPage): Boolean {
@@ -78,8 +170,8 @@ object DesignStore {
     fun usualNumberRow(context: Context, subtype: InputMethodSubtype, page: DesignPage): List<DesignKey> =
         capture(context, subtype, page) { listOf(it.parseNumberRowKeys()) }.first()
 
-    private fun parse(context: Context, subtype: InputMethodSubtype, element: KeyboardElement,
-                      getRows: (KeyboardParser) -> List<List<Key.KeyParams>>): Pair<KeyboardParams, List<List<Captured>>> {
+    private fun parse(context: Context, subtype: InputMethodSubtype, page: DesignPage, element: KeyboardElement = page.element,
+                      mode: KeyboardMode = KeyboardMode.TEXT, getRows: (KeyboardParser) -> List<List<Key.KeyParams>>): Pair<KeyboardParams, List<List<Captured>>> {
         if (Settings.getValues() == null)
             Settings.getInstance().loadSettings(context)
         val setParams = KeyboardLayoutSet.Params()
@@ -88,10 +180,12 @@ object DesignStore {
         setParams.settingsValues = Settings.getValues()
         setParams.keyboardWidth = 1000
         setParams.keyboardHeight = 1000
+        setParams.mode = mode
+        setParams.emojiSearchAvailable = page.isOther // the key is always in the design, see LayoutDesign.write
         val params = KeyboardParams()
         params.mId = KeyboardId(element, setParams)
         KeyboardBuilder(context, params).setupParams()
-        val parser = KeyboardParser(params, context)
+        val parser = KeyboardParser(params, context, page.type.takeIf { page.isOther })
         val rows = getRows(parser).map { row ->
             row.map { key ->
                 val data = parser.sources[key] ?: return@map Captured(DesignKey(null, key.mWidth))
@@ -115,7 +209,8 @@ object DesignStore {
                     }
                 }
                 val width = if (data.width == DesignKey.FILL) DesignKey.FILL else key.mWidth
-                Captured(LayoutDesign.toDesignKey(data, width, (listOfNotNull(hint) + popups).distinct().take(LayoutDesign.MAX_POPUPS)))
+                val designKey = LayoutDesign.toDesignKey(data, width, (listOfNotNull(hint) + popups).distinct().take(LayoutDesign.MAX_POPUPS))
+                Captured(if (page.isOther) designKey.copy(popupOptions = LayoutDesign.popupOptions(data.popup)) else designKey)
             }
         }
         return params to rows
@@ -125,16 +220,19 @@ object DesignStore {
 
     fun capture(context: Context, subtype: InputMethodSubtype, page: DesignPage,
                 getRows: (KeyboardParser) -> List<List<Key.KeyParams>> = { it.parseLayout() }): Rows {
-        val (params, rows) = parse(context, subtype, page.element, getRows)
+        val (params, rows) = parse(context, subtype, page, getRows = getRows)
         // letters are upper case after shift, but some layouts have other keys
-        fun parseShifted(element: KeyboardElement) = if (page == DesignPage.LETTERS) parse(context, subtype, element, getRows).second else null
+        fun parseShifted(element: KeyboardElement) = if (page == DesignPage.LETTERS) parse(context, subtype, page, element, getRows = getRows).second else null
         val shifted = parseShifted(KeyboardElement.ALPHABET_MANUAL_SHIFTED)
         val automatic = parseShifted(KeyboardElement.ALPHABET_AUTOMATIC_SHIFTED)
         val locked = parseShifted(KeyboardElement.ALPHABET_SHIFT_LOCKED)
+        // some keys are different when a date or time is asked for
+        val modes = if (page.type != LayoutType.NUMBER) emptyMap()
+            else FieldVariant.entries.associateWith { parse(context, subtype, page, mode = it.mode, getRows = getRows).second }
         return rows.mapIndexed { r, row ->
             fun key(rows: List<List<Captured>>?, i: Int) = rows?.getOrNull(r)?.takeIf { it.size == row.size }?.get(i)?.key
             row.mapIndexed { i, captured ->
-                val key = captured.key
+                val key = captured.key.let { key -> key.copy(variants = LayoutDesign.variants(key, modes.mapValues { key(it.value, i) })) }
                 val action = key.action ?: return@mapIndexed key
                 val shiftedAction = key(shifted, i)?.action
                 val isUpperCase = shiftedAction == null || shiftedAction == action
@@ -160,6 +258,10 @@ object DesignStore {
      *  If the number row of the letters was added or removed, the setting for it is changed too.
      */
     fun save(context: Context, subtype: InputMethodSubtype, page: DesignPage, rows: Rows): InputMethodSubtype {
+        if (page.isOwn) {
+            writeSection(context, page, rows)
+            return subtype
+        }
         val current = layoutName(context, subtype, page)
         val currentDesign = readDesign(context, current, page)
         val name = if (currentDesign != null) current
@@ -171,12 +273,13 @@ object DesignStore {
         val wasOwn = currentDesign?.let { LayoutDesign.numberRowInfo(it).mode } == LayoutDesign.NumberRowMode.OWN
         val switchSetting = wasSwitched && page == DesignPage.LETTERS && hasNumberRow != isOn
         val mode = when {
+            page.isOther -> LayoutDesign.NumberRowMode.OWN // there it's not switched by the setting
             page == DesignPage.LETTERS && !wasSwitched && (wasOwn || hasNumberRow != isOn) -> LayoutDesign.NumberRowMode.OWN
             page != DesignPage.LETTERS && (wasSwitched || wasOwn || hasNumberRow != isOn) -> LayoutDesign.NumberRowMode.OWN
             hasNumberRow && rows[LayoutDesign.numberRow(rows)] == usualNumberRow(context, subtype, page) -> LayoutDesign.NumberRowMode.STANDARD
             else -> LayoutDesign.NumberRowMode.CUSTOM
         }
-        LayoutUtilsCustom.getLayoutFile(name, page.type, context).writeText(LayoutDesign.write(rows, base, mode))
+        LayoutUtilsCustom.getLayoutFile(name, page.type, context).writeText(LayoutDesign.write(rows, base, mode, page.type))
         if (switchSetting) {
             context.prefs().edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, hasNumberRow) }
             Settings.getInstance().loadSettings(context)
@@ -189,11 +292,13 @@ object DesignStore {
 
     /** back to the layout that was used before, the design is deleted if no other language uses it */
     fun reset(context: Context, subtype: InputMethodSubtype, page: DesignPage): InputMethodSubtype {
+        if (page.isOwn) return subtype // there is nothing to go back to
         val name = layoutName(context, subtype, page)
-        val content = readDesign(context, name, page) ?: return subtype
+        val content = readDesign(context, name, page)
+            ?: return if (canReset(context, subtype, page)) use(context, subtype, page, page.type.default, false) else subtype
         val standard = if (page == DesignPage.LETTERS) SubtypeSettings.getMatchingMainLayoutNameForLocale(subtype.locale()) else page.type.default
         val base = LayoutDesign.readBase(content)?.takeIf {
-            it != name && (!LayoutUtilsCustom.isCustomLayout(it) || LayoutUtilsCustom.getLayoutFile(it, page.type, context).isFile)
+            !page.isOther && it != name && (!LayoutUtilsCustom.isCustomLayout(it) || LayoutUtilsCustom.getLayoutFile(it, page.type, context).isFile)
         } ?: standard
         val noShift = page == DesignPage.LETTERS && SubtypeSettings.getResourceSubtypesForLocale(subtype.locale())
             .firstOrNull { RichInputMethodSubtype.get(it).mainLayoutName == base }?.containsExtraValueKey(ExtraValue.NO_SHIFT_KEY) == true

@@ -30,7 +30,6 @@ import android.view.inputmethod.InputMethodSubtype;
 import helium314.keyboard.accessibility.AccessibilityUtils;
 import helium314.keyboard.compat.ConfigurationCompatKt;
 import helium314.keyboard.compat.EditorInfoCompatUtils;
-import helium314.keyboard.compat.ImeCompat;
 import helium314.keyboard.event.HapticEvent;
 import helium314.keyboard.keyboard.KeyboardActionListener;
 import helium314.keyboard.keyboard.KeyboardActionListenerImpl;
@@ -1263,35 +1262,10 @@ public class LatinIME extends InputMethodService implements
 
     // called when language switch key is pressed (either the keyboard key, or long-press comma)
     public void switchToNextSubtype() {
-        final boolean switchSubtype = mSettings.getCurrent().mLanguageSwitchKeyToOtherSubtypes;
-        final boolean switchIme = mSettings.getCurrent().mLanguageSwitchKeyToOtherImes;
-
-        // switch IME if wanted and possible
-        if (switchIme && !switchSubtype && ImeCompat.INSTANCE.switchInputMethod(this))
-            return;
-        final boolean hasMoreThanOneSubtype = mRichImm.hasMultipleEnabledSubtypesInThisIme(true);
-        // switch subtype if wanted, do nothing if no other subtype is available
-        if (switchSubtype && !switchIme) {
-            if (hasMoreThanOneSubtype)
-                // switch to previous subtype if current one was used, otherwise cycle through list
-                mSubtypeState.switchSubtype(mRichImm);
-            return;
-        }
-        // language key set to switch both, or language key is not shown on keyboard -> switch both
-        if (hasMoreThanOneSubtype && mSubtypeState.getCurrentSubtypeHasBeenUsed()) {
+        // only the languages of this keyboard, do nothing if there is no other
+        if (mRichImm.hasMultipleEnabledSubtypesInThisIme(true))
+            // switch to previous subtype if current one was used, otherwise cycle through list
             mSubtypeState.switchSubtype(mRichImm);
-            return;
-        }
-        if (ImeCompat.INSTANCE.shouldSwitchToOtherInputMethods(this)) {
-            final InputMethodSubtype nextSubtype = mRichImm.getNextSubtypeInThisIme(false);
-            if (nextSubtype != null) {
-                switchToSubtype(nextSubtype);
-                return;
-            } else if (ImeCompat.INSTANCE.switchInputMethod(this)) {
-                return;
-            }
-        }
-        mSubtypeState.switchSubtype(mRichImm);
     }
 
     // Implementation of {@link SuggestionStripView.Listener}.

@@ -69,6 +69,9 @@ fun DemoKeyboard(
     rows: Rows,
     selected: Position?,
     isLetters: Boolean,
+    /** whether the first held key is shown on the keys */
+    showHints: Boolean,
+    maxRows: Int,
     rowHeight: Dp,
     onSelect: (Position?) -> Unit,
     onMove: (Position, Drop) -> Unit,
@@ -95,7 +98,7 @@ fun DemoKeyboard(
             val density = LocalDensity.current
             val widthPx = with(density) { width.toPx() }
             val rowPx = with(density) { rowHeight.toPx() }
-            fun drop(): Drop? = dragged?.let { LayoutDesign.dropAt(currentRows, it, finger.x / widthPx, finger.y / rowPx) }
+            fun drop(): Drop? = dragged?.let { LayoutDesign.dropAt(currentRows, it, finger.x / widthPx, finger.y / rowPx, maxRows) }
             val target = drop()
 
             Box(Modifier.fillMaxSize().pointerInput(widthPx, rowPx) {
@@ -136,6 +139,7 @@ fun DemoKeyboard(
                         KeyView(
                             key = key,
                             isLetters = isLetters,
+                            showHints = showHints,
                             border = when {
                                 target == Drop.Swap(position) -> MaterialTheme.colorScheme.tertiary
                                 selected == position -> MaterialTheme.colorScheme.primary
@@ -163,7 +167,7 @@ fun DemoKeyboard(
                     val key = LayoutDesign.key(rows, from) ?: return@let
                     val keyWidth = width * LayoutDesign.places(rows[from.row])[from.index].width.coerceAtMost(0.3f)
                     val (x, y) = with(density) { finger.x.toDp() to finger.y.toDp() }
-                    KeyView(key, isLetters, MaterialTheme.colorScheme.tertiary,
+                    KeyView(key, isLetters, showHints, MaterialTheme.colorScheme.tertiary,
                         Modifier.offset(x - keyWidth / 2, y - rowHeight).size(keyWidth, rowHeight).shadow(8.dp, RoundedCornerShape(8.dp)))
                 }
             }
@@ -172,7 +176,7 @@ fun DemoKeyboard(
 }
 
 @Composable
-private fun KeyView(key: DesignKey, isLetters: Boolean, border: Color?, modifier: Modifier, isSelected: Boolean = false, onClick: (() -> Unit)? = null) {
+private fun KeyView(key: DesignKey, isLetters: Boolean, showHints: Boolean, border: Color?, modifier: Modifier, isSelected: Boolean = false, onClick: (() -> Unit)? = null) {
     val ctx = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(6.dp)
@@ -204,7 +208,7 @@ private fun KeyView(key: DesignKey, isLetters: Boolean, border: Color?, modifier
         KeyContent(key.action, isLetters, foreground, 19.dp)
         // like on the keyboard, the functions of comma and so on are not shown, and none on the symbol pages
         val hint = key.popups.firstOrNull()?.let { KeyAction(it) }
-        if (hint != null && isLetters && !isFunctional(key))
+        if (hint != null && showHints && !isFunctional(key))
             KeyContent(hint, isLetters, colors.onSurfaceVariant, 9.dp, Modifier.align(Alignment.TopEnd).padding(horizontal = 3.dp, vertical = 1.dp))
     }
 }

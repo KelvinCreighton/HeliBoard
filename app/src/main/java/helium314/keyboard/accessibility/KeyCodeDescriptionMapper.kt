@@ -133,7 +133,7 @@ internal class KeyCodeDescriptionMapper private constructor() {
         private fun getDescriptionForSwitchAlphaSymbol(context: Context, keyboard: Keyboard?): String? {
             val resId = when (val element = keyboard?.mId?.element) {
                 KeyboardElement.ALPHABET, KeyboardElement.ALPHABET_AUTOMATIC_SHIFTED, KeyboardElement.ALPHABET_MANUAL_SHIFTED, KeyboardElement.ALPHABET_SHIFT_LOCKED -> R.string.spoken_description_to_symbol
-                KeyboardElement.SYMBOLS, KeyboardElement.SYMBOLS_SHIFTED -> R.string.spoken_description_to_alpha
+                KeyboardElement.SYMBOLS, KeyboardElement.SYMBOLS_SHIFTED, KeyboardElement.SECTION -> R.string.spoken_description_to_alpha
                 KeyboardElement.PHONE -> R.string.spoken_description_to_symbol
                 KeyboardElement.PHONE_SYMBOLS -> R.string.spoken_description_to_numeric
                 else -> {

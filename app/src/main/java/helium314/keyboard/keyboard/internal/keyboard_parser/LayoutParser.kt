@@ -18,7 +18,9 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.VariationSele
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.toTextKey
 import helium314.keyboard.latin.common.splitOnWhitespace
 import helium314.keyboard.latin.designer.LayoutDesign
+import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.designer.isWholeKeyboard
+import helium314.keyboard.latin.settings.Defaults.default
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.LayoutUtils
@@ -55,6 +57,7 @@ object LayoutParser {
 
     fun getLayoutName(layoutType: LayoutType, params: KeyboardParams, context: Context): String =
         if (layoutType == LayoutType.MAIN) params.mId.subtype.mainLayoutName
+        else if (layoutType == LayoutType.SECTION) Sections.layoutName(params.mId.section)
         else params.mId.subtype.layouts[layoutType] ?: Settings.readDefaultLayoutName(layoutType, context.prefs())
 
     fun parseLayout(layoutType: LayoutType, params: KeyboardParams, context: Context): MutableList<MutableList<KeyData>> {
@@ -131,6 +134,8 @@ object LayoutParser {
         if (LayoutUtilsCustom.isCustomLayout(layoutName))
             LayoutUtilsCustom.getLayoutFiles(layoutType, context)
                 .firstOrNull { it.name.startsWith(layoutName) }?.let { return it.readText() }
+        if (layoutType == LayoutType.SECTION) // the file is gone, should not happen
+            return LayoutUtils.getContent(LayoutType.SYMBOLS, LayoutType.SYMBOLS.default, context)
         return LayoutUtils.getContent(layoutType, layoutName, context)
     }
 

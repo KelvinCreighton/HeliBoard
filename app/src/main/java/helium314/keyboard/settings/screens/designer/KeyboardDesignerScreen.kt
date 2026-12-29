@@ -3,6 +3,9 @@ package helium314.keyboard.settings.screens.designer
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,17 +14,22 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -35,7 +43,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
@@ -47,23 +55,40 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
 import helium314.keyboard.keyboard.internal.KeyboardIconsSet
+import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyCode
+import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyType
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.designer.DesignKey
 import helium314.keyboard.latin.designer.DesignPage
@@ -73,44 +98,72 @@ import helium314.keyboard.latin.designer.LayoutDesign
 import helium314.keyboard.latin.designer.LayoutDesign.Direction
 import helium314.keyboard.latin.designer.LayoutDesign.Position
 import helium314.keyboard.latin.designer.Rows
+import helium314.keyboard.latin.designer.Sections
+import helium314.keyboard.latin.designer.ToolbarButton
+import helium314.keyboard.latin.designer.ToolbarDesign
+import helium314.keyboard.latin.settings.Defaults
+import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.BackButton
+import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.Log
-import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
+import helium314.keyboard.latin.utils.SubtypeLocaleUtils.ownDisplayName
+import helium314.keyboard.latin.utils.ToolbarMode
+import helium314.keyboard.latin.utils.defaultCode
+import helium314.keyboard.latin.utils.defaultLongClickCode
 import helium314.keyboard.latin.utils.getActivity
+import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.settings.SettingsActivity
-import helium314.keyboard.settings.SettingsMap
+import helium314.keyboard.settings.SettingsDestination
 import helium314.keyboard.settings.dialogs.ConfirmationDialog
+import helium314.keyboard.settings.dialogs.TextInputDialog
 import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
-import helium314.keyboard.settings.screens.SettingsPageContent
+import helium314.keyboard.settings.screens.openSetting
+import helium314.keyboard.settings.screens.prefChangeCount
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /** what the picked key is for */
 private enum class PickFor { CHANGE, SHIFT, HELD, LEFT, RIGHT, ROW_ABOVE, ROW_BELOW }
 
-private val pageNames = mapOf(
-    DesignPage.LETTERS to R.string.designer_page_letters,
-    DesignPage.SYMBOLS to R.string.designer_page_symbols,
-    DesignPage.MORE_SYMBOLS to R.string.designer_page_more_symbols,
-)
+/** for the dialog that asks for the name of a section */
+private enum class NameFor { NEW, RENAME }
 
 /** Edit the whole keyboard on a picture of it */
-@OptIn(ExperimentalMaterial3Api::class)
-/** [show] is the key of a toolbar setting to scroll to */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun KeyboardDesignerScreen(show: String?, onClickBack: () -> Unit) {
+fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
     val ctx = LocalContext.current
     val model: DesignerModel = viewModel()
     remember(model) { KeyboardIconsSet.instance.loadIcons(ctx); model.start(ctx) }
     val edit = model.edit(ctx)
     val rows = edit.rows
     val isLetters = model.page == DesignPage.LETTERS
+    // like number pads, those have no toolbar here
+    val isOther = model.page.isOther
 
     var pickFor: PickFor? by rememberSaveable { mutableStateOf(null) }
-    var isToolbar by rememberSaveable { mutableStateOf(show != null) }
-    var showSetting by rememberSaveable { mutableStateOf(show) } // only once
+    var pickButton: ToolbarPick? by rememberSaveable { mutableStateOf(null) }
+    val toolbar = model.toolbar
+    val prefChange = prefChangeCount()
+    val toolbarMode = remember(prefChange) { Settings.readToolbarMode(ctx.prefs()) }
+    // the clipboard has its toolbar even if the other is hidden, unless that's hidden everywhere
+    val isToolbarHidden = remember(prefChange, toolbar.isClipboard) {
+        toolbarMode == ToolbarMode.HIDDEN
+            && (!toolbar.isClipboard || ctx.prefs().getBoolean(Settings.PREF_TOOLBAR_HIDING_GLOBAL, Defaults.PREF_TOOLBAR_HIDING_GLOBAL))
+    }
+    val canPin = !toolbar.isClipboard && toolbarMode != ToolbarMode.TOOLBAR_KEYS
     var askUnsaved by rememberSaveable { mutableStateOf(false) }
     var askReset by rememberSaveable { mutableStateOf(false) }
+    var askName: NameFor? by rememberSaveable { mutableStateOf(null) }
+    var askRemove by rememberSaveable { mutableStateOf(false) }
+    val pageName = KeyCatalog.pageName(ctx, model.page, model.sections)
+    // not inside of the scaffold, so it stays when a key was picked
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
     var isDragging by remember { mutableStateOf(false) }
+    // where the keyboard is when nothing is scrolled
+    var keyboardTop by remember { mutableIntStateOf(0) }
+    var tapCount by remember { mutableIntStateOf(0) }
 
     fun run(action: () -> Unit): Boolean = try {
         action()
@@ -121,106 +174,207 @@ fun KeyboardDesignerScreen(show: String?, onClickBack: () -> Unit) {
         Toast.makeText(ctx, ctx.getString(R.string.designer_save_error, e.message ?: e.toString()), Toast.LENGTH_LONG).show()
         false
     }
-    fun save() = run { model.save(ctx) }.also { if (it) Toast.makeText(ctx, R.string.designer_saved, Toast.LENGTH_SHORT).show() }
+    fun save() = run { model.save(ctx); model.select(null) }.also { if (it) Toast.makeText(ctx, R.string.designer_saved, Toast.LENGTH_SHORT).show() }
     fun back() { if (model.hasChanges) askUnsaved = true else onClickBack() }
-    BackHandler { back() }
+    val isSelected = edit.selected != null || !isOther && !isToolbarHidden && toolbar.selected != null
+    /** closes what belongs to the key or button, and shows the top of the page again */
+    fun closePanel() {
+        model.select(null)
+        scope.launch { scroll.animateScrollTo(0) }
+    }
+    BackHandler { if (isSelected) closePanel() else back() }
 
-    if (pickFor == null) Scaffold(
+    if (pickFor == null && pickButton == null) Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.designer_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { BackButton(::back) },
                 actions = {
-                    // the toolbar settings are used immediately, there is nothing to undo or save
-                    if (!isToolbar) IconButton(model::undo, enabled = edit.undo.isNotEmpty()) { Icon(painterResource(R.drawable.ic_undo), stringResource(R.string.designer_undo)) }
-                    if (!isToolbar) IconButton(model::redo, enabled = edit.redo.isNotEmpty()) { Icon(painterResource(R.drawable.ic_redo), stringResource(R.string.designer_redo)) }
-                    if (!isToolbar || model.hasChanges) TextButton({ save() }, enabled = model.hasChanges) { Text(stringResource(R.string.save)) }
-                    if (edit.isDesigned && !isToolbar) Box {
+                    IconButton(model::undo, enabled = model.canUndo) { Icon(painterResource(R.drawable.ic_undo), stringResource(R.string.designer_undo)) }
+                    IconButton(model::redo, enabled = model.canRedo) { Icon(painterResource(R.drawable.ic_redo), stringResource(R.string.designer_redo)) }
+                    TextButton({ save() }, enabled = model.hasChanges) { Text(stringResource(R.string.save)) }
+                    if (!isOther || edit.canReset) Box {
                         var showMenu by remember { mutableStateOf(false) }
                         IconButton({ showMenu = true }) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.settings_more_options)) }
                         DropdownMenu(showMenu, { showMenu = false }) {
-                            DropdownMenuItem({ Text(stringResource(R.string.designer_reset)) }, { showMenu = false; askReset = true })
+                            if (edit.canReset)
+                                DropdownMenuItem({ Text(stringResource(R.string.designer_reset)) }, { showMenu = false; askReset = true })
+                            // can be undone, so there is no need to ask
+                            if (!isOther) DropdownMenuItem(
+                                { Text(stringResource(if (toolbar.isClipboard) R.string.designer_toolbar_clipboard_reset else R.string.designer_toolbar_reset)) },
+                                { showMenu = false; model.resetToolbar(ctx) },
+                                enabled = !isToolbarHidden && model.canResetToolbar(ctx)
+                            )
                         }
                     }
                 }
             )
+        },
+        bottomBar = {
+            // only pages that can be opened by a text field
+            val fieldType = when {
+                !isOther -> KeyboardType.Text
+                model.page.type == LayoutType.NUMBER -> KeyboardType.Decimal
+                model.page.type == LayoutType.PHONE || model.page.type == LayoutType.PHONE_SYMBOLS -> KeyboardType.Phone
+                else -> null
+            }
+            // here it's above the real keyboard when that opens. That one doesn't have the changes before they are saved.
+            if (fieldType != null && !isSelected && !model.hasChanges) key(fieldType) {
+                var text by remember { mutableStateOf("") }
+                Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)
+                    .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), placeholder = { Text(stringResource(R.string.designer_try)) },
+                        leadingIcon = { Icon(painterResource(R.drawable.ic_edit), null) }, shape = RoundedCornerShape(16.dp), maxLines = 3,
+                        keyboardOptions = KeyboardOptions(keyboardType = fieldType))
+                }
+            }
         }
     ) { padding ->
         // not from the free height, which changes when the keyboard opens
         val screenHeight = LocalConfiguration.current.screenHeightDp
+        val screenWidth = LocalConfiguration.current.screenWidthDp
         val rowHeight = if (screenHeight < 700 || rows.size > 6) 42.dp else 48.dp
-        val keepVisible = !isToolbar && screenHeight > rowHeight.value * rows.size + 380
-        val scroll = rememberScrollState()
-        LaunchedEffect(edit.selected) { if (keepVisible) scroll.scrollTo(0) }
+        // everything is scrolled, but the keyboard stays at the top if there is enough space for what belongs to the key
+        val keepVisible = screenHeight > rowHeight.value * rows.size + 400
+        // Only for another key, the buttons to move a key have to stay where they are. And not while it's dragged.
+        LaunchedEffect(tapCount, isDragging) {
+            if (tapCount == 0 || isDragging || !keepVisible) return@LaunchedEffect
+            repeat(2) { withFrameNanos { } } // until there is something to scroll
+            scroll.animateScrollTo(keyboardTop)
+        }
         Column(
-            Modifier.fillMaxSize().padding(padding).then(if (keepVisible) Modifier else Modifier.verticalScroll(scroll)),
+            Modifier.fillMaxSize().padding(padding).verticalScroll(scroll),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            if (model.languages.size > 1 && !isToolbar)
+            if (model.languages.size > 1)
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
                     model.languages.forEachIndexed { i, subtype ->
-                        FilterChip(model.language == i, { model.language = i }, { Text(subtype.displayName()) })
+                        FilterChip(model.language == i, { model.language = i }, { Text(subtype.ownDisplayName()) })
                     }
                 }
-            PrimaryTabRow(if (isToolbar) DesignPage.entries.size else model.page.ordinal) {
-                @Composable fun PageTab(name: Int, selected: Boolean, onClick: () -> Unit) =
-                    Tab(selected, onClick, text = { Text(stringResource(name), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis) })
-                DesignPage.entries.forEach { page ->
-                    PageTab(pageNames[page]!!, !isToolbar && model.page == page) { model.page = page; isToolbar = false; showSetting = null }
+            fun showPage(page: DesignPage) { model.page = page }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val selectedTab = if (isOther) model.sections.size else model.sections.indexOfFirst { it.id == model.page.section }
+                PrimaryScrollableTabRow(selectedTab, Modifier.weight(1f), edgePadding = 0.dp, minTabWidth = 72.dp) {
+                    @Composable fun PageTab(name: String, selected: Boolean, onClick: () -> Unit) =
+                        Tab(selected, onClick, text = { Text(name, maxLines = 1) })
+                    model.sections.forEach { section ->
+                        val page = DesignPage(section.id)
+                        PageTab(KeyCatalog.sectionName(ctx, section), model.page == page) { showPage(page) }
+                    }
+                    Box {
+                        var showMenu by remember { mutableStateOf(false) }
+                        Tab(isOther, { showMenu = true }, text = {
+                            Text(stringResource(R.string.designer_pages) + " ▾", maxLines = 1)
+                        })
+                        DropdownMenu(showMenu, { showMenu = false }) {
+                            DesignPage.others.forEach { page ->
+                                DropdownMenuItem({ Text(KeyCatalog.pageName(ctx, page, model.sections)) }, { showMenu = false; showPage(page) })
+                            }
+                        }
+                    }
                 }
-                PageTab(R.string.settings_screen_toolbar, isToolbar) { isToolbar = true }
-            }
-            if (isToolbar) {
-                Column(Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = 12.dp)) {
-                    DemoToolbar(Modifier.padding(top = 12.dp))
-                    SettingsPageContent(SettingsMap.page(SettingsMap.TOOLBAR)!!, showSetting)
+                Box {
+                    val removed = Sections.standard.filter { standard -> model.sections.none { it.id == standard.id } }
+                    var showMenu by remember { mutableStateOf(false) }
+                    IconButton({ if (removed.isEmpty()) askName = NameFor.NEW else showMenu = true }) {
+                        Icon(painterResource(R.drawable.ic_plus), stringResource(R.string.designer_section_add))
+                    }
+                    DropdownMenu(showMenu, { showMenu = false }) {
+                        removed.forEach { section ->
+                            DropdownMenuItem({ Text(KeyCatalog.sectionName(ctx, section)) }, {
+                                showMenu = false
+                                if (run { model.restoreSection(ctx, section.id) }) showPage(DesignPage(section.id))
+                            })
+                        }
+                        DropdownMenuItem({ Text(stringResource(R.string.designer_section_new)) }, { showMenu = false; askName = NameFor.NEW })
+                    }
                 }
-                return@Column
             }
             Text(
                 stringResource(if (isDragging) R.string.designer_hint_dragging else R.string.designer_hint),
                 Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, minLines = 2
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
-            DemoKeyboard(
-                rows = rows, selected = edit.selected, isLetters = isLetters, rowHeight = rowHeight,
-                onSelect = model::select,
-                onMove = { from, to -> LayoutDesign.move(rows, from, to).let { (new, at) -> model.change(new, at) } },
-                onDragging = { isDragging = it },
+            if (!isOther) Row(Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
+                listOf(false to R.string.settings_screen_toolbar, true to R.string.designer_toolbar_clipboard).forEach { (isClipboard, name) ->
+                    FilterChip(toolbar.isClipboard == isClipboard, { model.showToolbar(isClipboard) }, { Text(stringResource(name)) })
+                }
+            }
+            if (isOther) Text(pageName, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.titleMedium)
+            else if (isToolbarHidden)
+                TextButton({ SettingsDestination.openSetting(Settings.PREF_TOOLBAR_MODE) }) { Text(stringResource(R.string.designer_toolbar_hidden)) }
+            else DemoToolbar(
+                toolbar.buttons, toolbar.selected, showPinned = canPin,
+                onSelect = { if (it == null) closePanel() else model.selectButton(it) },
+                onMove = { from, gap -> ToolbarDesign.move(toolbar.buttons, from, gap).let { model.changeToolbar(it.first, it.second) } },
+                onAdd = { pickButton = ToolbarPick.ADD },
                 modifier = Modifier.padding(horizontal = 6.dp).widthIn(max = 720.dp)
             )
+            val button = toolbar.selected?.takeIf { it in toolbar.buttons.indices && !isToolbarHidden && !isOther }
+            if (button != null) Box(Modifier.widthIn(max = 720.dp).padding(horizontal = 12.dp, vertical = 12.dp)) {
+                ToolbarPanel(toolbar.buttons, button, canPin = canPin,
+                    canChangeHeld = toolbar.isClipboard || toolbarMode != ToolbarMode.EXPANDABLE
+                        || !ctx.prefs().getBoolean(Settings.PREF_QUICK_PIN_TOOLBAR_KEYS, Defaults.PREF_QUICK_PIN_TOOLBAR_KEYS),
+                    onPick = { pickButton = it }, onChange = model::changeToolbar, onClose = ::closePanel)
+            }
+            val canChangeRows = model.page.maxRows > 1
+            if (canChangeRows) AddRowButton(R.string.designer_add_row_top, rows) { model.addRow(ctx, true) }
+            Row(Modifier.onPlaced { keyboardTop = it.positionInParent().y.roundToInt() }
+                .offset { IntOffset(0, if (keepVisible) (scroll.value - keyboardTop).coerceAtLeast(0) else 0) }
+                .zIndex(1f).background(MaterialTheme.colorScheme.background)
+                .padding(start = 6.dp, end = if (canChangeRows) 0.dp else 6.dp).widthIn(max = 720.dp)) {
+              DemoKeyboard(
+                rows = rows, selected = edit.selected, isLetters = isLetters, showHints = isLetters || isOther, maxRows = model.page.maxRows, rowHeight = rowHeight,
+                onSelect = {
+                    if (it == null) closePanel()
+                    else { model.select(it); tapCount++ }
+                },
+                onMove = { from, to -> LayoutDesign.move(rows, from, to).let { (new, at) -> model.change(new, at) } },
+                onDragging = { isDragging = it },
+                modifier = Modifier.weight(1f)
+              )
+              // same padding as the keyboard, so each button is next to its row
+              if (canChangeRows) Column(Modifier.padding(vertical = 6.dp)) {
+                  rows.indices.forEach { row -> RemoveRowButton(row, rowHeight, enabled = rows.size > 1) { model.removeRow(row) } }
+              }
+            }
+            if (canChangeRows) AddRowButton(R.string.designer_add_row_bottom, rows) { model.addRow(ctx, false) }
             Column(
                 Modifier.fillMaxWidth().widthIn(max = 720.dp)
-                    .then(if (keepVisible) Modifier.weight(1f).verticalScroll(scroll) else Modifier)
                     .padding(horizontal = 12.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 val selected = edit.selected
                 val key = selected?.let { LayoutDesign.key(rows, it) }
                 if (key != null)
-                    KeyPanel(rows, selected, key, isLetters, onPick = { pickFor = it }, onChange = model::change)
+                    KeyPanel(rows, selected, key, isLetters, model.page.maxRows, onPick = { pickFor = it }, onChange = model::change, onClose = ::closePanel)
                 else {
-                    if (edit.isDesigned && !edit.isChanged) {
-                        var text by remember { mutableStateOf("") }
-                        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), placeholder = { Text(stringResource(R.string.designer_try)) },
-                            leadingIcon = { Icon(painterResource(R.drawable.ic_edit), null) }, shape = RoundedCornerShape(16.dp), maxLines = 3)
+                    val canBeOpened = remember(model.page, model.language, model.sections) { model.canBeOpened(ctx) }
+                    if (!canBeOpened) Panel {
+                        Text(stringResource(R.string.designer_section_no_key), style = MaterialTheme.typography.bodyLarge)
+                        FilledTonalButton({
+                            if (!model.addKeyToMain(ctx)) Toast.makeText(ctx, R.string.designer_section_no_space, Toast.LENGTH_LONG).show()
+                        }) { Text(stringResource(R.string.designer_section_add_key)) }
                     }
-                    val missing = remember(rows, isLetters) { LayoutDesign.missingKeys(rows, isLetters) }
+                    val missing = remember(rows, model.page, model.sections) {
+                        if (isOther) LayoutDesign.missingKeys(rows, model.page) else LayoutDesign.missingKeys(rows, isLetters, model.sections)
+                    }
                     if (missing.isNotEmpty())
                         Text(stringResource(R.string.designer_missing, missing.joinToString(", ") { KeyCatalog.name(ctx, KeyAction(it)) }),
                             Modifier.padding(horizontal = 4.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-                    if (isLetters) Panel {
-                        val hasNumberRow = LayoutDesign.numberRow(rows) >= 0
-                        Line(R.string.number_row) {
-                            Switch(hasNumberRow, { model.showNumberRow(ctx, it) }, enabled = if (hasNumberRow) rows.size > 1 else rows.size < LayoutDesign.MAX_ROWS)
+                    if (!isLetters && !isOther) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (model.page.isOwn) OutlinedButton({ askName = NameFor.RENAME }) { Text(stringResource(R.string.designer_section_rename)) }
+                        TextButton({ askRemove = true }) {
+                            Text(stringResource(R.string.designer_section_remove), color = MaterialTheme.colorScheme.error)
                         }
                     }
-                    OutlinedButton({ pickFor = PickFor.ROW_BELOW }, enabled = rows.size < LayoutDesign.MAX_ROWS) {
-                        Icon(painterResource(R.drawable.ic_plus), null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.designer_add_row))
-                    }
-                    Text(stringResource(R.string.designer_note) + if (model.isShared() && model.languages.size > 1) " " + stringResource(R.string.designer_note_symbols) else "",
+                    val sharedNote = if (isOther) R.string.designer_note_page else R.string.designer_note_symbols
+                    Text((if (isOther) KeyCatalog.pageDescription(ctx, model.page) else stringResource(R.string.designer_note))
+                            + if (model.isShared() && model.languages.size > 1) " " + stringResource(sharedNote) else "",
                         Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -260,10 +414,36 @@ fun KeyboardDesignerScreen(show: String?, onClickBack: () -> Unit) {
                 PickFor.HELD -> R.string.designer_choose_long_press
                 else -> R.string.designer_choose
             }),
-            missing = missing, isLetters = isLetters, forLongPress = purpose == PickFor.HELD,
+            missing = missing, isLetters = isLetters, forLongPress = purpose == PickFor.HELD, section = model.page.sectionId,
             onDismissRequest = { pickFor = null },
             onGap = if (purpose == PickFor.SHIFT || purpose == PickFor.HELD) null else { { add(DesignKey(null)) } },
-            onPicked = { add(DesignKey(KeyAction("a")).withAction(it)) }
+            onPicked = { add(DesignKey(KeyAction("a"), type = if (model.page.isNumbers) KeyType.NUMERIC else null).withAction(it)) }
+        )
+    }
+    pickButton?.let { purpose ->
+        val buttons = toolbar.buttons
+        val at = toolbar.selected
+        val used = buttons.map { it.key }
+        fun change(change: (ToolbarButton) -> ToolbarButton) {
+            if (at != null) model.changeToolbar(buttons.mapIndexed { i, old -> if (i == at) change(old) else old }, at)
+        }
+        val available = remember(purpose) { 
+            if (purpose == ToolbarPick.HELD) ToolbarDesign.available(ctx.prefs(), false)
+            else ToolbarDesign.available(ctx.prefs(), toolbar.isClipboard).filter { it !in used }
+        }
+        ToolbarPicker(
+            title = stringResource(if (purpose == ToolbarPick.HELD) R.string.designer_choose_long_press else R.string.designer_toolbar_choose),
+            keys = available,
+            onDismissRequest = { pickButton = null },
+            onNothing = if (purpose == ToolbarPick.HELD) { { change { it.copy(held = KeyCode.UNSPECIFIED) } } } else null,
+            onPicked = { key ->
+                when (purpose) {
+                    // with suggestions only, others would not be shown at all
+                    ToolbarPick.ADD -> model.changeToolbar(buttons + ToolbarButton(key, isPinned = canPin && toolbarMode == ToolbarMode.SUGGESTION_STRIP), buttons.size)
+                    ToolbarPick.CHANGE -> change { ToolbarButton(key, it.isPinned) }
+                    ToolbarPick.HELD -> change { it.copy(held = key.defaultCode.takeIf { code -> code != it.key.defaultLongClickCode }) }
+                }
+            }
         )
     }
     if (askUnsaved)
@@ -281,14 +461,40 @@ fun KeyboardDesignerScreen(show: String?, onClickBack: () -> Unit) {
             onDismissRequest = { askReset = false },
             onConfirmed = { run { model.reset(ctx) } },
             title = { Text(stringResource(R.string.designer_reset)) },
-            content = { Text(stringResource(R.string.designer_reset_message, stringResource(pageNames[model.page]!!))) },
+            content = { Text(stringResource(if (isOther) R.string.designer_reset_message_page else R.string.designer_reset_message, pageName)) },
         )
+    if (askRemove)
+        ConfirmationDialog(
+            onDismissRequest = { askRemove = false },
+            onConfirmed = { run { model.removeSection(ctx) } },
+            title = { Text(stringResource(R.string.designer_section_remove_title, pageName)) },
+            content = { Text(stringResource(if (model.page.isOwn) R.string.designer_section_remove_message else R.string.designer_section_remove_message_standard)) },
+            confirmButtonText = stringResource(R.string.designer_section_remove),
+        )
+    askName?.let { purpose ->
+        val isNew = purpose == NameFor.NEW
+        val otherNames = model.sections.filter { isNew || it.id != model.page.section }.map { KeyCatalog.sectionName(ctx, it).lowercase() }
+        fun isFree(name: String) = name.trim().lowercase() !in otherNames
+        val numbered = stringResource(R.string.designer_section)
+        TextInputDialog(
+            onDismissRequest = { askName = null },
+            onConfirmed = { name ->
+                if (isNew) run { model.addSection(ctx, name.trim()) }
+                else run { model.renameSection(ctx, name.trim()) }
+            },
+            title = { Text(stringResource(if (isNew) R.string.designer_section_new else R.string.designer_section_rename)) },
+            textInputLabel = { Text(stringResource(R.string.designer_section_name)) },
+            initialText = if (!isNew) pageName else generateSequence(model.sections.size + 1) { it + 1 }.map { "$numbered $it" }.first(::isFree),
+            checkTextValid = { it.isNotBlank() && it.trim().length <= Sections.MAX_NAME_LENGTH && isFree(it) },
+        )
+    }
 }
 
 /** everything about the selected key */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolean, onPick: (PickFor) -> Unit, onChange: (Rows, Position?, String?) -> Unit) {
+private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolean, maxRows: Int, onPick: (PickFor) -> Unit,
+                     onChange: (Rows, Position?, String?) -> Unit, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val text = key.action?.text
     var editShown by rememberSaveable(at) { mutableStateOf(false) }
@@ -299,6 +505,23 @@ private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolea
             Text(key.action?.let { KeyCatalog.name(ctx, it) } ?: stringResource(R.string.designer_gap), Modifier.weight(1f),
                 style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             FilledTonalButton({ onPick(PickFor.CHANGE) }) { Text(stringResource(R.string.designer_change)) }
+            ClosePanelButton(onClose)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.designer_move), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            listOf(
+                Triple(Direction.LEFT, "left", R.string.designer_move_left),
+                Triple(Direction.UP, "up", R.string.designer_move_up),
+                Triple(Direction.DOWN, "down", R.string.designer_move_down),
+                Triple(Direction.RIGHT, "right", R.string.designer_move_right),
+            ).forEach { (direction, icon, name) ->
+                val new = LayoutDesign.step(rows, at, direction, maxRows)
+                val description = stringResource(name)
+                IconButton({ new?.let { onChange(it.first, it.second, null) } }, Modifier.semantics { contentDescription = description }, enabled = new != null) {
+                    // same icons as on the keyboard, painterResource can't load them
+                    KeyContent(KeyAction(icon), isLetters, LocalContentColor.current, 24.dp)
+                }
+            }
         }
         if (text != null) Line(R.string.designer_shown) {
             TextButton({ editShown = true }) { Text(KeyCatalog.shownText(key.action, isLetters), maxLines = 1) }
@@ -354,26 +577,10 @@ private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolea
         TextButton({ onChange(LayoutDesign.sameWidth(rows, at.row), at, null) }) { Text(stringResource(R.string.designer_width_even)) }
     }
     Panel {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.designer_move), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            listOf(
-                Triple(Direction.LEFT, "left", R.string.designer_move_left),
-                Triple(Direction.UP, "up", R.string.designer_move_up),
-                Triple(Direction.DOWN, "down", R.string.designer_move_down),
-                Triple(Direction.RIGHT, "right", R.string.designer_move_right),
-            ).forEach { (direction, icon, name) ->
-                val new = LayoutDesign.step(rows, at, direction)
-                val description = stringResource(name)
-                IconButton({ new?.let { onChange(it.first, it.second, null) } }, Modifier.semantics { contentDescription = description }, enabled = new != null) {
-                    // same icons as on the keyboard, painterResource can't load them
-                    KeyContent(KeyAction(icon), isLetters, LocalContentColor.current, 24.dp)
-                }
-            }
-        }
         Text(stringResource(R.string.designer_add), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             val canAddKey = LayoutDesign.canAddKey(rows, at.row)
-            val canAddRow = rows.size < LayoutDesign.MAX_ROWS
+            val canAddRow = rows.size < maxRows
             OutlinedButton({ onPick(PickFor.LEFT) }, enabled = canAddKey) { Text(stringResource(R.string.designer_add_left)) }
             OutlinedButton({ onPick(PickFor.RIGHT) }, enabled = canAddKey) { Text(stringResource(R.string.designer_add_right)) }
             OutlinedButton({ onPick(PickFor.ROW_ABOVE) }, enabled = canAddRow) { Text(stringResource(R.string.designer_add_row_above)) }
@@ -382,9 +589,6 @@ private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolea
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton({ onChange(LayoutDesign.remove(rows, at), null, null) }, enabled = rows.sumOf { it.size } > 1) {
                 Text(stringResource(R.string.designer_delete_key), color = MaterialTheme.colorScheme.error)
-            }
-            TextButton({ onChange(LayoutDesign.removeRow(rows, at.row), null, null) }, enabled = rows.size > 1) {
-                Text(stringResource(R.string.designer_delete_row), color = MaterialTheme.colorScheme.error)
             }
         }
     }
@@ -404,14 +608,44 @@ private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolea
 }
 
 @Composable
-private fun Panel(content: @Composable () -> Unit) {
+private fun AddRowButton(name: Int, rows: Rows, onClick: () -> Unit) {
+    TextButton(onClick, enabled = rows.size < LayoutDesign.MAX_ROWS) {
+        Icon(painterResource(R.drawable.ic_plus), null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
+        Text(stringResource(name))
+    }
+}
+
+/** as high as the row it belongs to */
+@Composable
+private fun RemoveRowButton(row: Int, height: Dp, enabled: Boolean, onClick: () -> Unit) {
+    val description = stringResource(R.string.designer_remove_row, row + 1)
+    Box(
+        Modifier.size(44.dp, height).clip(CircleShape).clickable(enabled, role = Role.Button, onClick = onClick)
+            .clearAndSetSemantics { contentDescription = description; role = Role.Button; if (enabled) onClick { onClick(); true } else disabled() },
+        Alignment.Center
+    ) {
+        val alpha = if (enabled) 1f else 0.38f
+        Surface(Modifier.size(26.dp), CircleShape, MaterialTheme.colorScheme.errorContainer.copy(alpha = alpha)) {
+            Box(contentAlignment = Alignment.Center) {
+                Box(Modifier.size(12.dp, 2.dp).background(MaterialTheme.colorScheme.onErrorContainer.copy(alpha = alpha)))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ClosePanelButton(onClick: () -> Unit) =
+    IconButton(onClick) { Icon(painterResource(R.drawable.ic_close), stringResource(R.string.dialog_close)) }
+
+@Composable
+internal fun Panel(content: @Composable () -> Unit) {
     Surface(Modifier.fillMaxWidth(), RoundedCornerShape(16.dp), MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), Arrangement.spacedBy(6.dp)) { content() }
     }
 }
 
 @Composable
-private fun Line(name: Int, content: @Composable () -> Unit) {
+internal fun Line(name: Int, content: @Composable () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(name), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         content()

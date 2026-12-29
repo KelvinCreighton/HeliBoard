@@ -30,6 +30,7 @@ import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.ToolbarKey
 import helium314.keyboard.latin.utils.toolbarKeyStrings
+import helium314.keyboard.latin.designer.Sections
 
 // taken from FlorisBoard, modified (see also KeyData)
 
@@ -116,7 +117,7 @@ sealed interface KeyData : AbstractKeyData {
         }
 
         private fun getPunctuationPopupKeys(params: KeyboardParams): List<String> {
-            if (params.mId.element == KeyboardElement.SYMBOLS || params.mId.element == KeyboardElement.SYMBOLS_SHIFTED)
+            if (params.mId.element in KeyboardElement.SYMBOLS..KeyboardElement.SECTION)
                 return listOf("…")
             if (params.mId.element.isNumberLayout)
                 return listOf(":", "…", ";", "∞", "π", "√", "°", "^")
@@ -314,6 +315,8 @@ sealed interface KeyData : AbstractKeyData {
                 && params.mId.subtype.hasExtraValue(Constants.Subtype.ExtraValue.NO_SHIFT_KEY)) {
             return null
         }
+        if (Sections.isDead(newLabel, params.mId.sectionId))
+            return null
 
         val newCode = code.checkAndConvertCode(isPopup)
         val newLabelFlags = if (labelFlags == 0 && params.mId.element.isNumberLayout) {
@@ -418,7 +421,7 @@ sealed interface KeyData : AbstractKeyData {
             KeyLabel.SHIFT -> return Key.BACKGROUND_TYPE_FUNCTIONAL
         }
         if (type == KeyType.PLACEHOLDER) return Key.BACKGROUND_TYPE_EMPTY
-        if ((params.mId.element == KeyboardElement.SYMBOLS || params.mId.element == KeyboardElement.SYMBOLS_SHIFTED)
+        if (params.mId.element in KeyboardElement.SYMBOLS..KeyboardElement.SECTION
                 && (groupId == GROUP_COMMA || groupId == GROUP_PERIOD))
             return Key.BACKGROUND_TYPE_FUNCTIONAL
         return Key.BACKGROUND_TYPE_NORMAL
@@ -447,7 +450,7 @@ sealed interface KeyData : AbstractKeyData {
             KeyLabel.COM -> Key.LABEL_FLAGS_AUTO_X_SCALE or Key.LABEL_FLAGS_FONT_NORMAL or Key.LABEL_FLAGS_PRESERVE_CASE
             KeyLabel.CURRENCY -> Key.LABEL_FLAGS_FOLLOW_KEY_LETTER_RATIO
             KeyLabel.CTRL, KeyLabel.ALT, KeyLabel.FN, KeyLabel.META -> Key.LABEL_FLAGS_PRESERVE_CASE
-            else -> 0
+            else -> if (Sections.idOf(label) == null) 0 else Key.LABEL_FLAGS_PRESERVE_CASE or Key.LABEL_FLAGS_AUTO_X_SCALE
         }
     }
 

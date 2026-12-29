@@ -75,20 +75,6 @@ fun createPreferencesSettings(context: Context) = listOf(
     Setting(context, Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, R.string.number_row_shift_symbols, R.string.number_row_shift_symbols_summary) {
         SwitchPreference(it, Defaults.PREF_NUMBER_ROW_SHIFT_SYMBOLS) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
     },
-    Setting(context, Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY, R.string.show_language_switch_key) {
-        SwitchPreference(it, Defaults.PREF_SHOW_LANGUAGE_SWITCH_KEY) { KeyboardSwitcher.getInstance().reloadKeyboard() }
-    },
-    Setting(context, Settings.PREF_LANGUAGE_SWITCH_KEY, R.string.language_switch_key_behavior) {
-        ListPreference(
-            it,
-            listOf(
-                stringResource(R.string.switch_language) to "internal",
-                stringResource(R.string.language_switch_key_switch_input_method) to "input_method",
-                stringResource(R.string.language_switch_key_switch_both) to "both"
-            ),
-            Defaults.PREF_LANGUAGE_SWITCH_KEY
-        ) { KeyboardSwitcher.getInstance().setThemeNeedsReload() }
-    },
     Setting(context, Settings.PREF_SHOW_EMOJI_KEY, R.string.show_emoji_key) {
         SwitchPreference(it, Defaults.PREF_SHOW_EMOJI_KEY) { KeyboardSwitcher.getInstance().reloadKeyboard() }
     },

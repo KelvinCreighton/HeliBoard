@@ -12,6 +12,7 @@ import helium314.keyboard.compat.EditorInfoCompatUtils.imeActionName
 import helium314.keyboard.latin.CapsMode
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.RichInputMethodSubtype
+import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.utils.InputTypeUtils
 
 /**
@@ -37,11 +38,13 @@ data class KeyboardId(
     val isSplitLayout: Boolean,
     val oneHandedModeEnabled: Boolean,
     val internalAction: KeyboardLayoutSet.InternalAction?,
-    val emojiSearchAvailable: Boolean
+    val emojiSearchAvailable: Boolean,
+    /** only for [KeyboardElement.SECTION] */
+    val section: Int = 0
 ) {
     lateinit var editorInfo: EditorInfo // we don't want it in the data class constructor
 
-    constructor(element: KeyboardElement, params: KeyboardLayoutSet.Params) : this(
+    constructor(element: KeyboardElement, params: KeyboardLayoutSet.Params, section: Int = 0) : this(
         element,
         params.subtype,
         params.keyboardWidth,
@@ -62,6 +65,7 @@ data class KeyboardId(
         params.settingsValues?.mOneHandedModeEnabled ?: false,
         params.internalAction,
         params.emojiSearchAvailable,
+        if (element == KeyboardElement.SECTION) section else 0,
     ) {
         editorInfo = params.editorInfo
     }
@@ -82,6 +86,15 @@ data class KeyboardId(
 
     val locale get() = subtype.locale
 
+    /** id of the section, null for other keyboards */
+    val sectionId get() = when {
+        element.isAlphabet -> Sections.MAIN
+        element == KeyboardElement.SYMBOLS -> Sections.SYMBOLS
+        element == KeyboardElement.SYMBOLS_SHIFTED -> Sections.MORE_SYMBOLS
+        element == KeyboardElement.SECTION -> section
+        else -> null
+    }
+
     companion object {
         fun equivalentEditorInfoForKeyboard(a: EditorInfo?, b: EditorInfo?): Boolean {
             if (a == null && b == null) return true
@@ -101,6 +114,7 @@ enum class KeyboardElement(val descriptionResId: Int) {
     ALPHABET_SHIFT_LOCKED(R.string.spoken_description_shiftmode_locked),
     SYMBOLS(R.string.spoken_description_mode_symbol),
     SYMBOLS_SHIFTED(R.string.spoken_description_mode_symbol_shift),
+    SECTION(R.string.designer_section), // made by the user, KeyboardId.section says which one
     DPAD(R.string.spoken_description_mode_dpad),
     NUMPAD(R.string.spoken_description_mode_numpad),
     NUMBER(R.string.spoken_description_mode_number),
@@ -122,7 +136,7 @@ enum class KeyboardElement(val descriptionResId: Int) {
     CLIPBOARD_BOTTOM_ROW(R.string.spoken_description_mode_clipboard);
 
     val isAlphabet get() = this < SYMBOLS
-    val isAlphaOrSymbol get() = this <= SYMBOLS_SHIFTED
+    val isAlphaOrSymbol get() = this <= SECTION
     val isAlphabetShifted get() = isAlphabet && this != ALPHABET
     val isAlphabetShiftedManually get() = this == ALPHABET_MANUAL_SHIFTED || this == ALPHABET_SHIFT_LOCKED
     val isNumberLayout get() = this in NUMPAD..PHONE_SYMBOLS

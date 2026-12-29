@@ -2,6 +2,7 @@
 package helium314.keyboard.latin.designer
 
 import helium314.keyboard.keyboard.Key
+import helium314.keyboard.keyboard.KeyboardMode
 import helium314.keyboard.keyboard.internal.KeySpecParser
 import helium314.keyboard.keyboard.internal.KeyboardCodesSet
 import helium314.keyboard.keyboard.internal.keyboard_parser.LayoutParser
@@ -12,12 +13,14 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyData
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyLabel
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyLabel.convertFlorisLabel
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyType
+import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyboardStateSelector
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.MultiTextKeyData
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.PopupSet
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.ShiftStateSelector
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.SimplePopups
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.VariationSelector
 import helium314.keyboard.latin.common.StringUtils
+import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.toolbarKeyStrings
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder
@@ -68,7 +71,7 @@ data class KeyAction(val label: String, val code: Int = KeyCode.UNSPECIFIED) {
             return KeyAction(escape(show ?: text) + "|" + escape(text))
         }
 
-        private fun escape(text: String) = text.replace("\\", "\\\\").replace("|", "\\|")
+        fun escape(text: String) = text.replace("\\", "\\\\").replace("|", "\\|")
             .let { if (it.length > 1 && it.startsWith("!")) "\\$it" else it } // !code/ and !icon/ have a meaning
 
         private val functionNames = setOf(KeyLabel.COM, KeyLabel.LANGUAGE_SWITCH, KeyLabel.ACTION, KeyLabel.DELETE, KeyLabel.SHIFT,
@@ -77,8 +80,14 @@ data class KeyAction(val label: String, val code: Int = KeyCode.UNSPECIFIED) {
             KeyLabel.TIMESTAMP, KeyLabel.EMOJI_SEARCH)
 
         fun isFunctionName(label: String) = label in functionNames || label in toolbarKeyStrings.values || label.startsWith("$$$")
+                || Sections.idOf(label) != null
                 || label.startsWith("!") && label.length > 1 || label.convertFlorisLabel() != label
     }
+}
+
+/** kinds of number fields for which a key can be different, [id] is as in layout files */
+enum class FieldVariant(val id: String, val mode: KeyboardMode) {
+    DATE("date", KeyboardMode.DATE), TIME("time", KeyboardMode.TIME), DATETIME("datetime", KeyboardMode.DATETIME)
 }
 
 enum class ShiftedWhen {
@@ -107,6 +116,10 @@ data class DesignKey(
     val type: KeyType? = null,
     val groupId: Int = KeyData.GROUP_DEFAULT,
     val labelFlags: Int = 0,
+    /** How the held keys are shown, like !noPanelAutoPopupKey!. Only written if they fit to [popups] */
+    val popupOptions: List<String> = emptyList(),
+    /** What the key is in fields for a date or time, if that's different. They always have the size of this key. */
+    val variants: Map<FieldVariant, DesignKey> = emptyMap(),
 ) {
     val isGap get() = action == null
 
@@ -124,7 +137,12 @@ data class DesignKey(
             action = new,
             width = width,
             popups = if (action?.text != null && isOneCharacter) popups.filter { it != new.label } else emptyList(),
-            type = if (newText == null && new.label !in keysWithOwnLook) KeyType.FUNCTION else null,
+            type = when {
+                newText == null -> if (new.label in keysWithOwnLook) null else KeyType.FUNCTION
+                // big, like the other keys of a number pad
+                type == KeyType.NUMERIC -> type
+                else -> null
+            },
             // a text like an e-mail address is written as it is, also after shift
             labelFlags = if (newText != null && !isOneCharacter) Key.LABEL_FLAGS_PRESERVE_CASE else 0,
         )
@@ -181,6 +199,13 @@ object LayoutDesign {
 
     fun insertRow(rows: Rows, at: Int, row: List<DesignKey>): Rows = rows.toMutableList().apply { add(at.coerceIn(0, size), row) }
 
+    /** ten characters that are not on the keyboard yet */
+    fun newRow(rows: Rows): List<DesignKey> {
+        val present = rows.flatten().mapNotNullTo(HashSet()) { it.action?.text }
+        val characters = "@#$%&-+()/*\"':;!?_=~[]{}<>^|€£•°©±×÷§¶✓…".map { it.toString() }
+        return (characters.filter { it !in present } + characters).take(10).map { DesignKey(KeyAction.ofText(it)) }
+    }
+
     /** a row without keys disappears */
     fun remove(rows: Rows, at: Position): Rows =
         rows.mapIndexed { r, row -> if (r != at.row) row else row.filterIndexed { i, _ -> i != at.index } }.filter { it.isNotEmpty() }
@@ -203,11 +228,11 @@ object LayoutDesign {
     }
 
     /** [x] is a part of the width, [y] is in rows. Null if dropping there changes nothing. */
-    fun dropAt(rows: Rows, from: Position, x: Float, y: Float): Drop? {
+    fun dropAt(rows: Rows, from: Position, x: Float, y: Float, maxRows: Int = MAX_ROWS): Drop? {
         if (y < -0.15f || y > rows.size + 0.15f) {
             val isAlone = rows[from.row].size == 1
             val row = if (y < 0) 0 else rows.size
-            if (rows.size >= MAX_ROWS && !isAlone || isAlone && from.row == (if (y < 0) 0 else rows.lastIndex)) return null
+            if (rows.size >= maxRows && !isAlone || isAlone && from.row == (if (y < 0) 0 else rows.lastIndex)) return null
             return Drop.NewRow(row)
         }
         val r = y.toInt().coerceIn(0, rows.lastIndex)
@@ -257,7 +282,7 @@ object LayoutDesign {
     enum class Direction { LEFT, RIGHT, UP, DOWN }
 
     /** move by one place, null if that's not possible */
-    fun step(rows: Rows, from: Position, direction: Direction): Pair<Rows, Position>? {
+    fun step(rows: Rows, from: Position, direction: Direction, maxRows: Int = MAX_ROWS): Pair<Rows, Position>? {
         val row = rows.getOrNull(from.row) ?: return null
         val place = places(row).getOrNull(from.index) ?: return null
         val to = when (direction) {
@@ -266,7 +291,7 @@ object LayoutDesign {
             Direction.UP, Direction.DOWN -> {
                 val newRow = if (direction == Direction.UP) from.row - 1 else from.row + 1
                 if (newRow !in rows.indices) {
-                    if (row.size == 1 || rows.size >= MAX_ROWS) return null
+                    if (row.size == 1 || rows.size >= maxRows) return null
                     Drop.NewRow(newRow.coerceAtLeast(0))
                 } else {
                     if (!canAddKey(rows, newRow)) return null
@@ -287,7 +312,7 @@ object LayoutDesign {
     }
 
     /** Keys without which the keyboard is hard to use. [isLetters] is false for the symbol pages */
-    fun missingKeys(rows: Rows, isLetters: Boolean): List<String> {
+    fun missingKeys(rows: Rows, isLetters: Boolean, sections: List<Section> = Sections.current()): List<String> {
         val present = rows.flatten().flatMapTo(HashSet()) { key ->
             listOfNotNull(key.action?.label, key.action?.text) + key.popups
         }
@@ -297,8 +322,22 @@ object LayoutDesign {
             if (KeyLabel.DELETE !in present && KeyCode.DELETE !in codes) add(KeyLabel.DELETE)
             if (KeyLabel.ACTION !in present) add(KeyLabel.ACTION)
             if (isLetters && KeyLabel.SHIFT !in present) add(KeyLabel.SHIFT)
-            if (KeyLabel.SYMBOL_ALPHA !in present && (if (isLetters) KeyLabel.SYMBOL else KeyLabel.ALPHA) !in present) add(KeyLabel.SYMBOL_ALPHA)
+            // nothing to open if there is only one section
+            if (sections.size > 1 && KeyLabel.SYMBOL_ALPHA !in present && (if (isLetters) KeyLabel.SYMBOL else KeyLabel.ALPHA) !in present) add(KeyLabel.SYMBOL_ALPHA)
         }
+    }
+
+    /** same as [missingKeys] for the pages that are not sections */
+    fun missingKeys(rows: Rows, page: DesignPage): List<String> {
+        val present = rows.flatten().flatMapTo(HashSet()) { key -> listOfNotNull(key.action?.label) + key.popups }
+        // both go back to the letters
+        if (KeyLabel.SYMBOL_ALPHA in present) present.add(KeyLabel.ALPHA)
+        return when (page.type) {
+            LayoutType.NUMPAD, LayoutType.NUMPAD_LANDSCAPE -> listOf(KeyLabel.ALPHA, KeyLabel.DELETE, KeyLabel.ACTION)
+            LayoutType.DPAD -> listOf(KeyLabel.ALPHA)
+            LayoutType.EMOJI_BOTTOM, LayoutType.CLIPBOARD_BOTTOM -> listOf(KeyLabel.ALPHA, KeyLabel.DELETE)
+            else -> listOf(KeyLabel.DELETE, KeyLabel.ACTION)
+        }.filter { it !in present }
     }
 
     // ---------------------------------------- number row ----------------------------------------
@@ -386,11 +425,11 @@ object LayoutDesign {
     private const val BASE_MARK = "// instead of: "
 
     /** [base] is the name of the layout that was used before */
-    fun write(rows: Rows, base: String, numberRow: NumberRowMode? = null): String = rows.joinToString(",\n",
+    fun write(rows: Rows, base: String, numberRow: NumberRowMode? = null, type: LayoutType = LayoutType.MAIN): String = rows.joinToString(",\n",
         "$WHOLE_KEYBOARD_MARK, made with the keyboard designer\n$BASE_MARK$base\n"
                 + (if (numberRow == null) "" else "$NUMBER_ROW_MARK${numberRow.name.lowercase(Locale.ROOT)}\n") + "[\n", "\n]\n"
     ) { row ->
-        row.joinToString(",\n", "  [\n", "\n  ]") { "    " + toJson(it) }
+        row.joinToString(",\n", "  [\n", "\n  ]") { "    " + toJson(it, type) }
     }
 
     fun read(content: String): Rows = LayoutParser.parseJsonString(content, false)
@@ -403,7 +442,7 @@ object LayoutDesign {
 
     fun hasShift(rows: Rows) = rows.any { row -> row.any { it.action?.label == KeyLabel.SHIFT } }
 
-    private fun toJson(key: DesignKey): JsonObject {
+    private fun toJson(key: DesignKey, type: LayoutType): JsonObject {
         val action = key.action ?: return buildJsonObject {
             put("type", KeyType.PLACEHOLDER.toString())
             putWidth(key)
@@ -422,7 +461,18 @@ object LayoutDesign {
             }, toJson(key.copy(labelFlags = flags, popups = key.shiftedPopups ?: usualShiftedPopups(key)), key.shifted))
             put("default", json)
         }
-        if (action.label == KeyLabel.COMMA) return buildJsonObject {
+        if (key.variants.isNotEmpty()) return buildJsonObject {
+            put("$", "variation_selector")
+            put("default", json)
+            key.variants.forEach { (field, variant) -> variant.action?.let { put(field.id, toJson(variant.copy(width = key.width), it)) } }
+        }
+        // like in emoji_bottom_row.json, the key does nothing without a dictionary for emojis
+        if (type == LayoutType.EMOJI_BOTTOM && action.label == KeyLabel.EMOJI_SEARCH) return buildJsonObject {
+            put("$", "keyboard_state_selector")
+            put("emojiSearchAvailable", json)
+        }
+        val hasFieldComma = type in listOf(LayoutType.MAIN, LayoutType.SYMBOLS, LayoutType.MORE_SYMBOLS, LayoutType.SECTION, LayoutType.DPAD)
+        if (action.label == KeyLabel.COMMA && hasFieldComma) return buildJsonObject {
             // like in functional_keys.json
             put("$", "variation_selector")
             put("default", json)
@@ -449,8 +499,14 @@ object LayoutDesign {
         putWidth(key)
         if (key.labelFlags != 0) put("labelFlags", key.labelFlags)
         if (key.popups.isNotEmpty()) putJsonObject("popup") {
-            putJsonArray("relevant") { key.popups.forEach { popup -> addJsonObject { put("label", popup) } } }
+            putJsonArray("relevant") { (fittingOptions(key) + key.popups).forEach { popup -> addJsonObject { put("label", popup) } } }
         }
+    }
+
+    /** they can be for a certain number of held keys, which the user may have changed */
+    private fun fittingOptions(key: DesignKey) = key.popupOptions.filter {
+        if (it == Key.POPUP_KEYS_NO_PANEL_AUTO_POPUP_KEY) key.popups.size == 1
+        else it.substringAfterLast('!').toIntOrNull().let { count -> count == null || count == key.popups.size }
     }
 
     private fun JsonObjectBuilder.putWidth(key: DesignKey) {
@@ -464,8 +520,12 @@ object LayoutDesign {
             it.withShifted(toDesignKey(data.shifted ?: data.manualOrLocked ?: data.shiftedManual), shiftedWhen)
         }
         is CaseSelector -> toDesignKey(data.lower)?.withShifted(toDesignKey(data.upper), ShiftedWhen.ALWAYS)
-        is VariationSelector -> toDesignKey(data.default ?: data.normal)
-        is KeyData -> toDesignKey(data, data.width, rawPopups(data.popup))
+        is VariationSelector -> toDesignKey(data.default ?: data.normal)?.let { key ->
+            key.copy(variants = variants(key, mapOf(FieldVariant.DATE to toDesignKey(data.date), FieldVariant.TIME to toDesignKey(data.time),
+                FieldVariant.DATETIME to toDesignKey(data.datetime))))
+        }
+        is KeyboardStateSelector -> toDesignKey(data.emojiSearchAvailable)
+        is KeyData -> toDesignKey(data, data.width, rawPopups(data.popup)).copy(popupOptions = popupOptions(data.popup))
         else -> null
     }
 
@@ -484,13 +544,24 @@ object LayoutDesign {
         return DesignKey(action, newWidth, popups = popups, type = data.type, groupId = data.groupId, labelFlags = data.labelFlags)
     }
 
-    /** what the layout defines for a long press */
-    fun rawPopups(popups: PopupSet<out AbstractKeyData>): List<String> {
-        val all = if (popups is SimplePopups) popups.popupKeys.orEmpty()
-            else (listOfNotNull(popups.main) + popups.relevant.orEmpty()).mapNotNull { toDesignKey(it)?.action?.spec }
-        // things like !fixedColumnOrder!3 would not fit to other keys
-        return all.filterNot { it.isEmpty() || it.matches(popupOption) }.distinct()
+    /** those of [all] that are not the same as [key] */
+    fun variants(key: DesignKey, all: Map<FieldVariant, DesignKey?>): Map<FieldVariant, DesignKey> = buildMap {
+        all.forEach { (field, variant) ->
+            if (variant?.action != null && variant.copy(width = key.width) != key.copy(variants = emptyMap()))
+                put(field, variant.copy(width = DesignKey.DEFAULT_WIDTH))
+        }
     }
+
+    /** what the layout defines for a long press */
+    fun rawPopups(popups: PopupSet<out AbstractKeyData>): List<String> =
+        // things like !fixedColumnOrder!3 would not fit to other keys
+        allPopups(popups).filterNot { it.isEmpty() || it.matches(popupOption) }.distinct()
+
+    fun popupOptions(popups: PopupSet<out AbstractKeyData>): List<String> = allPopups(popups).filter { it.matches(popupOption) }
+
+    private fun allPopups(popups: PopupSet<out AbstractKeyData>): List<String> =
+        if (popups is SimplePopups) popups.popupKeys.orEmpty().toList()
+            else (listOfNotNull(popups.main) + popups.relevant.orEmpty()).mapNotNull { toDesignKey(it)?.action?.spec }
 
     private val popupOption = "![a-zA-Z]+!\\d*".toRegex()
     private val labelsWithCode = setOf(KeyLabel.SHIFT, KeyLabel.DELETE, KeyLabel.SPACE, KeyLabel.ACTION, KeyLabel.SYMBOL_ALPHA)

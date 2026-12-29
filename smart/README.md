@@ -78,10 +78,24 @@ On the emulator: `smart/tools/swipe_e2e.py test.jsonl 10` replays recorded sente
 
 ## Design your keyboard
 Settings → Keyboard setup → Design your keyboard. A picture of the keyboard on which every key can be changed, moved
-(hold and drag), resized, added or deleted; three pages (letters, symbols, more symbols), letters per language.
+(hold and drag), resized, added or deleted. Rows are added above and below, and removed with the − next to them. The main
+section is per language.
+* The toolbar is above the keyboard in the designer and works the same way (`ToolbarDesign`, `DemoToolbar`, `ToolbarPanel`): the toolbar and the
+  one of the clipboard view, each as one list of buttons. They are stored in the settings for toolbar keys, pinned keys, clipboard
+  toolbar keys and custom codes. The codes are shared by both (`Toolbars.with`).
+* Sections (`latin/designer/Sections`, setting `keyboard_sections`): main is always there, symbols and more symbols can be
+  removed and brought back, any number of others can be added. Adding and removing is used immediately, changed keys when saved.
+  * Own sections are `KeyboardElement.SECTION` with `KeyboardId.section`, stored in `layouts/section`, shared by all languages.
+  * They are opened by a key with the label `section_<id>` (code -12000 - id). Ids are not used again.
+  * Keys that would open nothing are not shown (`Sections.isDead`, in `TextKeyData.compute`). Without symbols, ?123 opens the next section.
 * A design is a normal custom layout file whose first line is `// whole keyboard`. `KeyboardParser` then takes its rows as
   the complete keyboard: no number row, functional keys or positional number/symbol popups are added. So it shows up in
   the layout pickers, belongs to the profile and is in backups. The second line is the layout used before, for the reset.
+* "Other pages" (`DesignPage.others`): number pads, number and phone fields, arrow keys, and the row below emojis and copied texts. They
+  are designed the same way and shared by all languages. What a key is in date and time fields (`DesignKey.variants`) and how held
+  keys are shown (`popupOptions`) can't be seen in the designer, but is kept until the key is changed. The bottom rows have only one row.
+  `OtherPagesTest` compares them key by key too. "Back to the standard keyboard" always gives the layout of the app.
+  The settings of a language have no list of layouts besides the main one any more. Choices made there before are still used.
 * `latin/designer/DesignStore`: reads the current keyboard as a starting point (incl. long-press keys and what shift
   types), saves, resets. `DesignerCaptureTest` compares standard and captured keyboards key by key for 14 setups.
 * `latin/designer/LayoutDesign`: the file format and all changes (move, swap, widths). `places` must follow
@@ -95,7 +109,7 @@ Settings → Keyboard setup → Design your keyboard. A picture of the keyboard 
   Only what Unicode has: no subscript b, c, d, f, g, q, w, y, z; upper case falls back to lower case. The characters are
   committed directly (`InputLogic.onScriptInput`), so autocorrect leaves m² alone.
 * More rows make the keyboard taller (`ResourceUtils.sWholeKeyboardRows`), as the number row does.
-* The number row setting works with designs: `LayoutDesign.NumberRowInfo` says whether the row is added, replaced or removed
+* The number row is on by default (off in HeliBoard), and its setting works with designs: `LayoutDesign.NumberRowInfo` says whether the row is added, replaced or removed
   when a design is loaded, the file stays as it is. Adding or removing the row in the designer changes the setting. A page that
   is meant to be different is marked with `// number row: own`.
 * Forward delete (`FORWARD_DELETE`, -9) was added, it is not in HeliBoard.
@@ -107,16 +121,16 @@ Settings → Autocorrect & suggestions, off by default: punctuation typed after 
 * Backspace right after undoes it. ` :)`, ` ;D`, ` .5` and ` ./` stay as typed (`undoMovedPunctuationIfWrong`).
 
 ## Toolbar settings
-They are a tab of the designer: the page `TOOLBAR` in `SettingsMap`, shown by `KeyboardDesignerScreen` instead of
-`SettingsPageScreen`. The clipboard settings are on the page "Keyboard setup".
+The buttons are changed in the designer, the rest is on the page "Keyboard setup", like the clipboard settings.
+The language button always goes to the next language, never to another keyboard app (HeliBoard has a setting for that). Hold it to choose a keyboard.
 
 ## The toolbar opens and closes by itself
-On by default here, off in HeliBoard ("Open / Close automatically" in Settings → Keyboard setup → Design your keyboard → Toolbar). It opens when there is
+On by default here, off in HeliBoard ("Open / Close automatically" in Settings → Keyboard setup). It opens when there is
 nothing to suggest (`LatinIME.mShowIdleToolbar`, a moment later so that it doesn't flash after every space), and closes when a
 word is started. Opened with the arrow or in use (`isToolbarHeld`), it stays until something is typed.
 
 ## Character search
-A button in the toolbar (on by default, Settings → Keyboard setup → Design your keyboard → Toolbar) opens `CharacterSearchActivity` between app and
+A button in the toolbar (on by default, Settings → Keyboard setup → Design your keyboard) opens `CharacterSearchActivity` between app and
 keyboard. It searches the keys of `KeyCatalog` that write text, and returns the result like the emoji search. Empty search:
 the characters used last (not stored in incognito mode), then all groups. Enter takes the first result.
 * A new toolbar key is added to customized toolbars by `upgradeToolbarPref`, which only runs when the version code changes.

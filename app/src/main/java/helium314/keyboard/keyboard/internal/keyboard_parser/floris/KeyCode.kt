@@ -190,6 +190,9 @@ object KeyCode {
     const val SUBSCRIPT =                 -10902
     const val CHARACTER_SEARCH =          -10903
 
+    // open a section of the keyboard, see Sections. Smart fork only
+    val SECTIONS = -12999..-12001
+
     // Valid in popups and for toolbar key long press only
     const val KEY_REPEAT =                -11000
 
@@ -219,6 +222,8 @@ object KeyCode {
         BACKGROUND_GATHERING, BACKGROUND_GATHERING_TEMP_OFF, DPAD, PROFILE_PICKER, SUPERSCRIPT, SUBSCRIPT, CHARACTER_SEARCH,
         -> this
 
+        in SECTIONS -> this
+
         KEY_REPEAT if (longPress) -> this
 
         // conversion
@@ -230,9 +235,12 @@ object KeyCode {
         else -> throw IllegalStateException("key code $this not yet supported")
     }
 
+    @JvmStatic fun isSection(code: Int) = code in SECTIONS
+
     fun Int.isModifier() = when (this) {
         SHIFT, SYMBOL_ALPHA, ALPHA, SYMBOL, NUMPAD, DPAD, FN, CTRL, CTRL_LEFT, CTRL_RIGHT, CTRL_LOCK,
         ALT, ALT_LEFT, ALT_RIGHT, ALT_LOCK, META, META_LEFT, META_RIGHT, META_LOCK, SUPERSCRIPT, SUBSCRIPT, -> true
+        in SECTIONS -> true
         else -> false
     }
 

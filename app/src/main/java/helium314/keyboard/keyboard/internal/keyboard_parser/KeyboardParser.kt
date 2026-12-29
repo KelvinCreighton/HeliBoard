@@ -16,6 +16,7 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.SimplePopups
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.TextKeyData
 import helium314.keyboard.latin.common.isEmoji
 import helium314.keyboard.latin.define.DebugFlags
+import helium314.keyboard.latin.designer.DesignKey
 import helium314.keyboard.latin.designer.KeyAction
 import helium314.keyboard.latin.designer.LayoutDesign
 import helium314.keyboard.latin.settings.Defaults.default
@@ -40,7 +41,12 @@ import kotlin.math.roundToInt
  * By default, all normal keys have the same width and flags, which may cause issues with the
  * requirements of certain non-latin languages.
  */
-class KeyboardParser(private val params: KeyboardParams, private val context: Context) {
+class KeyboardParser(
+    private val params: KeyboardParams,
+    private val context: Context,
+    /** only for the keyboard designer, which shows the number pad for the other orientation too */
+    private val forcedLayoutType: LayoutType? = null
+) {
     private val defaultLabelFlags = when {
         params.mId.element.isAlphabet -> params.mLocaleKeyboardInfos.labelFlags
         // reproduce the no-hints in symbol layouts
@@ -58,9 +64,10 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
         params.readAttributes(context, null)
 
         // todo: maybe determine layoutType earlier, and to less stuff based on elementId
-        val layoutType = when (params.mId.element) {
+        val layoutType = forcedLayoutType ?: when (params.mId.element) {
             KeyboardElement.SYMBOLS -> LayoutType.SYMBOLS
             KeyboardElement.SYMBOLS_SHIFTED -> LayoutType.MORE_SYMBOLS
+            KeyboardElement.SECTION -> LayoutType.SECTION
             KeyboardElement.PHONE -> LayoutType.PHONE
             KeyboardElement.PHONE_SYMBOLS -> LayoutType.PHONE_SYMBOLS
             KeyboardElement.NUMBER -> LayoutType.NUMBER
@@ -72,8 +79,8 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             else -> LayoutType.MAIN
         }
         val baseKeys = LayoutParser.parseLayout(layoutType, params, context)
-        val design = if (!params.mId.element.isAlphaOrSymbol) null
-            else LayoutParser.getDesign(layoutType, LayoutParser.getLayoutName(layoutType, params, context), context)
+        addLandscapePadding()
+        val design = LayoutParser.getDesign(layoutType, LayoutParser.getLayoutName(layoutType, params, context), context)
         val keysInRows = if (design != null) createWholeKeyboardRows(baseKeys, design) else createRows(baseKeys)
         val heightRescale: Float
         if (params.mId.element.isBottomRow) {
@@ -154,15 +161,17 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             // same look as in other layouts, where the function keys don't get the default flags
             it.toParams(getScaleFlag(it) or if (KeyAction.isFunctionName(it.label) && !it.label.startsWith(KeyLabel.CURRENCY)) 0 else defaultLabelFlags)
          } }
-        return setReasonableWidths(keys, keys.map { emptyList<KeyParams>() to emptyList() })
+        // keys of number layouts are wider, but the designer shows all pages with the same default
+        val defaultWidth = if (params.mId.element.isNumberLayout) DesignKey.DEFAULT_WIDTH else params.mDefaultKeyWidth
+        return setReasonableWidths(keys, keys.map { emptyList<KeyParams>() to emptyList() }, defaultWidth)
     }
 
     private fun getScaleFlag(key: KeyData) =
         if (key.label.length > 2 && key.label.codePointCount(0, key.label.length) > 2 && !isEmoji(key.label)) Key.LABEL_FLAGS_AUTO_X_SCALE
         else 0
 
-    private fun createRows(baseKeys: MutableList<MutableList<KeyData>>): ArrayList<ArrayList<KeyParams>> {
-        // add padding for number layouts in landscape mode (maybe do it some other way later)
+    /** for number layouts in landscape mode (maybe do it some other way later) */
+    private fun addLandscapePadding() {
         val element = params.mId.element
         if (element.isNumberLayout && element != KeyboardElement.NUMPAD
                 && context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
@@ -170,7 +179,10 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
             params.mRightPadding = (params.mOccupiedWidth * 0.1f).toInt()
             params.mBaseWidth = params.mOccupiedWidth - params.mLeftPadding - params.mRightPadding
         }
+    }
 
+    private fun createRows(baseKeys: MutableList<MutableList<KeyData>>): ArrayList<ArrayList<KeyParams>> {
+        val element = params.mId.element
         val numberRow = getNumberRow()
         addNumberRowOrPopupKeys(baseKeys, numberRow)
         if (element.isAlphabet)
@@ -218,7 +230,8 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
     }
 
     /** interprets key width -1, adjusts row size to nicely fit on screen, adds spacers if necessary */
-    private fun setReasonableWidths(bassKeyParams: List<List<KeyParams>>, functionalKeys: List<Pair<List<KeyParams>, List<KeyParams>>>): ArrayList<ArrayList<KeyParams>> {
+    private fun setReasonableWidths(bassKeyParams: List<List<KeyParams>>, functionalKeys: List<Pair<List<KeyParams>, List<KeyParams>>>,
+                                    defaultWidth: Float = params.mDefaultKeyWidth): ArrayList<ArrayList<KeyParams>> {
         val keysInRows = ArrayList<ArrayList<KeyParams>>()
         // expand width = -1 keys and make sure rows fit on screen, insert spacers if necessary
         bassKeyParams.forEachIndexed { i, keys ->
@@ -234,8 +247,8 @@ class KeyboardParser(private val params: KeyboardParams, private val context: Co
 
             // set width for varWidthKeys
             if (varWidthKeys.isNotEmpty()) {
-                val width = if (totalWidth + varWidthKeys.size * params.mDefaultKeyWidth > 1)
-                    params.mDefaultKeyWidth // never go below default width
+                val width = if (totalWidth + varWidthKeys.size * defaultWidth > 1)
+                    defaultWidth // never go below default width
                 else (1f - totalWidth) / varWidthKeys.size // split remaining space evenly
                 varWidthKeys.forEach { it.mWidth = width }
 

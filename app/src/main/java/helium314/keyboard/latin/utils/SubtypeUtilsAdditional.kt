@@ -57,7 +57,7 @@ object SubtypeUtilsAdditional {
 
     /** creates a subtype with every layout being the default for its type */
     fun createDefaultSubtype(locale: Locale): InputMethodSubtype {
-        val layouts = LayoutType.entries.associateWithTo(LayoutType.getLayoutMap(null)) { it.default }
+        val layouts = (LayoutType.secondary + LayoutType.MAIN).associateWithTo(LayoutType.getLayoutMap(null)) { it.default }
         SubtypeSettings.getResourceSubtypesForLocale(locale).firstOrNull()?.mainLayoutName()?.let { layouts[LayoutType.MAIN] = it }
         val extra = ExtraValue.KEYBOARD_LAYOUT_SET + "=" + layouts.toExtraValue()
         return createAdditionalSubtype(locale, extra, locale.script() == ScriptUtils.SCRIPT_LATIN, true)

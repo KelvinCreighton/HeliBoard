@@ -8,24 +8,8 @@ import android.os.Build
 import android.view.inputmethod.InputMethodInfo
 import android.view.inputmethod.InputMethodSubtype
 import helium314.keyboard.latin.RichInputMethodManager
-import helium314.keyboard.latin.settings.Settings
 
 object ImeCompat {
-    fun InputMethodService.switchInputMethod(): Boolean {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) return switchToNextInputMethod(false)
-        val window = window.window ?: return false
-        val token = window.attributes.token
-        return RichInputMethodManager.getInstance().inputMethodManager.switchToNextInputMethod(token, false)
-    }
-
-    fun InputMethodService.shouldSwitchToOtherInputMethods(): Boolean {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) return shouldOfferSwitchingToNextInputMethod()
-        val settingsValues = Settings.getValues()
-        val window = window.window ?: return settingsValues.mLanguageSwitchKeyToOtherImes
-        val token = window.attributes.token ?: return settingsValues.mLanguageSwitchKeyToOtherImes
-        return RichInputMethodManager.getInstance().inputMethodManager.shouldOfferSwitchingToNextInputMethod(token)
-    }
-
     fun InputMethodService.switchInputMethodAndSubtype(imi: InputMethodInfo, subtype: InputMethodSubtype) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             switchInputMethod(imi.id, subtype)

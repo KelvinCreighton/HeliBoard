@@ -7,6 +7,7 @@ import helium314.keyboard.latin.App
 import helium314.keyboard.latin.AudioAndHapticFeedbackManager
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.smartcorrect.SmartCorrect
+import helium314.keyboard.latin.utils.LayoutType
 import helium314.keyboard.latin.utils.prefs
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -45,8 +46,7 @@ class SettingsMapTest {
     }
 
     @Test fun `no two settings have the same name`() {
-        // the layouts are called like what they are for, and have their own page
-        val same = container.keys.filter { SettingsMap.place(it)?.page?.id != SettingsMap.LAYOUTS }.groupBy { container[it]!!.title.lowercase() }.filter { it.value.size > 1 }
+        val same = container.keys.groupBy { container[it]!!.title.lowercase() }.filter { it.value.size > 1 }
         assertEquals(emptyMap(), same)
     }
 
@@ -59,6 +59,22 @@ class SettingsMapTest {
                     assertTrue(order.indexOf(need.key) < order.indexOf(place.item.key), "${need.key} has to come before ${place.item.key}")
             }
         }
+    }
+
+    @Test fun `layouts of the designer have no other setting`() {
+        fun key(type: LayoutType) = Settings.PREF_LAYOUT_PREFIX + type.name
+        LayoutType.entries.forEach { assertNull(container[key(it)]) }
+        listOf("numpad", "phone", "bottom row").forEach { term -> assertTrue(SettingsWithoutKey.DESIGNER in container.filter(term).map { it.key }, term) }
+        // what was chosen before is still used
+        context.prefs().edit { putString(key(LayoutType.SYMBOLS), "symbols_arabic") }
+        assertEquals("symbols_arabic", Settings.readDefaultLayoutName(LayoutType.SYMBOLS, context.prefs()))
+        context.prefs().edit { remove(key(LayoutType.SYMBOLS)) }
+    }
+
+    @Test fun `the language key is added in the designer`() {
+        assertNull(container[Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY])
+        assertNull(container[Settings.PREF_LANGUAGE_SWITCH_KEY]) // it always switches the language
+        assertTrue(SettingsWithoutKey.DESIGNER in container.filter("show language key").take(3).map { it.key })
     }
 
     @Test fun `sub pages have a parent page`() =

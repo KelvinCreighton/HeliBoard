@@ -9,8 +9,12 @@ import java.util.EnumMap
 enum class LayoutType {
     MAIN, SYMBOLS, MORE_SYMBOLS, FUNCTIONAL, NUMBER, NUMBER_ROW, NUMPAD,
     NUMPAD_LANDSCAPE, DPAD, PHONE, PHONE_SYMBOLS, EMOJI_BOTTOM, CLIPBOARD_BOTTOM,
+    SECTION, // sections made in the keyboard designer, not chosen by name
 ;
     companion object {
+        /** those where the user can choose a layout, besides the main one */
+        val secondary get() = entries.filter { it != MAIN && it != SECTION }
+
         fun EnumMap<LayoutType, String>.toExtraValue() = map { it.key.name + Separators.KV + it.value }.joinToString(Separators.ENTRY)
 
         fun getLayoutMap(string: String?): EnumMap<LayoutType, String> {
@@ -38,6 +42,7 @@ enum class LayoutType {
             PHONE_SYMBOLS -> R.string.layout_phone_symbols
             EMOJI_BOTTOM -> R.string.layout_emoji_bottom_row
             CLIPBOARD_BOTTOM -> R.string.layout_clip_bottom_row
+            SECTION -> R.string.designer_section
         }
 
         fun getMainLayoutFromExtraValue(extraValue: String): String? {

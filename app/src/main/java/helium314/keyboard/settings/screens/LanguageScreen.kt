@@ -30,7 +30,6 @@ import helium314.keyboard.latin.common.Constants.Separators
 import helium314.keyboard.latin.common.Constants.Subtype.ExtraValue
 import helium314.keyboard.latin.common.LocaleUtils
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
-import helium314.keyboard.latin.common.LocaleUtils.localizedDisplayName
 import helium314.keyboard.latin.common.splitOnWhitespace
 import helium314.keyboard.latin.dictionary.DictionaryInfoUtils
 import helium314.keyboard.latin.dictionary.MissingDictionaryDialog
@@ -39,6 +38,7 @@ import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSub
 import helium314.keyboard.latin.utils.Log
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils
 import helium314.keyboard.latin.utils.SubtypeLocaleUtils.displayName
+import helium314.keyboard.latin.utils.SubtypeLocaleUtils.ownDisplayName
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.getActivity
 import helium314.keyboard.latin.utils.locale
@@ -65,7 +65,7 @@ fun LanguageScreen(
         onClickBack = onClickBack,
         title = {
             Column {
-                Text(stringResource(R.string.language_and_layouts_title))
+                Text(stringResource(R.string.settings_languages))
                 Text(stringResource(
                     R.string.text_tap_languages),
                     style = MaterialTheme.typography.bodyMedium,
@@ -75,7 +75,8 @@ fun LanguageScreen(
         },
         filteredItems = { term ->
             sortedSubtypes.filter { subtype ->
-                subtype.displayName().replace("(", "")
+                // both names can be searched
+                "${subtype.ownDisplayName()} ${subtype.displayName()}".replace("(", "")
                     .splitOnWhitespace().any { it.startsWith(term, true) }
             }
         },
@@ -97,10 +98,10 @@ private fun SubtypeRow(subtype: InputMethodSubtype, isEnabled: Boolean) {
     ) {
         var showNoDictDialog by remember { mutableStateOf(false) }
         Column(modifier = Modifier.weight(1f)) {
-            Text(subtype.displayName(), style = MaterialTheme.typography.bodyLarge)
+            Text(subtype.ownDisplayName(), style = MaterialTheme.typography.bodyLarge)
             val description = if (SubtypeSettings.isAdditionalSubtype(subtype)) {
                 val secondaryLocales = subtype.getExtraValueOf(ExtraValue.SECONDARY_LOCALES)?.split(Separators.KV)
-                    ?.joinToString(", ") { it.constructLocale().localizedDisplayName(ctx.resources) }
+                    ?.joinToString(", ") { SubtypeLocaleUtils.getSubtypeLocaleDisplayName(it.constructLocale()) }
                 stringResource(R.string.custom_subtype) + (secondaryLocales?.let { "\n$it" } ?: "")
             } else null
             if (description != null)
@@ -160,7 +161,7 @@ private fun getSortedSubtypes(context: Context): List<InputMethodSubtype> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) it.languageTag == SubtypeLocaleUtils.NO_LANGUAGE
             else it.locale == SubtypeLocaleUtils.NO_LANGUAGE
         },
-        { it.displayName() }
+        { it.ownDisplayName() }
     )
     return availableSubtypes.sortedWith(subtypeSortComparator)
 }

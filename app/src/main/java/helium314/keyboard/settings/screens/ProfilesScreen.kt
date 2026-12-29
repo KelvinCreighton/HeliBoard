@@ -345,7 +345,4 @@ fun createProfileSettings(context: Context) = listOf(
         Preference(name = it.title, description = it.description,
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Profiles) }) { NextScreenIcon() }
     },
-    Setting(context, SettingsWithoutKey.PROFILE_BUTTON, R.string.profile_button, R.string.profile_button_summary) {
-        ProfileButtonPreference(it.title, it.description)
-    },
 )

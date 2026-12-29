@@ -285,12 +285,12 @@ class ProfilesTest {
         prefs.edit { putString(Settings.PREF_TOOLBAR_KEYS, listOf("COPY" to true, "SETTINGS" to true, "UNDO" to false, "PASTE" to true)
             .joinToString(Separators.ENTRY) { it.first + Separators.KV + it.second }) }
         upgradeToolbarPrefs(prefs)
-        assertEquals(listOf(ToolbarKey.COPY, ToolbarKey.SETTINGS, ToolbarKey.PROFILE, ToolbarKey.CHARACTER_SEARCH, ToolbarKey.PASTE), getEnabledToolbarKeys(prefs))
+        assertEquals(listOf(ToolbarKey.COPY, ToolbarKey.SETTINGS, ToolbarKey.PROFILE, ToolbarKey.PASTE, ToolbarKey.CHARACTER_SEARCH), getEnabledToolbarKeys(prefs))
         // someone who has the profile button hidden
         prefs.edit { putString(Settings.PREF_TOOLBAR_KEYS, listOf("SETTINGS" to true, "PROFILE" to false, "PASTE" to true)
             .joinToString(Separators.ENTRY) { it.first + Separators.KV + it.second }) }
         upgradeToolbarPrefs(prefs)
-        assertEquals(listOf(ToolbarKey.SETTINGS, ToolbarKey.CHARACTER_SEARCH, ToolbarKey.PASTE), getEnabledToolbarKeys(prefs))
+        assertEquals(listOf(ToolbarKey.SETTINGS, ToolbarKey.PASTE, ToolbarKey.CHARACTER_SEARCH), getEnabledToolbarKeys(prefs))
         prefs.edit { setToolbarKeyEnabled(prefs, ToolbarKey.CHARACTER_SEARCH, false) }
         upgradeToolbarPrefs(prefs)
         assertEquals(listOf(ToolbarKey.SETTINGS, ToolbarKey.PASTE), getEnabledToolbarKeys(prefs))
