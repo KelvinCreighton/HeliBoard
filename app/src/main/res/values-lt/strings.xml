@@ -134,13 +134,6 @@
     <string name="clipboard_history_pinned_first">Prisegtus įrašus laikyti viršuje</string>
     <string name="delete_swipe">Trynimas perbraukiant</string>
     <string name="delete_swipe_summary">Norėdami pašalinti daugiau teksto, naudokite perbraukimą nuo šalinimo klavišo iki pasirinkimo</string>
-    <string name="backup_restore_title">Išsaugoti ir atkurti</string>
-    <string name="backup_restore_message">Išsaugoti ir įkelti iš failo. Įspėjimas: atkuriant bus pašalinti esami duomenys</string>
-    <string name="backup_error">Atkūrimo klaida: %s</string>
-    <string name="restore_error">Klaida atukuriant atsarginę kopiją: %s</string>
-    <string name="button_backup">Atsarginė kopija</string>
-    <string name="button_restore">Atkurti</string>
-    <string name="backup_restored">Atsarginė kopija atstatyta</string>
     <string name="timestamp_format_title">Laiko žymės formatas</string>
     <string name="secondary_locale">Kelių kalbų įvedimas</string>
     <string name="locales_with_dict">Kalbos ir žodynai</string>
@@ -334,18 +327,12 @@
     <string name="settings_screen_about">Apie</string>
     <string name="version">Versija</string>
     <string name="about_github_link">Peržiūrėti GitHub</string>
-    <string name="about_wiki_link">Eiti į Wiki</string>
-    <string name="about_wiki_link_description">Wiki gali pagerinti betkuris Github naudotojas!</string>
-    <string name="save_log">Išsaugoti žurnalą</string>
     <string name="license">Atviro kodo licencija</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="dialog_close">Užverti</string>
     <string name="text_tap_languages">Paspauskite ant kalbos norėdami atidaryti nustatymus</string>
     <string name="settings_screen_appearance">Išvaizda</string>
     <string name="settings_screen_toolbar">Įrankių juosta</string>
-    <string name="hidden_features_title">Paslėptų galimybių aprašymas</string>
-    <string name="hidden_features_summary">Parodyti galimybes kurių galėjote nepastebėti</string>
-    <string name="hidden_features_text">įrenginio apsaugota vieta</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Įvesti</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tab</string>
     <string name="label_delete_key" tools:keep="@string/label_delete_key">Šalinti</string>

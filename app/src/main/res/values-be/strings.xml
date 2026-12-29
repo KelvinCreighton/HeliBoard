@@ -95,12 +95,6 @@
     <string name="enable_clipboard_history_summary">Калі выключана, клавіша буфера абмену будзе ўстаўляць змесціва буфера абмену, калі яно ёсць</string>
     <string name="clipboard_history_retention_time">Час захоўвання гісторыі буфера абмену</string>
     <string name="prefs_force_incognito_mode_summary">Адключыць вывучэнне новых слоў</string>
-    <string name="backup_restore_title">Рэзервовае капіраванне і аднаўленне</string>
-    <string name="backup_restore_message">Захавайце ці загрузіце з файла. Ўвага: аднаўленне перазапіша існуючыя дадзеныя</string>
-    <string name="backup_error">Памылка рэзервовага капіявання: %s</string>
-    <string name="restore_error">Памылка аднаўлення з рэзервовай копіі: %s</string>
-    <string name="button_backup">Рэзервовае капіраванне</string>
-    <string name="button_restore">Аднаўленне</string>
     <string name="secondary_locale">Шматмоўны набор тэксту</string>
     <string name="incognito">Прымусовы рэжым інкогніта</string>
     <string name="more_keys_strip_description">Больш клавіш</string>
@@ -127,8 +121,6 @@
     <string name="dialog_close">Закрыць</string>
     <string name="text_tap_languages">Націсніце на мову, каб адкрыць наладкі</string>
     <string name="select_input_method">Выберыце метад ўводу</string>
-    <string name="hidden_features_title">Апісанне схаваных функцый</string>
-    <string name="hidden_features_summary">Паказаць функцыі, якія могуць застацца незаўважанымі</string>
     <string name="delete_swipe">Выдаліць свайпам</string>
     <string name="subtype_akkhor_bn_BD">%s (Акхор)</string>
     <string name="prefs_narrow_key_gaps">Павялічаныя клавішы</string>
@@ -247,10 +239,8 @@
     <string name="dictionary_link_text">тут</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Карычневы</string>
     <string name="select_color_gesture">Ўвод жэстамі</string>
-    <string name="save_log">Захаваць лог</string>
     <string name="replace_dictionary_message">Замяніць карыстацкі слоўнік «%1$s»? \n \nБягучы слоўнік: \n%2$s \n \nНовы слоўнік: \n%3$s</string>
     <string name="no_dictionary_message">Без слоўніка вы будзеце атрымліваць прапановы толькі для ўведзенага раней тэксту.&lt;br&gt; \nВы можаце загрузіць слоўнікі %1$s або праверыць, ці можна загрузіць слоўнік для «%2$s» напрамую %3$s.</string>
-    <string name="hidden_features_text">сховішча, абароненае прыладай</string>
     <string name="var_toolbar_direction_summary">Зваротны напрамак, калі выбраны падтып клавіятуры з пісьмом справа налева</string>
     <string name="add_new_dictionary_title">Дадаць слоўнік з файла</string>
     <string name="label_search_key">Пошук</string>
@@ -342,7 +332,6 @@
     <string name="subtype_baishakhi_bn_IN">%s (Байсахі)</string>
     <string name="settings_category_space">Прабел</string>
     <string name="subtype_st">Сесото</string>
-    <string name="backup_restored">Рэзервовая копія адноўлена</string>
     <string name="timestamp_format_title">Фармат ключа часовай пазнакі</string>
     <string name="use_apps_dict">Выкарыстоўваць назвы праграм</string>
     <string name="use_apps_dict_summary">Выкарыстоўваць назвы ўсталяваных праграм для прапаноў і выпраўленняў</string>

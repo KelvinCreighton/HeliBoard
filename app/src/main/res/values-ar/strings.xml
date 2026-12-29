@@ -143,19 +143,15 @@
     <string name="settings_screen_appearance">المظهر</string>
     <string name="select_color_key_background">خلفية الأزرار</string>
     <string name="select_color_gesture">إدخال الإيماءة</string>
-    <string name="save_log">احفظ السجلّ</string>
     <string name="license">رخصة مفتوحة المصدر</string>
     <string name="select_color_spacebar_text">نص زر المسافة البيضاء</string>
     <string name="about_github_link">الرابط إلى جت هب</string>
-    <string name="backup_restore_title">النسخ الاحتياطي والإسترجاع</string>
     <string name="settings_screen_about">عن</string>
     <string name="select_color_spacebar_background">خلفية زر المسافة البيضاء</string>
     <string name="split_spacer_scale">مسافة التقسيم</string>
     <string name="switch_language">غيّر اللغة</string>
     <string name="more_autocorrect">المزيد من التصحيح التلقائي</string>
     <string name="prefs_always_show_suggestions">اعرض الاقتراحات دائمًا</string>
-    <string name="button_backup">حفظ</string>
-    <string name="button_restore">استرجاع</string>
     <string name="secondary_locale">الكتابة متعددة اللغات</string>
     <string name="clipboard" tools:keep="@string/clipboard">الحافظة</string>
     <string name="left" tools:keep="@string/left">يسار</string>
@@ -190,7 +186,6 @@
     <string name="var_toolbar_direction_summary">اعكس الاتجاه عند تحديد نوع فرعي من لوحة المفاتيح من اليمين إلى اليسار</string>
     <string name="var_toolbar_direction">اتجاه شريط الأدوات المتغير</string>
     <string name="more_autocorrect_summary">التصحيح التلقائي حتى عندما لا يطلبه حقل الإدخال بشكل صريح</string>
-    <string name="backup_restore_message">حفظ أو تحميل من الملف. تحذير: ستؤدي الاستعادة إلى استبدال البيانات الموجودة</string>
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">النيلي</string>
     <string name="subtype_xdq">كايتاج</string>
     <string name="add_dictionary">حدّد القاموس الذي تريد إضافته. يمكن تنزيل القواميس بتنسيق .dict ‏%s.</string>
@@ -208,8 +203,6 @@
     <string name="show_vertical_space_swipe">إيماءة التمرير بشريط المسافة العمودي</string>
     <string name="action_none">لا شيء</string>
     <string name="space_swipe_move_cursor_entry">حرّك المؤشر</string>
-    <string name="backup_error">خطأ النسخ الاحتياطي: %s</string>
-    <string name="restore_error">خطأ في استعادة النسخة الاحتياطية: %s</string>
     <string name="show_popup_keys_title">اعرض المزيد من الحروف مع علامات التشكيل في النافذة المنبثقة</string>
     <string name="show_popup_keys_more">أضف المتغيرات المشتركة</string>
     <string name="show_popup_keys_all">أضف جميع المتغيرات المتاحة</string>
@@ -245,16 +238,12 @@
     <string name="theme_name_chocolate" tools:keep="@string/theme_name_chocolate">شوكولاتة</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">هولو الأبيض</string>
     <string name="theme_navbar">شريط التنقل الملون</string>
-    <string name="hidden_features_text">تخزين محمي بالجهاز</string>
-    <string name="hidden_features_summary">أظهِر الميزات التي قد تمر دون أن يلاحظها أحد</string>
-    <string name="hidden_features_title">وصف الميزات المخفية</string>
     <string name="text_tap_languages">اضغط على اللغة لفتح الإعدادات</string>
     <string name="language_switch_key_switch_both">التبديل بينهما</string>
     <string name="prefs_always_show_suggestions_summary">تجاهل طلب التطبيقات الأخرى لتعطيل الاقتراحات (قد يسبب مشاكل)</string>
     <string name="dictionary_file_wrong_script">خطأ: البرنامج النصي غير متوافق مع لوحة المفاتيح هذه</string>
     <string name="show_popup_keys_normal">أظهِر المتغيرات المحددة بلغات لوحة المفاتيح</string>
     <string name="prefs_bottom_padding_scale">مقياس الحشو السفلي</string>
-    <string name="hidden_features_message">"► يؤدي الضغط لفترة طويلة على مفاتيح شريط الأدوات المثبتة إلى وظائف إضافية: &lt;br&gt;\n\n • الحافظة ← لصق &lt;br&gt;\n\n • تحرك لليسار/ لليمين ← كلمة يسار/يمين &lt;br&gt;\n\n • التحرك لأعلى/لأسفل ← الصفحة لأعلى/لأسفل &lt;br&gt;\n\n • كلمة يسار/يمين ← بداية/نهاية السطر &lt;br&gt;\n\n • صفحة لأعلى/لأسفل ← بداية/نهاية الصفحة &lt;br&gt;\n\n • نسخة ← قطع &lt;br&gt;\n\n • حدّد كلمة &amp;#8596; حدّد الكل &lt;br&gt;\n\n • تراجع &amp;#8596; إعادة &lt;br&gt; &lt;br&gt;\n\n► يؤدي الضغط لفترة طويلة على المفاتيح في شريط أدوات شريط الاقتراحات إلى تثبيتها على شريط الاقتراحات. &lt;br&gt;&lt;br&gt;\n\n► اضغط لفترة طويلة على مفتاح الفاصلة للوصول إلى عرض الحافظة، أو عرض الرموز التعبيرية، أو الوضع بيد واحدة، أو الإعدادات، أو تبديل اللغة: &lt;br&gt;\n\n • سيختفي عرض الرموز التعبيرية وتبديل اللغة إذا كان لديك المفتاح المقابل ممكّنًا. &lt;ر&gt;\n\n • بالنسبة لبعض التخطيطات، فهو ليس مفتاح الفاصلة، ولكنه المفتاح الموجود في نفس الموضع (على سبيل المثال، إنه \\\'q\\\' لتخطيط Dvorak). &lt;br&gt;&lt;br&gt;\n\n► عند تمكين وضع التصفح المتخفي، لن يتم تعلم أي كلمات، ولن تتم إضافة أي رموز تعبيرية إلى الرسائل الأخيرة. &lt;br&gt;&lt;br&gt;\n\n► اضغط على أيقونة التصفح المتخفي للوصول إلى شريط الأدوات. &lt;br&gt;&lt;br&gt;\n\n► إدخال مفتاح منزلق: اسحب من مفتاح Shift إلى مفتاح آخر لكتابة مفتاح واحد كبير: &lt;br&gt;\n\n  • يعمل هذا أيضًا مع المفتاح \\\'?123\\\' لكتابة رمز واحد من لوحة مفاتيح الرموز، وللمفاتيح ذات الصلة. &lt;br&gt;&lt;br&gt;\n\n► اضغط مع الاستمرار على مفتاح Shift أو مفتاح الرمز، واضغط على مفتاح واحد أو أكثر، ثم حرّر مفتاح Shift أو مفتاح الرمز للعودة إلى لوحة المفاتيح السابقة. &lt;br&gt;&lt;br&gt;\n\n► اضغط لفترة طويلة على أحد الاقتراحات في شريط الاقتراحات لإظهار المزيد من الاقتراحات، ثم اضغط على زر الحذف لإزالة هذا الاقتراح. &lt;br&gt;&lt;br&gt;\n\n► اسحب لأعلى من أحد الاقتراحات لفتح المزيد من الاقتراحات، ثم حرر الاقتراح لتحديده. &lt;br&gt;&lt;br&gt;\n\n► اضغط لفترة طويلة على أحد الإدخالات في سجل الحافظة لتثبيته (احتفظ به في الحافظة حتى تقوم بإلغاء تثبيته). &lt;br&gt;&lt;br&gt;\n\n► اسحب لليسار في عرض الحافظة لإزالة إدخال (باستثناء عندما يكون مثبتًا) &lt;br&gt; &lt;br&gt;\n\n► حدّد النص واضغط على مفتاح Shift للتبديل بين الكلمات الكبيرة والصغيرة والأحرف الكبيرة. &lt;br&gt;&lt;br&gt;\n\n► يمكنك إضافة قواميس عن طريق فتحها في مستكشف الملفات: &lt;br&gt;\n\n  • يعمل هذا فقط مع &lt;i&gt;content-uris&lt;/i&gt; وليس مع &lt;i&gt;file-uris&lt;/i&gt;، مما يعني أنه قد لا يعمل مع بعض مستكشفات الملفات. &lt;br&gt;&lt;br&gt;\n\n► بالنسبة للمستخدمين الذين يقومون بالنسخ الاحتياطي اليدوي مع الوصول إلى الجذر: &lt;br&gt;\n\n  • بدءًا من أندرويد 7، لا يكون ملف التفضيلات المشتركة في الموقع الافتراضي، لأن التطبيق يستخدم %s. يعد ذلك ضروريًا حتى يمكن قراءة الإعدادات قبل إلغاء قفل الجهاز، على سبيل المثال. في التمهيد؛ &lt;ر&gt;\n\n  • الملف موجود في /data/user_de/0/package_id/shared_prefs/ على الرغم من أن هذا قد يعتمد على الجهاز وإصدار Android. &lt;br&gt;&lt;br&gt;\n\n&lt;i&gt;&lt;b&gt;وضع التصحيح / تصحيح APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt;\n\n► اضغط لفترة طويلة على اقتراح لإظهار القاموس المصدر. &lt;br&gt;&lt;br&gt;\n\n► عند استخدام debug APK، يمكنك العثور على إعدادات Debug ضمن التفضيلات المتقدمة، على الرغم من أن الفائدة محدودة باستثناء تفريغ القواميس في السجل. &lt;ر&gt;\n\n  • بالنسبة لإصدار APK، تحتاج إلى النقر على الإصدار في &lt;i&gt;حول&lt;/i&gt; عدة مرات، ثم يمكنك العثور على إعدادات تصحيح الأخطاء في &lt;i&gt;التفضيلات المتقدمة&lt;/i&gt;. &lt;br&gt;\n\n  • عند تمكين &lt;i&gt;إظهار معلومات الاقتراح&lt;/i&gt;، ستحتوي الاقتراحات على بعض الأرقام الصغيرة في الأعلى لإظهار بعض النتائج الداخلية وقاموس المصدر. &lt;br&gt;&lt;br&gt;\n\n► في حالة تعطل التطبيق، سيُطلب منك ما إذا كنت تريد سجلات التعطل عند فتح الإعدادات. &lt;br&gt;&lt;br&gt;\n\n► عند استخدام الكتابة متعددة اللغات، سيُظهر شريط المسافة قيمة الثقة المستخدمة لتحديد اللغة المستخدمة حاليًا. &lt;br&gt;&lt;br&gt;\n\n► ستحتوي الاقتراحات على بعض الأرقام الصغيرة في الأعلى لإظهار بعض النتائج الداخلية وقاموس المصدر (يمكن تعطيله)."</string>
     <string name="gnu_gpl">رخصة جنو العامة v3.0</string>
     <string name="localized_number_row_summary">تفضيل المحلية على الأرقام اللاتينية</string>
     <string name="no_dictionary_message">"بدون قاموس، ستحصل فقط على اقتراحات للنص الذي أدخلته من قبل.&lt;br&gt;\n         يمكنك تنزيل القواميس %1$s، أو التحقق مما إذا كان يمكن تنزيل قاموس لـ \"%2$s\" مباشرةً %3$s."</string>
@@ -358,7 +347,6 @@
     <string name="timestamp_format_title">تنسيق لمفتاح الطابع الزمني</string>
     <string name="subtype_dag">دغبانية</string>
     <string name="subtype_st">السوتية</string>
-    <string name="backup_restored">استُعيدت النسخة الاحتياطية</string>
     <string name="prefs_emoji_key_fit">حجّم مفتاح الإيموجي مع حجم الخط</string>
     <string name="use_apps_dict">ابحث عن أسماء التطبيقات</string>
     <string name="use_apps_dict_summary">استخدم أسماء التطبيقات المثبتة للاقتراحات والتصحيحات</string>
@@ -376,8 +364,6 @@
     <string name="suggest_emojis">اقترح رموز التعبيرية</string>
     <string name="suggest_emojis_summary">استخدم قاموس الرموز التعبيرية في الاقتراحات العادية</string>
     <string name="space_swipe_hide_keyboard_entry">أخفِ لوحة مفاتيح</string>
-    <string name="about_wiki_link">اذهب إلى Github</string>
-    <string name="about_wiki_link_description">يمكن تحسين الويكي من خلال أي مستخدم Github!</string>
     <string name="save_subtype_per_app">تذكر اللغة لكل تطبيق</string>
     <string name="subtype_khipro_bn">%s (خيبرو)</string>
     <string name="clipboard_history_pinned_first">أظهر العناصر المثبتة في الأعلى</string>
@@ -483,8 +469,6 @@
     <string name="gesture_data_no_known_dict">يقتصر جمع المعلومات في الخلفية على الكلمات الواردة من القواميس المدمجة أو المتوفرة في &lt;a href=%s&gt;مستودع القواميس&lt;/a&gt;. ولا يوجد لديك حاليًا أي قاموس من هذا النوع مُفعّل.</string>
     <string name="gesture_data_swipe_o_scope">أداة لتصور بيانات الإيماءات: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="prefs_hint_font_scale">مقياس خط التلميحات الرئيسية</string>
-    <string name="about_community_links">روابط المجتمع</string>
-    <string name="about_community_links_description">السمات، محرِّر التخطيط، المناقشات، …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">لوحة الاتجاهات</string>
     <string name="recent_emojis_cleared">مُحت الرموز التعبيرية الحديثة</string>

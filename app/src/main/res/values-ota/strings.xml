@@ -9,12 +9,10 @@
     <string name="settings_category_miscellaneous">چشیتلی</string>
     <string name="auto_cap">اوتوماتیك بویوك حرف یاپ</string>
     <string name="autocorrect">اوتوماتیك دوزەلت</string>
-    <string name="button_restore">گری یوكلە</string>
     <string name="settings" tools:keep="@string/settings">آیرلر</string>
     <string name="undo" tools:keep="@string/undo">گری آل</string>
     <string name="settings_category_correction">دوزەلتمەلر</string>
     <string name="settings_screen_preferences">ترجیحلر</string>
-    <string name="button_backup">یدكلەمە</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">سمبوللر</string>
     <string name="subtype_emoji">اموجی</string>
     <string name="spell_checker_service_name">‫HeliBoard‬ یازم دنەتلەییجیسی</string>

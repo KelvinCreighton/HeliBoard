@@ -32,6 +32,7 @@ import helium314.keyboard.settings.screens.MyWordsScreen
 import helium314.keyboard.settings.screens.ProfilesScreen
 import helium314.keyboard.settings.screens.SmartModelScreen
 import helium314.keyboard.settings.screens.TextShortcutsScreen
+import helium314.keyboard.settings.screens.TipsScreen
 import helium314.keyboard.settings.screens.designer.KeyboardDesignerScreen
 import helium314.keyboard.settings.screens.SettingsPageScreen
 import helium314.keyboard.settings.screens.SubtypeScreen
@@ -92,6 +93,9 @@ fun SettingsNavHost(
         composable(SettingsDestination.Debug) {
             DebugScreen(onClickBack = ::goBack)
         }
+        composable(SettingsDestination.Tips) {
+            TipsScreen(onClickBack = ::goBack)
+        }
         composable(SettingsDestination.Profiles) {
             ProfilesScreen(onClickBack = ::goBack)
         }
@@ -148,6 +152,7 @@ object SettingsDestination {
     const val MyWords = "my_words"
     const val TextShortcuts = "text_shortcuts"
     const val Profiles = "profiles"
+    const val Tips = "tips"
     const val Designer = "keyboard_designer"
     const val SmartModel = "smart_model"
     const val Languages = "languages"

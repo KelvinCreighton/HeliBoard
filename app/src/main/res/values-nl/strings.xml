@@ -134,7 +134,6 @@
     <string name="prefs_always_show_suggestions">Altijd suggesties tonen</string>
     <string name="more_autocorrect_summary">Automatisch corrigeren, zelfs als dit niet expliciet wordt gevraagd door het invoerveld</string>
     <string name="more_autocorrect">Meer autocorrectie</string>
-    <string name="backup_error">Fout bij back-up: %s</string>
     <string name="replace_dictionary">Woordenboek vervangen</string>
     <string name="replace_dictionary_message">Gebruikerswoordenboek \"%1$s\" vervangen\"?
 \n
@@ -144,10 +143,6 @@
 \nNieuw woordenboek:
 \n%3$s</string>
     <string name="subtype_xdq">Kaitag</string>
-    <string name="button_backup">Back-up</string>
-    <string name="button_restore">Terugzetten</string>
-    <string name="backup_restore_message">Opslaan of laden vanuit bestand. Waarschuwing: terugzetten overschrijft bestaande gegevens</string>
-    <string name="backup_restore_title">Back-up en terugzetten</string>
     <string name="secondary_locale">Meertalig typen</string>
     <string name="show_popup_keys_title">Meer letters met diakritische tekens weergeven in pop-up</string>
     <string name="show_popup_keys_more">Algemene varianten toevoegen</string>
@@ -200,7 +195,6 @@
     <string name="settings_screen_about">Over</string>
     <string name="version">Versie</string>
     <string name="about_github_link">Bekijk op GitHub</string>
-    <string name="save_log">Logbestand opslaan</string>
     <string name="license">Open-source licentie</string>
     <string name="text_tap_languages">Tik op de taal om instellingen te openen</string>
     <string name="dictionary_file_error">Fout: Geselecteerd bestand is geen geldig woordenboekbestand</string>
@@ -247,9 +241,6 @@
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="dialog_close">Sluiten</string>
     <string name="settings_screen_appearance">Uiterlijk</string>
-    <string name="hidden_features_title">Beschrijving van verborgen functies</string>
-    <string name="hidden_features_summary">Toon functies die mogelijk onopgemerkt blijven</string>
-    <string name="hidden_features_text">apparaatbeveiligde opslag</string>
     <string name="select_color_key_hint">Toetshint-tekst</string>
     <string name="select_color_suggestion">Suggestieregel-tekst</string>
     <string name="select_color_functional_key_background">Functietoets achtergrond</string>
@@ -262,12 +253,10 @@
     <string name="no_dictionary_message">Zonder woordenboek krijg je alleen suggesties voor tekst die eerder is ingevoerd.&lt;br&gt;
 \nJe kunt woordenboeken %1$s downloaden, of een woordenboek voor \"%2$s\" %3$s direct downloaden.</string>
     <string name="show_popup_keys_normal">Varianten gedefinieerd in toetsenbordtalen weergeven</string>
-    <string name="restore_error">Fout bij terugzetten van de back-up: %s</string>
     <string name="add_dictionary">Selecteer een woordenboek om toe te voegen. Woordenboeken in .dict-indeling kunnen %s worden gedownload.</string>
     <string name="theme_colors_night">Kleuren (nacht)</string>
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">Indigo</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Oceaan</string>
-    <string name="hidden_features_message">► Lang drukken van vastgezette werkbalktoetsen resulteert in extra functionaliteit: &lt;br&gt; \n\t• klembord &amp;#65515; plakken&lt;br&gt; \n\t• links/rechts verplaatsen &amp;#65515; woord links/rechts verplaatsen &lt;br&gt; \n\t• omhoog/omlaag verplaatsen &amp;#65515; pagina omhoog/omlaag &lt;br&gt; \n\t• woord links/rechts &amp;#65515; regel begin/einde &lt;br&gt; \n\t• pagina omhoog/omlaag &amp;#65515; pagina begin/einde &lt;br&gt; \n\t• kopiëren &amp;#65515; knippen &lt;br&gt; \n\t• woord selecteren &amp;#8596; alles selecteren&lt;br&gt; \n\t• ongedaan maken &amp;#8596; opnieuw &lt;br&gt; &lt;br&gt; \n► Lang drukken van toetsen in de suggestieregel zet deze daarin vast. &lt;br&gt; &lt;br&gt; \n► Lang drukken van de komma-toets om de klembordweergave, Emoji-weergave, Bediening met één hand, Instellingen, of de taal te wisselen: &lt;br&gt; \n\t• Emoji-weergave en taal-schakelaar verdwijnen wanneer de corresponderende toets is geactiveerd; &lt;br&gt; \n\t• Voor sommige lay-outs is het niet de komma-toets, maar de toets op dezelfde positie (bijvoorbeeld \\\'q\\\' bij een Dvorak-lay-out). &lt;br&gt; &lt;br&gt; \n► Wanneer incognitomodus is ingeschakeld, worden er geen woorden geleerd en worden er geen emoji\'s aan de lijst recent toegevoegd.&lt;br&gt; &lt;br&gt; \n► Druk op het Incognito-pictogram om toegang te krijgen tot de werkbalk. &lt;br&gt; &lt;br&gt; \n► Vegende toetsinvoer: Veeg van shift naar een andere toets om een enkele hoofdletter te typen: &lt;br&gt; \n\t• Dit werkt ook voor de \\\'?123\\\'-toets om een enkel symbool te typen vanaf het toetsenbord van de symbolen en voor gerelateerde toetsen. &lt;br&gt; &lt;br&gt; \n► Houd de shift- of symbolentoets ingedrukt, druk op een of meer toetsen en laat vervolgens de shift- of symbolentoets los om terug te keren naar het vorige toetsenbord. &lt;br&gt; &lt;br&gt; \n► Druk lang op een suggestie in de suggestiestrip om meer suggesties te tonen en een verwijderknop om deze suggestie te verwijderen. &lt;br&gt; &lt;br&gt; \n► Veeg omhoog van een suggestie om meer suggesties te openen en geef de suggestie om het te selecteren vrij. &lt;br&gt; &lt;br&gt; \n► Druk lang op een item in de klembordgeschiedenis om het vast te pinnen (in het klembord bewaren totdat je het losmaakt). &lt;br&gt; &lt;br&gt; \n► Veeg links in de klembordweergave om een item te verwijderen (behalve wanneer het vastgemaakt is) &lt;br&gt; &lt;br&gt; \n► Selecteer tekst en druk op shift om te schakelen tussen hoofdletters, kleine letters en hoofdletters. &lt;br&gt; &lt;br&gt; \n► Je kunt woordenboeken toevoegen door ze te openen in een bestandsverkenner: &lt;br&gt; \n\t• Dit werkt alleen met &lt;i&gt;inhoud-uris&lt;/i&gt; en niet met &lt;i&gt;bestand-uris&lt;/i&gt;, wat betekent dat het mogelijk niet werkt met sommige bestandsverkenners. &lt;br&gt; &lt;br&gt; \n► Voor gebruikers die handmatige back-ups maken met roottoegang: &lt;br&gt; \n\t• Vanaf Android 7 bevindt het bestand met gedeelde voorkeuren zich niet op de standaardlocatie, omdat de app %s gebruikt. Dit is nodig zodat de instellingen kunnen worden gelezen voordat het apparaat wordt ontgrendeld, bv. bij het opstarten; &lt;br&gt; \n\t• Het bestand bevindt zich in /data/user_de/0/package_id/shared_prefs/ hoewel dit kan afhangen van het apparaat en de Android-versie. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Debug mode / debug APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Druk lang op een suggestie om het bronwoordenboek te tonen. &lt;br&gt; &lt;br&gt; \n► Bij gebruik van een Debug APK, kunt u foutopsporingsinstellingen vinden in de geavanceerde voorkeuren, hoewel het nut beperkt is, behalve voor het dumpen van woordenboeken in het logboek. &lt;br&gt; \n\t• Voor een release-APK moet je meermaals op de versie tikken in &lt;i&gt;Over&lt;/i&gt;, dan kunt u debug-instellingen vinden in&lt;i&gt;Geavanceerde voorkeuren&lt;/i&gt;. &lt;br&gt; \n\t• Bij het inschakelen van &lt;i&gt;Suggestie-informatie tonen&lt;/i&gt;, zullen suggesties enkele kleine cijfers bevatten met een interne score en een bronwoordenboek. &lt;br&gt; &lt;br&gt; \n► In het geval van een applicatiecrash, wordt u gevraagd of u de crashlogboeken wilt wanneer u de instellingen opent. &lt;br&gt; &lt;br&gt; \n► Bij het gebruik van meertalig typen zal de spatiebalk een betrouwbaarheidswaarde tonen die wordt gebruikt voor het bepalen van de momenteel gebruikte taal. &lt;br&gt; &lt;br&gt; \n► Suggesties hebben een aantal kleine cijfers bovenaan met een interne score en een bronwoordenboek (kan worden uitgeschakeld).</string>
     <string name="prefs_always_show_suggestions_summary">Verzoeken van andere apps om suggesties uit te schakelen negeren (kan problemen veroorzaken)</string>
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Functietoetsen</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Functietoetsen (symbolen)</string>
@@ -359,7 +348,6 @@
     <string name="subtype_dag">Dagbani</string>
     <string name="subtype_st">Sesotho</string>
     <string name="prefs_emoji_key_fit">Emoji-toetsgrootte schalen met lettergrootte</string>
-    <string name="backup_restored">Back-up hersteld</string>
     <string name="use_apps_dict">App-namen opzoeken</string>
     <string name="use_apps_dict_summary">Gebruik de namen van geïnstalleerde apps voor suggesties en correcties</string>
     <string name="prefs_emoji_skin_tone_neutral">Neutraal</string>
@@ -376,8 +364,6 @@
     <string name="suggest_emojis">Emoji\'s voorstellen</string>
     <string name="suggest_emojis_summary">Emoji-woordenboek gebruiken in normale suggesties</string>
     <string name="space_swipe_hide_keyboard_entry">Toetsenbord verbergen</string>
-    <string name="about_wiki_link">Ga naar Wiki</string>
-    <string name="about_wiki_link_description">De Wiki kan door elke GitHub-gebruiker worden verbeterd!</string>
     <string name="gesture_data_privacy">Privacy</string>
     <string name="search_field_placeholder">Zoeken</string>
     <string name="gesture_data_info">Waar gaat dit over?</string>
@@ -483,8 +469,6 @@
     <string name="gesture_data_background_gathering_control_message">Onafhankelijk van de instellingen wordt het verzamelen van achtergrondgegevens uitgeschakeld bij gebruik van de incognitomodus. Het is ook uitgeschakeld voor invoervelden die als gevoelig zijn gemarkeerd (wachtwoorden, e-mail of wanneer het invoerveld het toetsenbord vraagt de woorden niet te leren). Alleen woorden die zich in een hoofdwoordenlijst bevinden (ingebouwd of uit de &lt;a href=%5$s&gt;woordenlijstenopslagplaats&lt;/a&gt;) worden verzameld. &lt;br&gt;&lt;br&gt; Met behulp van &lt;i&gt;%1$s&lt;/i&gt; kunt u selecteren in welke apps u het verzamelen van achtergrondgegevens wilt toestaan. De standaardinstelling schakelt elke app uit, met opt-in per app U kunt ervoor kiezen om in plaats daarvan elke app in te schakelen, en opt-out per app Dit doen is handiger, maar zal automatisch het verzamelen van gegevens van nieuw geïnstalleerde apps mogelijk maken. Hierdoor kunnen gegevens worden verzameld die u niet had verwacht. &lt;br&gt;&lt;br&gt; Met &lt;i&gt;%2$s&lt;/i&gt; kunt u specifieke gevoelige woorden uitsluiten. Bij het gebaren van een uitgesloten woord toont het indicatorpictogram nog steeds het gevulde pictogram (\"gegevens die klaarstaan om te worden opgeslagen\"), maar de gegevens worden weggegooid wanneer deze normaal gesproken worden opgeslagen. Alle geblokkeerde woorden die al zijn opgeslagen voordat het woord werd geblokkeerd, worden weggegooid bij het exporteren van gegevens.&lt;br&gt; Merk op dat achtergrondverzameling alleen woorden verzamelt die al in een hoofdwoordenboek staan, dus de enige woorden die u waarschijnlijk moet blokkeren zijn veel voorkomende woorden die kunnen worden gebruikt om u persoonlijk te identificeren, zoals: uw naam, straat, stad, territorium, enz. &lt;br&gt;&lt;br&gt; Wanneer &lt;i&gt;%3$s&lt;/i&gt; is ingeschakeld, worden gegevens alleen opgeslagen als u ervoor kiest dit handmatig te doen met behulp van de &lt;i&gt;%4$s&lt;/i&gt; werkbalktoets (zie hieronder). Als er geen gegevens worden opgeslagen, worden openstaande gegevens verwijderd bij het wijzigen van het invoerveld of het sluiten van het toetsenbord.&lt;br&gt; App- en woorduitsluitingen zijn nog steeds van toepassing in deze modus. &lt;br&gt;&lt;br&gt; De &lt;i&gt;%4$s&lt;/i&gt; werkbalktoets kan worden gebruikt om het verzamelen van gegevens te controleren. Het effect van een pers hangt af van de huidige status: Wanneer achtergrondverzameling is uitgeschakeld, wordt deze ingeschakeld.&lt;br&gt; Een long-press schakelt het verzamelen gedurende vijf minuten uit.&lt;br&gt; U kunt het verzamelen van achtergrondgegevens eerder opnieuw inschakelen met een normale toets. &lt;br&gt; Wanneer &lt;i&gt;%3$s&lt;/i&gt; is ingeschakeld, worden openstaande gegevens opgeslagen.&lt;br&gt; Anders worden hangende gegevens weggegooid.&lt;br&gt;</string>
     <string name="gesture_data_background_gathering_review_message">Met behulp van het &lt;i&gt;%1$s&lt;/i&gt;-scherm kunt u de verzamelde gegevens controleren en filteren, gegevens verwijderen die u als te gevoelig beschouwt en gegevens delen. De knoppen verwijderen en delen werken op de gefilterde gegevens, of op de selectie als u lang indrukken gebruikt om woorden te selecteren. (Merk op dat het \"normale\" deelpictogram buiten het scherm &lt;i&gt;%1$s&lt;/i&gt; alleen gegevens van actieve verzameling zal delen.)&lt;br&gt; De volgorde van gedeelde gegevens is gerandomiseerd, dus niets meer dan de afzonderlijke woorden kunnen worden afgeleid.&lt;br&gt; Als u de volledige gegevens wilt bekijken die zijn opgeslagen voor een gebaar, moet u u kunt het delen met een bestand en het bestand laden in &lt;a href=%2$s&gt;Swipe-O-Scope&lt;a&gt;.</string>
     <string name="prefs_hint_font_scale">Lettertypeschaal voor toetsenhints</string>
-    <string name="about_community_links">Gemeenschapslinks</string>
-    <string name="about_community_links_description">Thema\'s, lay-outeditor, discussies, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="recent_emojis_cleared">Recente emoji\'s gewist</string>

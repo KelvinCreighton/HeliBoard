@@ -122,12 +122,6 @@ Nouveau dictionnaire:
     <string name="number_row">Ligne de chiffres</string>
     <string name="delete_swipe">Balayage sur la touche Effacer</string>
     <string name="delete_swipe_summary">Glissez sur la touche de suppression pour supprimer des parties de texte en une seule fois</string>
-    <string name="backup_restore_title">Sauvegarde et restauration</string>
-    <string name="backup_restore_message">Sauvegarde ou chargement à partir d\'un fichier. Attention : la restauration écrasera les données existantes.</string>
-    <string name="backup_error">Erreur lors de la sauvegarde : %s</string>
-    <string name="restore_error">Erreur lors de la restauration de la sauvegarde : %s</string>
-    <string name="button_backup">Sauvegarder</string>
-    <string name="button_restore">Restaurer</string>
     <string name="secondary_locale">Saisie multilingue</string>
     <string name="ime_settings">Paramètres d\'HeliBoard</string>
     <string name="settings_category_input">Saisie</string>
@@ -195,7 +189,6 @@ Nouveau dictionnaire:
     <string name="select_color_gesture">Saisie gestuelle</string>
     <string name="settings_screen_about">À propos</string>
     <string name="about_github_link">Lien vers GitHub</string>
-    <string name="save_log">Sauvegarder le journal</string>
     <string name="license">Licence Open-source</string>
     <string name="incognito">Forcer le mode incognito</string>
     <string name="theme_style">Style</string>
@@ -225,10 +218,6 @@ Nouveau dictionnaire:
     <string name="settings_screen_appearance">"Apparence"</string>
     <string name="dialog_close">Fermer</string>
     <string name="text_tap_languages">Appuyez sur la langue pour ouvrir les paramètres</string>
-    <string name="hidden_features_title">Description des fonctionnalités cachées</string>
-    <string name="hidden_features_summary">Montre les caractéristiques qui peuvent passer inaperçues</string>
-    <string name="hidden_features_text">stockage protégé de l\'appareil</string>
-    <string name="hidden_features_message">► Un appui long sur les touches épinglées de la barre d\'outils offre des fonctionnalités supplémentaires : &lt;br&gt; \n\t• presse-papiers &amp;#65515; coller &lt;br&gt; \n\t• déplacer à gauche/droite &amp;#65515; mot à gauche/droite &lt;br&gt; \n\t• déplacer vers le haut/bas &amp;#65515; page précédente/suivante &lt;br&gt; \n\t• mot à gauche/droite &amp;#65515; début/fin de ligne &lt;br&gt; \n\t• page précédente/suivante &amp;#65515; début/fin de page &lt;br&gt; \n\t• copier &amp;#65515; couper &lt;br&gt; \n\t• sélectionner le mot &amp;#8596; tout sélectionner &lt;br&gt; \n\t• annuler &amp;#8596; rétablir &lt;br&gt; &lt;br&gt; \n► Un appui long sur les touches de la barre d\'outils de la bande de suggestions les épingle sur celle-ci. &lt;br&gt; &lt;br&gt; \n► Appuyez longuement sur la touche Virgule pour accéder à la vue Presse-papiers, la vue Émojis, le Mode à une main, les Paramètres ou le Changement de langue : &lt;br&gt; \n\t• La vue Émojis et le Changement de langue disparaîtront si vous avez activé la touche correspondante ; &lt;br&gt; \n\t• Pour certaines dispositions, il ne s\'agit pas de la touche Virgule, mais de la touche située à la même position (par ex., la touche « q » pour la disposition Dvorak). &lt;br&gt; &lt;br&gt; \n► Lorsque le mode incognito est activé, aucun mot ne sera appris et aucun émoji ne sera ajouté aux éléments récents. &lt;br&gt; &lt;br&gt; \n► Appuyez sur l\'icône Incognito pour accéder à la barre d\'outils. &lt;br&gt; &lt;br&gt; \n► Saisie par glissement : glissez depuis la touche Maj vers une autre touche pour saisir une seule lettre majuscule : &lt;br&gt; \n\t• Cela fonctionne également pour la touche « ?123 » afin de saisir un seul symbole du clavier des symboles, ainsi que pour les touches associées. &lt;br&gt; &lt;br&gt; \n► Maintenez la touche Maj ou Symbole enfoncée, appuyez sur une ou plusieurs touches, puis relâchez la touche Maj ou Symbole pour revenir au clavier précédent. &lt;br&gt; &lt;br&gt; \n► Appuyez longuement sur une suggestion dans la bande de suggestions pour afficher plus de suggestions ainsi qu\'un bouton de suppression pour retirer cette suggestion. &lt;br&gt; &lt;br&gt; \n► Glissez vers le haut depuis une suggestion pour en afficher d\'autres, et relâchez sur la suggestion de votre choix pour la sélectionner. &lt;br&gt; &lt;br&gt; \n► Appuyez longuement sur un élément de l\'historique du presse-papiers pour l\'épingler (le conserver dans le presse-papiers jusqu\'à ce que vous le désépingliez). &lt;br&gt; &lt;br&gt; \n► Glissez vers la gauche dans la vue presse-papiers pour supprimer un élément (sauf s\'il est épinglé). &lt;br&gt; &lt;br&gt; \n► Sélectionnez du texte et appuyez sur Maj pour basculer entre majuscules, minuscules et majuscule en début de mot. &lt;br&gt; &lt;br&gt; \n► Vous pouvez ajouter des dictionnaires en les ouvrant dans un explorateur de fichiers : &lt;br&gt; \n\t• Cela ne fonctionne qu\'avec les &lt;i&gt;content-uris&lt;/i&gt; et non avec les &lt;i&gt;file-uris&lt;/i&gt;, ce qui signifie que cela peut ne pas fonctionner avec certains explorateurs de fichiers. &lt;br&gt; &lt;br&gt; \n► Pour les utilisateurs effectuant des sauvegardes manuelles avec un accès root : &lt;br&gt; \n\t• À partir d\'Android 7, le fichier des préférences partagées ne se trouve pas à l\'emplacement par défaut, car l\'application utilise %s. Cela est nécessaire pour que les paramètres puissent être lus avant le déverrouillage de l\'appareil, par exemple au démarrage ; &lt;br&gt; \n\t• Le fichier est situé dans /data/user_de/0/package_id/shared_prefs/, bien que cela puisse dépendre de l\'appareil et de la version d\'Android. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Mode débogage / APK de débogage&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Appuyez longuement sur une suggestion pour afficher son dictionnaire source. &lt;br&gt; &lt;br&gt; \n► Lorsque vous utilisez l\'APK de débogage, vous trouverez les Paramètres de débogage dans les Préférences avancées, bien que leur utilité soit limitée, sauf pour exporter les dictionnaires dans les journaux. &lt;br&gt; \n\t• Pour un APK de production, vous devez appuyer plusieurs fois sur la version dans &lt;i&gt;À propos&lt;/i&gt;, puis vous trouverez les paramètres de débogage dans les &lt;i&gt;Préférences avancées&lt;/i&gt;. &lt;br&gt; \n\t• En activant &lt;i&gt;Afficher les infos de suggestion&lt;/i&gt;, les suggestions afficheront de petits chiffres au-dessus indiquant un score interne et le dictionnaire source. &lt;br&gt; &lt;br&gt; \n► En cas de plantage de l\'application, il vous sera demandé si vous souhaitez obtenir les journaux de plantage lors de l\'ouverture des Paramètres. &lt;br&gt; &lt;br&gt; \n► Lors de l\'utilisation de la saisie multilingue, la barre d\'espace affichera un indice de confiance utilisé pour déterminer la langue actuellement utilisée. &lt;br&gt; &lt;br&gt; \n► Les suggestions afficheront de petits chiffres au-dessus indiquant un score interne et le dictionnaire source (peut être désactivé).</string>
     <string name="use_personalized_dicts_summary">"Améliore les suggestions en fonction des messages et des données saisies"</string>
     <string name="label_go_key">"Accès"</string>
     <string name="label_next_key">"Suiv."</string>
@@ -357,7 +346,6 @@ Nouveau dictionnaire:
     <string name="subtype_dag">Dagbani</string>
     <string name="subtype_st">Sesotho</string>
     <string name="prefs_emoji_key_fit">Ajuster la taille des touches emoji à la taille de la police</string>
-    <string name="backup_restored">Sauvegarde restaurée</string>
     <string name="use_apps_dict">Rechercher les noms des applications</string>
     <string name="use_apps_dict_summary">Utiliser les noms des applications installées pour les suggestions et les corrections</string>
     <string name="prefs_emoji_skin_tone_neutral">Neutre</string>
@@ -374,8 +362,6 @@ Nouveau dictionnaire:
     <string name="suggest_emojis_summary">Utiliser le dictionnaire d\'emojis dans les suggestions normales</string>
     <string name="suggest_emojis">Suggérer des émojis</string>
     <string name="space_swipe_hide_keyboard_entry">Masquer le clavier</string>
-    <string name="about_wiki_link_description">Le Wiki peut être amélioré par n\'importe quel utilisateur de GitHub !</string>
-    <string name="about_wiki_link">Accéder au Wiki</string>
     <string name="save_subtype_per_app">Mémoriser la langue par application</string>
     <string name="subtype_khipro_bn">%s (Khipro)</string>
     <string name="clipboard_history_pinned_first">Afficher les éléments épinglés en haut</string>
@@ -481,8 +467,6 @@ Nouveau dictionnaire:
     <string name="gesture_data_no_known_dict">La collecte de données en arrière-plan ne récupère que les mots provenant de dictionnaires intégrés ou disponibles dans le &lt;a href=%s&gt;référentiel de dictionnaires&lt;/a&gt;. Actuellement, vous n\'avez aucun dictionnaire de ce type activé.</string>
     <string name="gesture_data_swipe_o_scope">Outil pour visualiser les données gestuelles : &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="prefs_hint_font_scale">Taille de police des infobulles</string>
-    <string name="about_community_links">Liens communautaires</string>
-    <string name="about_community_links_description">Thèmes, éditeur de mise en page, discussions, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Pavé directionnel</string>
     <string name="recent_emojis_cleared">Émojis récents effacés</string>

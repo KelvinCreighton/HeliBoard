@@ -2,6 +2,7 @@
 package helium314.keyboard.latin.profiles
 
 import android.content.SharedPreferences
+import androidx.annotation.Keep
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import java.util.Collections
 import java.util.WeakHashMap
@@ -16,12 +17,12 @@ internal class ProfilePrefs(private val global: SharedPreferences, profile: Shar
     // weak, like in the implementation of Android
     private val listeners = Collections.newSetFromMap(WeakHashMap<OnSharedPreferenceChangeListener, Boolean>())
 
-    // Android only keeps weak references to these, so they need to be fields
-    private val profileListener = OnSharedPreferenceChangeListener { prefs, key ->
+    // Android only keeps weak references to these, so they need to be fields. R8 removes fields that are never read: hence Keep
+    @field:Keep private val profileListener = OnSharedPreferenceChangeListener { prefs, key ->
         // the check is for changes that were still on their way when the profile was switched
         if (prefs === this.profile && (key == null || !Profiles.isGlobal(key))) notifyListeners(key)
     }
-    private val globalListener = OnSharedPreferenceChangeListener { _, key ->
+    @field:Keep private val globalListener = OnSharedPreferenceChangeListener { _, key ->
         if (key != null && Profiles.isGlobal(key)) notifyListeners(key)
     }
 

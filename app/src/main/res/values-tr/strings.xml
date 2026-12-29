@@ -125,12 +125,7 @@
     <string name="disable_personalized_dicts_message">Uyarı: Bu ayarı devre dışı bırakmak öğrenilmiş verileri temizler</string>
     <string name="prefs_always_show_suggestions">Her zaman önerileri göster</string>
     <string name="language_switch_key_switch_both">İkisini de değiştir</string>
-    <string name="button_backup">Yedekle</string>
-    <string name="backup_restore_title">Yedekle ve geri yükle</string>
-    <string name="backup_error">Yedekleme hatası: %s</string>
-    <string name="restore_error">Yedeklemeyi yüklerken hata: %s</string>
     <string name="switch_language">Dili değiştir</string>
-    <string name="button_restore">Geri yükle</string>
     <string name="secondary_locale">Çok dilli yazma</string>
     <string name="language_and_layouts_title">Diller ve Düzenler</string>
     <string name="more_autocorrect">Daha fazla otomatik düzeltme</string>
@@ -197,8 +192,6 @@
     <string name="show_popup_keys_title">Açılır pencerede aksanlı daha fazla harf göster</string>
     <string name="show_popup_keys_normal">Klavye dillerinde tanımlanan varyantları göster</string>
     <string name="localized_number_row_summary">Latin sayıları yerine yerel olanı tercih et</string>
-    <string name="hidden_features_summary">Fark edilmeyebilecek özellikleri göster</string>
-    <string name="hidden_features_text">cihaz korumalı depolama</string>
     <string name="close_history" tools:keep="@string/close_history">Pano geçmişini kapat</string>
     <string name="clipboard_toolbar_keys">Pano araç çubuğu tuşlarını seç</string>
     <string name="button_title_add_custom_layout">Özel düzen ekle</string>
@@ -222,8 +215,6 @@
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Kahverengi</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">Menekşe</string>
     <string name="select_color_accent">Vurgu</string>
-    <string name="hidden_features_title">Gizli özelliklerin açıklaması</string>
-    <string name="hidden_features_message">► Sabitlenmiş araç çubuğu tuşlarına uzun basmak ek işlevsellik sağlar: &lt;br&gt; \n\t• panoya kopyala &amp;#65515; yapıştır &lt;br&gt; \n\t• sola/sağa hareket et &amp;#65515; kelime sola/sağa &lt;br&gt; \n\t• yukarı/aşağı hareket et &amp;#65515; sayfa yukarı/aşağı &lt;br&gt; \n\t• kelime sola/sağa &amp;#65515; satır başı/sonu &lt;br&gt; \n\t• sayfa yukarı/aşağı &amp;#65515; sayfa başı/sonu &lt;br&gt; \n\t• kopyala &amp;#65515; kes &lt;br&gt; \n\t• kelime seç &amp;#8596; tümünü seç &lt;br&gt; \n\t• geri al &amp;#8596; yinele &lt;br&gt; &lt;br&gt; \n► Öneri şeridi araç çubuğundaki tuşlara uzun basmak, onları öneri şeridine sabitler. &lt;br&gt; &lt;br&gt; \n► Virgül tuşuna uzun basarak Pano Görünümü, Emoji Görünümü, Tek El Modu, Ayarlar veya Dil Değiştir\'e erişebilirsin: &lt;br&gt; \n\t• Emoji Görünümü ve Dil Değiştir, ilgili tuşu etkinleştirdiysen kaybolur; &lt;br&gt; \n\t• Bazı düzenler için bu, Virgül tuşu değil, aynı konumdaki başka bir tuş olabilir (örneğin, Dvorak düzeninde bu tuş \'q\'dur). &lt;br&gt; &lt;br&gt; \n► Gizli mod etkinleştirildiğinde, hiçbir kelime öğrenilmeyecek ve son eklenen emojilere yeni bir emoji eklenmeyecektir. &lt;br&gt; &lt;br&gt; \n► Gizli mod simgesine basarak araç çubuğuna erişebilirsin. &lt;br&gt; &lt;br&gt; \n► Kaydırmalı tuş girişi: Shift tuşundan başka bir tuşa kaydırarak tek bir büyük harf yazabilirsin: &lt;br&gt; \n\t• Bu, ayrıca \'123\' tuşu için semboller klavyesinden tek bir sembol yazmak ve ilgili tuşlar için de çalışır. &lt;br&gt; &lt;br&gt; \n► Shift veya sembol tuşunu basılı tut, bir veya daha fazla tuşa bas ve ardından önceki klavyeye dönmek için Shift veya sembol tuşunu bırak. &lt;br&gt; &lt;br&gt; \n► Öneri şeridindeki bir öneriye uzun basarak daha fazla öneriyi ve bu öneriyi kaldırmak için bir silme düğmesini gösterir. &lt;br&gt; &lt;br&gt; \n► Bir öneriye yukarı kaydırarak daha fazla öneriyi aç ve seçmek için öneri üzerinde bırak. &lt;br&gt; &lt;br&gt; \n► Pano geçmişindeki bir girdiye uzun basarak onu sabitleyebilirsin (sabitlediğin sürece panoda kalır). &lt;br&gt; &lt;br&gt; \n► Pano görünümünde bir girdiyi kaldırmak için sola kaydır (sabitlediğin sürece hariç). &lt;br&gt; &lt;br&gt; \n► Metni seç ve büyük/küçük harflerini değiştirmek için Shift tuşuna bas. &lt;br&gt; &lt;br&gt; \n► Sözlükleri bir dosya gezgini ile açarak ekleyebilirsin: &lt;br&gt; \n\t• Bu yalnızca &lt;i&gt;content-uris&lt;/i&gt; ile çalışır, &lt;i&gt;file-uris&lt;/i&gt; ile çalışmaz, yani bazı dosya gezginlerinde çalışmayabilir. &lt;br&gt; &lt;br&gt; \n► Kök erişimiyle manuel yedekleme yapan kullanıcılar için: &lt;br&gt; \n\t• Android 7\'den başlayarak, paylaşılan tercih dosyası varsayılan konumda değildir, çünkü uygulama %s kullanmaktadır. Bu, cihaz kilitlenmeden önce, örneğin açılışta, ayarların okunabilmesi için gereklidir; &lt;br&gt; \n\t• Dosya /data/user_de/0/package_id/shared_prefs/ konumunda bulunur, ancak bu cihaz ve Android sürümüne bağlı olarak değişebilir. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Hata ayıklama modu / hata ayıklama APK\'sı&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Bir öneriye uzun basarak kaynak sözlüğü göster. &lt;br&gt; &lt;br&gt; \n► Hata ayıklama APK\'sı kullanırken, Gelişmiş Tercihler içinde Hata Ayıklama Ayarlarını bulabilirsin, ancak bu yalnızca sözlükleri günlüğe dökmek için sınırlı fayda sağlar. &lt;br&gt; \n\t• Yayın APK\'sı için, &lt;i&gt;Hakkında&lt;/i&gt; kısmındaki sürüme birkaç kez dokunman gerekir, ardından Gelişmiş Tercihler içinde hata ayıklama ayarlarını bulabilirsin. &lt;br&gt; \n\t• &lt;i&gt;Öneri bilgilerini göster&lt;/i&gt; etkinleştirildiğinde, önerilerin üzerinde bazı iç puan ve kaynak sözlük gösteren küçük sayılar olacaktır. &lt;br&gt; &lt;br&gt; \n► Bir uygulama çökmesi durumunda, Ayarları açtığında çökme günlüklerini isteyip istemediğin sorulacaktır. &lt;br&gt; &lt;br&gt; \n► Çok dilli yazım kullanırken, boşluk tuşu şu anda kullanılan dili belirlemek için kullanılan bir güven değerini gösterir. &lt;br&gt; &lt;br&gt; \n► Önerilerin üzerinde bazı iç puan ve kaynak sözlük gösteren küçük sayılar olacaktır (devre dışı bırakılabilir).</string>
     <string name="show_vertical_space_swipe">Dikey boşluk çubuğu kaydırma hareketi</string>
     <string name="action_none">Yok</string>
     <string name="space_swipe_move_cursor_entry">İmleci taşı</string>
@@ -248,7 +239,6 @@
     <string name="about_github_link">GitHub\'da görüntüle</string>
     <string name="select_color_suggestion">Öneri şeridi metni</string>
     <string name="settings_screen_about">Hakkında</string>
-    <string name="save_log">Günlüğü kaydet</string>
     <string name="license">Açık kaynak lisansı</string>
     <string name="gnu_gpl">GNU Genel Kamu Lisansı v3.0</string>
     <string name="select_color_key_background">Tuş arka planı</string>
@@ -302,7 +292,6 @@
     <string name="url_detection_title">Bağlantı tespiti</string>
     <string name="prefs_always_show_suggestions_summary">Diğer uygulamaların önerileri devre dışı bırakma isteklerini göz ardı et (sorunlara neden olabilir)</string>
     <string name="settings_screen_appearance">Görünüm</string>
-    <string name="backup_restore_message">Kaydet yada dosyadan yükle. Uyarı: geri yükleme mevcut verilerin üzerine yazacaktır</string>
     <string name="no_dictionary_message">"Sözlük olmadan yalnızca daha önce girdiğin metin için öneriler alırsın.&lt;br&gt;
 \n        %1$s sözlüklerini indirebilir veya \"%2$s\" için bir sözlüğün doğrudan %3$s indirilip indirilemeyeceğini kontrol edebilirsin."</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Sayı satırı</string>
@@ -344,7 +333,6 @@
     <string name="suggest_emojis_summary">Normal önerilerde emoji sözlüğünü kullanın</string>
     <string name="landscape">Yatay</string>
     <string name="backspace_reverts_autocorrect">Sil tuşu otomatik düzeltmeyi geri alır</string>
-    <string name="backup_restored">Yedekleme geri yüklendi</string>
     <string name="locales_with_dict">Sözlükleri olan diller</string>
     <string name="show_tld_popup_keys_summary">URL\'leri ve e-posta adreslerini yazarken nokta tuşunun açılır pencerelerini üst düzey alan adlarıyla değiştirin</string>
     <string name="toolbar_mode_expandable">Araç çubuğu tuşları ve öneriler</string>
@@ -359,8 +347,6 @@
     <string name="get_colors_message">%s içinde renkleri bulabilir ve paylaşabilirsiniz.</string>
     <string name="get_layouts_message">%s içinde düzenleri bulabilir ve paylaşabilirsiniz.</string>
     <string name="discussion_section_link">tartışma bölümü</string>
-    <string name="about_wiki_link">Wiki\'ye git</string>
-    <string name="about_wiki_link_description">Wiki, herhangi bir GitHub kullanıcısı tarafından geliştirilebilir!</string>
     <string name="label_stop_onehanded_mode_key" tools:keep="@string/label_stop_onehanded_mode_key">Tek elle modunu sonlandır</string>
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Tek elle kullanım modunu yeniden boyutlandır</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Ses girişi devre dışı</string>
@@ -403,8 +389,6 @@
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Yön tuşları</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Eylem tuşlu emoji alt satırı</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Eylem tuşlu pano alt satırı</string>
-    <string name="about_community_links">Topluluk bağlantıları</string>
-    <string name="about_community_links_description">Temalar, düzen editörü, tartışmalar, …</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Sıfır genişlikli bağlantı önleyici eleman</string>
     <string name="space_swipe_touchpad_mode_entry">Dokunmatik yüzey modu</string>
     <string name="touchpad_sensitivity">Dokunmatik yüzey hassasiyeti</string>

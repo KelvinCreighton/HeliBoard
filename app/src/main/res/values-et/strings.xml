@@ -133,14 +133,8 @@
     <string name="enable_clipboard_history_summary">Kui see eelistus pole kasutusel, siis lõikelaua klahv asetab selle, mis lõikelaual parasjagu leidub</string>
     <string name="clipboard_history_retention_time">Lõikelaua ajaloo salvestamise aeg</string>
     <string name="enable_clipboard_history">Luba lõikelaua ajaloo salvestamine</string>
-    <string name="backup_restore_title">Varundamine ja taastamine</string>
-    <string name="backup_error">Varunduse viga: %s</string>
-    <string name="button_backup">Tee varukoopia</string>
     <string name="secondary_locale">Kirjutamine mitmes keeles</string>
     <string name="switch_language">Vaheta keelt</string>
-    <string name="backup_restore_message">Salvesta varukoopia faili ja taasta sealt. Hoiatus: taastamisel varasemad andmed kirjutatakse üle</string>
-    <string name="restore_error">Viga varukoopiast taastamisel: %s</string>
-    <string name="button_restore">Taasta</string>
     <string name="suggest_clipboard_content">Kasuta lõikelaua sisu soovitusena</string>
     <string name="suggest_clipboard_content_summary">Näita soovitusena viimasena lõikelauale kopeeritud sisu</string>
     <string name="disable_personalized_dicts_message">Hoiatus: selle eelistuse väljalülitamisel meeldejäetud ja õpitud andmed kustutatakse</string>
@@ -225,8 +219,6 @@
     <string name="subtype_generic_student">%s (Õpilaste)</string>
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Funktsiooniklahvid</string>
     <string name="subtype_generic_sebeolsik_final">%s (Sebeolsiku lõppvariant)</string>
-    <string name="hidden_features_title">Peidetud funktsionaalsuse kirjeldus</string>
-    <string name="hidden_features_text">seadme turvatud andmekogu</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Funktsiooniklahvid (sümbolid)</string>
     <string name="layout_phone" tools:keep="@string/layout_phone">Telefon</string>
     <string name="auto_show_toolbar">Näita tööriistariba automaatselt</string>
@@ -279,13 +271,11 @@
     <string name="select_color_accent">Aktsentvärv</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Pruun</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Mets</string>
-    <string name="hidden_features_summary">Näita funktsionaalsusi, mida niisama ei märka</string>
     <string name="switch_keyboard_after">Vaheta põhiklahvistikule peale…</string>
     <string name="after_clip">Valides kirje lõikelaua ajaloost</string>
     <string name="after_emoji">Valides emojide vaatest emoji</string>
     <string name="after_symbol_and_space">Vajutades sümbolites vaates sisestusklahvi või tühikuklahvi peale muid klahve</string>
     <string name="theme_name_dynamic" tools:keep="@string/theme_name_dynamic">Dünaamilised värvid</string>
-    <string name="hidden_features_message">► Tööriistaribale kinnitatud klahvide pikalt vajutamine võimaldab kasutada lisafunktsionaalsust: &lt;br&gt;\n• lõikelaud ￫ kleebi &lt;br&gt;\n• liiguta vasakule/paremale ￫ sõna vasakule/paremale &lt;br&gt;\n• liiguta üles/alla ￫ lehekülg üles/alla &lt;br&gt;\n• sõna vasakule/paremale ￫ rea algus/lõpp &lt;br&gt;\n• lehekülg üles/alla ￫ lehekülje algus/lõpp &lt;br&gt;\n• kopeeri ￫ lõika &lt;br&gt;\n• vali sõna ↔ vali kõik &lt;br&gt;\n• võta tagasi ↔ tee uuesti &lt;br&gt; &lt;br&gt;\n► Soovitusriba tööriistaribal olevate klahvide pikalt vajutamine kinnitab need soovitusribale. &lt;br&gt; &lt;br&gt;\n► Vajuta pikalt komaklahvi, et avada lõikelaua vaade, emojivaade, ühe käe režiim, seadistused või keele vahetamine: &lt;br&gt;\n• emojivaade ja keele vahetamine kaovad, kui vastav klahv on lubatud; &lt;br&gt;\n• mõne paigutuse puhul ei ole see komaklahv, vaid samas asukohas olev klahv (nt Dvoraki paigutuses on see „q”). &lt;br&gt; &lt;br&gt;\n► Kui inkognito režiim on lubatud, ei õpita uusi sõnu ega lisata emojisid hiljutiste hulka. &lt;br&gt; &lt;br&gt;\n► Vajuta inkognito ikooni, et avada tööriistariba. &lt;br&gt; &lt;br&gt;\n► Viipamisegasisestus: viipa Shift-klahvilt teisele klahvile, et sisestada üks suurtäht: &lt;br&gt;\n• see toimib ka klahviga „?123”, et sisestada üks sümbol sümbolite klaviatuurilt, ning seotud klahvidega. &lt;br&gt; &lt;br&gt;\n► Hoia Shift- või sümboliklahvi all, vajuta ühte või mitut klahvi ning vabasta siis Shift- või sümboliklahv, et naasta eelmisele klahvistikule. &lt;br&gt; &lt;br&gt;\n► Vajuta soovitusribal soovitust pikalt, et näha rohkem soovitusi ja kustutamisnuppu selle soovituse eemaldamiseks. &lt;br&gt; &lt;br&gt;\n► Viipa soovituselt üles, et avada rohkem soovitusi, ning vabasta soovituse peal selle valimiseks. &lt;br&gt; &lt;br&gt;\n► Vajuta lõikelaua ajaloo kirjet pikalt, et see kinnitada (hoida seda lõikelaual kuni kinnituse eemaldamiseni). &lt;br&gt; &lt;br&gt;\n► Viipa lõikelaua vaates vasakule, et kirje eemaldada (välja arvatud juhul, kui see on kinnitatud). &lt;br&gt; &lt;br&gt;\n► Vali tekst ja vajuta Shift-klahvi, et vahetada suurtähtede, väiketähtede ja sõnade algustähtede suureks tegemise vahel. &lt;br&gt; &lt;br&gt;\n► Sõnastikke saad lisada, avades need failihalduris: &lt;br&gt;\n• see toimib ainult &lt;i&gt;content-uri&lt;/i&gt;-dega, mitte &lt;i&gt;file-uri&lt;/i&gt;-dega, mis tähendab, et mõne failihalduriga ei pruugi see töötada. &lt;br&gt; &lt;br&gt;\n► Kasutajatele, kes teevad käsitsi varukoopiaid root-juurdepääsuga: &lt;br&gt;\n• alates Android 7-st ei asu jagatud eelistuste fail vaikimisi asukohas, kuna rakenduses on kasutusel %s. See on vajalik, et seadistusi saaks lugeda enne seadme avamist, näiteks käivitamisel; &lt;br&gt;\n• fail asub kaustas /data/user_de/0/package_id/shared_prefs/, kuid see võib sõltuda seadmest ja Androidi versioonist. &lt;br&gt; &lt;br&gt;\n&lt;i&gt;&lt;b&gt;Silumisrežiim / debug APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt;\n► Vajuta soovitust pikalt, et näha lähte-sõnastikku. &lt;br&gt; &lt;br&gt;\n► Silimisrežiimis APK kasutamisel leiad silumisseadistused täpsemate eelistuste alt, kuigi nende kasulikkus on piiratud, välja arvatud sõnastike logisse väljastamine. &lt;br&gt;\n• põhiversiooni APK puhul tuleb mitu korda vajutada menüüs &lt;i&gt;Teave&lt;/i&gt; olevale versiooninumbrile, seejärel leiad silumisseadistused menüüst &lt;i&gt;Täiendavad eelistused&lt;/i&gt;. &lt;br&gt;\n• kui lubad valiku &lt;i&gt;Näita soovituste infot&lt;/i&gt;, kuvatakse soovituste kohal väikesed numbrid, mis näitavad sisemist skoori ja lähte-sõnastikku. &lt;br&gt; &lt;br&gt;\n► Rakenduse kokkujooksmise korral küsitakse seadistuste avamisel, kas soovid krahhiloge. &lt;br&gt; &lt;br&gt;\n► Mitmekeelse sisestuse kasutamisel näitab tühikuklahv usaldusväärtuse väärtust, mida kasutatakse hetkel aktiivse keele määramiseks. &lt;br&gt; &lt;br&gt;\n► Soovituste kohal kuvatakse väikesed numbrid, mis näitavad sisemist skoori ja lähte-sõnastikku (saad selle ka keelata).</string>
     <string name="subtype_xdq">Kaitagi</string>
     <string name="dialog_close">Sulge</string>
     <string name="all_colors_warning">See seadistus näitab kõiki rakenduse sisemises töövoos kasutatavaid värve. Värvide loend võib suvalisel ajal muutuda. Vaikimisi värv tuletatakse tavavärvidest ja värvide nimed ei ole tõlgitud.</string>
@@ -309,7 +299,6 @@
     <string name="select_color_key">Klahvi tekst</string>
     <string name="select_color_key_hint">Klahvi vihje tekst</string>
     <string name="select_color_spacebar_background">Tühikuklahvi taust</string>
-    <string name="save_log">Salvesta logi</string>
     <string name="license">Avatud lähtekoodi litsents</string>
     <string name="gnu_gpl">GNU Üldine Avalik Litsents - versioon 3.0</string>
     <string name="settings_screen_appearance">Välimus</string>
@@ -352,7 +341,6 @@
     <string name="subtype_dag">dagbani</string>
     <string name="subtype_st">sotho</string>
     <string name="prefs_emoji_key_fit">Kohenda emoji klahvi suurust tavateksti klahvide suuruste järgi</string>
-    <string name="backup_restored">Varukoopiast taastamine õnnestus</string>
     <string name="use_apps_dict">Otsi välja rakenduste nimed</string>
     <string name="use_apps_dict_summary">Otsi soovituste ja paranduste jaoks välja paigaldatud rakenduste nimed</string>
     <string name="prefs_emoji_skin_tone">Emoji vaikimisi taustavärv</string>
@@ -369,8 +357,6 @@
     <string name="suggest_emojis">Soovita emojisid</string>
     <string name="suggest_emojis_summary">Kasuta tavaliste soovituste jaoks emojide sõnastikku</string>
     <string name="space_swipe_hide_keyboard_entry">Peida klahvistik</string>
-    <string name="about_wiki_link_description">Iga GitHubi kasutaja võib viki importida!</string>
-    <string name="about_wiki_link">Ava viki leht</string>
     <string name="clipboard_history_pinned_first">Näita esiletõstetud objekte ülal</string>
     <string name="save_subtype_per_app">Jäta kasutatud keel meelde rakendusekohaselt</string>
     <string name="subtype_khipro_bn">%s (khipro)</string>
@@ -476,8 +462,6 @@
     <string name="gesture_data_background_gathering_review_message">Kasitades &lt;i&gt;%1$s&lt;/i&gt;-vaadet saad kogutud andmeid vaadata ja filtreerida, kustutada andmeid, mida pead jagamiseks liiga delikaatseks. Kustutamis- ja jagamisnupud toimivad filtreeritud andmete puhul või valiku puhul, kui kasutad sõnade valimiseks pikka vajutust. (Pand tähele, et „tavaline“ jagamisikoon väljaspool &lt;i&gt;%1$s&lt;/i&gt; vaadet jagab ainult aktiivse kogumise andmeid.)&lt;br&gt; Jagatud andmete järjekord on juhuslik, seega ei ole võimalik järeldada midagi enamat kui üksikuid sõnu. &lt;br&gt; Kui soovid vaadata viipe kohta salvestatud täielikke andmeid, saad need jagada failina ja laadida faili &lt;a href=%2$s&gt;Swipe-O-Scope\'i&lt;a&gt; teenusesse.</string>
     <string name="gesture_data_background_gathering_control_message">Sõltumata seadistustest on taustal andmete kogumine privaatses režiimis keelatud. See on keelatud ka delikaatseks märgitud sisestusväljade puhul (salasõnad, e-post või juhul, kui sisestusväli nõuab, et klahvistik sõnu ei õpiks). Kogutakse ainult neid sõnu, mis on peamises sõnastikus (sisseehitatud või pärit &lt;a href=%5$s&gt;sõnastike hoidlast&lt;/a&gt;). &lt;br&gt;&lt;br&gt; Kasutades &lt;i&gt;%1$s&lt;/i&gt; saad valida, millistes rakendustes soovid lubada andmete kogumist taustal. Vaikeseadistused keelavad kõik rakendused, kusjuures iga rakenduse puhul tuleb andmete kogumine eraldi lubada. Võid toimida ka teistpidi - valid, et lubad kõik rakendused ja keelad need, kus sa seda ei soovi. See on mugavam, kuid lubab automaatselt andmete kogumist ka äsja paigaldatud rakendustest. See võib põhjustada ootamatut andmekogumist. &lt;br&gt;&lt;br&gt; &lt;i&gt;%2$s&lt;/i&gt; abil saad välistada teatud delikaatsed sõnad. Kui viipad välistatud sõnaga, näitab indikaatori ikoon endiselt täidetud ikooni („andmed ootavad salvestamist“), kuid andmed tegelikult salvestamise asemel kustutatakse. Kõik blokeeritud sõnad, mis on juba enne sõna blokeerimist salvestatud, kustutatakse andmete eksportimisel ära. &lt;br&gt; Pane tähele, et taustal kogutakse ainult sõnu, mis on juba põhisõnastikus, seega on ainsad sõnad, mida sa tõenäoliselt blokeerima pead, tavalised sõnad, mida võidakse kasutada sinu isiku tuvastamiseks, nagu: sinu nimi, tänav, linn, piirkond jne. &lt;br&gt;&lt;br&gt; Kui &lt;i&gt;%3$s&lt;/i&gt; on sisse lülitatud, salvestatakse andmed ainult siis, kui teed seda käsitsi tööriistariba nupu &lt;i&gt;%4$s&lt;/i&gt; abil (vt allpool). Kui andmeid ei salvestata, kustutatakse ootele jäänud andmed sisestusvälja vahetamisel või klaviatuuri sulgemisel. &lt;br&gt; Selles režiimis kehtivad endiselt rakenduste ja sõnade välistused. &lt;br&gt;&lt;br&gt; Tööriistariba nuppu &lt;i&gt;%4$s&lt;/i&gt; saad kasutada andmete kogumise juhtimiseks. Nupu vajutamise mõju sõltub hetkeolukorrast: kui taustal kogumine on keelatud, lülitatakse see sisse.&lt;br&gt; Pikk vajutus lülitab kogumise viieks minutiks välja.&lt;br&gt; Saad taustal andmete kogumise varem uuesti sisse lülitada tavalise nupuvajutusega.&lt;br&gt; Kui &lt;i&gt;%3$s&lt;/i&gt; on sisse lülitatud, salvestatakse ootel olevad andmed.&lt;br&gt; Muidu kustutatakse ootel olevad andmed ära.&lt;br&gt;</string>
     <string name="prefs_hint_font_scale">Soovituste kirjatüüpide mõõtkava</string>
-    <string name="about_community_links">Kogukonna lingid</string>
-    <string name="about_community_links_description">Kujundused, klahvipaigutused, arutelud, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Suunaklahvistik</string>
     <string name="recent_emojis_cleared">Hiljutikasutatud emojid on eemaldatud</string>

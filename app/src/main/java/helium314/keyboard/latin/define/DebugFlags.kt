@@ -59,7 +59,7 @@ $stackTrace
 Last log:
 ${Log.getLog(100).joinToString("\n")}
 """)
-        defaultUncaughtExceptionHandler!!.uncaughtException(t, e)
+        defaultUncaughtExceptionHandler?.uncaughtException(t, e) // there is none in unit tests
     }
 
     private fun writeCrashReportToFile(text: String) {

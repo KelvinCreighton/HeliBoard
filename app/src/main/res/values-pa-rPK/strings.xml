@@ -54,8 +54,6 @@
     <string name="android_spell_checker_settings">‫HeliBoard لفظ جوڑ دیاں سیٹنگاں‬</string>
     <string name="subtype_es_US">سپینی (امریکی)</string>
     <string name="subtype_en_US">انگریزی (امریکی)</string>
-    <string name="button_restore">بحال کرو</string>
-    <string name="button_backup">بیک اپ کرو</string>
     <string name="right" tools:keep="@string/right">سجے</string>
     <string name="up" tools:keep="@string/up">اپر</string>
     <string name="down" tools:keep="@string/down">ہیٹھاں</string>

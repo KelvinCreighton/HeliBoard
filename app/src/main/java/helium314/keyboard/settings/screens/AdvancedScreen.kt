@@ -23,7 +23,9 @@ import helium314.keyboard.settings.preferences.Preference
 import helium314.keyboard.settings.SettingsDestination
 import helium314.keyboard.settings.preferences.SliderPreference
 import helium314.keyboard.settings.preferences.SwitchPreference
-import helium314.keyboard.settings.preferences.BackupRestorePreference
+import helium314.keyboard.settings.SettingsMap
+import helium314.keyboard.settings.preferences.LoadBackupPreference
+import helium314.keyboard.settings.preferences.SaveBackupPreference
 import helium314.keyboard.settings.preferences.TextInputPreference
 
 @SuppressLint("ApplySharedPref")
@@ -111,8 +113,11 @@ fun createAdvancedSettings(context: Context) = listOf(
     Setting(context, Settings.PREF_ABC_AFTER_CLIP, R.string.settings_abc_after_clip, R.string.settings_abc_after_clip_summary) {
         SwitchPreference(it, Defaults.PREF_ABC_AFTER_EMOJI)
     },
-    Setting(context, SettingsWithoutKey.BACKUP_RESTORE, R.string.backup_restore_title) {
-        BackupRestorePreference(it)
+    Setting(context, SettingsWithoutKey.BACKUP_SAVE, R.string.backup_save) { SaveBackupPreference(it) },
+    Setting(context, SettingsWithoutKey.BACKUP_LOAD, R.string.backup_load, R.string.backup_load_summary) { LoadBackupPreference(it) },
+    Setting(context, SettingsWithoutKey.PHYSICAL_KEYBOARD, R.string.settings_group_physical_keyboard, R.string.physical_keyboard_summary) {
+        Preference(name = it.title, description = it.description,
+            onClick = { SettingsDestination.navigateTo(SettingsDestination.Page + SettingsMap.PHYSICAL_KEYBOARD) }) { NextScreenIcon() }
     },
     Setting(context, Settings.PREF_TIMESTAMP_FORMAT, R.string.timestamp_format_title) { setting ->
         TextInputPreference(setting, Defaults.PREF_TIMESTAMP_FORMAT, stringResource(R.string.timestamp_description)) { checkTimestampFormat(it) }

@@ -187,20 +187,6 @@
     <string name="delete_swipe_letters">Letters</string>
     <!-- "delete_swipe" option to delete entire words by swiping. -->
     <string name="delete_swipe_words">Words</string>
-    <!-- Preferences item and dialog title for backup and restore -->
-    <string name="backup_restore_title">Backup and restore</string>
-    <!-- Message for backup and restore dialog -->
-    <string name="backup_restore_message">Save or load from file. Warning: restore will overwrite existing data</string>
-    <!-- Error message for backup -->
-    <string name="backup_error">Backup error: %s</string>
-    <!-- Error message for restore, %s is replaced by the error message -->
-    <string name="restore_error">Error restoring the backup: %s</string>
-    <!-- backup button -->
-    <string name="button_backup">Backup</string>
-    <!-- restore button -->
-    <string name="button_restore">Restore</string>
-    <!-- Message when backup is restored successfully -->
-    <string name="backup_restored">Backup restored</string>
     <!-- Preferences item for format for timestamp keycode -->
     <string name="timestamp_format_title">Date and time format of the timestamp key</string>
     <!-- Message in preferences how to get timestamp key -->
@@ -717,16 +703,7 @@ New dictionary:
     <string name="version">Version</string>
     <!-- github repo link for about screen -->
     <string name="about_github_link">View on GitHub</string>
-    <!-- link to the wiki for about screen -->
-    <string name="about_wiki_link">Go to Wiki</string>
-    <!-- description for wiki link -->
-    <string name="about_wiki_link_description">The Wiki can be improved by any GitHub user!</string>
-    <!-- links to community stuff -->
-    <string name="about_community_links">Community links</string>
-    <!-- description for about_community_links -->
-    <string name="about_community_links_description">Themes, layout editor, discussions, …</string>
-    <!-- preference title for saving the log to a file -->
-    <string name="save_log">Save log</string>
+    <string name="about_github_summary">Source code of HeliBoard, which this keyboard is based on</string>
     <!-- license for about screen-->
     <string name="license">Open-source license</string>
     <!-- license link for about screen-->
@@ -741,49 +718,6 @@ New dictionary:
     <string name="settings_screen_appearance">Appearance</string>
     <!-- Settings screen title for toolbar preferences -->
     <string name="settings_screen_toolbar">Toolbar</string>
-    <!-- Hidden features title -->
-    <string name="hidden_features_title">Description of hidden features</string>
-    <!-- Hidden features summary -->
-    <string name="hidden_features_summary">Show features that may go unnoticed</string>
-    <!-- Title of the link to the web page inserted into messages -->
-    <string name="hidden_features_text">device protected storage</string>
-    <!-- Hidden features text (might get removed in the future) -->
-    <string name="hidden_features_message">► Long-pressing pinned toolbar keys results in additional functionality: &lt;br&gt;
-\n\t• clipboard &amp;#65515; paste &lt;br&gt;
-\n\t• move left/right &amp;#65515; word left/right &lt;br&gt;
-\n\t• move up/down &amp;#65515; page up/down &lt;br&gt;
-\n\t• word left/right &amp;#65515; line start/end &lt;br&gt;
-\n\t• page up/down &amp;#65515; page start/end &lt;br&gt;
-\n\t• copy &amp;#65515; cut &lt;br&gt;
-\n\t• select word &amp;#8596; select all &lt;br&gt;
-\n\t• undo &amp;#8596; redo &lt;br&gt; &lt;br&gt;
-\n► Long-pressing keys in the suggestion strip toolbar pins them to the suggestion strip. &lt;br&gt; &lt;br&gt;
-\n► Long-press the Comma-key to access Clipboard View, Emoji View, One-handed Mode, Settings, or Switch Language: &lt;br&gt;
-\n\t• Emoji View and Language Switch will disappear if you have the corresponding key enabled; &lt;br&gt;
-\n\t• For some layouts it\'s not the Comma-key, but the key at the same position (e.g. it\'s \'q\' for Dvorak layout). &lt;br&gt; &lt;br&gt;
-\n► When incognito mode is enabled, no words will be learned, and no emojis will be added to recents. &lt;br&gt; &lt;br&gt;
-\n► Press the Incognito icon to access the toolbar. &lt;br&gt; &lt;br&gt;
-\n► Sliding key input: Swipe from shift to another key to type a single uppercase key: &lt;br&gt;
-\n\t• This also works for the \'?123\' key to type a single symbol from the symbols keyboard, and for related keys. &lt;br&gt; &lt;br&gt;
-\n► Hold shift or symbol key, press one or more keys, and then release shift or symbol key to return to the previous keyboard. &lt;br&gt; &lt;br&gt;
-\n► Long-press a suggestion in the suggestion strip to show more suggestions, and a delete button to remove this suggestion. &lt;br&gt; &lt;br&gt;
-\n► Swipe up from a suggestion to open more suggestions, and release on the suggestion to select it. &lt;br&gt; &lt;br&gt;
-\n► Long-press an entry in the clipboard history to pin it (keep it in clipboard until you unpin). &lt;br&gt; &lt;br&gt;
-\n► Swipe left in clipboard view to remove an entry (except when it\'s pinned) &lt;br&gt; &lt;br&gt;
-\n► Select text and press shift to switch between uppercase, lowercase and capitalize words. &lt;br&gt; &lt;br&gt;
-\n► You can add dictionaries by opening them in a file explorer: &lt;br&gt;
-\n\t• This only works with &lt;i&gt;content-uris&lt;/i&gt; and not with &lt;i&gt;file-uris&lt;/i&gt;, meaning that it may not work with some file explorers. &lt;br&gt; &lt;br&gt;
-\n► For users doing manual backups with root access: &lt;br&gt;
-\n\t• Starting at Android 7, the shared preferences file is not in the default location, because the app is using %s. This is necessary so the settings can be read before the device is unlocked, e.g. at boot; &lt;br&gt;
-\n\t• The file is located in /data/user_de/0/package_id/shared_prefs/ though this may depend on the device and Android version. &lt;br&gt; &lt;br&gt;
-\n&lt;i&gt;&lt;b&gt;Debug mode / debug APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt;
-\n► Long-press a suggestion to show the source dictionary. &lt;br&gt; &lt;br&gt;
-\n► When using debug APK, you can find Debug Settings in Backup &amp;amp; about, More options, though the usefulness is limited except for dumping dictionaries into the log. &lt;br&gt;
-\n\t• For a release APK, you need to tap the version in &lt;i&gt;About&lt;/i&gt; several times, then you can find debug settings on the same page in &lt;i&gt;More options&lt;/i&gt;. &lt;br&gt;
-\n\t• When enabling &lt;i&gt;Show suggestion infos&lt;/i&gt;, suggestions will have some tiny numbers on top showing some internal score and source dictionary. &lt;br&gt; &lt;br&gt;
-\n► In the event of an application crash, you will be prompted whether you want the crash logs when you open the Settings. &lt;br&gt; &lt;br&gt;
-\n► When using multilingual typing, space bar will show an confidence value used for determining the currently used language. &lt;br&gt; &lt;br&gt;
-\n► Suggestions will have some tiny numbers on top showing some internal score and source dictionary (can be disabled).</string>
     <string name="use_personalized_dicts_summary">Remember the words you use, for better suggestions</string>
     <!-- Label for soft enter key when it performs GO action.  Must be short to fit on key. 5 chars or less is preferable. -->
     <string name="label_go_key">Go</string>
@@ -1298,7 +1232,7 @@ New dictionary:
     <string name="settings_page_words">Your words &amp; privacy</string>
     <string name="settings_page_words_summary">My words, shortcuts, learning, incognito</string>
     <string name="settings_page_system">Backup &amp; about</string>
-    <string name="settings_page_system_summary">Backup, physical keyboard, help</string>
+    <string name="settings_page_system_summary">Profiles, backup, physical keyboard, tips</string>
     <string name="settings_group_languages">Your keyboard</string>
     <string name="settings_group_switching">Switching language</string>
     <string name="settings_group_size">Size and shape</string>
@@ -1324,8 +1258,54 @@ New dictionary:
     <string name="my_words_shortcut">Shortcut: %s</string>
     <string name="my_words_delete">Delete “%s” from your words?</string>
     <string name="my_words_failed">Your phone didn’t allow this change. Make sure this keyboard is the one you are using, then try again.</string>
-    <string name="settings_group_backup">Backup</string>
     <string name="settings_group_physical_keyboard">Physical keyboard</string>
+    <string name="physical_keyboard_summary">For keyboards connected by Bluetooth or USB</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_never_saved">Not saved yet</string>
+    <!-- %s is a date -->
+    <string name="backup_last_saved">Last saved on %s</string>
+    <string name="backup_save_message">Puts everything into one file, e.g. to move it to a new phone: settings, your words, what the keyboard learned, dictionaries and the clipboard history.</string>
+    <!-- %s is a list of names -->
+    <string name="backup_save_profiles">All your profiles are included: %s.</string>
+    <string name="backup_save_private">Keep the file private. It can contain things you typed or copied.</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_save_error">The backup could not be saved: %s</string>
+    <string name="backup_load">Load a backup</string>
+    <string name="backup_load_summary">Shows what is in the file before changing anything</string>
+    <string name="backup_load_title">Load this backup?</string>
+    <!-- %s is a date -->
+    <string name="backup_from">It was saved on %s.</string>
+    <!-- %s is a list of names -->
+    <string name="backup_profiles">Profiles in it: %s.</string>
+    <string name="backup_load_message">It replaces everything you have now: settings, words, what the keyboard learned, and the clipboard history.</string>
+    <string name="backup_load_message_profiles">It replaces everything you have now, including all your profiles: %s.</string>
+    <string name="backup_load_message_one_profile">This older backup has only one profile. It replaces the settings, words and clipboard history of your current profile “%s”. Other profiles stay.</string>
+    <string name="backup_load_undo">This can’t be undone. To keep what you have now, save a backup first.</string>
+    <string name="backup_loaded">Backup loaded</string>
+    <string name="backup_not_valid">This file is not a backup of this keyboard. Nothing was changed.</string>
+    <string name="backup_newer">This backup was made by a newer version of the keyboard. Update the app first. Nothing was changed.</string>
+    <string name="backup_load_error">The backup could not be loaded, nothing was changed: %s</string>
+    <string name="problem_report">Save a problem report</string>
+    <string name="problem_report_summary">When something goes wrong, to find out why</string>
+    <string name="problem_report_message">Saves a text file with the latest technical messages of the keyboard. Do it soon after the problem happened.\n\nThe file can contain private information, also words you typed. Look through it before you share it.</string>
+    <string name="tips">Tips</string>
+    <string name="tips_summary">Useful things that are easy to miss</string>
+    <string name="tip_undo_title">Undo a correction</string>
+    <string name="tip_undo">Press delete right after a wrong correction to get your own word back.</string>
+    <string name="tip_cursor_title">Move the cursor</string>
+    <string name="tip_cursor">Slide left or right on the space bar.</string>
+    <string name="tip_delete_title">Delete a lot at once</string>
+    <string name="tip_delete">Slide left from the delete key. What you selected is deleted when you let go.</string>
+    <string name="tip_slide_title">One capital or symbol</string>
+    <string name="tip_slide">Slide from shift to a letter, or from the symbols key to a symbol. The normal letters come back by themselves.</string>
+    <string name="tip_capitals_title">Change capitals later</string>
+    <string name="tip_capitals">Select text and press shift, several times if needed: small letters, capitals, or only the first letter.</string>
+    <string name="tip_suggestion_title">More suggestions</string>
+    <string name="tip_suggestion">Hold a suggestion to see more of them. The bin that appears makes the keyboard forget that word.</string>
+    <string name="tip_clipboard_title">Keep a copied text</string>
+    <string name="tip_clipboard">In the clipboard, hold a text to keep it there. Swipe a text to the left to remove it.</string>
+    <string name="tip_toolbar_title">Toolbar buttons can do two things</string>
+    <string name="tip_toolbar">Hold copy to cut, hold undo to redo, hold select all to select one word.</string>
     <string name="settings_group_help">Help</string>
     <string name="settings_group_about">About this app</string>
     <string name="settings_group_troubleshooting">Troubleshooting</string>
@@ -1384,7 +1364,6 @@ New dictionary:
     <string name="profiles_shared">The AI language model file, physical keyboard settings, the app icon, the emoji version and debug settings.</string>
     <string name="profile_picker_title">Switch profile</string>
     <string name="profiles_manage">Manage</string>
-    <string name="profile_backup_message">Only the current profile “%s” is saved or restored.</string>
     <!-- keyboard designer -->
     <string name="designer">Design your keyboard</string>
     <string name="designer_title">Your keyboard</string>

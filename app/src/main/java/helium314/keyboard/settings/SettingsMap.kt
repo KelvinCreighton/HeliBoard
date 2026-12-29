@@ -50,7 +50,8 @@ class Item(
     fun firstUnmetNeed(prefs: SharedPreferences) = needs.firstOrNull { !it.isMet(prefs) }
 }
 
-class Group(@StringRes val title: Int, val items: List<Item>)
+/** [title] is null if the title of the page says it all */
+class Group(@StringRes val title: Int?, val items: List<Item>)
 
 class Page(
     val id: String,
@@ -77,6 +78,8 @@ object SettingsMap {
     const val SWIPING = "swiping"
     const val WORDS = "words_privacy"
     const val SYSTEM = "backup_about"
+    const val PHYSICAL_KEYBOARD = "physical_keyboard"
+    const val ABOUT = "about"
 
     // ---------------------------------------- conditions ----------------------------------------
 
@@ -309,37 +312,44 @@ object SettingsMap {
         ),
         page(SYSTEM, R.string.settings_page_system, R.string.settings_page_system_summary, R.drawable.ic_settings_about,
             groups = listOf(
-                group(R.string.profiles,
+                group(R.string.settings_group_languages,
                     item(SettingsWithoutKey.PROFILES, "account user personal work professional private switch separate duplicate copy"),
-                ),
-                group(R.string.settings_group_backup,
-                    item(SettingsWithoutKey.BACKUP_RESTORE, "save export import transfer new phone"),
-                ),
-                group(R.string.settings_group_physical_keyboard,
-                    item(Settings.PREF_ENABLE_HARDWARE_KEYBOARD, "bluetooth usb external"),
-                    item(Settings.PREF_ENABLE_EMOJI_ALT_PHYSICAL_KEY, "bluetooth usb external hardware"),
-                    item(Settings.PREF_SHOW_ONLY_TOOLBAR_WITH_HARDWARE_KEYBOARD, "bluetooth usb external hardware", anyToolbar),
+                    item(SettingsWithoutKey.BACKUP_SAVE, "export transfer move new phone"),
+                    item(SettingsWithoutKey.BACKUP_LOAD, "restore import transfer move new phone"),
+                    item(SettingsWithoutKey.PHYSICAL_KEYBOARD, "bluetooth usb external hardware"),
                 ),
                 group(R.string.settings_group_help,
-                    item(SettingsWithoutKey.GITHUB_WIKI, "help manual guide documentation faq"),
-                    item(SettingsWithoutKey.HIDDEN_FEATURES, "tips tricks help"),
-                    item(SettingsWithoutKey.COMMUNITY_LINKS, "forum chat help contact"),
-                ),
-                group(R.string.settings_group_about,
-                    item(SettingsWithoutKey.APP, "about"),
-                    item(SettingsWithoutKey.VERSION, "about update number"),
-                    item(SettingsWithoutKey.LICENSE, "about gpl"),
-                    item(SettingsWithoutKey.GITHUB, "about source code"),
+                    item(SettingsWithoutKey.TIPS, "help tricks hidden features manual guide gestures"),
+                    item(SettingsWithoutKey.SAVE_LOG, "bug error crash log problem"),
+                    item(SettingsWithoutKey.ABOUT, "version license"),
                 ),
             ),
             more = listOf(
                 group(R.string.settings_group_troubleshooting,
-                    item(SettingsWithoutKey.SAVE_LOG, "bug error crash report problem"),
                     item(Settings.PREF_SHOW_SETUP_WIZARD_ICON, "launcher home screen",
                         available = { Build.VERSION.SDK_INT < Build.VERSION_CODES.Q }),
                     item(SettingsWithoutKey.DEBUG_SETTINGS, "developer", available = {
                         BuildConfig.DEBUG || it.prefs().getBoolean(DebugSettings.PREF_SHOW_DEBUG_SETTINGS, Defaults.PREF_SHOW_DEBUG_SETTINGS)
                     }),
+                ),
+            )
+        ),
+        page(PHYSICAL_KEYBOARD, R.string.settings_group_physical_keyboard, null, null, SYSTEM,
+            groups = listOf(
+                group(null,
+                    item(Settings.PREF_ENABLE_HARDWARE_KEYBOARD, "bluetooth usb external"),
+                    item(Settings.PREF_ENABLE_EMOJI_ALT_PHYSICAL_KEY, "bluetooth usb external hardware"),
+                    item(Settings.PREF_SHOW_ONLY_TOOLBAR_WITH_HARDWARE_KEYBOARD, "bluetooth usb external hardware", anyToolbar),
+                ),
+            )
+        ),
+        page(ABOUT, R.string.settings_group_about, null, null, SYSTEM,
+            groups = listOf(
+                group(null,
+                    item(SettingsWithoutKey.APP, "about"),
+                    item(SettingsWithoutKey.VERSION, "about update number"),
+                    item(SettingsWithoutKey.LICENSE, "about gpl"),
+                    item(SettingsWithoutKey.GITHUB, "about source code"),
                 ),
             )
         ),
@@ -365,7 +375,7 @@ private val swipeAvailable = { _: Context -> JniUtils.HAVE_SWIPE_TYPING }
 private fun item(key: String, words: String, vararg needs: Need, available: (Context) -> Boolean = { true }) =
     Item(key, words, needs.toList(), available)
 
-private fun group(@StringRes title: Int, vararg items: Item) = Group(title, items.toList())
+private fun group(@StringRes title: Int?, vararg items: Item) = Group(title, items.toList())
 
 private fun page(id: String, @StringRes title: Int, @StringRes summary: Int?, @DrawableRes icon: Int?, parent: String? = null,
                  groups: List<Group>, more: List<Group> = emptyList()) = Page(id, title, summary, icon, parent, groups, more)

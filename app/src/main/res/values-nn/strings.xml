@@ -50,13 +50,6 @@
     <string name="auto_cap">Stor bokstav etter punktum</string>
     <string name="auto_cap_summary">Lag stor bokstav på byrjinga av ei ny setning</string>
     <string name="main_dictionary">Hovudordbok</string>
-    <string name="backup_restore_title">Lag og hent fram tryggingskopi</string>
-    <string name="backup_restore_message">Lagra eller last frå fil. Åtvaring: gjenoppretting skriv over noverande data</string>
-    <string name="backup_error">Feil ved tryggingskopiering: %s</string>
-    <string name="restore_error">Feil medan tryggingskopi vart henta fram: %s</string>
-    <string name="button_backup">Tryggingskopi</string>
-    <string name="button_restore">Gjenopprett</string>
-    <string name="backup_restored">Tryggingskopi er gjenoppretta</string>
     <string name="autospace_after_punctuation">Mellomrom etter punktum</string>
     <string name="show_popup_keys_title">Vis fleire bokstavar med aksentteikn i sprettopp</string>
     <string name="show_popup_keys_normal">Vis variantar som er definerte i tastaturspråka</string>

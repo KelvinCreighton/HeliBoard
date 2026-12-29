@@ -29,7 +29,7 @@ class Database private constructor(context: Context, name: String = Profiles.dat
 
     companion object {
         private val TAG = Database::class.java.simpleName
-        private const val VERSION = 3
+        internal const val VERSION = 3
         const val NAME = "heliboard.db"
         private var instance: Database? = null
         fun getInstance(context: Context): Database {

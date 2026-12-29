@@ -128,11 +128,6 @@
     <string name="prefs_always_show_suggestions">Siempre mostrar sugerencias</string>
     <string name="more_autocorrect_summary">Autocorrección incluso cuando el campo de entrada no lo solicita explícitamente</string>
     <string name="more_autocorrect">Más autocorrecciones</string>
-    <string name="backup_restore_title">Copia de seguridad y restauración</string>
-    <string name="backup_restore_message">Guardar o cargar desde archivo. Advertencia: la restauración sobrescribirá los datos existentes</string>
-    <string name="backup_error">Error de copia de seguridad: %s</string>
-    <string name="restore_error">Error al restaurar la copia de seguridad: %s</string>
-    <string name="button_backup">Copia de seguridad</string>
     <string name="layout_numpad_landscape" tools:keep="@string/layout_numpad_landscape">Teclado númerico (apaisado)</string>
     <string name="day_or_night_day">Día</string>
     <string name="day_or_night_night">Noche</string>
@@ -149,7 +144,6 @@
     <string name="action_none">Ninguna</string>
     <string name="space_swipe_move_cursor_entry">Mover cursor</string>
     <string name="switch_language">Intercambiar idioma</string>
-    <string name="button_restore">Restaurar</string>
     <string name="secondary_locale">Escritura multilingüe</string>
     <string name="show_popup_keys_title">Mostrar más letras con diacríticos en la ventana emergente</string>
     <string name="show_popup_keys_normal">Mostrar las variantes definidas en los idiomas del teclado</string>
@@ -167,7 +161,6 @@
     <string name="select_color_key_hint">Texto de la pista de la tecla</string>
     <string name="gnu_gpl">Licencia Pública General GNU v3.0</string>
     <string name="dialog_close">Cerrar</string>
-    <string name="hidden_features_title">Descripción de los elementos ocultos</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Limpiar portapapeles</string>
     <string name="voice" tools:keep="@string/voice">Entrada de voz</string>
     <string name="select_word" tools:keep="@string/select_word">Seleccionar palabra</string>
@@ -235,11 +228,8 @@
     <string name="settings_screen_about">Acerca de</string>
     <string name="version">Versión</string>
     <string name="about_github_link">Ver en GitHub</string>
-    <string name="save_log">Guardar registro</string>
     <string name="license">Licencia de código abierto</string>
     <string name="settings_screen_appearance">Apariencia</string>
-    <string name="hidden_features_text">almacenamiento protegido del dispositivo</string>
-    <string name="hidden_features_summary">Mostrar características que pueden pasar desapercibidas</string>
     <string name="var_toolbar_direction">Dirección variable de la barra de herramientas</string>
     <string name="var_toolbar_direction_summary">Invertir la dirección cuando se selecciona un subtipo de teclado de derecha a izquierda</string>
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
@@ -262,7 +252,6 @@
     <string name="prefs_bottom_padding_scale">Escala del borde inferior</string>
     <string name="no_dictionary_message">"Sin diccionario, sólo obtendrá sugerencias para el texto que haya introducido anteriormente.&lt;br&gt;
 \n        Puede descargar los diccionarios %1$s, o comprobar si se puede descargar directamente un diccionario para \"%2$s\" %3$s."</string>
-    <string name="hidden_features_message">► Pulsando prolongadamente la tecla del portapapeles (la opcional en la tira de sugerencias) se pega el contenido del portapapeles del sistema. &lt;br&gt; &lt;br&gt; ► Al pulsar prolongadamente las teclas de la barra de sugerencias, éstas se fijan a la barra de sugerencias. &lt;br&gt; &lt;br&gt; ► Pulse prolongadamente la tecla Coma para acceder a la vista del portapapeles, la vista de emoji, el modo de una mano, Ajustes o Cambiar idioma: &lt;br&gt; \t• La vista Emoji y el cambio de idioma desaparecerán si tienes activada la tecla correspondiente; &lt;br&gt; \t• Para algunas distribuciones no es la tecla Coma, sino la tecla en la misma posición (por ejemplo, es \'q\' para la distribución Dvorak). &lt;br&gt; &lt;br&gt; ► Cuando el modo incógnito está activado, no se aprende ninguna palabra ni se añaden emojis a los favoritos. &lt;br&gt; &lt;br&gt; ► Pulse el icono Incógnito para acceder a la barra de herramientas. &lt;br&gt; &lt;br&gt; ► Tecla deslizante: Desliza desde Mayúsculas a otra tecla para escribir una sola mayúscula: &lt;br&gt; \t• Esto también funciona con la tecla \'?123\' para escribir un solo símbolo del teclado de símbolos, y con las teclas relacionadas. &lt;br&gt; &lt;br&gt; ► Mantenga pulsada una sugerencia en la tira de sugerencias para mostrar más sugerencias, y el botón suprimir para eliminar esta sugerencia. &lt;br&gt; &lt;br&gt; ► Desliza el dedo hacia arriba desde una sugerencia para abrir más sugerencias y suéltalo para seleccionarla. &lt;br&gt; &lt;br&gt; ► Mantén pulsada una entrada del historial del portapapeles para anclarla (se mantendrá en el portapapeles hasta que la desancles). &lt;br&gt; &lt;br&gt; ► Puedes añadir diccionarios abriéndolos en un explorador de archivos: &lt;br&gt; \t• Esto sólo funciona con &lt;i&gt;content-uris&lt;/i&gt; y no con &lt;i&gt;file-uris&lt;/i&gt;, lo que significa que puede no funcionar con algunos exploradores de archivos. &lt;br&gt; &lt;br&gt; &lt;i&gt;Modo depuración / depurar APK&lt;/i&gt; &lt;br&gt; &lt;br&gt; \t• Pulsa prolongadamente una sugerencia para mostrar el diccionario de origen.&lt;br&gt; &lt;br&gt; \t• Cuando se utiliza el APK de depuración, se puede encontrar la Configuración de Depuración dentro de las Preferencias Avanzadas, aunque la utilidad es limitada excepto para volcar diccionarios en el registro. &lt;br&gt; &lt;br&gt; \t• En caso de que se bloquee una aplicación, se te preguntará si quieres los registros de bloqueo cuando abras la Configuración. &lt;br&gt; &lt;br&gt; \t• Al utilizar la escritura multilingüe, la barra espaciadora mostrará un indicador de confianza utilizado para determinar el idioma utilizado en ese momento. &lt;br&gt; &lt;br&gt; \t• Las sugerencias tendrán unos pequeños números en la parte superior mostrando alguna puntuación interna y el diccionario de fuentes (se puede desactivar). &lt;br&gt; &lt;br&gt; ► Para usuarios que realizan copias de seguridad manuales con acceso root: A partir de Android 7, el archivo de preferencias compartidas no está en la ubicación predeterminada, porque la aplicación está utilizando %s. &lt;br&gt; Esto es necesario para poder leer los ajustes antes de desbloquear el dispositivo, por ejemplo, en el arranque. &lt;br&gt; El archivo se encuentra en /data/user_de/0/package_id/shared_prefs/, aunque esto puede depender del dispositivo y de la versión de Android.</string>
     <string name="close_history" tools:keep="@string/close_history">Cerrar el historial del portapapeles</string>
     <string name="clipboard_toolbar_keys">Seleccionar teclas de la barra de herramientas del portapapeles</string>
     <string name="subtype_generic_extended">%s (Extendido)</string>

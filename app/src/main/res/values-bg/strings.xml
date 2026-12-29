@@ -106,7 +106,6 @@
     <string name="gesture_floating_preview_static">Плаващ преглед</string>
     <string name="gesture_floating_preview_static_summary">Вижте предложената дума, докато жестикулирате</string>
     <string name="delete_swipe">Изтриване с плъзгане</string>
-    <string name="backup_restore_title">Архивиране и възстановяване</string>
     <string name="split_spacer_scale">Разделено разстояние</string>
     <string name="language_switch_key_switch_both">Превключване и на двете</string>
     <string name="disable_personalized_dicts_message">Предупреждение: Деактивирането на тази настройка ще изчисти научените данни</string>
@@ -114,10 +113,6 @@
     <string name="more_autocorrect">Повече автоматична корекция</string>
     <string name="language_switch_key_behavior">Поведение на клавиша за превключване на език</string>
     <string name="more_autocorrect_summary">Автоматично коригиране, дори когато не е изрично поискано от полето за въвеждане</string>
-    <string name="backup_error">Грешка при архивиране: %s</string>
-    <string name="button_backup">Архивиране</string>
-    <string name="restore_error">Грешка при възстановяване на архива: %s</string>
-    <string name="button_restore">Възстановяване</string>
     <string name="secondary_locale">Многоезично въвеждане</string>
     <string name="show_popup_keys_all">Добавете всички налични варианти</string>
     <string name="url_detection_title">URL откриване</string>
@@ -143,7 +138,6 @@
     <string name="show_hints_summary">Показване на съвети при продължително натискане</string>
     <string name="localized_number_row">Локализиране на ред с числа</string>
     <string name="delete_swipe_summary">Извършете плъзгане от клавиша за изтриване, за да изберете и премахнете по-големи части от текст наведнъж</string>
-    <string name="backup_restore_message">Запазете или заредете от файл. Предупреждение: възстановяването ще презапише съществуващите данни</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Ред с цифри</string>
     <string name="full_left" tools:keep="@string/full_left">Напълно вляво</string>
     <string name="full_right" tools:keep="@string/full_right">Напълно вдясно</string>
@@ -249,7 +243,6 @@
     <string name="dictionary_load_error">Грешка при зареждането на речниковия файл</string>
     <string name="theme_name_blue_gray" tools:keep="@string/theme_name_blue_gray">Синьо сиво</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Кафяво</string>
-    <string name="save_log">Запазване на дневника</string>
     <string name="select_color_suggestion">Текст на лентата с предложения</string>
     <string name="select_color_key_background">Клавиши фон</string>
     <string name="settings_screen_about">За</string>
@@ -280,10 +273,7 @@
     <string name="key_borders">Ключови граници</string>
     <string name="day_night_mode">Автоматичен дневен/нощен режим</string>
     <string name="settings_screen_appearance">Външен вид</string>
-    <string name="hidden_features_text">защитено устройство за съхранение</string>
     <string name="show_vertical_space_swipe">Жест за плъзгане с вертикален интервал</string>
-    <string name="hidden_features_title">Описание на скритите функции</string>
-    <string name="hidden_features_summary">Покажете функции, които може да останат незабелязани</string>
     <string name="available_dictionary_experimental">%s (експериментално)</string>
     <string name="day_night_mode_summary">Външният вид ще следва системните настройки</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Розово</string>
@@ -315,7 +305,6 @@
     <string name="subtype_generic_student">%s (Студент)</string>
     <string name="subtype_generic_sebeolsik_final">%s (Себолсик Финална)</string>
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
-    <string name="hidden_features_message">► Продължителното натискане на закрепените клавиши на лентата с инструменти води до допълнителна функционалност: &lt;br&gt;.\n\t• клипборд &amp;#65515; паста &lt;br&gt; \n\t• движение наляво/надясно &amp;#65515; дума ляво/дясно &lt;br&gt; \n\t• движение нагоре/надолу &amp;#65515; страница нагоре/надолу &lt;br&gt; \n\t• дума ляво/дясно &amp;#65515; начало/край на ред &lt;br&gt; \n\t• страница нагоре/надолу &amp;#65515; начало/край на страница &lt;br&gt; \n\t• копие &amp;#65515; изрежете &lt;br&gt; \n\t• изберете дума &amp;#8596; изберете всички &lt;br&gt; \n\t• отмяна &amp;#8596; повтори &lt;br&gt; &lt;br&gt; \n► Продължителното натискане на клавишите в лентата с инструменти за предложения ги закача към лентата с предложения. &lt;br&gt; &lt;&gt;\n► Натиснете продължително клавиша със запетая за достъп до изглед на клипборда, изглед на емотикони, режим с една ръка, настройки или превключване на език: &lt;br&gt; \n\t• Emoji View и Language Switch ще изчезнат, ако имате активиран съответния клавиш; &lt;br&gt; \n\t• За някои оформления това не е клавишът Comma, а клавишът на същата позиция (напр. това е \\\'q\\\' за оформлението на Dvorak). &lt;br&gt; &lt;br&gt; \n► Когато режимът инкогнито е активиран, няма да се научават думи и няма да се добавят емотикони към последните. &lt;br&gt; &lt;br&gt; \n► Натиснете иконата „Инкогнито“, за да получите достъп до лентата с инструменти. &lt;br&gt; &lt;br&gt;\n► Въвеждане с плъзгащ се клавиш: Плъзнете от shift към друг клавиш, за да въведете единичен клавиш с главни букви: &lt;br&gt; \n\t• Това също работи за клавиша \\\'?123\\\' за въвеждане на единичен символ от клавиатурата със символи и за свързани клавиши. &lt;br&gt; &lt;br&gt; \n► Задръжте клавиша shift или символ, натиснете един или повече клавиши и след това отпуснете клавиша shift или символ, за да се върнете към предишната клавиатура. &lt;br&gt; &lt;br&gt; \n► Натиснете продължително предложение в лентата с предложения, за да покажете още предложения, и бутон за изтриване, за да премахнете това предложение. &lt;br&gt; &lt;br&gt; \n► Плъзнете нагоре от предложение, за да отворите още предложения, и отпуснете върху предложението, за да го изберете. &lt;br&gt; &lt;br&gt; \n► Натиснете продължително запис в хронологията на клипборда, за да го закачите (запазете го в клипборда, докато не го откачите). &lt;br&gt; &lt;br&gt; \n► Плъзнете наляво в изгледа на клипборда, за да премахнете запис (освен когато е фиксиран) &lt;br&gt; &lt;br&gt; \n► Изберете текст и натиснете shift, за да превключвате между главни, малки и главни букви. &lt;br&gt; &lt;br&gt; \n► Можете да добавите речници, като ги отворите във файловия мениджър: &lt;br&gt; \n\t• Това работи само с &lt;i&gt;content-uris&lt;/i&gt;, а не с &lt;i&gt;file-uris&lt;/i&gt;, което означава, че може да не работи с някои файлови изследователи. &lt;br&gt; &lt;br&gt; \n► За потребители, които правят ръчно архивиране с root достъп: &lt;br&gt; \n\t• Започвайки от Android 7, споделеният файл с предпочитания не е в местоположението по подразбиране, защото приложението използва %s. Това е необходимо, за да могат настройките да бъдат прочетени преди устройството да бъде отключено, например при зареждане; &lt;br&gt; \n\t• Файлът се намира в /data/user_de/0/package_id/shared_prefs/, въпреки че това може да зависи от устройството и версията на Android. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Режим за отстраняване на грешки / APK за отстраняване на грешки&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Натиснете продължително предложение, за да се покаже изходният речник. &lt;br&gt; &lt;br&gt; \n► Когато използвате APK за отстраняване на грешки, можете да намерите Настройки за отстраняване на грешки в Разширени предпочитания, въпреки че полезността е ограничена, освен за изхвърляне на речници в дневника. &lt;br&gt; \n\t• За издание на APK трябва да докоснете версията в &lt;i&gt;Информация&lt;/i&gt; няколко пъти, след което можете да намерите настройките за отстраняване на грешки в &lt;i&gt;Разширени предпочитания&lt;/i&gt;. &lt;br&gt; \n\t• Когато активирате &lt;i&gt;Показване на информация за предложенията&lt;/i&gt;, предложенията ще имат някои малки числа отгоре, показващи някакъв вътрешен резултат и речник на източника. &lt;br&gt; &lt;br&gt; \n► В случай на срив на приложение, ще бъдете подканени дали искате регистрационните файлове за срив, когато отворите Настройки. &lt;br&gt; &lt;br&gt; \n► Когато използвате многоезично въвеждане, интервалът ще покаже стойност на достоверност, използвана за определяне на използвания в момента език. &lt;br&gt; &lt;br&gt; \n► Предложенията ще имат малки числа отгоре, показващи някакъв вътрешен резултат и изходен речник (може да бъде деактивиран).</string>
     <string name="subtype_mns">Мансийски</string>
     <string name="label_bin" tools:keep="@string/label_bin">Кошче</string>
     <string name="customize_icons_reset_message">Наистина ли нулирате всички персонализирани икони?</string>
@@ -352,7 +341,6 @@
     <string name="subtype_st">Сото</string>
     <string name="subtype_dag">Дагбани</string>
     <string name="prefs_emoji_key_fit">Мащабиране на размера на клавишите за емотикони с размера на шрифта</string>
-    <string name="backup_restored">Резервното копие е възстановено</string>
     <string name="use_apps_dict">Търсене на имена на приложения</string>
     <string name="use_apps_dict_summary">Използване на имената на инсталираните приложения за предложения и корекции</string>
     <string name="prefs_emoji_skin_tone">Тон на кожата на емотиконите по подразбиране</string>
@@ -369,8 +357,6 @@
     <string name="suggest_emojis">Предлагане на емотикони</string>
     <string name="suggest_emojis_summary">Използване на речник за емотикони в нормални предложения</string>
     <string name="space_swipe_hide_keyboard_entry">Скриване на клавиатурата</string>
-    <string name="about_wiki_link">Отидете на Уики</string>
-    <string name="about_wiki_link_description">Уикито може да бъде подобрено от всеки потребител на GitHub!</string>
     <string name="save_subtype_per_app">Запомняне на езика за всяко приложение</string>
     <string name="subtype_khipro_bn">%s (Khipro)</string>
     <string name="clipboard_history_pinned_first">Показване на закачените елементи отгоре</string>
@@ -476,8 +462,6 @@
     <string name="gesture_data_no_known_dict">Събирането на фонова информация събира само думи, идващи от речници, които са вградени или налични в &lt;a href=%s&gt;хранилището на речници&lt;/a&gt;. В момента нямате активиран такъв речник.</string>
     <string name="gesture_data_swipe_o_scope">Инструмент за визуализиране на данни за жестове: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="prefs_hint_font_scale">Мащаб на шрифта за ключови подсказки</string>
-    <string name="about_community_links">Връзки към общността</string>
-    <string name="about_community_links_description">Теми, редактор на оформление, дискусии, …</string>
     <string name="subtype_tok">Токи Пона</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="recent_emojis_cleared">Изчистени са скорошни емоджита</string>

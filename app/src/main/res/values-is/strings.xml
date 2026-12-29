@@ -102,7 +102,6 @@
     <string name="theme_style">Stíll</string>
     <string name="spell_checker_service_name">Stafsetningarleiðrétting HeliBoard</string>
     <string name="ime_settings">Stillingar HeliBoard</string>
-    <string name="button_backup">Öryggisafrit</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Tjáningartákn í neðstu röð</string>
     <string name="dictionary_settings_category">Orðasöfn</string>
     <string name="internal_dictionary_summary">Innra aðalorðasafn</string>
@@ -141,7 +140,6 @@
     <string name="button_save_file">Vista í skrá</string>
     <string name="copy_to_clipboard">Afrita á klippispjald</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="button_restore">Endurheimta</string>
     <string name="url_detection_title">Greina slóðir</string>
     <string name="language_and_layouts_title">Tungumál og framsetning</string>
     <string name="number_row">Talnaröð</string>
@@ -175,7 +173,6 @@
     <string name="space_swipe_move_cursor_entry">Færa bendil</string>
     <string name="no_dictionary_dont_show_again_button">Ekki birta þetta aftur</string>
     <string name="delete_swipe">Stroka til að eyða</string>
-    <string name="save_log">Vista atvikaskrá</string>
     <string name="prefs_space_bar_text">Sérsniðinn texti á bilslá</string>
     <string name="auto_show_toolbar">Birta verkfærastiku sjálfvirkt</string>
     <string name="key_borders">Jaðrar lykla</string>
@@ -184,9 +181,6 @@
     <string name="settings_no_limit">Engin takmörk</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Dekkra</string>
     <string name="enable_clipboard_history">Virkja klippispjaldsferil</string>
-    <string name="backup_restore_title">Öryggisafrit og endurheimta</string>
-    <string name="backup_error">Villa í öryggisafriti: %s</string>
-    <string name="restore_error">Villa við endurheimtingu frá öryggisafriti: %s</string>
     <string name="theme_name_dark" tools:keep="@string/theme_name_dark">Dökkt</string>
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">Djúpfjólublátt</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Úthaf</string>
@@ -268,7 +262,6 @@
     <string name="customize_currencies_detail">Stilltu aðal- og allt að 6 viðbótar gjaldmiðlatákn, aðskilin með bilum</string>
     <string name="disable_personalized_dicts_message">Aðvörun: Sé þessi stilling gerð óvirk verða öll lærð gögn hreinsuð</string>
     <string name="dictionary_file_error">Villa: Valin skrá er ekki gild orðasafnsskrá</string>
-    <string name="hidden_features_summary">Birta eiginleika sem annars væri kannski ekki tekið eftir</string>
     <string name="show_popup_keys_main">Bæta við mjög algengum tilbrigðum (sjálfgefið)</string>
     <string name="day_or_night_image">Stilla mynd fyrir dags- eða næturham?</string>
     <string name="prefs_key_emoji_max_sdk">Rétthærra en útgáfa tjáningartákna</string>
@@ -294,13 +287,11 @@
     <string name="prefs_font_scale">Kvarði leturs á lyklaborði</string>
     <string name="prefs_emoji_font_scale">Kvarði leturs í tjáningartáknasýn</string>
     <string name="prefs_side_padding_scale">Kvarði fyllingar til hliðar</string>
-    <string name="hidden_features_title">Lýsing á földum eiginleikum</string>
     <string name="prefs_force_incognito_mode_summary">Gera óvirkt að læra ný orð</string>
     <string name="quick_pin_toolbar_keys">Festa verkfærastikulykil við að ýta lengi</string>
     <string name="quick_pin_toolbar_keys_summary">Þetta mun gera óvirkar aðgerðir þar sem ýtt er lengi fyrir verkfærastikulykla sem ekki eru festir</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Skipta um innsláttaraðferð með bilslá</string>
     <string name="prefs_long_press_symbol_for_numpad">Ýttu lengi á táknalykil til að fá talnaborð</string>
-    <string name="backup_restore_message">Vista eða hlaða inn úr skrá. Aðvörun: endurheimta mun yfirskrifa fyrirliggjandi gögn</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Neðsta röð klippispjalds</string>
     <string name="auto_hide_toolbar_summary">Fela verkfærastikuna þegar tillögur eru í boði</string>
     <string name="prefs_always_show_suggestions_summary">Hunsa beiðnir frá öðrum forritum um að gera tillögur óvirkar (gæti valdið vandamálum)</string>
@@ -316,7 +307,6 @@
     <string name="suggest_clipboard_content_summary">Birta nýlega afritað efni klippispjalds sem tillögu</string>
     <string name="message_add_custom_layout">Veldu skrá á samhæfðu sniði. Upplýsingar um hvaða snið eru í boði má finna %s.</string>
     <string name="select_color_functional_key_background">Bakgrunnur aðgerðalykils</string>
-    <string name="hidden_features_text">geymslurými varið af tæki</string>
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Aðgerðalyklar</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Aðgerðalyklar (tákn)</string>
     <string name="layout_functional_keys_symbols_shifted" tools:keep="@string/layout_functional_keys_symbols_shifted">Aðgerðalyklar (fleiri tákn)</string>
@@ -327,7 +317,6 @@
     <string name="split" tools:keep="@string/split">Skipt lyklaborð</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Sé ýtt lengi á bilslá vaknar valmynd fyrir innsláttaraðferð</string>
     <string name="edit_layout">Ýttu til að breyta grunnframsetningu</string>
-    <string name="hidden_features_message">► Sé ýtt lengi á fasta lykla á verkfærastiku birtast viðbótaraðgerðir: &lt;br&gt; \n\t• klippispjald &amp;#65515; líma &lt;br&gt; \n\t• færa til vinstri/hægri &amp;#65515; orð til vinstri/hægri &lt;br&gt; \n\t• færa upp/niður &amp;#65515; síða upp/niður &lt;br&gt; \n\t• orð til vinstri/hægri &amp;#65515; byrjun/enda línu &lt;br&gt; \n\t• síða upp/niður &amp;#65515; byrjun/endi síðu &lt;br&gt; \n\t• afrita &amp;#65515; klippa &lt;br&gt; \n\t• velja orð &amp;#8596; velja allt &lt;br&gt; \n\t• afturkalla &amp;#8596; endurtaka &lt;br&gt; &lt;br&gt; \n► Sé ýtt lengi á lykla í verkfærastiku tillögustrimils festir þá á tillögustrimilinn. &lt;br&gt; &lt;br&gt; \n► Sé ýtt lengi á kommulykil til að fá aðgang að klippispjaldsyfirliti, tjáningartáknayfirliti, einnar-handar-ham, stillingum eða tungumálaskipti: &lt;br&gt; \n\t• Yfirlit tjáningartákna og tungumálaskipti hverfa ef þú ert með samsvarandi lykil virkan; &lt;br&gt; \n\t• Fyrir sumar framsetningar er það ekki kommulykillinn, heldur lykillinn á sama stað (t.d. er það \'q\' fyrir Dvorak-framsetningu). &lt;br&gt; &lt;br&gt; \n► Þegar nafnlaus hamur er virkjaður verða engin orð lærð og engum tjáningartáknum bætt við í nýlegt. &lt;br&gt; &lt;br&gt; \n► Ýttu á Nafnlaust-táknið til að fá aðgang að verkfærastikunni. &lt;br&gt; &lt;br&gt; \n► Rennslisinnsláttur lykla: strjúktu frá Shift yfir á annan lykil til að setja inn stakan hástaf: &lt;br&gt; \n\t• Þetta virkar einnig fyrir \'?123\' lykilinn til að slá inn stakt tákn af táknaborðinu og eins fyrir tengda lyklaa.► Haltu inni Shift eða táknalykil, ýttu á einn eða fleiri lykla og slepptu svo Shift eða táknalyklinum til að fara aftur á fyrra lyklaborð. &lt;br&gt; &lt;br&gt; \n► Ýttu lengi á tillögu í tillögustrimlinum til að birta fleiri tillögur og eyðingarhnapp til að fjarlægja viðkomandi tillögu. &lt;br&gt; &lt;br&gt; \n► Strjúktu upp frá tillögu til að opna fleiri tillögur og slepptu snertingunni á tillögunni til að velja hana. &lt;br&gt; &lt;br&gt; \n► Ýttu lengi á færslu í klippispjaldsferlinum til að festa hana (halda henni á klippispjaldinu þar til þú losar hana). &lt;br&gt; &lt;br&gt; \n► Strjúktu til vinstri í klippispjaldsyfirlitinu til að fjarlægja færslu (nema þegar hún er fest). &lt;br&gt; &lt;br&gt; \n► Veldu texta og ýttu á shift til að skipta milli hástafa, lágstafa og orða með fyrsta hástaf. &lt;br&gt; &lt;br&gt; \n► Þú getur bætt við orðasöfnum með því að opna þær í skráavafra: &lt;br&gt; \n\t• Þetta virkar aðeins með &lt;i&gt;content-uri&lt;/i&gt; slóðum en ekki með &lt;i&gt;file-uri&lt;/i&gt;, sem þýðir að það gæti ekki virkað í sumum skráavöfrum. &lt;br&gt; &lt;br&gt; \n► Fyrir notendur sem gera handvirkar afritanir með rótaraðgangi: &lt;br&gt; \n\t• Frá og með Android 7 er sameiginlega kjörstillingaskráin ekki á sjálfgefnum stað, vegna þess að forritið notar %s. Þetta er nauðsynlegt svo hægt að lesa stillingar áður en tækinu er aflæst, t.d. við ræsingu; &lt;br&gt; \n\t• Skráin er staðsett í /data/user_de/0/package_id/shared_prefs/ þó þetta gæti verið misjafnt eftir tækjum og útgáfu Android.&lt;i&gt;&lt;b&gt;Villuleitarhamur / villuleit í APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Ýttu lengi á tillögu til að sýna úr hvaða orðasafni hún kemur. &lt;br&gt; &lt;br&gt; \n► Þegar notað er villuleitar-APK geturðu fundið \'Villuleitarstillingar\' inni í \'Ítarlegar stillingar\', þó að notagildið sé takmarkað nema fyrir að demba orðasöfnum í atvikaskrá. &lt;br&gt; \n\t• Fyrir útgefinn APK-pakka þarftu að banka nokkrum sinnum á útgáfunúmerið í &lt;i&gt;Um hugbúnaðinn&lt;/i&gt;, þá geturðu fundið villuleitarstillingar í &lt;i&gt;Ítarlegar stillingar&lt;/i&gt;.&lt;br&gt; \n\t• Þegar &lt;i&gt;Sýna upplýsingar um tillögu&lt;/i&gt; er virkjað, birtist efst á tillögum smáar tölur sem sýna innri einkunn og uppruna orðasafns. &lt;br&gt; &lt;br&gt; \n► Ef forritið hrynur verður spurt hvort þú viljir fá hrunskrárnar þegar þú opnar Stillingar. &lt;br&gt; &lt;br&gt; \n► Þegar notaður er fjöltyngdur innsláttur, mun bilsláin sýna áreiðanleikagildið sem notað er til að ákvarða tungumálið sem verið er að nota. &lt;br&gt; &lt;br&gt; \n► Tillögur munu bera efst smáar tölur sem tákna innri einkunn og uppruna orðasafns (hægt að slökkva á þessu).</string>
     <string name="remove_redundant_popups_summary">Gera óvirka stafaglugga þegar efni þeirra er þegar til staðar á grunnframsetningu</string>
     <string name="all_colors_warning">Þessi stilling birtir alla liti sem notaðir eru innvortis. Listinn yfir litina getur breyst með tímanum. Sjálfgefinn litur er dreginn af venjulegum litum og nöfn litanna verða ekki þýdd.</string>
     <string name="delete_confirmation">Viltu í alvörunni eyða %s?</string>
@@ -348,7 +337,6 @@
     <string name="item_description">Lýsing: %s</string>
     <string name="item_type">Tegund: %s</string>
     <string name="abbreviation_unit_mb">%s MB</string>
-    <string name="backup_restored">Öryggisafrit endurheimt</string>
     <string name="locales_with_dict">Tungumál með orðasöfnum</string>
     <string name="autospace_after_suggestion">Sjálfvirkt bil eftir að tillaga er valin</string>
     <string name="save_subtype_per_app">Muna tungumál fyrir hvert forrit</string>
@@ -380,10 +368,6 @@
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Tjáningartákn í neðstu röð með aðgerðalykli</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Klippispjald í neðstu röð með aðgerðalykli</string>
     <string name="after_numpad_and_space">Með því að ýta á Enter eða Bil á eftir öðrum lyklum á talnaborði</string>
-    <string name="about_wiki_link">Fara á wiki-síðuna</string>
-    <string name="about_wiki_link_description">Allir GitHub-notendur geta endurbætt wiki-svæðið!</string>
-    <string name="about_community_links">Samfélagstenglar</string>
-    <string name="about_community_links_description">Þemu, framsetningar, umræður, …</string>
     <string name="space_swipe_hide_keyboard_entry">Fela lyklaborð</string>
     <string name="space_swipe_touchpad_mode_entry">Snertiplattahamur</string>
     <string name="touchpad_sensitivity">Næmni snertiplatta</string>

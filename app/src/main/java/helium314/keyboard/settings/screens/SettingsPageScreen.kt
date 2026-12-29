@@ -115,7 +115,8 @@ private fun SettingsGroup(group: Group, show: String?, change: Int) {
     val visible = remember(group, change) { items.associateWith { it.firstUnmetNeed(prefs) == null } }
     AnimatedVisibility(visible.values.any { it }) {
         Column {
-            Text(
+            if (group.title == null) Spacer(Modifier.height(12.dp))
+            else Text(
                 text = stringResource(group.title),
                 modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 20.dp, bottom = 8.dp).semantics { heading() },
                 color = MaterialTheme.colorScheme.primary,
@@ -216,7 +217,7 @@ fun SettingSearchResult(setting: Setting) {
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error
                     )
                 Text(
-                    "${stringResource(place.page.title)} › ${stringResource(place.group.title)}",
+                    listOfNotNull(place.page.title, place.group.title).map { stringResource(it) }.joinToString(" › "),
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary
                 )
             }

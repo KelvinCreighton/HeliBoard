@@ -129,13 +129,7 @@
     <string name="prefs_always_show_suggestions">Erakutsi beti iradokizunak</string>
     <string name="more_autocorrect">Zuzenketa automatiko gehiago</string>
     <string name="more_autocorrect_summary">Zuzendu automatikoki sarrera-eremuak esplizituki eskatzen ez badu ere</string>
-    <string name="backup_error">Babeskopia-errorea: %s</string>
-    <string name="button_backup">Babeskopia</string>
-    <string name="restore_error">Errore bat gertatu da babeskopiaren berreskuratzean: %s</string>
-    <string name="backup_restore_title">Babeskopia eta berreskuratzea</string>
-    <string name="backup_restore_message">Gorde edo kargatu fitxategitik. Abisua: berreskuratzeak lehendik dauden datuak gainidatziko ditu</string>
     <string name="prefs_always_show_suggestions_summary">Ez ikusi iradokizunak desgaitzeko beste aplikazioen eskaerak (arazoak sor ditzake)</string>
-    <string name="button_restore">Berreskuratu</string>
     <string name="secondary_locale">Idazketa eleanitza</string>
     <string name="show_popup_keys_title">Erakutsi pop-up leihoan ikur diakritikoak dituzten letra gehiago</string>
     <string name="show_popup_keys_normal">Erakutsi teklatuko hizkuntzetako aldaerak</string>
@@ -163,7 +157,6 @@
     <string name="license">Kode irekiko lizentzia</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="theme_style">Estiloa</string>
-    <string name="save_log">Gorde erregistroa</string>
     <string name="show_vertical_space_swipe">Zuriune-barrako keinu bertikala</string>
     <string name="show_horizontal_space_swipe">Zuriune-barrako keinu horizontala</string>
     <string name="action_none">Bat ere ez</string>
@@ -243,11 +236,7 @@
     <string name="settings_screen_about">Honi buruz</string>
     <string name="version">Bertsioa</string>
     <string name="settings_screen_appearance">Itxura</string>
-    <string name="hidden_features_title">Ezkutuko ezaugarrien deskribapena</string>
-    <string name="hidden_features_summary">Erakutsi oharkabean pasa daitezkeen ezaugarriak</string>
-    <string name="hidden_features_text">gailuak babestutako biltegiratzea</string>
     <string name="var_toolbar_direction">Tresna-barraren norabide aldakorra</string>
-    <string name="hidden_features_message">► Tresna-barran finkatuta dauden teklak luze sakatuz sistemako arbeleko edukia itsatsi egiten da. &lt;br&gt; &lt;br&gt; Iradokizun-zerrendako tresna-barrako teklak luze sakatuz gero, iradokizun-zerrendan finkatzen dira. &lt;br&gt; &lt;br&gt; Luze sakatu koma tekla arbelaren ikuspegia, emoji ikuspegia, esku bakarreko modua, ezarpenak edo hizkuntza aldatzeko atzitzeko: &lt;br&gt; • Emoji ikuspegia eta hizkuntza aldatzea desagertuko dira dagokion tekla baduzu. gaituta; &lt;br&gt; • Diseinu batzuetan ez da koma-tekla, posizio berean dagoen tekla baizik (adibidez, \'q\' da Dvorak diseinurako). &lt;br&gt; &lt;br&gt; Ezkutuko modua gaituta dagoenean, ez da hitzik ikasiko eta ez da emojirik gehituko azken berrietan. &lt;br&gt; &lt;br&gt; Sakatu ezkutuko ikonoa tresna-barrara sartzeko. &lt;br&gt; &lt;br&gt; Irristatu teklaren sarrera: Irristatu shift batetik beste tekla batera maiuskulazko tekla bakarra idazteko: &lt;br&gt; • Honek \'?123\' teklak ere balio du sinboloen teklatuan ikur bakarra idazteko eta erlazionatutako gakoak. &lt;br&gt; &lt;br&gt; Luze sakatu iradokizunen zerrendako iradokizun bat iradokizun gehiago erakusteko, eta ezabatzeko botoia iradokizun hau kentzeko. &lt;br&gt; &lt;br&gt; Irristatu gorantz iradokizun batetik iradokizun gehiago irekitzeko, eta askatu iradokizuna hautatzeko. &lt;br&gt; &lt;br&gt; Luze sakatu arbeleko historiako sarrera bat ainguratzeko (jar ezazu arbelean aingura kendu arte). &lt;br&gt; &lt;br&gt; Hiztegiak gehi ditzakezu fitxategi-esploratzaile batean irekita: &lt;br&gt; • Honek &lt;i&gt;content-uris&lt;/i&gt;-ekin bakarrik funtzionatzen du eta ez &lt;i&gt;file-uris&lt;/i&gt;-ekin , hau da, baliteke fitxategi-esploratzaile batzuekin ez funtzionatzea. &lt;br&gt; &lt;br&gt; &lt;i&gt;Arazte modua / APK arazketa&lt;/i&gt; &lt;br&gt; &lt;br&gt; • Luze sakatu iradokizun bat iturburu-hiztegia erakusteko.&lt;br&gt; &lt;br&gt; • Arazketa APK erabiltzean, dezakezu bilatu Arazte-ezarpenak Hobespen aurreratuen barruan, nahiz eta erabilgarritasuna mugatua den hiztegiak erregistroan isurtzea izan ezik. &lt;br&gt; &lt;br&gt; • Aplikazioaren hutsegite bat gertatuz gero, Ezarpenak irekitzean hutsegiteen erregistroak nahi dituzun galdetuko zaizu. &lt;br&gt; &lt;br&gt; • Idazketa eleanitza erabiltzean, zuriune-barrak unean erabiltzen den hizkuntza zehazteko erabiltzen den konfiantza-balioa erakutsiko du. &lt;br&gt; &lt;br&gt; • Iradokizunek goian zenbaki txiki batzuk izango dituzte barne puntuazio eta iturburu-hiztegiren bat erakutsiz (desgaitu daiteke). &lt;br&gt; &lt;br&gt; Root sarbidearekin eskuzko babeskopiak egiten dituzten erabiltzaileentzat: Android 7-tik aurrera, partekatutako hobespen-fitxategia ez dago lehenetsitako kokapenean, aplikazioa %s erabiltzen ari delako. &lt;br&gt; Hau beharrezkoa da ezarpenak irakurri ahal izateko gailua desblokeatu aurretik, adibidez. abioan. &lt;br&gt; Fitxategia /data/user_de/0/package_id/shared_prefs/ helbidean dago, baina gailuaren eta Android bertsioaren araberakoa izan daiteke.</string>
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
     <string name="layout_error">Diseinu errorea: %s</string>
     <string name="theme_name_black" tools:keep="@string/theme_name_black">Beltza</string>
@@ -331,7 +320,6 @@
     <string name="autospace_after_suggestion">Txertatu zuriunea iradokizun bat aukeratu ondoren</string>
     <string name="timestamp_format_title">Denbora-zigilu gakoaren formatua</string>
     <string name="use_apps_dict">Bilatu aplikazioen izenak</string>
-    <string name="backup_restored">Babeskopia berrezarri da</string>
     <string name="locales_with_dict">Hiztegiak dituzten hizkuntzak</string>
     <string name="show_tld_popup_keys">Erakutsi TLD popup teklak</string>
     <string name="custom_subtype">Azpimota pertsonalizatua</string>
@@ -376,8 +364,6 @@
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Zero zabalerako karakterea</string>
     <string name="toolbar_mode">Tresna-barra modua</string>
     <string name="space_swipe_hide_keyboard_entry">Ezkutatu teklatua</string>
-    <string name="about_wiki_link">Joan Wikira</string>
-    <string name="about_wiki_link_description">Edozein erabiltzailek hobetu dezake Wikia!</string>
     <string name="inline_emoji_search">Sareko emojien bilaketa</string>
     <string name="inline_emoji_search_summary">Iradoki emojiak bakarrik hitz baten aurretik bi puntu daudenean</string>
     <string name="emoji_dictionary_required">Emoji hiztegia behar da funtzio honek funtziona dezan. .dict formatuan dauden hiztegiak %s deskargatu daitezke.</string>
@@ -404,8 +390,6 @@
     <string name="subtype_generic_4row">%s (4 errenkada)</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Funtzio-teklak (Khipro)</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="about_community_links">Komunitatearen estekak</string>
-    <string name="about_community_links_description">Gaiak, diseinuen editorea, eztabaidak, …</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Zero zabalerako ez-lotzailea</string>
     <string name="label_bin" tools:keep="@string/label_bin">Zakarrontzia</string>
     <string name="space_swipe_touchpad_mode_entry">Ukipen-panel modua</string>

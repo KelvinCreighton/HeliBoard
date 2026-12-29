@@ -62,7 +62,6 @@
     <string name="file_read_error">Ur yezmir ara ad iɣer afaylu</string>
     <string name="button_save_file">Sekles ɣer ufaylu</string>
     <string name="copy_to_clipboard">Nɣel ɣer tecfawit</string>
-    <string name="button_backup">Sekles</string>
     <string name="theme_colors">Initen</string>
     <string name="action_none">Ula yiwen</string>
     <string name="toast_msg_clipboard_copy">Agbur yettwanɣel</string>
@@ -126,7 +125,6 @@
     <string name="subtype_generic_sebeolsik_final">%s (Sebeolsik Final)</string>
     <string name="auto_user_color">Afran awurman n yini</string>
     <string name="about_github_link">Wali-t deg Github</string>
-    <string name="about_wiki_link">Adduf ɣer Wiki</string>
     <string name="ask_later">Steqsi-iyi-d ticki</string>
     <string name="gesture_data_take_me_there">Awi-iyi ɣer din</string>
     <string name="add_new_dictionary_title">Rnu amawal seg ufaylu</string>
@@ -146,9 +144,7 @@
     <string name="setup_step3_action">Swel anasiw</string>
     <string name="gnu_gpl">Turagt Tazayazt Tamatut GNU v3.0</string>
     <string name="text_tap_languages">Sit ɣef tutlayt i wakken ad teldiḍ iɣawwaren</string>
-    <string name="save_log">Sekles aɣmis</string>
     <string name="label_previous_key">Uzwir</string>
-    <string name="hidden_features_title">Aglam n tmahilin yeffren</string>
     <string name="emoji_search_title">Anadi n yimujiten</string>
     <string name="gesture_data_copy_mail">Nɣel tansa n yimayl</string>
     <string name="gesture_data_please_switch_keyboard">Ttxil beddel ɣer %s</string>

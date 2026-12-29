@@ -147,12 +147,6 @@
     <string name="gesture_floating_preview_static">Plutajući pregled</string>
     <string name="gesture_floating_preview_static_summary">Prikazuje predloženu riječ tijekom kretnje</string>
     <string name="clipboard_history_pinned_first">Prikaži prikvačene stavke na vrhu</string>
-    <string name="backup_restore_title">Sig. kopiranje i vraćanje</string>
-    <string name="backup_error">Greška kod sig. kopiranja: %s</string>
-    <string name="restore_error">Greška vraćanja sig. kopije: %s</string>
-    <string name="button_backup">Sigurnosno kopiraj</string>
-    <string name="button_restore">Vrati podatke</string>
-    <string name="backup_restored">Sig. kopija je vraćena</string>
     <string name="secondary_locale">Višejezično pisanje</string>
     <string name="locales_with_dict">Jezici i rječnici</string>
     <string name="autospace_after_suggestion">Automatski razmak nakon odabira prijedloga</string>
@@ -168,7 +162,6 @@
     <string name="localized_number_row_summary">Preferira lokalizirane brojeve nad latiničnim</string>
     <string name="save_subtype_per_app">Zapamti jezik po aplikaciji</string>
     <string name="select_color_key_hint">Tekst pomoćnih oznaka tipki</string>
-    <string name="backup_restore_message">Spremi u ili učitaj iz datoteke. Upozorenje: vraćanje podataka će pisati preko postojećih podataka</string>
     <string name="show_tld_popup_keys">Prikaži skočne tipke vršnih domena</string>
     <string name="show_tld_popup_keys_summary">Kada se upisuju URL-ovi i adrese e-pošte, skočni prozorčić za tipku točke prikazivat će vršne domene (TLD)</string>
     <string name="toolbar_mode">Način rada alatne trake</string>
@@ -335,17 +328,12 @@
     <string name="settings_screen_about">O aplikaciji</string>
     <string name="version">Verzija</string>
     <string name="about_github_link">Pogledaj na GitHubu</string>
-    <string name="about_wiki_link">Idi u Wiki</string>
-    <string name="about_wiki_link_description">Wiki može poboljšati bilo koji korisnik GitHuba!</string>
-    <string name="save_log">Spremi zapisnik</string>
     <string name="license">Licencije otvorenog koda</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="dialog_close">Zatvori</string>
     <string name="text_tap_languages">Dotaknite jezik za otvaranje postavki</string>
     <string name="settings_screen_appearance">Izgled</string>
     <string name="settings_screen_toolbar">Alatna traka</string>
-    <string name="hidden_features_title">Opis skrivenih značajki</string>
-    <string name="hidden_features_summary">Prikazuje značajke koje mogu proći nezapaženo</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Enter</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tab</string>
     <string name="label_delete_key" tools:keep="@string/label_delete_key">Izbriši</string>
@@ -379,8 +367,6 @@
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Ne-spojnica nulte širine</string>
     <string name="show_horizontal_space_swipe">Horizontalna gesta razmaknice</string>
     <string name="show_vertical_space_swipe">Vertikalna gesta razmaknice</string>
-    <string name="hidden_features_text">zaštićenu pohranu uređaja</string>
-    <string name="hidden_features_message">► Dugim pritiskom na prikvačene tipke alatne trake daje dodatne funkcije: &lt;br&gt; \n\t• međuspremnik &amp;#65515; lijepljenje &lt;br&gt; \n\t• pomicanje lijevo/desno &amp;#65515; riječ lijevo/desno &lt;br&gt; \n\t• pomicanje gore/dolje &amp;#65515; stranica gore/dolje &lt;br&gt; \n\t• riječ lijevo/desno &amp;#65515; početak/kraj retka &lt;br&gt; \n\t• stranica gore/dolje &amp;#65515; početak/kraj stranice &lt;br&gt; \n\t• kopiranje &amp;#65515; izrezivanje &lt;br&gt; \n\t• označi riječ &amp;#65515; označi sve &lt;br&gt; \n\t• poništi &amp;#65515; ponovi &lt;br&gt; &lt;br&gt; \n► Dugim pritiskom tipki u alatnoj traci prijedloga prikvači ih u traku prijedloga. &lt;br&gt; &lt;br&gt; \n► Dugim pritiskom tipke zareza možete pristupiti međuspremniku, emojijima, jednoručnom načinu rada, postavkama i prebacivanju između jezika: &lt;br&gt; \n\t• prikaz emojija i promjena jezika neće se pojaviti, ako imate uključene njihove tipke u glavnoj tipkovnici; &lt;br&gt; \n\t• za neke rasporede to nije tipka zareza, nego tipka koja se nalazi na istome mjestu (npr. za raspored Dvorak to je tipka q). &lt;br&gt; &lt;br&gt; \n► Kada je omogućen anonimni način, ni jedna riječ neće se naučiti niti će se emojiji pojaviti među nedavnima. &lt;br&gt; &lt;br&gt; \n► Pritisnite ikonu anonimnog načina za pristup alatnoj traci. &lt;br&gt; &lt;br&gt; \n► Unos potezom od tipke: potegnite prstom od tipke Shift do neke druge tipke unijet će jedno veliko slovo: &lt;br&gt; \n\t• ovo funkcionira i za tipku „?123” čime će se unijeti jedan simbol, te i za druge slične tipke. &lt;br&gt; &lt;br&gt; \n► Držite tipku Shift ili tipku simbola, pritisnite jednu ili više tipki i pustite tipku koju ste držali pa ćete se vratiti na prethodnu tipkovnicu. &lt;br&gt; &lt;br&gt; \n► Dugo pritisnite prijedlog u traci prijedloga da biste vidjeli više prijedloga i tipku za brisanje tog prijedloga. &lt;br&gt; &lt;br&gt; \n► Povucite prijedlog prema gore da biste vidjeli više prijedloga i otpustite prst iznad prijedloga koji želite odabrati. &lt;br&gt; &lt;br&gt; \n► Dugo pritisnite stavku u povijesti međuspremnika da biste ju prikvačili (ostat će u međuspremniku do kad ju ne otkvačite). &lt;br&gt; &lt;br&gt; \n► Povucite stavku iz međuspremnika ulijevo da biste ju uklonili (osim ako je prikvačena). &lt;br&gt; &lt;br&gt; \n► Označite tekst i pritišćite Shift da biste mijenjali mala i velika slova. &lt;br&gt; &lt;br&gt; \n► Možete dodati rječnike tako da ih otvorite u pregledniku datoteka: &lt;br&gt; \n\t• ovo funkcionira samo za &lt;i&gt;content-uri&lt;/i&gt;, ali ne i za &lt;i&gt;file_uri&lt;/i&gt;, što znači da ovo možda neće funkcionirati u nekim preglednicima datoteka. &lt;br&gt; &lt;br&gt; \n► Za korisnike koji ručno izrađuju sigurnosne kopije pomoću root pristupa: &lt;br&gt; \n\t• Počevši od Androida 7, dijeljene datoteke postavki ne nalaze se u standardnoj lokaciji jer aplikacija koristi %s. Ovo je nužno kako bi se postavke mogle pročitati prije nego se uređaj otključa, npr. tijekom pokretanja uređaja. &lt;br&gt; \n\t• Datoteka se nalazi u /data/user_de/0/package_id/shared_prefs/ no to može ovisiti o uređaju i verziji Androida. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Način otklanjanja grešaka/ APK za otklanjanje grešaka&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Dugo pritisnite prijedlog za prikaz izvornog rječnika. &lt;br&gt; &lt;br&gt; \n► Kada koristite APK za otklanjanje grešaka, morate nekoliko puta dotaknuti verziju u &lt;i&gt;O aplikaciji&lt;/i&gt;, nakon čega možete pronaći postavke za otklanjanje grešaka u &lt;i&gt;Naprednim postavkama&lt;/i&gt;. &lt;br&gt; \n\t• Kada omogućite &lt;i&gt;Prikaži informacije o prijedlogu&lt;/i&gt;, prijedlozi će imati sitne brojeve na vrhu koji pokazuju njihovu internu vrijednost i izvorni rječnik. &lt;br&gt; &lt;br&gt; \n► Ako se aplikacija sruši, bit ćete upitani želite li zapisnik o rušenju kada otvorite postavke. &lt;br&gt; &lt;br&gt; \n► Kada koristite višejezični unos, razmaknica će prikazati vrijednost pouzdanosti koja se koristi za određivanje korištenog jezika. &lt;br&gt; &lt;br&gt; \n► Prijedlozi će imati sitne brojeve na vrhu koji pokazuju njihovu internu vrijednost i izvorni rječnik (može se onemogućiti).</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Funkcionalne tipke (Khipro)</string>
     <string name="emoji_search_title">Traži emoji</string>
     <string name="search_field_placeholder">Traži</string>
@@ -420,8 +406,6 @@
     <string name="subtype_tok">Toki Pona</string>
     <string name="subtype_generic_4row">%s (4 retka)</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="about_community_links">Poveznice zajednice</string>
-    <string name="about_community_links_description">Teme, uređivač rasporeda, diskusije, …</string>
     <string name="space_swipe_touchpad_mode_entry">Način dodirne podloge</string>
     <string name="touchpad_sensitivity">Osjetljivost dodirne podloge</string>
     <string name="toolbar_only_with_hw_keyboard">Prikaži samo alatnu traku uz fizičku tipkovnicu</string>

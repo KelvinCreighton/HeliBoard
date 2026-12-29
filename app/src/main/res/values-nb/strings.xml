@@ -124,14 +124,8 @@
     <string name="more_autocorrect">Mer autokorrektur</string>
     <string name="more_autocorrect_summary">Autokorrekt selv om det ikke er eksplisitt forespurt av inndatafeltet</string>
     <string name="enable_clipboard_history">Tillate utklippstavlehistorikk</string>
-    <string name="button_backup">Sikkerhetskopi</string>
     <string name="enable_clipboard_history_summary">Hvis deaktivert, vil utklippstavletasten lime inn innhold hvis tilgjengelig</string>
     <string name="clipboard_history_retention_time">Bevaringstid for utklipptavle</string>
-    <string name="backup_restore_title">Sikkerhetskopiering og gjenooppretting</string>
-    <string name="backup_restore_message">Lagre eller last fra fil. Advarsel: gjenoppretting vil overskrive gjeldende data</string>
-    <string name="backup_error">Sikkerhetskopieringsfeil: %s</string>
-    <string name="restore_error">Feil ved gjenoppretting av sikkerhetskopien: %s</string>
-    <string name="button_restore">Gjenoppretting</string>
     <string name="secondary_locale">Flerspråklig skriving</string>
     <string name="clipboard" tools:keep="@string/clipboard">Utklippstavle</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Tøm utklippstavlen</string>
@@ -164,7 +158,6 @@
     <string name="select_color_functional_key_background">Bakgrunn for funksjonstaster</string>
     <string name="select_color_gesture">Inndata med bevegelser</string>
     <string name="license">Åpen kildekode-lisens</string>
-    <string name="hidden_features_text">enhetsbeskyttet lagring</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Symboler</string>
     <string name="layout_symbols_arabic" tools:keep="@string/layout_symbols_arabic">Symboler (Arabisk)</string>
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">Flere symboler</string>
@@ -233,11 +226,9 @@
     <string name="version">Versjon</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="dialog_close">Lukk</string>
-    <string name="hidden_features_title">Beskrivelse av skjulte funksjoner</string>
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Skyet</string>
     <string name="select_color_spacebar_background">Bakgrunn for mellomromstasten</string>
     <string name="select_color_spacebar_text">Tekst på mellomromstasten</string>
-    <string name="hidden_features_summary">Vis funksjoner som kan gå ubemerket hen</string>
     <string name="show_horizontal_space_swipe">Horisontal sveipebevegelse for mellomromstasten</string>
     <string name="show_vertical_space_swipe">Vertikal sveipebevegelse for mellomromstasten</string>
     <string name="action_none">Ingen</string>
@@ -251,14 +242,12 @@
     <string name="button_title_add_custom_layout">Legg til tilpasset oppsett</string>
     <string name="message_add_custom_layout">Velg en fil i et kompatibelt format. Informasjon om formatene er tilgjengelig %s.</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Mørkere</string>
-    <string name="save_log">Lagre logg</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
     <string name="no_dictionary_message">Uten ordbok vil du kun få forslag til tekst som du tidligere har skrevet.&lt;br&gt;
 \n........Du kan laste ned ordbøker %1$s, eller sjekke om ordbok for \"%2$s\" kan lastes ned direkte %3$s.</string>
     <string name="prefs_bottom_padding_scale">Nederste polstringsskala</string>
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
     <string name="select_color_accent">Fargepreg</string>
-    <string name="hidden_features_message">► Langt trykk på symboler festet i verktøylinjen gir ekstra funksjonalitet: &lt;br&gt; \n\t• utklippstavle &amp;#65515; lim inn &lt;br&gt; \n\t• flytt venstre/høyre &amp;#65515; ord venstre/høyre &lt;br&gt; \n\t• flytt opp/ned &amp;#65515; side opp/ned &lt;br&gt; \n\t• ord venstre/høyre &amp;#65515; linjestart/-slutt &lt;br&gt; \n\t• side opp/ned &amp;#65515; sidestart/-slutt &lt;br&gt; \n\t• kopier &amp;#65515; klipp ut &lt;br&gt; \n\t• merk ord &amp;#8596; merk alt &lt;br&gt; \n\t• angre &amp;#8596; gjør om &lt;br&gt; &lt;br&gt; \n► Langt trykk på symboler i forslagsstripens verktøylinje fester dem til forslagsstripen. &lt;br&gt; &lt;br&gt; \n► Trykk lenge på komma-tasten for å åpne utklippstavlen, emoji-visning, enhåndsmodus, innstillinger eller språkbytte: &lt;br&gt; \n\t• Emoji-visning og språkbytte forsvinner hvis tilsvarende tast er aktivert; &lt;br&gt; \n\t• For noen tastaturoppsett er det ikke komma-tasten, men tasten i samme posisjon (f.eks. «q» i Dvorak-oppsett). &lt;br&gt; &lt;br&gt; \n► Når inkognitomodus er på, blir ingen nye ord lært, og det legges heller ingen emojier til i nylige. &lt;br&gt; &lt;br&gt; \n► Trykk på inkognitoikonet for å åpne verktøylinjen. &lt;br&gt; &lt;br&gt; \n► Sveipe-inntasting: Sveip fra shift-tasten til en annen tast for å skrive én stor bokstav: &lt;br&gt; \n\t• Dette fungerer også med «?123»-tasten for å skrive ett symbol fra symboltastaturet, og for relaterte taster. &lt;br&gt; &lt;br&gt; \n► Hold shift- eller symboltasten inne, trykk én eller flere taster, og slipp deretter shift- eller symboltasten for å gå tilbake til forrige tastatur. &lt;br&gt; &lt;br&gt; \n► Trykk lenge på et forslag i forslagsstripen for å vise flere forslag, og en sletteknapp for å fjerne forslaget. &lt;br&gt; &lt;br&gt; \n► Sveip opp fra et forslag for å åpne flere forslag, og slipp på ønsket forslag for å velge det. &lt;br&gt; &lt;br&gt; \n► Trykk lenge på en oppføring i utklippstavlehistorikken for å feste den (behold den i utklippstavlen til du løsner den). &lt;br&gt; &lt;br&gt; \n► Sveip til venstre i utklippstavlevisningen for å fjerne en oppføring (unntatt hvis den er festet). &lt;br&gt; &lt;br&gt; \n► Marker tekst og trykk shift for å bytte mellom store bokstaver, små bokstaver og stor forbokstav. &lt;br&gt; &lt;br&gt; \n► Du kan legge til ordbøker ved å åpne dem i en filutforsker: &lt;br&gt; \n\t• Dette fungerer bare med &lt;i&gt;content-uris&lt;/i&gt; og ikke med &lt;i&gt;file-uris&lt;/i&gt;, noe som betyr at det kanskje ikke fungerer i alle filutforskere. &lt;br&gt; &lt;br&gt; \n► For brukere som tar manuelle sikkerhetskopier med root-tilgang: &lt;br&gt; \n\t• Fra og med Android 7 ligger ikke filen for delte innstillinger på standardplasseringen, fordi appen bruker %s. Dette er nødvendig for at innstillingene skal kunne leses før enheten låses opp, f.eks. ved oppstart; &lt;br&gt; \n\t• Filen ligger i /data/user_de/0/package_id/shared_prefs/, men dette kan variere med enhet og Android-versjon. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Feilsøkingsmodus / debug-APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Trykk lenge på et forslag for å vise kildeordboken. &lt;br&gt; &lt;br&gt; \n► Ved bruk av debug-APK finner du feilsøkingsinnstillinger i avanserte innstillinger, men nytten er begrenset bortsett fra dumping av ordbøker til loggen. &lt;br&gt; \n\t• For vanlig (release) APK må du trykke flere ganger på versjonen i &lt;i&gt;Om&lt;/i&gt;, deretter finner du feilsøkingsinnstillinger i &lt;i&gt;avanserte innstillinger&lt;/i&gt;. &lt;br&gt; \n\t• Når &lt;i&gt;Vis forslaginfo&lt;/i&gt; er aktivert, vil forslag vise små tall som representerer intern poengsum og kildeordbok. &lt;br&gt; &lt;br&gt; \n► Ved et programkrasj blir du spurt om du vil hente krasjlogger når du åpner innstillinger. &lt;br&gt; &lt;br&gt; \n► Ved flerspråklig skriving viser mellomromstasten en sannsynlighetsverdi som brukes til å bestemme aktivt språk. &lt;br&gt; &lt;br&gt; \n► Forslag vil vise små tall som representerer intern poengsum og kildeordbok (kan deaktiveres).</string>
     <string name="subtype_generic_student">%s (Student)</string>
     <string name="vibrate_in_dnd_mode">Vibrer i «ikke forstyrr»-modus</string>
     <string name="suggest_emojis">Foreslå emojier</string>
@@ -279,7 +268,6 @@
     <string name="gesture_floating_preview_static">Flytende forhåndsvisning</string>
     <string name="gesture_floating_preview_static_summary">Se foreslått ord mens du sveiper</string>
     <string name="clipboard_history_pinned_first">Vis festede elementer øverst</string>
-    <string name="backup_restored">Sikkerhetskopi gjenopprettet</string>
     <string name="timestamp_format_title">Format for tidsstempel-nøkkel</string>
     <string name="timestamp_description">Du kan legge til tidsstempel-nøkkelen med et tilpasset oppsett ved å bruke «timestamp»-nøkkelen eller nøkkelkode -10043</string>
     <string name="locales_with_dict">Språk med ordbøker</string>
@@ -363,8 +351,6 @@
     <string name="get_colors_message">Du kan finne og dele farger i %s.</string>
     <string name="get_layouts_message">Du kan finne og dele tastaturoppsett i %s.</string>
     <string name="discussion_section_link">diskusjonsseksjon</string>
-    <string name="about_wiki_link">Gå til wiki</string>
-    <string name="about_wiki_link_description">Wikien kan forbedres av alle GitHub-brukere!</string>
     <string name="settings_screen_toolbar">Verktøylinje</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Enter</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tab</string>
@@ -453,8 +439,6 @@
     <string name="subtype_tok">Toki Pona</string>
     <string name="subtype_generic_4row">%s (4 rader)</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="about_community_links">Fellesskapslenker</string>
-    <string name="about_community_links_description">Temaer, oppsettredigering, diskusjoner …</string>
     <string name="gesture_data_share_duplicate">Du kan dele allerede innsendte data på nytt hvis du ikke er sikker på at de ble mottatt riktig. Vi oppdager og fjerner duplikater når dataene behandles.</string>
     <string name="gesture_data_active">Aktiv innsamling</string>
     <string name="background_gesture_data_links">Informasjon om bakgrunnsinnsamling:</string>

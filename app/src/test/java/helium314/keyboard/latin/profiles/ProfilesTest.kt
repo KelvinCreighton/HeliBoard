@@ -9,6 +9,7 @@ import helium314.keyboard.latin.App
 import helium314.keyboard.latin.AudioAndHapticFeedbackManager
 import helium314.keyboard.latin.common.Constants.Separators
 import helium314.keyboard.latin.database.ClipboardDao
+import helium314.keyboard.latin.database.Database
 import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.shortcuts.TextShortcut
 import helium314.keyboard.latin.shortcuts.TextShortcuts
@@ -55,6 +56,9 @@ class ProfilesTest {
         // it is a singleton that still has the app of the previous test
         SmartCorrect::class.java.getDeclaredField("appContext").apply { isAccessible = true }.set(SmartCorrect, context)
         SmartCorrect.changeProfile { }
+        // left over from earlier tests, with their files
+        Profiles.listeners.clear()
+        Database.closeInstance()
     }
 
     @AfterTest fun cleanUp() {

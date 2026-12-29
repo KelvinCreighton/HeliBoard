@@ -126,8 +126,6 @@
     <string name="up" tools:keep="@string/up">Cursore su</string>
     <string name="voice" tools:keep="@string/voice">Input vocale</string>
     <string name="message_add_custom_layout">Scegli un file in un formato compatibile. Più informazioni sui formati: %s.</string>
-    <string name="restore_error">Errore durante il ripristino del backup: %s</string>
-    <string name="button_backup">Backup</string>
     <string name="edit_layout">Tocca per modificare il layout</string>
     <string name="language_and_layouts_title">Lingue e layout</string>
     <string name="file_read_error">Impossibile leggere il file</string>
@@ -136,12 +134,9 @@
     <string name="show_popup_keys_normal">Mostra le varianti di carattere definite dalla lingua</string>
     <string name="show_popup_keys_more">Aggiungi varianti comuni</string>
     <string name="clipboard" tools:keep="@string/clipboard">Appunti</string>
-    <string name="button_restore">Ripristino</string>
     <string name="url_detection_summary">Cerca di rilevare URL e simili come una singola parola</string>
     <string name="down" tools:keep="@string/down">Cursore giù</string>
     <string name="toolbar_keys">Scegli i tasti della barra degli strumenti</string>
-    <string name="backup_error">Errore backup: %s</string>
-    <string name="backup_restore_title">Backup e ripristino</string>
     <string name="full_left" tools:keep="@string/full_left">Inizio riga</string>
     <string name="select_word" tools:keep="@string/select_word">Seleziona parola</string>
     <string name="left" tools:keep="@string/left">Cursore a sinistra</string>
@@ -163,7 +158,6 @@
     <string name="one_handed" tools:keep="@string/one_handed">Modalità a una mano</string>
     <string name="layout_error">Errore layout: %s</string>
     <string name="secondary_locale">Digitazione multilingue</string>
-    <string name="backup_restore_message">Salva o carica da file. Attenzione: il ripristino sovrascrive i dati esistenti</string>
     <string name="more_autocorrect_summary">Correzione automatica anche quando non è esplicitamente richiesta dal campo di input</string>
     <string name="language_switch_key_switch_both">Cambia entrambi</string>
     <string name="subtype_generic_sebeolsik_390">%s (tipo tastiera Sebeolsik 390)</string>
@@ -190,11 +184,9 @@
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Nuvola</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="dictionary_file_wrong_script">Errore: script non compatibile con questa tastiera</string>
-    <string name="hidden_features_title">Descrizione delle funzionalità nascoste</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Rosa</string>
     <string name="dictionary_link_text">qui</string>
     <string name="dictionary_file_error">Errore: Il file non è un dizionario valido</string>
-    <string name="hidden_features_text">spazio di archiviazione protetto</string>
     <string name="theme_navbar">Colora la barra di navigazione</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Foresta</string>
     <string name="add_dictionary">Scegli un dizionario da aggiungere. I dizionari in formato .dict possono essere scaricati %s.</string>
@@ -220,7 +212,6 @@
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Oceano</string>
     <string name="theme_name_sand" tools:keep="@string/theme_name_sand">Sabbia</string>
     <string name="theme_style">Stile dei tasti</string>
-    <string name="hidden_features_summary">Mostra le funzionalità che potrebbero passare inosservate</string>
     <string name="theme_colors_night">Tema scuro</string>
     <string name="all_colors">Mostra tutti i colori</string>
     <string name="select_color_key_hint">Testo degli indicatori di popup</string>
@@ -238,7 +229,6 @@
     <string name="dialog_close">Chiudi</string>
     <string name="select_color_gesture">Traccia dell\'input gestuale</string>
     <string name="text_tap_languages">Tocca la lingua per impostazioni</string>
-    <string name="save_log">Salva log</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">Holo bianco</string>
     <string name="internal_dictionary_summary">Dizionario interno principale</string>
     <string name="add_new_dictionary_title">Aggiungi un dizionario da file</string>
@@ -261,7 +251,6 @@
     <string name="var_toolbar_direction_summary">Inverte la direzione quando la tastiera è di tipo destra-sinistra</string>
     <string name="var_toolbar_direction">Direzione della barra degli strumenti</string>
     <string name="select_color_accent">Colore di risalto</string>
-    <string name="hidden_features_message">► La pressione prolungata dei tasti fissati sulla barra degli strumenti attiva delle funzionalità aggiuntive: &lt;br&gt;\n\t• Appunti &amp;#65515; Incolla&lt;br&gt; \n\t• Cursore a sinistra/destra &amp;#65515; Parola a sinistra/destra&lt;br&gt; \n\t• Cursore su/giù &amp;#65515; Pagina su/giù&lt;br&gt; \n\t• Parola a sinistra/destra &amp;#65515; Inizio/fine riga&lt;br&gt; \n\t• Pagina su/giù &amp;#65515; Inizio/fine documento&lt;br&gt; \n\t• Copia &amp;#65515; Taglia&lt;br&gt; \n\t• Seleziona parola &amp;#8596; Seleziona tutto&lt;br&gt; \n\t• Annulla &amp;#8596; Ripeti&lt;br&gt;&lt;br&gt; \n► La pressione prolungata dei tasti nella barra dei suggerimenti li blocca sulla barra. &lt;br&gt; &lt;br&gt;\n► Con la pressione prolungata del tasto virgola si accede alle funzionalità appunti, emoji, modalità a una mano, impostazioni e cambio lingua: &lt;br&gt;\n\t• Le funzionalità emoji e cambio lingua non saranno visibili se il tasto corrispondente è abilitato. &lt;br&gt; \n\t• Per alcuni layout non è il tasto virgola, ma quello presente nella stessa posizione (ad es. \"q\" per il layout Dvorak). &lt;br&gt; &lt;br&gt; \n► Quando è abilitata la modalità incognito, l\'apprendimento delle parole è sospeso e le emoji recenti non sono memorizzate. &lt;br&gt; &lt;br&gt;\n► In modalità incognito, si accede alla barra degli strumenti toccando l\'icona \"Incognito\". &lt;br&gt; &lt;br&gt;\n► Scorrimento da \"Maiuscolo\": lo scorrimento dal tasto \"Maiuscolo\" a una lettera permette di digitare in maiuscolo solo il carattere scelto. &lt;br&gt; &lt;br&gt;\n► È possibile tenere premuto il tasto \"Maiuscolo\" o \"Simboli\", digitare uno o più caratteri e rilasciare per tornare alla tastiera precedente. &lt;br&gt; &lt;br&gt;\n► La pressione lunga su un suggerimento mostra altri suggerimenti, più un tasto \"Elimina\" per rimuovere il suggerimento stesso. &lt;br&gt; &lt;br&gt;\n► È possibile scorrere verso l\'alto da un suggerimento per aprire altri suggerimenti e rilasciare su un suggerimento per selezionarlo. &lt;br&gt; &lt;br&gt;\n► È possibile toccare a lungo una voce della cronologia appunti per fissarla (rimane negli appunti finché non viene rilasciata nello stesso modo). &lt;br&gt; &lt;br&gt;\n► È possibile eliminare facilmente una voce della cronologia appunti trascinandola verso sinistra fuori dallo schermo (tranne quando è fissata). &lt;br&gt; &lt;br&gt;\n► Premendo il tasto \"Maiuscolo\" dopo aver selezionato un testo, è possibile renderlo tutto in maiuscolo, tutto in minuscolo oppure con le iniziali maiuscole. &lt;br&gt; &lt;br&gt;\n► È possibile aggiungere dizionari aprendoli da un qualsiasi gestore file. &lt;br&gt;\n\t• Supporta solo &lt;i&gt;content-uri&lt;/i&gt;, non &lt;i&gt;file-uri&lt;/i&gt;: potrebbe non funzionare con alcuni gestori di file.&lt;br&gt;&lt;br&gt; \n► Per gli utenti che eseguono manualmente il backup con accesso root: &lt;br&gt;\n\t• Su Android 7 e versioni successive, il file delle preferenze non si trova nella cartella predefinita, perché l\'app usa lo %s al fine di permettere il caricamento delle impostazioni prima dello sblocco del dispositivo (per es. all\'avvio del sistema). &lt;br&gt;\n\t• Il file si trova invece nella cartella &lt;i&gt;/data/user_de/0/package_id/shared_prefs/&lt;/i&gt; (potrebbe variare in base al dispositivo e alla versione di Android). &lt;br&gt;&lt;br&gt; \n&lt;i&gt;&lt;b&gt;Modalità debug / APK di debug&lt;/b&gt;&lt;/i&gt;&lt;br&gt;&lt;br&gt; \n► È possibile premere a lungo un suggerimento per mostrare il dizionario di origine. &lt;br&gt; &lt;br&gt;\n► Quando si utilizza un APK di debug, è possibile trovare le impostazioni di debug nella sezione \"Avanzate\". Non sono particolarmente utili, se non per scaricare i dizionari nel log. &lt;br&gt;\n\t• Nella versione normale (release) dell\'app, è possibile accedervi solo dopo aver toccato più volte la versione dell\'app nella sezione \"Informazioni\". &lt;br&gt;\n\t• Quando si abilita \"Mostra informazioni sui suggerimenti\", sopra ai suggerimenti appariranno alcuni indicatori numerici che mostrano un determinato punteggio interno e il dizionario di origine. &lt;br&gt; &lt;br&gt;\n► In caso di arresto anomalo dell\'app, verrà chiesto se si desidera ottenere i log dell\'arresto anomalo al successivo accesso alle impostazioni. &lt;br&gt; &lt;br&gt;\n► Se è attiva la digitazione multilingue, la barra spaziatrice mostrerà il valore di affidabilità usato per determinare la lingua corrente. &lt;br&gt; &lt;br&gt;\n► Per nascondere gli indicatori numerici accanto ai suggerimenti, disabilitare \'Mostra informazioni sui suggerimenti\'.</string>
     <string name="pinned_toolbar_keys">Scegli i tasti permanenti (visibili anche con la barra degli strumenti nascosta)</string>
     <string name="quick_pin_toolbar_keys">Fissa i tasti alla barra degli strumenti con una pressione lunga</string>
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Tasti funzione (Generali)</string>
@@ -359,7 +348,6 @@
     <string name="subtype_st">Sesotho</string>
     <string name="prefs_emoji_key_fit">Ridimensiona il tasto emoji in base alla dimensione dei caratteri</string>
     <string name="subtype_with_layout_generic">%1$s (%2$s)</string>
-    <string name="backup_restored">Backup ripristinato</string>
     <string name="use_apps_dict">Suggerisci nomi delle app installate</string>
     <string name="use_apps_dict_summary">Aggiunge i nomi delle app installate alla lista di suggerimenti e correzioni</string>
     <string name="prefs_emoji_skin_tone">Tonalità di pelle predefinita per le emoji</string>
@@ -372,8 +360,6 @@
     <string name="toolbar_mode_suggestion_strip">Solo suggerimenti</string>
     <string name="toolbar_mode">Modalità</string>
     <string name="space_swipe_hide_keyboard_entry">Nascondi la tastiera</string>
-    <string name="about_wiki_link">HeliBoard Wiki</string>
-    <string name="about_wiki_link_description">Il Wiki può essere integrato e migliorato da qualsiasi utente GutHub!</string>
     <string name="suggest_emojis">Suggerisci emoji</string>
     <string name="suggest_emojis_summary">Usa i dizionari emoji nei suggerimenti standard</string>
     <string name="show_emoji_descriptions">Tocca a lungo un\'emoji per visualizzare la descrizione</string>
@@ -484,8 +470,6 @@
     <string name="prefs_hint_font_scale">Dimensione dei caratteri degli indicatori dei tasti</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="about_community_links">Link della community</string>
-    <string name="about_community_links_description">Temi, editor di layout, discussioni, …</string>
     <string name="recent_emojis_cleared">Emoji recenti cancellate</string>
     <string name="prefs_enable_hardware_keyboard">Supporto tastiera fisica</string>
     <string name="accent_shifted_icon">Icona shift con accento</string>

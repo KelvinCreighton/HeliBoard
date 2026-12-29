@@ -127,13 +127,6 @@
     <string name="clipboard_history_pinned_first">Bərkidilmiş elementləri yuxarıda göstər</string>
     <string name="delete_swipe">Sürüşdürərək sil</string>
     <string name="delete_swipe_summary">Bir dəfəyə mətnin böyük hissələrini seçib silmək üçün silmə düyməsindən başlayaraq sürüşdür</string>
-    <string name="backup_restore_title">Nüsxələ və bərpa et</string>
-    <string name="backup_restore_message">Saxla və ya fayldan yüklə. Diqqət: bərpa mövcud verilənlərin üzərinə yazılacaq</string>
-    <string name="backup_error">Nüsxələmə xətası: %s</string>
-    <string name="restore_error">Nüsxəni bərpa xətası: %s</string>
-    <string name="button_backup">Nüsxələ</string>
-    <string name="button_restore">Bərpa et</string>
-    <string name="backup_restored">Nüsxə bərpa edildi</string>
     <string name="secondary_locale">Çoxdilli yazma</string>
     <string name="locales_with_dict">Lüğəti olan dillər</string>
     <string name="autospace_after_punctuation">Durğu işarəsindən sonra avtomatik boşluq</string>

@@ -123,13 +123,11 @@
     <string name="label_pause_key">"Pause"</string>
     <string name="label_wait_key">"Vent"</string>
     <string name="prefs_always_show_suggestions_summary">Ignorer andre apps\' anmodning om at deaktivere forslag (kan skabe problemer)</string>
-    <string name="button_backup">Backup</string>
     <string name="language_switch_key_switch_both">Skift begge</string>
     <string name="prefs_always_show_suggestions">Vis altid forslag</string>
     <string name="more_autocorrect">Mere autokorrektion</string>
     <string name="more_autocorrect_summary">Autokorrektur, selv når inputfeltet ikke eksplicit efterspørger det</string>
     <string name="switch_language">Skift sprog</string>
-    <string name="button_restore">Gendan</string>
     <string name="secondary_locale">Flersproget skrivning</string>
     <string name="gesture_floating_preview_static">Flydende forhåndsvisning</string>
     <string name="down" tools:keep="@string/down">Ned</string>
@@ -142,7 +140,6 @@
     <string name="remove_dictionary_message">Fjern brugertilføjet ordbog \"%s\"?</string>
     <string name="dictionary_link_text">her</string>
     <string name="language_switch_key_behavior">Sprogskifte-tastens adfærd</string>
-    <string name="backup_restore_title">Backup og gendannelse</string>
     <string name="file_read_error">Kan ikke læse fil</string>
     <string name="customize_currencies_detail">Indstil primær og op til 6 sekundære valutasymboler, adskilt med mellemrum</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
@@ -167,7 +164,6 @@
     <string name="one_handed" tools:keep="@string/one_handed">Enhåndstilstand</string>
     <string name="day_or_night_day">Dag</string>
     <string name="split_spacer_scale">Opdelt afstand</string>
-    <string name="restore_error">Fejl ved gendannelse af sikkerhedskopien: %s</string>
     <string name="show_popup_keys_title">Vis flere bogstaver med diakritiske tegn i pop op</string>
     <string name="language_and_layouts_title">Sprog og layouts</string>
     <string name="toolbar_keys">Vælg taster på værktøjslinje</string>
@@ -189,7 +185,6 @@
     <string name="url_detection_summary">Prøv at registrere URL\'er og lignende som et enkelt ord</string>
     <string name="suggest_clipboard_content">Foreslå indhold fra udklipsholder</string>
     <string name="suggest_clipboard_content_summary">Vis nyligt kopieret udklipsholderindhold som forslag</string>
-    <string name="backup_restore_message">Gem eller indlæs fra fil. Advarsel: Gendannelse overskriver eksisterende data</string>
     <string name="button_title_add_custom_layout">Tilføj brugerdefineret layout</string>
     <string name="dictionary_file_error">Fejl: Den valgte fil er ikke en gyldig ordbogsfil</string>
     <string name="custom_font">Indstil brugerdefineret skrifttype fra fil</string>
@@ -212,7 +207,6 @@
     <string name="no_dictionary_dont_show_again_button">Vis ikke igen</string>
     <string name="add_dictionary">Vælg en ordbog at tilføje. Ordbøger i .dict-format kan hentes %s.</string>
     <string name="dictionary_load_error">Fejl under indlæsning af ordbogsfil</string>
-    <string name="backup_error">Backup-fejl: %s</string>
     <string name="select_word" tools:keep="@string/select_word">Vælg ord</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Talrække</string>
     <string name="prefs_key_emoji_max_sdk">Tilsidesæt Emoji-version</string>
@@ -241,7 +235,6 @@
     <string name="dialog_close">Luk</string>
     <string name="settings_screen_appearance">Udseende</string>
     <string name="select_color_key">Tastetekst</string>
-    <string name="save_log">Gem logfil</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Brun</string>
     <string name="all_colors_warning">Denne indstilling viser alle farver, der bruges internt. Listen over farver kan ændres når som helst. Standardfarven er tilfældig, og navnene bliver ikke oversat.</string>
     <string name="select_color_accent">Accent</string>
@@ -276,7 +269,6 @@
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Pink</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="settings_screen_toolbar">Værktøjslinje</string>
-    <string name="hidden_features_title">Beskrivelse af skjulte funktioner</string>
     <string name="version">Version</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Enter</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tab</string>

@@ -90,12 +90,6 @@
     <string name="url_detection_summary">Пытаться определить URL-адреса и схожие конструкции как единое целое</string>
     <string name="delete_swipe">Удаление смахиванием</string>
     <string name="delete_swipe_summary">Смахните от клавиши удаления, чтобы выделить и сразу удалить большие фрагменты текста</string>
-    <string name="backup_restore_title">Резервное копирование и восстановление</string>
-    <string name="backup_restore_message">Сохранить или загрузить из файла. Внимание: восстановление перезапишет существующие данные</string>
-    <string name="backup_error">Ошибка резервного копирования: %s</string>
-    <string name="restore_error">Ошибка восстановления из резервной копии: %s</string>
-    <string name="button_backup">Сохранить</string>
-    <string name="button_restore">Загрузить</string>
     <string name="secondary_locale">Многоязычный набор текста</string>
     <string name="more_keys_strip_description">Больше клавиш</string>
     <string name="incognito">Режим инкогнито</string>
@@ -151,8 +145,6 @@
     <string name="dialog_close">Закрыть</string>
     <string name="text_tap_languages">Нажмите на язык, чтобы открыть настройки</string>
     <string name="select_input_method">"Выберите метод ввода"</string>
-    <string name="hidden_features_title">Описание скрытых функций</string>
-    <string name="hidden_features_summary">Показать функции, которые могут остаться незамеченными</string>
     <string name="undo">"Отменить"</string>
     <string name="redo">"Повторить"</string>
     <string name="use_personalized_dicts_summary">Обучаться на основе переписки и ввода для улучшения подсказок</string>
@@ -179,7 +171,6 @@
     <string name="edit_layout">Нажмите, чтобы отредактировать базовую раскладку</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Розовая</string>
     <string name="language_and_layouts_title">Языки и раскладки</string>
-    <string name="hidden_features_text">защищённое хранилище устройства</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Лес</string>
     <string name="localized_number_row_summary">Предпочитать локализованные числа вместо латинских</string>
     <string name="theme_name_blue_gray" tools:keep="@string/theme_name_blue_gray">Серо-голубой</string>
@@ -218,7 +209,6 @@
     <string name="select_color_gesture">Ввод жестами</string>
     <string name="show_popup_keys_title">Показывать больше символов с диакритическими знаками в всплывающем окне</string>
     <string name="one_handed" tools:keep="@string/one_handed">Режим одной руки</string>
-    <string name="save_log">Сохранить журнал</string>
     <string name="more_autocorrect_summary">Автоматически исправлять даже если поле ввода не требует этого</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">Holo (белая)</string>
     <string name="language_switch_key_switch_both">Смена обоих</string>
@@ -248,7 +238,6 @@
     <string name="layout_numpad_landscape" tools:keep="@string/layout_numpad_landscape">Числовая клавиатура (альбомный режим)</string>
     <string name="layout_phone" tools:keep="@string/layout_phone">Телефон</string>
     <string name="layout_phone_symbols" tools:keep="@string/layout_phone_symbols">Символы телефона</string>
-    <string name="hidden_features_message">► Долгое нажатие на закреплённые клавиши панели инструментов открывает дополнительные функции: &lt;br&gt; \n\t• буфер обмена &amp;#65515; вставить &lt;br&gt; \n\t• перемещение влево/вправо &amp;#65515; на слово влево/вправо &lt;br&gt; \n\t• перемещение вверх/вниз &amp;#65515; на страницу вверх/вниз &lt;br&gt; \n\t• на слово влево/вправо &amp;#65515; в начало/конец строки &lt;br&gt; \n\t• на страницу вверх/вниз &amp;#65515; в начало/конец страницы &lt;br&gt; \n\t• копировать &amp;#65515; вырезать &lt;br&gt; \n\t• выделить слово &amp;#8596; выделить всё &lt;br&gt; \n\t• отменить &amp;#8596; повторить &lt;br&gt; &lt;br&gt; \n► Долгое нажатие на клавиши в панели инструментов над списком подсказок закрепляет их на панели подсказок. &lt;br&gt; &lt;br&gt; \n► Удерживайте клавишу с запятой для доступа к буферу обмена, меню эмодзи, одноручному режиму, настройкам или переключению языка: &lt;br&gt; \n\t• Клавиши эмодзи и переключения языка исчезнут из этого меню, если для них включены отдельные клавиши на клавиатуре; &lt;br&gt; \n\t• В некоторых раскладках это не клавиша с запятой, а клавиша в той же позиции (например, \'q\' в раскладке Дворака). &lt;br&gt; &lt;br&gt; \n► В режиме инкогнито новые слова не сохраняются в словаре, а использованные эмодзи не добавляются в список недавних. &lt;br&gt; &lt;br&gt; \n► Нажмите на значок инкогнито, чтобы открыть панель инструментов. &lt;br&gt; &lt;br&gt; \n► Непрерывный ввод (скольжением): проведите от клавиши \"Shift\" к любой другой клавише, чтобы ввести одну заглавную букву: &lt;br&gt; \n\t• Это также работает с клавишами \'?123\' для быстрого ввода одного символа и других подобных клавиш. &lt;br&gt; &lt;br&gt; \n► Удерживайте \"Shift\" или клавишу символов, введите один или несколько знаков, а затем отпустите удерживаемую клавишу, чтобы автоматически вернуться к предыдущей раскладке. &lt;br&gt; &lt;br&gt; \n► Удерживайте подсказку на панели подсказок, чтобы увидеть дополнительные варианты или клавишу удаления, позволяющую убрать это слово из словаря. &lt;br&gt; &lt;br&gt; \n► Проведите вверх от подсказки, чтобы открыть расширенный список вариантов, и отпустите палец на нужном слове, чтобы выбрать его. &lt;br&gt; &lt;br&gt; \n► Удерживайте запись в истории буфера обмена, чтобы закрепить её (она останется в буфере, пока вы её не открепите). &lt;br&gt; &lt;br&gt; \n► Смахните влево в окне буфера обмена, чтобы удалить запись (кроме закреплённых) &lt;br&gt; &lt;br&gt; \n► Выделите текст и нажимайте \"Shift\", чтобы переключать регистр: \"все строчные\", \"ВСЕ ПРОПИСНЫЕ\" или \"С Заглавной Буквы\". &lt;br&gt; &lt;br&gt; \n► Вы можете добавлять словари, открывая их через файловый менеджер: &lt;br&gt; \n\t• Эта функция работает только с &lt;i&gt;content-uris&lt;/i&gt; и не поддерживает &lt;i&gt;file-uris&lt;/i&gt;, поэтому она может быть недоступна в некоторых проводниках. &lt;br&gt; &lt;br&gt; \n► Для пользователей, выполняющих резервное копирование вручную с root-доступом: &lt;br&gt; \n\t• Начиная с Android 7, файл настроек (shared preferences) находится не в стандартном каталоге, так как приложение использует %s. Это необходимо для того, чтобы настройки можно было прочитать до разблокировки устройства, например, при загрузке системы; &lt;br&gt; \n\t• Файл находится по пути /data/user_de/0/package_id/shared_prefs/ хотя это может зависеть от конкретного устройства и версии Android. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Режим отладки / Debug APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Долгое нажатие на подсказку покажет словарь, из которого она была взята. &lt;br&gt; &lt;br&gt; \n► При использовании отладочной версии (debug APK) вы можете найти Debug Settings в разделе Дополнительные, хотя их польза ограничена выгрузкой данных словарей в журнал. &lt;br&gt; \n\t• Для релизной версии (release APK) необходимо несколько раз нажать на номер версии в разделе &lt;i&gt;О приложении&lt;/i&gt; после чего в &lt;i&gt;Дополнительных&lt;/i&gt; появятся настройки отладки. &lt;br&gt; \n\t• При включении настройки &lt;i&gt;Показывать сведения о подсказках&lt;/i&gt;, над словами будут отображаться мелкие цифры - внутренний рейтинг слова и словарь-источник. &lt;br&gt; &lt;br&gt; \n► В случае сбоя приложения при следующем открытии настроек вам будет предложено сохранить или отправить журналы ошибок &lt;br&gt; &lt;br&gt; \n► При использовании многоязычного ввода на клавише пробела будет отображаться коэффициент вероятности, используемый для определения текущего языка. &lt;br&gt; &lt;br&gt; \n► Над подсказками могут отображаться мелкие цифры, указывающие на внутренний рейтинг и словарь-источник (эту функцию можно отключить).</string>
     <string name="var_toolbar_direction_summary">Менять направление панели инструментов для языков с письмом справа налево</string>
     <string name="var_toolbar_direction">Адаптивное направление панели инструментов</string>
     <string name="subtype_probhat_bn_BD">%s (Пробхат)</string>
@@ -352,7 +341,6 @@
     <string name="subtype_dag">Дагбани</string>
     <string name="subtype_st">Сесото</string>
     <string name="prefs_emoji_key_fit">Изменять размер клавиш с эмодзи пропорционально размеру шрифта</string>
-    <string name="backup_restored">Резервная копия восстановлена</string>
     <string name="use_apps_dict">Поиск по названиям приложений</string>
     <string name="use_apps_dict_summary">Использовать названия установленных приложений для подсказок и исправлений</string>
     <string name="prefs_emoji_skin_tone">Тон кожи эмодзи по умолчанию</string>
@@ -369,8 +357,6 @@
     <string name="suggest_emojis">Предлагать эмодзи</string>
     <string name="suggest_emojis_summary">Использовать словарь эмодзи в обычных подсказках</string>
     <string name="space_swipe_hide_keyboard_entry">Скрыть клавиатуру</string>
-    <string name="about_wiki_link">Перейти на Wiki</string>
-    <string name="about_wiki_link_description">Любой пользователь GitHub может улучшить Wiki!</string>
     <string name="save_subtype_per_app">Запоминать язык для каждого приложения</string>
     <string name="subtype_khipro_bn">%s (Кипро)</string>
     <string name="clipboard_history_pinned_first">Показывать закреплённые элементы вверху</string>
@@ -475,9 +461,7 @@
     <string name="gesture_data_add_key">Добавить клавишу панели инструментов</string>
     <string name="gesture_data_no_known_dict">Фоновый сбор данных собирает только те слова, которые поступают из встроенных словарей или доступны в &lt;a href=%s&gt;репозитории словарей&lt;/a&gt;. В данный момент у вас не включён такой словарь.</string>
     <string name="gesture_data_swipe_o_scope">Инструмент для визуализации данных жестов: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
-    <string name="about_community_links">Ссылки на сообщество</string>
     <string name="prefs_hint_font_scale">Масштаб шрифта подсказок клавиш</string>
-    <string name="about_community_links_description">Темы, редактор макета, обсуждения…</string>
     <string name="subtype_tok">Токи пона</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="recent_emojis_cleared">Недавние эмодзи очищены</string>

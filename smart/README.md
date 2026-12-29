@@ -189,7 +189,17 @@ toolbar button (`PROFILE`, can be turned off there). Code: `latin/profiles/`.
 * New data: settings through `context.prefs()`, files through `Profiles.filesDir` belong to the profile by themselves.
   What is kept in memory must be let go in a `Profiles.Listener` or in `ProfileSwitcher`. `ProfilesTest` checks separation.
 * A switch in the middle of a text: words written before it are not learned by the new profile, not even as context.
-* Backup and "Learned words" files are of the current profile, and can be loaded in another one.
+* "Learned words" files are of the current profile, and can be loaded in another one.
+
+## Backup
+`latin/profiles/Backup.kt`: one zip file with all profiles, their personal words, and the settings shared by all profiles.
+* Loading replaces everything. The profiles of the backup are stored next to the present ones first, under new ids, and those are
+  deleted only after the switch: an error before that changes nothing. So after loading, the first profile is not in the place
+  of the first one any more, and has its own personal words (a copy of Android's) like the others.
+* Backups of HeliBoard and of earlier versions of this app (one profile, no `backup.json`) are loaded by `OldBackup` into the
+  current profile, as before.
+* Not in a backup: the language model, the date of the last backup, files that don't match `Backup.filePatterns`.
+* New kinds of files of a profile need a line in `Backup.filePatterns`. `BackupTest` checks saving, loading and broken files.
 
 ## Settings
 `settings/SettingsMap.kt` says where every setting lives: page, group, common or under "More options", what it needs, and

@@ -125,11 +125,6 @@
     <string name="language_switch_key_switch_both">Alihkan keduanya</string>
     <string name="more_autocorrect">Koreksi otomatis selengkapnya</string>
     <string name="more_autocorrect_summary">Lakukan koreksi otomatis bahkan meski tidak diminta secara langsung oleh kolom input</string>
-    <string name="backup_restore_message">Simpan atau muat dari berkas. Peringatan: mengembalikan ke awal akan menimpa data yang lama</string>
-    <string name="backup_error">Kesalahan saat menyimpan data cadangan: %s</string>
-    <string name="restore_error">Gagal memuat data cadangan: %s</string>
-    <string name="button_backup">Cadangkan</string>
-    <string name="button_restore">Pulihkan</string>
     <string name="down" tools:keep="@string/down">Bawah</string>
     <string name="secondary_locale">Pengetikan multibahasa</string>
     <string name="show_popup_keys_title">Tampilkan lebih banyak huruf dengan diakritik pada layar sembulan</string>
@@ -160,7 +155,6 @@
     <string name="edit_layout">Tekan untuk mengubah tata letak versi polos</string>
     <string name="disable_personalized_dicts_message">Peringatan: Menonaktifkan pengaturan ini akan menghapus data yang telah diperoleh</string>
     <string name="prefs_always_show_suggestions">Selalu tampilkan saran</string>
-    <string name="backup_restore_title">Pencadangan dan pemulihan</string>
     <string name="one_handed" tools:keep="@string/one_handed">Mode satu tangan</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
     <string name="button_title_add_custom_layout">Tambahkan tata letak kustom</string>
@@ -240,16 +234,12 @@
     <string name="settings_screen_about">Tentang</string>
     <string name="version">Versi</string>
     <string name="about_github_link">Lihat di GitHub</string>
-    <string name="save_log">Simpan log</string>
     <string name="license">Lisensi sumber terbuka</string>
     <string name="dialog_close">Tutup</string>
     <string name="text_tap_languages">Tekan bahasa untuk membuka pengaturan</string>
     <string name="settings_screen_appearance">Penampilan</string>
-    <string name="hidden_features_title">Penjelasan tentang fitur-fitur tersembunyi</string>
-    <string name="hidden_features_text">penyimpanan yang dilindungi perangkat</string>
     <string name="select_color_spacebar_background">Warna latar belakang tombol spasi</string>
     <string name="select_color_spacebar_text">Warna teks tombol spasi</string>
-    <string name="hidden_features_summary">Tampilkan fitur yang mungkin luput dari perhatian</string>
     <string name="show_horizontal_space_swipe">Gerakan geser bilah spasi horizontal</string>
     <string name="show_vertical_space_swipe">Gerakan geser bilah spasi vertikal</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">Holo Putih</string>
@@ -319,7 +309,6 @@
     <string name="language_switch_key_behavior">Perilaku tombol alih bahasa</string>
     <string name="suggest_clipboard_content">Sarankan konten papan klip</string>
     <string name="suggest_clipboard_content_summary">Tampilkan konten papan klip yang baru saja disalin sebagai saran</string>
-    <string name="hidden_features_message">► Menekan lama tombol bilah alat yang disematkan menghasilkan fungsi tambahan: &lt;br&gt; \n• clipboard &amp;#65515; tempel &lt;br&gt; \n• pindahkan ke kiri dan kanan &amp;#65515; kata ke kiri dan kanan &lt;br&gt; \n• pindahkan ke atas dan bawah &amp;#65515; halaman ke atas dan bawah &lt;br&gt; \n• kata ke kiri dan kanan &amp;#65515; awal baris &lt;br&gt; \n• halaman ke atas dan bawah &amp;#65515; awal halaman &lt;br&gt; \n• salin &amp;#65515; potong &lt;br&gt; \n• pilih kata &amp;#8596; pilih semua &lt;br&gt; \n• batalkan &amp;#8596; ulangi &lt;br&gt; &lt;br&gt; \n► Menekan lama tombol pada bilah alat strip saran akan menyematkannya ke strip saran. &lt;br&gt; &lt;br&gt; \n► Tekan lama tombol Koma untuk mengakses Tampilan Clipboard, Tampilan Emoji, Mode Satu Tangan, Pengaturan, atau Ganti Bahasa: &lt;br&gt; \n• Tampilan Emoji dan Ganti Bahasa akan menghilang jika Anda mengaktifkan tombol terkait; &lt;br&gt; \n• Untuk beberapa tata letak, yang aktif bukanlah tombol Koma, tetapi tombol pada posisi yang sama (misalnya, \'q\' untuk tata letak Dvorak). &lt;br&gt; &lt;br&gt; \n► Saat mode penyamaran diaktifkan, tidak ada kata yang akan dipelajari, dan tidak ada emoji yang akan ditambahkan ke yang terbaru. &lt;br&gt; &lt;br&gt; \n► Tekan ikon Penyamaran untuk mengakses bilah alat. &lt;br&gt; &lt;br&gt; \n► Input tombol geser: Geser dari shift ke tombol lain untuk mengetik satu tombol huruf kapital: &lt;br&gt; \n• Ini juga berfungsi untuk tombol \'?123\' untuk mengetik satu simbol dari papan ketik simbol, dan untuk tombol terkait. &lt;br&gt; &lt;br&gt; \n► Tahan tombol shift atau simbol, tekan satu atau beberapa tombol, lalu lepaskan tombol shift atau simbol untuk kembali ke papan ketik sebelumnya. &lt;br&gt; &lt;br&gt; \n► Tekan lama saran di strip saran untuk menampilkan lebih banyak saran, dan tombol hapus untuk menghapus saran ini. &lt;br&gt; &lt;br&gt; \n► Geser ke atas dari saran untuk membuka lebih banyak saran, dan lepaskan pada saran untuk memilihnya. &lt;br&gt; &lt;br&gt; \n► Tekan lama entri dalam riwayat clipboard untuk menyematkannya (simpan di clipboard hingga Anda melepas sematannya). &lt;br&gt; &lt;br&gt; \n► Geser ke kiri dalam tampilan clipboard untuk menghapus entri (kecuali saat disematkan) &lt;br&gt; &lt;br&gt; \n► Pilih teks dan tekan shift untuk beralih antara kata-kata huruf besar, huruf kecil, dan huruf kapital. &lt;br&gt; &lt;br&gt; \n► Anda dapat menambahkan kamus dengan membukanya di file explorer: &lt;br&gt; \n• Ini hanya berfungsi dengan &lt;i&gt;content-uris&lt;i&gt; dan tidak dengan &lt;i&gt;file-uris&lt;i&gt;, yang berarti mungkin tidak berfungsi dengan beberapa file explorer. &lt;br&gt; &lt;br&gt; \n► Untuk pengguna yang melakukan pencadangan manual dengan akses root: &lt;br&gt; \n• Dimulai pada Android 7, file preferensi bersama tidak berada di lokasi default, karena aplikasi menggunakan %s. Ini diperlukan agar pengaturan dapat dibaca sebelum perangkat dibuka kuncinya, misalnya saat boot; &lt;br&gt; \n• File terletak di datauser_de0package_idshared_prefs meskipun ini mungkin bergantung pada perangkat dan versi Android. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Debug mode debug APK&lt;b&gt;&lt;i&gt; &lt;br&gt; &lt;br&gt; \n► Tekan lama saran untuk menampilkan kamus sumber. &lt;br&gt; &lt;br&gt; \n► Saat menggunakan APK debug, Anda dapat menemukan Setelan Debug di Preferensi Lanjutan, meskipun kegunaannya terbatas kecuali untuk membuang kamus ke dalam log. &lt;br&gt; \n• Untuk APK rilis, Anda perlu mengetuk versi di &lt;i&gt;Tentang&lt;i&gt; beberapa kali, lalu Anda dapat menemukan setelan debug di &lt;i&gt;Preferensi Lanjutan&lt;i&gt;. &lt;br&gt; \n• Saat mengaktifkan &lt;i&gt;Tampilkan info saran&lt;i&gt;, saran akan memiliki beberapa angka kecil di atas yang menunjukkan beberapa skor internal dan kamus sumber. &lt;br&gt; &lt;br&gt; \n► Jika terjadi kerusakan aplikasi, Anda akan diminta apakah Anda menginginkan log kerusakan saat membuka Setelan. &lt;br&gt; &lt;br&gt; \n► Saat menggunakan pengetikan multibahasa, bilah spasi akan menunjukkan nilai keyakinan yang digunakan untuk menentukan bahasa yang saat ini digunakan. &lt;br&gt; &lt;br&gt; \n► Saran akan memiliki beberapa angka kecil di bagian atas yang menunjukkan beberapa skor internal dan kamus sumber (dapat dinonaktifkan).</string>
     <string name="all_colors_warning">Pengaturan ini menampilkan semua warna yang digunakan secara internal. Daftar warna dapat berubah sewaktu-waktu. Warna default bersifat acak, dan nama-namanya tidak akan diterjemahkan.</string>
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Tombol fungsi</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Tombol Fungsional (Simbol)</string>
@@ -357,7 +346,6 @@
     <string name="subtype_st">Sesotho</string>
     <string name="prefs_emoji_key_fit">Menskala ukuran tombol emoji dengan ukuran font</string>
     <string name="autospace_after_suggestion">Spasi otomatis setelah memilih saran</string>
-    <string name="backup_restored">Cadangan dipulihkan</string>
     <string name="use_apps_dict">Cari nama aplikasi</string>
     <string name="use_apps_dict_summary">Gunakan nama aplikasi yang terinstal untuk saran dan koreksi</string>
     <string name="backspace_reverts_autocorrect">Backspace mengembalikan koreksi otomatis</string>
@@ -382,8 +370,6 @@
     <string name="prefs_key_gap_scale">Skala jarak tombol</string>
     <string name="prefs_bottom_row_scale">Skala baris bawah</string>
     <string name="prefs_hint_font_scale">Skala fon petunjuk tombol</string>
-    <string name="about_community_links">Tautan komunitas</string>
-    <string name="about_community_links_description">Tema, editor tata letak, diskusi, …</string>
     <string name="toolbar_only_with_hw_keyboard">Tampilkan hanya bilah alat saat menggunakan papan tik fisik</string>
     <string name="toolbar_only_with_hw_keyboard_summary">Anda tetap perlu mengaktifkan tampilan papan tik maya di pengaturan sistem</string>
     <string name="landscape">Lanskap</string>

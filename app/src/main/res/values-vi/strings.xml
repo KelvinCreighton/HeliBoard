@@ -110,14 +110,11 @@
     <string name="more_colors">Hiển thị màu khác</string>
     <string name="all_colors">Hiển thị tất cả màu sắc</string>
     <string name="left" tools:keep="@string/left">Trái</string>
-    <string name="hidden_features_title">Mô tả tính năng ẩn</string>
     <string name="label_bin" tools:keep="@string/label_bin">Thùng rác</string>
     <string name="prefs_emoji_skin_tone_neutral">Màu trung tính</string>
     <string name="disable_personalized_dicts_message">Cảnh báo: Vô hiệu hoá mục này sẽ xoá dữ liệu đã lưu</string>
     <string name="settings_category_experimental">Thử nghiệm</string>
     <string name="suggest_clipboard_content">Gợi ý nội dung đã sao chép</string>
-    <string name="backup_restore_title">Lưu trữ và khôi phục</string>
-    <string name="button_restore">Khôi phục</string>
     <string name="secondary_locale">Nhập đa ngôn ngữ</string>
     <string name="url_detection_title">Phát hiện ra đường dẫn URL</string>
     <string name="right" tools:keep="@string/right">Phải</string>
@@ -150,7 +147,6 @@
     <string name="more_autocorrect">Các trình sửa lỗi khác</string>
     <string name="suggest_clipboard_content_summary">Hiển thị nội dung đã sao chép trong phần gợi ý</string>
     <string name="day_or_night_day">Ngày</string>
-    <string name="button_backup">Lưu trữ</string>
     <string name="theme_colors">Màu sắc</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Hồng</string>
     <string name="main_colors">Chỉ hiển thị màu chính</string>
@@ -179,8 +175,6 @@
     <string name="settings_category_correction">Trình sửa lỗi</string>
     <string name="settings_category_space">Khoảng cách</string>
     <string name="gesture_floating_preview_static">Xem trước hiệu ứng nổi</string>
-    <string name="backup_error">Lỗi lưu trữ: %s</string>
-    <string name="restore_error">Lỗi khi khôi phục lại từ dữ liệu đã lưu: %s</string>
     <string name="autospace_after_punctuation_summary">Tự động thêm khoảng trống sau dấu câu khi gõ một từ mới</string>
     <string name="autospace_after_punctuation">Tự động thêm khoảng trống sau khi gõ dấu câu</string>
     <string name="autospace_after_suggestion">Tự động thêm khoảng trống khi chọn một gợi ý</string>
@@ -201,7 +195,6 @@
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Xanh đại dương</string>
     <string name="select_color_background">Hình nền bàn phím</string>
     <string name="no_dictionary_message">"Nếu không có từ điển, bạn sẽ chỉ thấy gợi ý cho chữ mà bạn đã nhập trước đó.&lt;br&gt;\n        Bạn có thể tải từ điển %1$s, hoặc kiểm tra từ điển \"%2$s\" được tải trực tiếp %3$s."</string>
-    <string name="backup_restored">Khôi phục dữ liệu đã lưu trữ thành công</string>
     <string name="prefs_space_bar_text">Tuỳ chỉnh chữ cho phím khoảng cách</string>
     <string name="suggest_emojis_summary">Sử dụng từ điển biểu tượng cảm xúc trong chế độ gợi ý thường</string>
 </resources>

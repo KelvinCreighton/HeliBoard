@@ -126,11 +126,6 @@
     <string name="switch_language">Nyelvváltás</string>
     <string name="abbreviation_unit_minutes">%s perc</string>
     <string name="disable_personalized_dicts_message">Vigyázat: Ennek a beállításnak a kikapcsolása törli az eddigi megtanult adatokat</string>
-    <string name="backup_restore_message">Mentés vagy betöltés fájlból. Figyelem: a visszaállítás felülírja a meglévő adatokat</string>
-    <string name="backup_error">Biztonsági mentési hiba: %s</string>
-    <string name="restore_error">Hiba a mentés visszaállításakor: %s</string>
-    <string name="button_backup">Biztonsági mentés</string>
-    <string name="backup_restore_title">Biztonsági mentés és visszaállítás</string>
     <string name="show_popup_keys_more">Gyakori változatok hozzáadása</string>
     <string name="show_popup_keys_normal">Billentyűzetnyelvben megadott változatok megjelenítése</string>
     <string name="url_detection_title">Webcímfelismerés</string>
@@ -153,7 +148,6 @@
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Sötétebb</string>
     <string name="select_color_functional_key_background">Funkcióbillentyű háttere</string>
     <string name="select_input_method">Beviteli mód választása</string>
-    <string name="hidden_features_message">► A rögzített eszköztár billentyűinek nyomva tartása további funkciókat eredményez: \\&lt;br\\&gt;\n• vágólap ￫ beillesztés \\&lt;br\\&gt;\n• mozgás balra/jobbra ￫ szó balra/jobbra \\&lt;br\\&gt;\n• mozgás fel/le ￫ lapozás felfelé/lefelé \\&lt;br\\&gt;\n• szó balra/jobbra ￫ sor elejére/végére \\&lt;br\\&gt;\n• lapozás fel/le ￫ oldal elejére/végére \\&lt;br\\&gt;\n• másolás ￫ kivágás \\&lt;br\\&gt;\n• szó kijelölése ↔ összes kijelölése \\&lt;br\\&gt;\n• visszavonás ↔ mégis \\&lt;br\\&gt; \\&lt;br\\&gt;\n► A javaslatsáv eszköztárában lévő billentyűket nyomva tartva rögzítheti a javaslatsávon. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Tartsa nyomva a vessző billentyűt a vágólapnézet, emodzsinézet, egykezes mód, beállítások vagy a nyelvváltás eléréséhez: \\&lt;br\\&gt;\n• Az Emodzsinézet és a nyelvváltás eltűnik, ha a megfelelő billentyű engedélyezve van; \\&lt;br\\&gt;\n• Egyes elrendezéseknél ez nem a vessző billentyű, hanem az ugyanabban a pozícióban lévő billentyű (pl. Dvorak elrendezésnél a „q” billentyű). \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Ha az inkognitó mód engedélyezve van, a rendszer nem tanul szavakat, és nem ad hozzá emodzsikat a közelmúltban használtakhoz. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Nyomja meg az Inkognitóikont az eszköztár eléréséhez. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Csúsztatott billentyűbevitel: Csúsztassa az ujját a shift billentyű irányából egy másik billentyű felé, hogy egyetlen nagybetűt gépeljen: \\&lt;br\\&gt;\n• Ez működik a „?123” billentyűvel is, ha egyetlen szimbólumot szeretne beírni a szimbólum billentyűzetről, és a kapcsolódó billentyűkkel is. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Tartsa lenyomva a shift vagy a szimbólum billentyűt, nyomjon meg egy vagy több billentyűt, majd engedje fel a shift vagy a szimbólum billentyűt, hogy visszatérjen az előző billentyűzethez. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Tartson nyomva egy javaslatot a javaslatsávon, hogy több javaslatot jelenítsen meg, valamint egy törlés billentyűt a javaslat eltávolításához. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Csúsztassa az ujját egy javaslatról felfelé, hogy több javaslatot nyisson meg, és engedje fel a kívánt javaslaton a kiválasztásához. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Tartson nyomva egy elemet a vágólap előzményeiben, hogy rögzítse (a vágólapon marad, amíg fel nem oldja a rögzítést). \\&lt;br\\&gt; \\&lt;br\\&gt;\n► A vágólapnézetben csúsztassa balra az ujját egy bejegyzés eltávolításához (kivéve, ha az rögzítve van). \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Jelöljön ki szöveget, és nyomja meg a shift billentyűt a nagybetűs, kisbetűs és szavakkal kezdődő nagybetűs módok közötti váltáshoz. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Hozzáadhat szótárakat, ha megnyitja azokat egy fájlböngészőben: \\&lt;br\\&gt;\n• Ez csak \\&lt;i\\&gt;content-uris\\&lt;/i\\&gt; és nem \\&lt;i\\&gt;file-uris\\&lt;/i\\&gt; esetén működik, ami azt jelenti, hogy egyes fájlböngészőkkel nem működhet. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Azon felhasználók számára, akik root hozzáféréssel kézzel végeznek biztonsági mentéseket: \\&lt;br\\&gt;\n• Az Android 7-től kezdve a megosztott beállítások fájlja nem az alapértelmezett helyen van, mivel az alkalmazás %s-t használ. Ez azért szükséges, hogy a beállításokat a készülék feloldása előtt is lehessen olvasni, pl. a rendszerindításkor; \\&lt;br\\&gt;\n• A fájl a /data/user\\_de/0/package\\_id/shared\\_prefs/ helyen található, bár ez a készüléktől és az Android verziótól függően változhat. \\&lt;br\\&gt; \\&lt;br\\&gt;\n\\&lt;i\\&gt;\\&lt;b\\&gt;Hibakeresési mód / hibakeresési APK\\&lt;/b\\&gt;\\&lt;/i\\&gt; \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Tartson nyomva egy javaslatot, hogy megjelenítse a forrásszótárt. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Ha hibakeresési APK-t használ, a Hibakeresési beállításokat a Speciális beállításokban találja, bár a hasznossága korlátozott, kivéve a szótárak naplózását. \\&lt;br\\&gt;\n• Egy kiadási APK-hoz többször meg kell érintenie a verziószámot a \\&lt;i\\&gt;Névjegy\\&lt;/i\\&gt; menüpontban, majd a hibakeresési beállításokat a \\&lt;i\\&gt;Speciális beállítások\\&lt;/i\\&gt; menüpontban találja. \\&lt;br\\&gt;\n• A \\&lt;i\\&gt;Javaslatok információinak megjelenítése\\&lt;/i\\&gt; engedélyezésekor a javaslatok tetején néhány apró szám jelenik meg, amelyek a belső pontszámot és a forrásszótárt mutatják. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Az alkalmazás összeomlása esetén a Beállítások megnyitásakor a rendszer rákérdez, hogy szeretné-e az összeomlási naplókat. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► Ha többnyelvű gépelést használ, a szóközsávon egy megbízhatósági érték jelenik meg, amelyet az jelenleg használt nyelv meghatározására használnak. \\&lt;br\\&gt; \\&lt;br\\&gt;\n► A javaslatok tetején néhány apró szám jelenik meg, amelyek a belső pontszámot és a forrásszótárt mutatják (letiltható).</string>
     <string name="subtype_xdq">Kaitag</string>
     <string name="button_title_add_custom_layout">Egyéni elrendezés hozzáadása</string>
     <string name="edit_layout">Koppintson a tiszta elrendezésre a szerkesztéshez</string>
@@ -168,12 +162,10 @@
     <string name="settings_screen_about">Névjegy</string>
     <string name="dialog_close">Bezárás</string>
     <string name="text_tap_languages">Koppintson a nyelvre a beállítások megnyitásához</string>
-    <string name="hidden_features_title">Rejtett funkciók leírása</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Szimbólumok</string>
     <string name="theme_name_user" tools:keep="@string/theme_name_user">Felhasználó által meghatározott</string>
     <string name="show_horizontal_space_swipe">Vízszintes csúsztatás a szóközön</string>
     <string name="show_vertical_space_swipe">Függőleges csúsztatás a szóközön</string>
-    <string name="button_restore">Visszaállítás</string>
     <string name="secondary_locale">Többnyelvű gépelés</string>
     <string name="show_popup_keys_title">Több diakritikus jel megjelenítése a felugró menüben</string>
     <string name="url_detection_summary">Webcímek felismerése és egy szóként kezelése</string>
@@ -243,12 +235,9 @@
     <string name="select_color_gesture">Kézmozdulat-gépelés</string>
     <string name="version">Verzió</string>
     <string name="about_github_link">Megtekintés a GitHubon</string>
-    <string name="save_log">Napló mentése</string>
     <string name="license">Nyílt forráskódú licenc</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="settings_screen_appearance">Megjelenés</string>
-    <string name="hidden_features_summary">Olyan funkciók megjelenítése, amelyek észrevétlenek maradhatnak</string>
-    <string name="hidden_features_text">eszköz által védett tároló</string>
     <string name="action_none">Semmi</string>
     <string name="space_swipe_move_cursor_entry">Kurzor mozgatása</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Funkcióbillentyűk (Szimbólumok)</string>
@@ -264,7 +253,6 @@
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
     <string name="remove_redundant_popups">Felesleges felugró ablakok eltávolítása</string>
     <string name="remove_redundant_popups_summary">Elnyomja a már az alapelrendezésben szereplő felugró billentyűket</string>
-    <string name="backup_restored">Biztonsági mentés visszaállítva</string>
     <string name="page_start" tools:keep="@string/page_start">Oldal tetejére</string>
     <string name="page_end" tools:keep="@string/page_end">Oldal aljára</string>
     <string name="page_up" tools:keep="@string/page_up">Felfelé lapozás</string>
@@ -340,8 +328,6 @@
     <string name="all_colors_warning">Ez a beállítás felfedi az összes belsőleg használt színt. A színek listája bármikor megváltozhat. Az alapértelmezett beállítás a normál színekből származik, és a színek nevei nem lesznek lefordítva.</string>
     <string name="get_colors_message">A színeket a következő helyen találja és oszthatja meg: %s.</string>
     <string name="get_layouts_message">Az elrendezéseket a következő helyen találja és oszthatja meg: %s.</string>
-    <string name="about_wiki_link">Ugrás a Wikire</string>
-    <string name="about_wiki_link_description">A Wikit bármely GitHub-felhasználó javíthatja!</string>
     <string name="settings_screen_toolbar">Eszköztár</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Enter</string>
     <string name="label_delete_key" tools:keep="@string/label_delete_key">Törlés</string>
@@ -476,8 +462,6 @@
     <string name="gesture_data_no_known_dict">A háttérben történő adatgyűjtés csak olyan szavakat rögzít, amelyek beépített, vagy a &lt;a href=%s&gt;szótár-tárhelyről&lt;/a&gt; elérhető szótárakból származnak. Jelenleg nincs ilyen szótár engedélyezve.</string>
     <string name="gesture_data_swipe_o_scope">Eszköz az ujjmozdulat-adatok megjelenítéséhez: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="prefs_hint_font_scale">Billentyűtippek betűméretének méretezése</string>
-    <string name="about_community_links">Közösségi hivatkozások</string>
-    <string name="about_community_links_description">Témák, elrendezésszerkesztő, beszélgetések, …</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="recent_emojis_cleared">Legutóbbi emodzsik törlése</string>

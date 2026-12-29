@@ -146,7 +146,6 @@
     <string name="select_color_key_hint">按键提示文本</string>
     <string name="select_color_accent">强调</string>
     <string name="language_switch_key_behavior">语言切换键行为</string>
-    <string name="button_restore">还原</string>
     <string name="right" tools:keep="@string/right">右</string>
     <string name="up" tools:keep="@string/up">上</string>
     <string name="down" tools:keep="@string/down">下</string>
@@ -159,9 +158,6 @@
     <string name="more_autocorrect_summary">即使输入字段没有明确要求，也会自动更正</string>
     <string name="more_autocorrect">更多自动更正</string>
     <string name="no_dictionary_dont_show_again_button">不再显示</string>
-    <string name="backup_error">备份错误：%s</string>
-    <string name="button_backup">备份</string>
-    <string name="backup_restore_message">保存或从文件加载。警告：还原将覆盖现有数据</string>
     <string name="show_popup_keys_title">弹出显示更多带有变音符号的字母</string>
     <string name="show_popup_keys_normal">显示以键盘语言定义的变体</string>
     <string name="select_word" tools:keep="@string/select_word">选择字词</string>
@@ -189,7 +185,6 @@
     <string name="theme_name_dark" tools:keep="@string/theme_name_dark">深色</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">更暗</string>
     <string name="theme_name_dynamic" tools:keep="@string/theme_name_dynamic">动态配色</string>
-    <string name="save_log">保存日志</string>
     <string name="license">开放源代码许可</string>
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="dialog_close">关闭</string>
@@ -197,7 +192,6 @@
     <string name="version">版本</string>
     <string name="settings_screen_appearance">外观</string>
     <string name="switch_language">切换语言</string>
-    <string name="restore_error">还原备份时出错：%s</string>
     <string name="language_and_layouts_title">语言和布局</string>
     <string name="localized_number_row">本地化数字行</string>
     <string name="localized_number_row_summary">更喜欢本地化数字而不是拉丁数字</string>
@@ -215,7 +209,6 @@
     <string name="suggest_clipboard_content">建议剪贴板内容</string>
     <string name="url_detection_title">URL 检测</string>
     <string name="url_detection_summary">尝试检测 URL 和类似的单个字词</string>
-    <string name="backup_restore_title">备份和还原</string>
     <string name="suggest_clipboard_content_summary">显示最近复制的剪贴板内容作为建议</string>
     <string name="secondary_locale">多语言输入</string>
     <string name="show_popup_keys_more">添加常见变体</string>
@@ -283,13 +276,10 @@
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">更多符号</string>
     <string name="layout_numpad_landscape" tools:keep="@string/layout_numpad_landscape">数字键盘（横屏）</string>
     <string name="text_tap_languages">点按语言以打开设置</string>
-    <string name="hidden_features_title">隐藏功能的描述</string>
     <string name="auto_show_toolbar">自动显示工具栏</string>
     <string name="auto_hide_toolbar_summary">建议可用时隐藏工具栏</string>
-    <string name="hidden_features_text">设备保护的存储</string>
     <string name="show_horizontal_space_swipe">水平空格键滑动手势</string>
     <string name="auto_show_toolbar_summary">如果输入开始或选择了文本，则显示工具栏</string>
-    <string name="hidden_features_summary">显示可能被忽视的功能</string>
     <string name="toast_msg_clipboard_copy">内容已复制</string>
     <string name="show_vertical_space_swipe">垂直空格键滑动手势</string>
     <string name="action_none">无</string>
@@ -297,7 +287,6 @@
     <string name="var_toolbar_direction">可变工具栏方向</string>
     <string name="var_toolbar_direction_summary">选择从右到左的键盘子类型时反转方向</string>
     <string name="auto_hide_toolbar">自动隐藏工具栏</string>
-    <string name="hidden_features_message">► 长按固定的工具栏键会产生其他功能：&lt;br&gt;\n\t• 剪贴板 &amp;#65515; 粘贴 &lt;br&gt;\n\t• 向左/向右移动 &amp;#65515; 字词向左/向右 &lt;br&gt;\n\t• 向上/向下移动 &amp;#65515; 向上/向下翻页 &lt;br&gt;\n\t• 字词向左/向右 &amp;#65515; 行起点/终点 &lt;br&gt;\n\t• 向上/向下翻页 &amp;#65515; 页面开始/结束 &lt;br&gt;\n\t• 复制 &amp;#65515; 剪切 &lt;br&gt;\n\t• 选择字词 &amp;#8596; 全选 &lt;br&gt;\n\t• 撤销 &amp;#8596; 重做 &lt;br&gt; &lt;br&gt;\n► 长按建议条工具栏中的键将它们固定到建议条上。 &lt;br&gt; &lt;br&gt;\n► 长按逗号键可访问剪贴板视图、表情符号视图、单手模式、设置或切换语言：&lt;br&gt;\n\t• 如果启用了相应的键，表情符号视图和语言切换将消失；&lt;br&gt;\n\t• 对于某些布局，它不是逗号键，而是同一位置的键（例如，对于德沃夏克布局是“q”）。&lt;br&gt; &lt;br&gt;\n► 启用隐身模式后，将不会学习任何字词，也不会在最近的表情中添加任何表情符号。&lt;br&gt; &lt;br&gt;\n► 按隐身图标访问工具栏。&lt;br&gt; &lt;br&gt;\n► 滑动键输入：从 Shift 键滑动到另一个键，输入单个大写键：&lt;br&gt;\n\t• 这也适用于“?123”键从符号键盘输入单个符号，以及相关键。&lt;br&gt; &lt;br&gt;\n► 按住 Shift 或符号键，按一个或多个键，然后松开 Shift 或符号键以返回上一个键盘。&lt;br&gt; &lt;br&gt;\n► 长按建议栏中的建议可显示更多建议，长按删除按钮可移除此建议。&lt;br&gt; &lt;br&gt;\n► 从建议向上滑动以打开更多建议，然后松开建议以选择它。&lt;br&gt; &lt;br&gt;\n► 长按剪贴板历史中的条目将其固定（将其保留在剪贴板中，直到取消固定）。&lt;br&gt; &lt;br&gt;\n► 在剪贴板视图中向左滑动以移除条目（被固定时除外）&lt;br&gt; &lt;br&gt;\n► 选择文本并按 Shift 键在大写、小写和首字母大写之间切换。&lt;br&gt; &lt;br&gt;\n► 您可以通过在文件资源管理器中打开字典来添加字典：&lt;br&gt;\n\t• 这只适用于&lt;i&gt;内容 URI&lt;/i&gt;，不适用于&lt;i&gt;文件 URI&lt;/i&gt;，这意味着它可能不适用于某些文件浏览器。&lt;br&gt; &lt;br&gt;\n► 对于使用 Root 权限进行手动备份的用户：&lt;br&gt;\n\t• 从 Android 7 开始，共享首选项文件不在默认位置，因为应用正在使用 %s。这是必要的，这样可以在设备解锁之前读取设置，例如在启动时；&lt;br&gt;\n\t• 该文件位于 /data/user_de/0/package_id/shared_prefs/ 中，但这可能取决于设备和 Android 版本。&lt;br&gt; &lt;br&gt;\n&lt;i&gt;&lt;b&gt;调试模式/调试 APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt;\n► 长按建议显示源字典。&lt;br&gt; &lt;br&gt;\n► 使用调试 APK 时，您可以在高级首选项中找到调试设置，但除了将字典转储到日志中外，其用处有限。&lt;br&gt;\n\t• 对于发布 APK，您需要多次点按&lt;i&gt;关于&lt;/i&gt;中的版本，然后您可以在&lt;i&gt;高级首选项&lt;/i&gt;找到调试设置。&lt;br&gt;\n\t• 当启用&lt;i&gt;显示建议信息&lt;/i&gt;时，建议顶部会有一些小数字，显示一些内部分数和源字典。&lt;br&gt; &lt;br&gt;\n► 如果应用崩溃，打开“设置”时，系统会提示您是否需要崩溃日志。&lt;br&gt; &lt;br&gt;\n► 使用多语言输入时，空格键将显示用于确定当前使用的语言的置信度值。&lt;br&gt; &lt;br&gt;\n► 建议顶部会有一些小数字，显示一些内部分数和源字典（可以禁用）。</string>
     <string name="layout_number_row" tools:keep="@string/layout_number_row">数字行</string>
     <string name="prefs_space_bar_text">空格键上的自定义文本</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">表情符号底行</string>
@@ -353,7 +342,6 @@
     <string name="subtype_st">索托语</string>
     <string name="subtype_dag">达巴尼语</string>
     <string name="prefs_emoji_key_fit">根据字体大小缩放表情符号键大小</string>
-    <string name="backup_restored">备份已还原</string>
     <string name="use_apps_dict">查找应用名称</string>
     <string name="use_apps_dict_summary">使用已安装应用的名称进行建议和更正</string>
     <string name="prefs_emoji_skin_tone_neutral">中性</string>
@@ -370,8 +358,6 @@
     <string name="suggest_emojis">建议表情符号</string>
     <string name="suggest_emojis_summary">在常规建议中使用表情符号字典</string>
     <string name="space_swipe_hide_keyboard_entry">隐藏键盘</string>
-    <string name="about_wiki_link_description">任何 GitHub 用户都可以改进 Wiki！</string>
-    <string name="about_wiki_link">前往 Wiki</string>
     <string name="save_subtype_per_app">为每个应用记住语言设置</string>
     <string name="subtype_khipro_bn">%s (Khipro)</string>
     <string name="clipboard_history_pinned_first">在顶部显示已固定项目</string>
@@ -470,8 +456,6 @@
     <string name="gesture_data_saving">正在保存… %s%%</string>
     <string name="gesture_data_add_key">添加工具栏键</string>
     <string name="prefs_hint_font_scale">按键提示字体比例</string>
-    <string name="about_community_links">社区链接</string>
-    <string name="about_community_links_description">主题、布局编辑器、讨论…</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">方向键盘</string>
     <string name="gesture_data_background_gathering_info_message">开启后台数据收集后，HeliBoard 可以记录您在其他应用中的滑行输入。这对滑行输入项目非常有用，因为它可以产生相当可观的数据量，尽管质量低于主动收集。后台数据收集并不能替代主动收集的数据，而是作为补充，因为数据质量比数量更重要。\n\n后台收集很有可能收集到您认为过于私密而不宜分享的数据，即使数据以匿名方式发布。因此，我们希望向您说明何时会收集滑行输入数据，以及您可以如何控制。\n\n您可以在此屏幕右下角的链接部分找到详细介绍后台数据收集的视频。</string>

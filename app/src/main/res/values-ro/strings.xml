@@ -114,19 +114,13 @@
     <string name="more_autocorrect_summary">Corectează automat chiar și atunci când nu este solicitat în mod explicit de câmpul de intrare</string>
     <string name="enable_clipboard_history_summary">Dacă este dezactivată, tasta de clipboard va lipi conținutul clipboardului, dacă acesta există</string>
     <string name="switch_language">Comută limba</string>
-    <string name="backup_restore_message">Salvează sau încarcă din fișier. Avertisment: restaurarea va suprascrie datele existente</string>
-    <string name="backup_error">Eroare copie de rezervă: %s</string>
-    <string name="restore_error">Eroare la restaurarea copiei de rezervă: %s</string>
-    <string name="button_backup">Copie de rezervă</string>
     <string name="delete_swipe">Ștergere prin glisare</string>
     <string name="delete_swipe_summary">Efectuează o glisare de la tasta de ștergere pentru a selecta și a elimina simultan porțiuni mai mari de text</string>
-    <string name="backup_restore_title">Copie de rezervă și restaurare</string>
     <string name="number_row">Rând de numere</string>
     <string name="localized_number_row">Localizează rândul de numere</string>
     <string name="localized_number_row_summary">Preferă numerele localizate în detrimentul celor latine</string>
     <string name="show_hints">Se afișează indicii tastelor</string>
     <string name="show_hints_summary">Afișare sugestii la apăsarea lungă</string>
-    <string name="button_restore">Restaurare</string>
     <string name="secondary_locale">Tastare multilingvă</string>
     <string name="show_popup_keys_more">Adaugă variante comune</string>
     <string name="show_popup_keys_all">Adaugă toate variantele disponibile</string>
@@ -180,8 +174,6 @@
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Pădure</string>
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">Indigo</string>
     <string name="select_color_background">Fundalul tastaturii</string>
-    <string name="hidden_features_title">Descrierea caracteristicilor ascunse</string>
-    <string name="hidden_features_summary">Afișează caracteristici care pot trece neobservate</string>
     <string name="show_horizontal_space_swipe">Gest de glisare pe bara de spațiu orizontală</string>
     <string name="subtype_xdq">Kaitag</string>
     <string name="available_dictionary_experimental">%s (experimental)</string>
@@ -211,7 +203,6 @@
     <string name="internal_dictionary_summary">Dicționar principal intern</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Ocean</string>
     <string name="select_color_suggestion">Text bandă de sugestii</string>
-    <string name="hidden_features_text">stocarea protejată a dispozitivului</string>
     <string name="replace_dictionary_message">Înlocuiești cu adevărat dicționarul adăugat de utilizator „%1$s”? \n \nDicționarul curent: \n%2$s \n \nDicționarul nou: \n%3$s</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Mai întunecată</string>
     <string name="main_colors">Afișează numai culorile principale</string>
@@ -249,7 +240,6 @@
     <string name="select_color_spacebar_background">Fundal bară de spațiu</string>
     <string name="select_color_spacebar_text">Text bară de spațiu</string>
     <string name="about_github_link">Vezi pe GitHub</string>
-    <string name="save_log">Salvează jurnalul</string>
     <string name="license">Licență open-source</string>
     <string name="show_vertical_space_swipe">Gest de glisare pe bara de spațiu verticală</string>
     <string name="action_none">Fără</string>
@@ -347,7 +337,6 @@
     <string name="settings_category_space">Spațiu</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Rândul cu numere (de bază)</string>
     <string name="prefs_emoji_key_fit">Scalarea dimensiunii tastelor emoji împreună cu dimensiunea fontului</string>
-    <string name="backup_restored">Copie de rezervă restabilită</string>
     <string name="after_numpad_and_space">Apăsarea tastei Enter sau a barei de spațiu după alte taste de pe tastatura numerică</string>
     <string name="use_apps_dict_summary">Utilizează numele aplicațiilor instalate pentru sugestii și corecții</string>
     <string name="prefs_emoji_skin_tone">Tonul implicit al pielii pentru emoji</string>
@@ -363,8 +352,6 @@
     <string name="toolbar_mode_suggestion_strip">Doar sugestii</string>
     <string name="toolbar_mode_hidden">Ascuns</string>
     <string name="toolbar_hiding_global">Ascunde și barele de instrumente pentru clipboard și emoji-uri</string>
-    <string name="about_wiki_link">Mergi la Wiki</string>
-    <string name="about_wiki_link_description">Wiki-ul poate fi îmbunătățit de orice utilizator GitHub!</string>
     <string name="landscape">Peisaj</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Separare fără spațiu</string>
     <string name="inline_emoji_search_summary">Sugerează emojiuri doar când un cuvânt este precedat de două puncte</string>
@@ -387,9 +374,6 @@
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Taste funcționale (Khipro)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Rând de jos emoji cu tastă de acțiune</string>
     <string name="prefs_enable_hardware_keyboard">Compatibilitate cu tastatură fizică</string>
-    <string name="about_community_links">Linkuri către comunitate</string>
-    <string name="about_community_links_description">Teme, editor aspecte, discuții, …</string>
-    <string name="hidden_features_message">► Apăsarea lungă a tastelor fixe de pe bara de instrumente rezultă în funcționalități suplimentare: &lt;br&gt; \n\t• clipboard &amp;#65515; lipire &lt;br&gt; \n\t• mutare stânga/dreapta &amp;#65515; cuvânt stânga/dreapta &lt;br&gt; \n\t• mutare sus/jos &amp;#65515; pagină sus/jos &lt;br&gt; \n\t• cuvânt stânga/dreaptă &amp;#65515; început/sfârșit rând &lt;br&gt; \n\t• pagină sus/jos &amp;#65515; început/sfârșit pagină &lt;br&gt; \n\t• copiere &amp;#65515; tăiere &lt;br&gt; \n\t• selectare cuvânt &amp;#8596; selectare tot &lt;br&gt; \n\t• înapoi &amp;#8596; refacere &lt;br&gt; &lt;br&gt; \n► Apăsarea lungă a tastelor din bara de instrumente a benzii de sugestii le fixează pe banda de sugestii. &lt;br&gt; &lt;br&gt; \n► Apăsați lung tasta virgulă pentru a accesa Blocul clipboard, Blocul emoji, Modul pentru o singură mână, Setările sau Schimbarea de limbă: &lt;br&gt; \n\t• Blocul Emoji și Schimbarea de Limbă vor dispărea dacă aveți tastele corespunzătoare active; &lt;br&gt; \n\t• Pentru unele aranjamente nu se folosește tasta virgulă, ci tasta din aceeași poziție (de exemplu „q” în aranjamentul Dvorak). &lt;br&gt; &lt;br&gt; \n► În modul incognito nu vor fi reținute cuvinte și nu se vor adăuga emojiuri la recente. &lt;br&gt; &lt;br&gt; \n► Apăsați pictograma Incognito pentru a accesa bara de instrumente. &lt;br&gt; &lt;br&gt; \n► Introducere prin taste glisante: Glisați de la Shift la altă tastă pentru a tasta o singură majusculă: &lt;br&gt; \n\t• Funcționează și cu tasta \'?123\' pentru a tasta un singur simbol din tastatura pentru simboluri și taste conexe. &lt;br&gt; &lt;br&gt; \n► Țineți apăsat Shift sau o tastă simbol, apăsați una sau mai multe taste, iar apoi dați drumul tastei Shift/tastei simbol pentru a vă întoarce la tastatura precedentă. &lt;br&gt; &lt;br&gt; \n► Apăsați lung o sugestie din banda de sugestii pentru a arăta mai multe și butonul ștergere pentru a înlătura sugestia. &lt;br&gt; &lt;br&gt; \n► Glisați în sus dinspre o sugestie pentru a deschide mai multe sugestii și dați drumul sugestiei pentru a o selecta. &lt;br&gt; &lt;br&gt; \n► Apăsați lung un articol din istoricul clipboardului pentru a îl fixa (păstrare în clipboard până la înlăturare). &lt;br&gt; &lt;br&gt; \n► Glisați stânga în blocul clipboard pentru a șterge un articol (mai puțin atunci când este fixat) &lt;br&gt; &lt;br&gt; \n► Selectați text și apăsați Shift pentru a comuta între text cu majuscule, cu minuscule și cu inițiale majuscule. &lt;br&gt; &lt;br&gt; \n► Puteți adăuga dicționare deschizându-le într-un manager de fișiere: &lt;br&gt; \n\t• Această metodă funcționează doar cu &lt;i&gt;content-uris&lt;/i&gt;, nu cu &lt;i&gt;file-uris&lt;/i&gt;, ceea ce înseamnă că se poate ca unii manageri de fișiere să nu funcționeze. &lt;br&gt; &lt;br&gt; \n► Pentru utilizatorii ce fac copii de rezervă cu acces de administrator: &lt;br&gt; \n\t• Începând cu Android 7, fișierul pentru preferințe comune nu se află în locația implicită, deoarece aplicația folosește %s. Acest lucru este necesar pentru ca setările să poată fi citite înaintea deblocării dispozitivului, de exemplu, la inițializare; &lt;br&gt; \n\t• Fișierul se află în /data/user_de/0/package_id/shared_prefs/ deși depinde de dispozitiv și versiunea de Android. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Modul Debug / debug APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Apăsați lung o sugestie pentru a afișa dicționarul sursă. &lt;br&gt; &lt;br&gt; \n► La folosirea debug APK, setările Debug pot fi găsite în Preferințe Avansate, deși utilitatea lor este limitată cu excepția adăugării dicționarelor în jurnal. &lt;br&gt; \n\t• Pentru un APK lansare, trebuie să apăsați pe versiunea din &lt;i&gt;Despre&lt;/i&gt; de mai multe ori, după care puteți găsi setările de debug în &lt;i&gt;Preferințe Avansate&lt;/i&gt;. &lt;br&gt; \n\t• Când &lt;i&gt;Arată detalii sugestie&lt;/i&gt; este activă, sugestiile vor avea numere mici deasupra indicând un scor intern și dicționarul sursă. &lt;br&gt; &lt;br&gt; \n► În cazul căderii aplicației, veți fi întrebat/ă dacă doriți jurnalul evenimentului când deschideți Setările. &lt;br&gt; &lt;br&gt; \n► La folosirea tastării multilingve, tasta Pauză va arăta un interval de certitudine folosit în determinarea limbii folosite în acel moment. &lt;br&gt; &lt;br&gt; \n► Sugestiile vor avea numere mici deasupra indicând un scor intern și dicționarul sursă (pot fi dezactivate).</string>
     <string name="space_swipe_touchpad_mode_entry">Mod touchpad</string>
     <string name="touchpad_sensitivity">Sensibilitate touchpad</string>
     <string name="toolbar_only_with_hw_keyboard">Afișare doar bară de instrumente la conectarea unei tastaturi fizice</string>

@@ -54,6 +54,7 @@ object Profiles {
         Settings.PREF_ENABLE_HARDWARE_KEYBOARD,
         Settings.PREF_ENABLE_EMOJI_ALT_PHYSICAL_KEY,
         Settings.PREF_SHOW_ONLY_TOOLBAR_WITH_HARDWARE_KEYBOARD,
+        Backup.PREF_LAST_SAVED,
         DebugSettings.PREF_DEBUG_MODE,
         DebugSettings.PREF_SHOW_DEBUG_SETTINGS,
         DebugSettings.PREF_SHOW_SUGGESTION_INFOS,
@@ -142,7 +143,7 @@ object Profiles {
         return filesDir(context, currentId).apply { mkdirs() }
     }
 
-    private fun protectedFilesDir(context: Context, id: String): File? {
+    internal fun protectedFilesDir(context: Context, id: String): File? {
         val dir: File? = DeviceProtectedUtils.getGlobalFilesDir(context)
         return if (id == FIRST || dir == null) dir else File(dir.parentFile, "profiles/$id/files")
     }
@@ -227,15 +228,20 @@ object Profiles {
         return prefs.switchTo(prefsOf(context, currentId))
     }
 
-    private fun newId() = generateSequence(System.currentTimeMillis()) { it + 1 }.map { "p" + it.toString(36) }
-        .first { id -> all.none { it.id == id } }
+    private fun newId() = newIds(1).first()
+
+    internal fun newIds(count: Int): List<String> = generateSequence(System.currentTimeMillis()) { it + 1 }
+        .map { "p" + it.toString(36) }.filter { id -> all.none { it.id == id } }.take(count).toList()
+
+    /** adds profiles that have their data already, stored under one of the [newIds] */
+    internal fun addWithData(profiles: List<Profile>) = change { State(it.all + profiles, it.currentId) }
 
     private fun copyFiles(context: Context, from: File, to: File) {
         to.mkdirs()
         from.listFiles()?.filterNot { isAppFile(context, it.name) }?.forEach { it.copyRecursively(File(to, it.name), true) }
     }
 
-    private fun deleteData(context: Context, id: String) {
+    internal fun deleteData(context: Context, id: String) {
         PersonalWords.close(id)
         if (id == FIRST) {
             // Android's personal dictionary is left alone, other apps use it too

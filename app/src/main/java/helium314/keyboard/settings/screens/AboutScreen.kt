@@ -1,18 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.screens
 
+import androidx.compose.material3.Text
+import helium314.keyboard.latin.utils.NextScreenIcon
+import helium314.keyboard.settings.SettingsDestination
+import helium314.keyboard.settings.SettingsMap
+import helium314.keyboard.settings.dialogs.ConfirmationDialog
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
-import android.text.method.LinkMovementMethod
-import android.view.View
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -25,7 +27,6 @@ import helium314.keyboard.latin.common.Links
 import helium314.keyboard.latin.settings.DebugSettings
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.utils.Log
-import helium314.keyboard.latin.utils.SpannableStringUtils
 import helium314.keyboard.latin.utils.getActivity
 import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.settings.SettingsWithoutKey
@@ -40,6 +41,14 @@ import helium314.keyboard.latin.utils.IntentUtils
 import java.util.Locale
 
 fun createAboutSettings(context: Context) = listOf(
+    Setting(context, SettingsWithoutKey.TIPS, R.string.tips, R.string.tips_summary) {
+        Preference(name = it.title, description = it.description,
+            onClick = { SettingsDestination.navigateTo(SettingsDestination.Tips) }) { NextScreenIcon() }
+    },
+    Setting(context, SettingsWithoutKey.ABOUT, R.string.settings_group_about) {
+        Preference(name = it.title, description = stringResource(R.string.version_text, BuildConfig.VERSION_NAME),
+            onClick = { SettingsDestination.navigateTo(SettingsDestination.Page + SettingsMap.ABOUT) }) { NextScreenIcon() }
+    },
     Setting(context, SettingsWithoutKey.APP, R.string.english_ime_name, R.string.app_slogan) {
         Preference(
             name = it.title,
@@ -80,59 +89,7 @@ fun createAboutSettings(context: Context) = listOf(
             icon = R.drawable.ic_settings_about_license
         )
     },
-    Setting(context, SettingsWithoutKey.HIDDEN_FEATURES, R.string.hidden_features_title, R.string.hidden_features_summary) {
-        val ctx = LocalContext.current
-        Preference(
-            name = it.title,
-            description = it.description,
-            onClick = {
-                // Compose dialogs are in a rather sad state. They don't understand HTML, and don't scroll without customization.
-                // this should be re-done in compose, but... bah
-                val link = ("<a href=\"https://developer.android.com/reference/android/content/Context#createDeviceProtectedStorageContext()\">"
-                        + ctx.getString(R.string.hidden_features_text) + "</a>")
-                val message = ctx.getString(R.string.hidden_features_message, link)
-                val dialogMessage = SpannableStringUtils.fromHtml(message)
-                val builder = AlertDialog.Builder(ctx)
-                    .setIcon(R.drawable.ic_settings_about_hidden_features)
-                    .setTitle(R.string.hidden_features_title)
-                    .setMessage(dialogMessage)
-                    .setPositiveButton(R.string.dialog_close, null)
-                    .create()
-                builder.show()
-                (builder.findViewById<View>(android.R.id.message) as TextView).movementMethod = LinkMovementMethod.getInstance()
-            },
-            icon = R.drawable.ic_settings_about_hidden_features
-        )
-    },
-    Setting(context, SettingsWithoutKey.GITHUB_WIKI, R.string.about_wiki_link, R.string.about_wiki_link_description) {
-        val ctx = LocalContext.current
-        Preference(
-            name = it.title,
-            description = it.description,
-            onClick = {
-                val intent = Intent()
-                intent.data = Links.WIKI_URL.toUri()
-                intent.action = Intent.ACTION_VIEW
-                ctx.startActivity(intent)
-            },
-            icon = R.drawable.ic_settings_about_wiki
-        )
-    },
-    Setting(context, SettingsWithoutKey.COMMUNITY_LINKS, R.string.about_community_links, R.string.about_community_links_description) {
-        val ctx = LocalContext.current
-        Preference(
-            name = it.title,
-            description = it.description,
-            onClick = {
-                val intent = Intent()
-                intent.data = Links.COMMUNITY_LINKS.toUri()
-                intent.action = Intent.ACTION_VIEW
-                ctx.startActivity(intent)
-            },
-            icon = R.drawable.ic_settings_about_community
-        )
-     },
-    Setting(context, SettingsWithoutKey.GITHUB, R.string.about_github_link) {
+    Setting(context, SettingsWithoutKey.GITHUB, R.string.about_github_link, R.string.about_github_summary) {
         val ctx = LocalContext.current
         Preference(
             name = it.title,
@@ -146,9 +103,10 @@ fun createAboutSettings(context: Context) = listOf(
             icon = R.drawable.ic_settings_about_github
         )
     },
-    Setting(context, SettingsWithoutKey.SAVE_LOG, R.string.save_log) { setting ->
+    Setting(context, SettingsWithoutKey.SAVE_LOG, R.string.problem_report, R.string.problem_report_summary) { setting ->
         val ctx = LocalContext.current
         val scope = rememberCoroutineScope()
+        var ask by rememberSaveable { mutableStateOf(false) }
         val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
             val uri = result.data?.data ?: return@rememberLauncherForActivityResult
@@ -165,18 +123,25 @@ fun createAboutSettings(context: Context) = listOf(
         Preference(
             name = setting.title,
             description = setting.description,
-            onClick = {
-                val date = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Calendar.getInstance().time)
-                val intent = IntentUtils.getResolvableTypeIntent(ctx, "text/plain")
-                    .setAction(Intent.ACTION_CREATE_DOCUMENT)
-                    .putExtra(
-                        Intent.EXTRA_TITLE,
-                        ctx.getString(R.string.english_ime_name)
-                            .replace(" ", "_") + "_log_$date.txt"
-                    )
-                launcher.launch(intent)
-            },
-            icon = R.drawable.ic_settings_about_log
+            onClick = { ask = true },
         )
+        if (ask)
+            ConfirmationDialog(
+                onDismissRequest = { ask = false },
+                title = { Text(setting.title) },
+                content = { Text(stringResource(R.string.problem_report_message)) },
+                confirmButtonText = stringResource(R.string.save),
+                onConfirmed = {
+                    val date = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Calendar.getInstance().time)
+                    val intent = IntentUtils.getResolvableTypeIntent(ctx, "text/plain")
+                        .setAction(Intent.ACTION_CREATE_DOCUMENT)
+                        .putExtra(
+                            Intent.EXTRA_TITLE,
+                            ctx.getString(R.string.english_ime_name)
+                                .replace(" ", "_") + "_problem_report_$date.txt"
+                        )
+                    launcher.launch(intent)
+                },
+            )
     },
 )

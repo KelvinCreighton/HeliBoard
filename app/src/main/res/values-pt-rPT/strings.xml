@@ -129,21 +129,15 @@
     <string name="split_spacer_scale">Distância de separação</string>
     <string name="language_switch_key_switch_both">Mudar ambos</string>
     <string name="disable_personalized_dicts_message">Aviso: Desativar esta definição irá apagar todos os dados aprendidos</string>
-    <string name="backup_error">Erro na cópia de segurança: %s</string>
     <string name="show_popup_keys_normal">Mostrar variantes definidas nos idiomas do teclado</string>
     <string name="show_popup_keys_title">Mostrar mais letras com acentos em menu</string>
     <string name="prefs_always_show_suggestions_summary">Ignorar o pedido de outras apps para desativar as sugestões (pode causar problemas)</string>
     <string name="switch_language">Mudar de idioma</string>
-    <string name="backup_restore_title">Cópia de segurança e restauro</string>
-    <string name="backup_restore_message">Guardar ou carregar a partir de um ficheiro. Atenção: o restauro substitui os dados existentes</string>
-    <string name="button_restore">Restaurar</string>
-    <string name="button_backup">Fazer cópia de segurança</string>
     <string name="suggest_clipboard_content">Sugerir conteúdo da área de transferência</string>
     <string name="suggest_clipboard_content_summary">Mostrar o conteúdo da área de transferência recentemente copiado como uma sugestão</string>
     <string name="gesture_floating_preview_static">Pré-visualização flutuante</string>
     <string name="gesture_floating_preview_static_summary">Ver a palavra sugerida ao usar gestos</string>
     <string name="prefs_always_show_suggestions">Mostrar sempre sugestões</string>
-    <string name="restore_error">Erro ao restaurar a cópia de segurança: %s</string>
     <string name="more_autocorrect_summary">Correção automática mesmo sem solicitação explícita do campo de entrada</string>
     <string name="vibrate_in_dnd_mode">Vibrar no modo \'Não Incomodar\'</string>
     <string name="subtype_generic_phonetic">%s (Fonético)</string>
@@ -214,7 +208,6 @@
     <string name="var_toolbar_direction_summary">Inverter a direção quando um teclado do subtipo dir.-para-esq. é selecionado</string>
     <string name="var_toolbar_direction">Direção variável da barra de ferramentas</string>
     <string name="show_vertical_space_swipe">Deslizar vertical na barra de espaço</string>
-    <string name="hidden_features_summary">Mostrar funções que podem ser desconhecidas</string>
     <string name="copy_to_clipboard">Copiar para a Área de Transferência</string>
     <string name="layout_in_use">Aviso: o esquema está agora em uso</string>
     <string name="layout_error">Erro de esquema: %s</string>
@@ -227,7 +220,6 @@
     <string name="no_dictionary_message">"Sem um dicionário, irá receber apenas sugestões para o texto introduzido antes.&lt;br&gt;\n        Pode descarregar dicionários %1$s, ou verifique se um dicionário para \"%2$s\" pode ser descarregado diretamente %3$s."</string>
     <string name="dictionary_file_error">Erro: O ficheiro selecionado não é um ficheiro de dicionário válido</string>
     <string name="select_color_spacebar_background">Fundo da barra de espaço</string>
-    <string name="hidden_features_message">► Premir sem soltar teclas fixadas da barra de ferramentas resulta em funcionalidades adicionais: &lt;br&gt; \n\t• área de transferência &amp;#65515; colar &lt;br&gt; \n\t• mover para esquerda/direita &amp;#65515; palavra para esquerda/direita &lt;br&gt; \n\t• mover para cima/baixo &amp;#65515; página para cima/baixo &lt;br&gt; \n\t• palavra para esquerda/direita &amp;#65515; linha início/fim &lt;br&gt; \n\t• página para cima/baixo &amp;#65515; página início/fim &lt;br&gt; \n\t• copiar &amp;#65515; cortar &lt;br&gt; \n\t• selecionar palavra &amp;#8596; selecionar tudo &lt;br&gt; \n\t• desfazer &amp;#8596; refazer &lt;br&gt; &lt;br&gt; \n► Premir sem soltar as teclas da barra de sugestões fixam as mesmas. &lt;br&gt; &lt;br&gt; \n► Premir sem soltar a tecla da vírgula para aceder ao ecrã da área de transferência, ecrã de emojis, modo de uma mão, definições, ou mudar de idioma: &lt;br&gt; \n\t• Vista de emojis e Alterar idioma vão desaparecer se tiver a tecla correspondente ativada; &lt;br&gt; \n\t• Para alguns esquemas, não é a tecla de vírgula, mas a tecla que seria no mesmo sítio. (ex: \\\'q\'\\ para o esquema Dvorak). &lt;br&gt; &lt;br&gt; \n► Quando o modo privado está ativado, nenhuma palavra será aprendida, e nenhum emoji será adicionado aos recentes. &lt;br&gt; &lt;br&gt; \n► Prima o botão do modo privado para aceder à barra de ferramentas. &lt;br&gt; &lt;br&gt; \n► Entrada por gestos: Deslize do shift até outra tecla para escrevê-la em maiúscula: &lt;br&gt; \n\t• Funciona também para as tecla \\\'?123\\\' para escrever um único símbolo do teclado de símbolos, e para teclas relacionadas. &lt;br&gt; &lt;br&gt; \n► Mantenha premida a tecla shift ou de símbolos, prima uma ou mais teclas, e depois solte a tecla shift ou de símbolos para voltar ao teclado anterior. &lt;br&gt; &lt;br&gt; \n► Prima sem soltar uma sugestão na barra de sugestões para mostrar mais sugestões, e um botão para apagar essa sugestão. &lt;br&gt; &lt;br&gt; \n► Deslize para cima a partir de uma sugestão para abrir mais sugestões, e solte na sugestão que selecionar para usá-la. &lt;br&gt; &lt;br&gt; \n► Prima sem soltar um item no histórico da área de transferência para fixá-lo (mantem na área de transferência até o desafixar). &lt;br&gt; &lt;br&gt; \n► Deslize para a esquerda na visualização da área de transferência para remover um item (exceto quando estiver fixado). &lt;br&gt; &lt;br&gt; \n► Selecione texto e pressione shift para alternar entre maiúscula, minúscula, e escrever palavras com letra maiúscula. &lt;br&gt; &lt;br&gt; \n► Pode adicionar dicionários abrindo-os em um explorador de ficheiros: &lt;br&gt; \n\t• Suporta apenas &lt;i&gt;content-uri&lt;/i&gt;, não &lt;i&gt;file-uri&lt;/i&gt;: pode não funcionar com alguns exploradores de ficheiros. &lt;br&gt; &lt;br&gt; \n► Para utilizadores a fazer backups manuais com acesso root: &lt;br&gt; \n\t• A partir do Android 7, o ficheiro de preferências compartilhadas não está na localização padrão, porque a app usa o %s. Para que as definições sejam lidas antes do dispositivo ser desbloqueado, como por exemplo no boot; &lt;br&gt; \n\t• O ficheiros está localizado em /data/user_de/0/package_id/shared_prefs/ porém pode depender do dispositivo e versão do Android. &lt;br&gt; &lt;br&gt;\n&lt;i&gt;&lt;b&gt;Modo de depuração / APK de depuração&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Prima sem soltar uma sugestão para mostrar o dicionário de origem. &lt;br&gt; &lt;br&gt; \n► Ao usar o APK de depuração, pode encontrar definições de depuração dentro das opções avançadas, porém a utilidade é limitada exceto a exportar dicionários para o log. &lt;br&gt; \n\t• Para o APK de lançamento, é preciso tocar na versão em &lt;i&gt;Sobre&lt;/i&gt; várias vezes, assim irá encontrar as opções de depuração em &lt;i&gt;Preferências Avançadas&lt;/i&gt;. &lt;br&gt; \n\t• Ao ativar &lt;i&gt;Mostrar informações de sugestão&lt;/i&gt;, as sugestões terão pequenos números em cima a mostrar a sua pontuação interna e dicionário de origem. &lt;br&gt; &lt;br&gt; \n► Num eventual crash da aplicação, é perguntado caso queira o log do crash quando abrir as Definições. &lt;br&gt; &lt;br&gt; \n► Ao usar digitação multi-linguagem, a barra de espaço irá mostrar um número de confiança para determinar a linguagem atualmente em uso. &lt;br&gt; &lt;br&gt; \n► Sugestões terão pequenos números em cima a mostrar a sua pontuação interna e dicionário de origem (pode ser desativado).</string>
     <string name="dictionary_settings_category">Dicionários</string>
     <string name="word_left" tools:keep="@string/word_left">Palavra para a esquerda</string>
     <string name="page_start" tools:keep="@string/page_start">Início da página</string>
@@ -259,7 +251,6 @@
     <string name="settings_screen_about">Sobre</string>
     <string name="version">Versão</string>
     <string name="about_github_link">Ver no GitHub</string>
-    <string name="save_log">Guardar log</string>
     <string name="settings_screen_toolbar">Barra de Ferramentas</string>
     <string name="available_dictionary_experimental">%s (experimental)</string>
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">Shift (ativado)</string>
@@ -297,10 +288,8 @@
     <string name="message_add_custom_layout">Selecionar um ficheiro num formato compatível. Infomação sobre os formatos está disponível em %s.</string>
     <string name="theme_navbar">Cor da barra de navegação</string>
     <string name="select_color_key">Texto da tecla</string>
-    <string name="hidden_features_title">Descrição de funções escondidas</string>
     <string name="subtype_dag">Dagbani</string>
     <string name="subtype_st">Sesoto</string>
-    <string name="hidden_features_text">armazenamento protegido pelo dispositivo</string>
     <string name="show_popup_keys_main">Adicionar variantes muito comuns (padrão)</string>
     <string name="remove_redundant_popups">Remover menus redundantes</string>
     <string name="remove_redundant_popups_summary">Remove menus das teclas já presentes no esquema padrão</string>
@@ -346,14 +335,11 @@
     <string name="get_layouts_message">Pode encontrar e partilhar esquemas em %s.</string>
     <string name="setup_step3_action">Configurar o teclado</string>
     <string name="prefs_emoji_key_fit">Escalar tamanho da tecla emoji com a fonte</string>
-    <string name="backup_restored">A cópia de segurança foi restaurada</string>
     <string name="toolbar_mode_toolbar_keys">Apenas teclas da barra de ferramentas</string>
     <string name="toolbar_mode_suggestion_strip">Apenas sugestões</string>
     <string name="toolbar_mode_hidden">Oculto</string>
     <string name="prefs_emoji_skin_tone">Cor de pele padrão dos emojis</string>
     <string name="prefs_emoji_skin_tone_neutral">Neutra</string>
-    <string name="about_wiki_link">Ir para a Wiki</string>
-    <string name="about_wiki_link_description">Qualquer pessoa pode melhorar a wiki no Github!</string>
     <string name="landscape">Horizontal</string>
     <string name="suggest_emojis">Sujerir emojis</string>
     <string name="use_apps_dict">Procurar nomes de apps instaladas</string>
@@ -477,8 +463,6 @@
     <string name="prefs_hint_font_scale">Escala de fonte das dicas</string>
     <string name="subtype_tok">Toki Pona</string>
     <string name="subtype_generic_4row">%s (4 filas)</string>
-    <string name="about_community_links">Ligações da comunidade</string>
-    <string name="about_community_links_description">Temas, editor de esquema, discussões…</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Teclas direcionais</string>
     <string name="recent_emojis_cleared">Apagou emojis recentes</string>
     <string name="prefs_enable_hardware_keyboard">Suporte para teclado físico</string>

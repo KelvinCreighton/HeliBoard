@@ -132,12 +132,10 @@
     <string name="theme_name_dynamic" tools:keep="@string/theme_name_dynamic">Dynamiczne kolory</string>
     <string name="message_add_custom_layout">Wybierz plik w kompatybilnym formacie. Informacje o formatach dostępne są %s.</string>
     <string name="select_color_key_background">Tło klawiszy</string>
-    <string name="restore_error">Błąd podczas przywracania kopii zapasowej: %s</string>
     <string name="theme_colors">Kolory</string>
     <string name="select_color_functional_key_background">Tło klawiszy funkcyjnych</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Zaokrąglony</string>
-    <string name="button_backup">Kopia</string>
     <string name="theme_name_black" tools:keep="@string/theme_name_black">Czarne</string>
     <string name="subtype_generic_sebeolsik_final">%s (Sebeolsik Final)</string>
     <string name="theme_name_chocolate" tools:keep="@string/theme_name_chocolate">Czekoladowe</string>
@@ -146,7 +144,6 @@
     <string name="gnu_gpl">GNU General Public License v3.0</string>
     <string name="day_or_night_day">Dzienny</string>
     <string name="dictionary_file_wrong_script">Błąd: skrypt nie jest kompatybilny z tą klawiaturą</string>
-    <string name="hidden_features_title">Opis ukrytych funkcji</string>
     <string name="customize_background_image">Ustaw obraz jako tło klawiatury</string>
     <string name="edit_layout">Dotknij, aby edytować układ</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Różowe</string>
@@ -154,14 +151,12 @@
     <string name="file_read_error">Nie można odczytać pliku</string>
     <string name="dictionary_link_text">tutaj</string>
     <string name="dictionary_file_error">Błąd: wybrany plik nie jest prawidłowym plikiem słownika</string>
-    <string name="hidden_features_text">chronionej pamięci urządzenia</string>
     <string name="theme_navbar">Koloruj pasek nawigacyjny</string>
     <string name="theme_name_forest" tools:keep="@string/theme_name_forest">Leśne</string>
     <string name="add_dictionary">Wybierz słownik do dodania. Słowniki w formacie .dict można pobrać %s.</string>
     <string name="right" tools:keep="@string/right">W prawo</string>
     <string name="dictionary_load_error">Błąd podczas dodawania słownika</string>
     <string name="localized_number_row_summary">Preferuj liczby lokalne zamiast łacińskich</string>
-    <string name="hidden_features_message">► Długie naciśnięcie przypiętych klawiszy paska narzędzi zapewnia dodatkową funkcję: &lt;br&gt; \n\t• schowek &amp;#65515; wklej &lt;br&gt; \n\t• w lewo/w prawo &amp;#65515; przed słowo/za słowo &lt;br&gt; \n\t• w górę/w dół &amp;#65515; strona w górę/w dół &lt;br&gt; \n\t• przed słowo/za słowo &amp;#65515; na początek linii/na koniec linii &lt;br&gt; \n\t• strona w górę/w dół &amp;#65515; na początek strony/na koniec strony &lt;br&gt; \n\t• skopiuj &amp;#65515; wytnij &lt;br&gt; \n\t• wybierz słowo &amp;#8596; zaznacz wszystko &lt;br&gt; \n\t• cofnij &amp;#8596; ponów &lt;br&gt; &lt;br&gt; \n► Długie naciśnięcie przycisków na pasku narzędzi spowoduje przypięcie ich do paska sugestii. &lt;br&gt; &lt;br&gt; \n► Przytrzymaj klawisz przecinka, aby uzyskać dostęp do schowka, emotikonów, trybu jednej ręki, ustawień lub zmiany języka: &lt;br&gt; \n\t• Przyciski emotikonów i zmiany języka znikną, jeśli masz włączone odpowiednie klawisze; &lt;br&gt; \n\t• W niektórych układach nie jest to klawisz przecinka, tylko inny w tym samym miejscu (np. w układzie Dvorak jest to \'q\'). &lt;br&gt; &lt;br&gt; \n► Gdy tryb incognito jest włączony, słowa nie będą pamiętane, a emotikony nie zostaną dodane do ostatnio używanych. &lt;br&gt; &lt;br&gt; \n► Dotknij ikonkę incognito, aby uzyskać dostęp do paska narzędzi. &lt;br&gt; &lt;br&gt; \n► Pisanie za pomocą przesuwania po klawiszu: przesuń palcem od klawisza Shift do innego klawisza, aby wpisać pojedynczą wielką literę: &lt;br&gt; \n\t• Działa to również w przypadku klawisza \\\'?123\\\' do wpisywania pojedynczego symbolu z klawiatury symboli oraz podobnych klawiszy. &lt;br&gt; &lt;br&gt; \n► Przytrzymaj Shift lub klawisz symboli, naciśnij jeden lub więcej klawiszy, a następnie puść Shift lub klawisz symboli, aby powrócić do poprzedniej klawiatury. &lt;br&gt; &lt;br&gt; \n► Przytrzymaj sugestię na pasku sugestii, aby wyświetlić więcej sugestii oraz przycisk usuwania, aby ją usunąć. &lt;br&gt; &lt;br&gt; \n► Przesuń palcem w górę na sugestii, aby wyświetlić więcej sugestii i puść, aby wybrać sugestię. &lt;br&gt; &lt;br&gt; \n► Przytrzymaj wpis w schowku, aby go przypiąć (pozostanie w schowku do czasu odpięcia). &lt;br&gt; &lt;br&gt; \n► Przesuń w lewo w widoku schowka, aby usunąć wpis (jeśli nie jest przypięty) &lt;br&gt; &lt;br&gt; \n► Zaznacz tekst i naciśnij Shift, aby przełączać się między wielkimi i małymi literami. &lt;br&gt; &lt;br&gt; \n► Możesz dodać słowniki otwierając je w eksploratorze plików: &lt;br&gt; \n\t• Działa to tylko z &lt;i&gt;content-uris&lt;/i&gt; nie z &lt;i&gt;file-uris&lt;/i&gt;, co oznacza, że może nie działać z niektórymi eksploratorami plików. &lt;br&gt; &lt;br&gt; \n► Do użytkowników wykonujących ręczne kopie zapasowe z dostępem do roota: &lt;br&gt; \n\t• Od Androida 7 udostępniony plik ustawień nie znajduje się w domyślnej lokalizacji, ponieważ aplikacja korzysta z %s. Jest to konieczne, aby można było odczytać ustawienia przed odblokowaniem urządzenia, np. podczas uruchamiania; &lt;br&gt; \n\t• Plik zwykle znajduje się w /data/user_de/0/package_id/shared_prefs/, ale może to zależeć od urządzenia i wersji Androida. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Tryb debugowania / aplikacja debug&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Przytrzymaj sugestię, aby wyświetlić słownik źródłowy. &lt;br&gt; &lt;br&gt; \n► Korzystając z aplikacji debug, w ustawieniach zaawansowanych znajdziesz ustawienia debugowania, choć ich użyteczność jest ograniczona, z wyjątkiem dodawania słowników do dziennika zdarzeń. &lt;br&gt; \n\t• W przypadku aplikacji release należy kilkukrotnie dotknąć jej wersję w sekcji &lt;i&gt;O aplikacji&lt;/i&gt;, a następnie w &lt;i&gt;Ustawieniach zaawansowanych&lt;/i&gt; znaleźć ustawienia debugowania.&lt;br&gt; \n\t• Po włączeniu opcji &lt;i&gt;Pokaż informacje o sugestii&lt;/i&gt;, sugestie będą miały na górze cyferki pokazujące wewnętrzne numery i słownik źródłowy. &lt;br&gt; &lt;br&gt; \n► W przypadku awarii aplikacji, po otwarciu ustawień zostaniesz zapytany, czy chcesz zapisać dzienniki awarii. &lt;br&gt; &lt;br&gt; \n► Podczas pisania wielojęzycznego spacja wyświetli wartość służącą do określenia aktualnie używanego języka. &lt;br&gt; &lt;br&gt; \n► Sugestie będą miały na górze cyferki pokazujące wewnętrzne numery i słownik źródłowy (można to wyłączyć).</string>
     <string name="theme_name_blue_gray" tools:keep="@string/theme_name_blue_gray">Niebiesko-szare</string>
     <string name="select_color_spacebar_text">Tekst spacji</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Jasne</string>
@@ -176,7 +171,6 @@
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">Indygo</string>
     <string name="select_color_accent">Akcent</string>
     <string name="about_github_link">Zobacz na GitHubie</string>
-    <string name="button_restore">Przywracanie</string>
     <string name="version">Wersja</string>
     <string name="layout_symbols_shifted">Dodatkowe symbole</string>
     <string name="url_detection_summary">Próbuj wykrywać adresy URL i podobne jako pojedyncze słowo</string>
@@ -191,13 +185,10 @@
     <string name="toolbar_keys">Wybierz klawisze paska narzędzi</string>
     <string name="license">Licencje open source</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Niebieskie</string>
-    <string name="backup_error">Błąd podczas tworzenia kopii zapasowej: %s</string>
     <string name="theme_name_sand" tools:keep="@string/theme_name_sand">Piaskowe</string>
-    <string name="backup_restore_title">Kopia i przywracanie</string>
     <string name="full_left" tools:keep="@string/full_left">Na początek</string>
     <string name="theme_style">Styl</string>
     <string name="select_word" tools:keep="@string/select_word">Zaznacz słowo</string>
-    <string name="hidden_features_summary">Pokaż funkcje, które mogą zostać niezauważone</string>
     <string name="theme_colors_night">Kolory (tryb nocny)</string>
     <string name="left" tools:keep="@string/left">W lewo</string>
     <string name="all_colors">Pokaż wszystkie kolory</string>
@@ -240,8 +231,6 @@
     <string name="one_handed" tools:keep="@string/one_handed">Tryb jednej ręki</string>
     <string name="layout_error">Błąd układu: %s</string>
     <string name="secondary_locale">Pisanie wielojęzyczne</string>
-    <string name="backup_restore_message">Zapisz lub przywróć z pliku. Uwaga: przywrócenie spowoduje zastąpienie istniejących danych</string>
-    <string name="save_log">Zapisz dziennik zdarzeń</string>
     <string name="more_autocorrect_summary">Włącza autokorektę, nawet jeśli nie jest to wyraźnie wymagane przez pole wprowadzania</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">Białe Holo</string>
     <string name="language_switch_key_switch_both">Zmień oba</string>
@@ -359,7 +348,6 @@
     <string name="subtype_dag">dagbani</string>
     <string name="subtype_st">sesotho</string>
     <string name="prefs_emoji_key_fit">Skaluj rozmiar emotikonów w zależności od rozmiaru czcionki</string>
-    <string name="backup_restored">Kopia zapasowa przywrócona</string>
     <string name="use_apps_dict_summary">Używaj nazw zainstalowanych aplikacji do sugestii i poprawek</string>
     <string name="use_apps_dict">Przeszukaj nazwy aplikacji</string>
     <string name="prefs_emoji_skin_tone">Domyślny odcień skóry emoji</string>
@@ -376,8 +364,6 @@
     <string name="suggest_emojis_summary">Używaj słownika emotikonów w normalnych sugestiach</string>
     <string name="suggest_emojis">Sugeruj emotikony</string>
     <string name="space_swipe_hide_keyboard_entry">Ukryj klawiaturę</string>
-    <string name="about_wiki_link">Przejdź do Wiki</string>
-    <string name="about_wiki_link_description">Każdy użytkownik GitHuba może ulepszać Wiki!</string>
     <string name="clipboard_history_pinned_first">Pokaż przypięte elementy na górze</string>
     <string name="save_subtype_per_app">Zapamiętaj język dla każdej aplikacji</string>
     <string name="subtype_mhr">Mari (wschodni)</string>
@@ -471,14 +457,12 @@
     <string name="gesture_data_saving">Zapisywanie… %s%%</string>
     <string name="gesture_data_add_key">Dodaj klawisz paska narzędzi</string>
     <string name="prefs_hint_font_scale">Rozmiar czcionki wskazówek</string>
-    <string name="about_community_links_description">Motywy, edytor układu, dyskusje, …</string>
     <string name="gesture_data_background_gathering_info_message">Włączenie gromadzenia danych w tle umożliwia HeliBoard rejestrowanie gestów wykonywanych w innych aplikacjach. Jest to bardzo przydatne w projekcie pisania gestami, ponieważ może wygenerować dużą ilość danych, choć o niższej jakości niż aktywne gromadzenie. Gromadzenie danych w tle nie zastępuje aktywnie gromadzonych danych, a ma być ich uzupełnieniem, ponieważ jakość danych jest ważniejsza niż ich ilość.\n\n Gromadzenie danych w tle wiąże się z dużym ryzykiem zebrania danych, które mogą być uważane za zbyt prywatne, by je udostępniać, nawet jeśli są publikowane anonimowo. Z tego powodu chcemy wyjaśnić, kiedy gromadzone są dane gestów i jaki możesz mieć na to wpływ.\n\n W sekcji linków w prawym dolnym rogu tego ekranu znajdziesz film wyjaśniający dokładniej sposób gromadzenia danych w tle.</string>
     <string name="gesture_data_background_gathering_indicator">Wskaźnik gromadzenia danych</string>
     <string name="gesture_data_background_gathering_indicator_message">Za każdym razem, gdy rejestrowane są dane gestu, w lewym dolnym rogu klawiatury pojawi się ikona wskaźnika. Gdy okrąg jest wypełniony, co najmniej jeden gest został zebrany i czeka na zapisanie. Dane są zapisywane za pomocą klawisza na pasku narzędzi (zobacz &lt;i&gt;%1$s&lt;/i&gt;) lub automatycznie (kiedy &lt;i&gt;%2$s&lt;/i&gt; jest wyłączone). Automatyczne zapisywanie następuje zazwyczaj podczas przełączania pól tekstowych lub zamykania klawiatury, ale może się również zdarzyć, gdy pole tekstowe zmieni się z innego powodu. Podczas zapisywania danych wskaźnik na chwilę zmieni kolor na zielony.</string>
     <string name="gesture_data_background_gathering_control">Jak kontrolować, co jest zapisywane</string>
     <string name="gesture_data_background_apps">Wybierz aplikacje, które chcesz uwzględnić w zbieraniu danych w tle</string>
     <string name="gesture_data_background_apps_include_default">Domyślnie uwzględnij aplikacje</string>
-    <string name="about_community_links">Linki społecznościowe</string>
     <string name="gesture_data_background_gathering_manual_save">Domyślnie odrzucaj</string>
     <string name="gesture_data_first_enable_dialog">Witaj w gromadzeniu danych w tle!&lt;br&gt; Czy chcesz dodać klawisz &lt;i&gt;%1$s&lt;/i&gt; do paska narzędzi? Możesz go używać do kontrolowania gromadzenia danych. Dowiedz się więcej, klikając przycisk &lt;i&gt;%2$s&lt;/i&gt;.&lt;br&gt;&lt;br&gt; Domyślnie gromadzenie danych w tle jest wyłączone dla wszystkich aplikacji. Oznacza to, że nic nie będzie gromadzone, dopóki nie wybierzesz aplikacji, w których zezwalasz na gromadzenie. Możesz to zmienić %3$s.</string>
     <string name="gesture_data_no_known_dict">Gromadzenie w tle zbiera wyłącznie słowa pochodzące z wbudowanych słowników lub dostępnych w &lt;a href=%s&gt;repozytorium słowników&lt;/a&gt;. Obecnie nie masz włączonego takiego słownika.</string>

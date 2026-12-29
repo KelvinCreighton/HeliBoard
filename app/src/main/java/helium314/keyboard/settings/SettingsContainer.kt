@@ -40,7 +40,7 @@ class SettingsContainer(private val context: Context) {
         val order = SettingsMap.allPlaces.withIndex().associate { it.value.item.key to it.index }
         list.sortedBy { order[it.key] ?: Int.MAX_VALUE }.map {
             val place = SettingsMap.place(it.key)
-            val location = place?.let { p -> context.getString(p.page.title) + " " + context.getString(p.group.title) }
+            val location = place?.let { p -> listOfNotNull(p.page.title, p.group.title).joinToString(" ") { t -> context.getString(t) } }
             Searchable(it, SettingsSearch.Texts(it.title, it.description, place?.item?.words.orEmpty(), location.orEmpty()))
         }
     }
@@ -83,12 +83,13 @@ object SettingsWithoutKey {
     const val APP = "app"
     const val VERSION = "version"
     const val LICENSE = "license"
-    const val HIDDEN_FEATURES = "hidden_features"
+    const val TIPS = "tips"
+    const val ABOUT = "about"
     const val GITHUB = "github"
-    const val GITHUB_WIKI = "github_wiki"
-    const val COMMUNITY_LINKS = "community_links"
     const val SAVE_LOG = "save_log"
-    const val BACKUP_RESTORE = "backup_restore"
+    const val BACKUP_SAVE = "backup_save"
+    const val BACKUP_LOAD = "backup_load"
+    const val PHYSICAL_KEYBOARD = "physical_keyboard"
     const val DEBUG_SETTINGS = "screen_debug"
     const val BACKGROUND_IMAGE = "background_image"
     const val BACKGROUND_IMAGE_LANDSCAPE = "background_image_landscape"

@@ -98,11 +98,9 @@
     <string name="settings_category_suggestions">建議</string>
     <string name="settings_category_experimental">實驗功能</string>
     <string name="settings_category_miscellaneous">雜項</string>
-    <string name="button_restore">還原</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">符號</string>
     <string name="layout_numpad" tools:keep="@string/layout_numpad">數字鍵盤</string>
     <string name="load">載入</string>
-    <string name="button_backup">備份</string>
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Shift</string>
     <string name="settings_category_input">輸入</string>
     <string name="settings_category_correction">更正</string>

@@ -154,13 +154,6 @@
     <string name="item_description">설명: %s</string>
     <string name="item_type">유형: %s</string>
     <string name="abbreviation_unit_mb">%s MB</string>
-    <string name="backup_restore_title">백업 및 복원</string>
-    <string name="backup_restore_message">저장하거나 파일에서 불러오기. 주의: 복원 시 기존 데이터를 덮어씁니다</string>
-    <string name="backup_error">백업 오류: %s</string>
-    <string name="restore_error">백업을 복원하는 중 오류: %s</string>
-    <string name="button_backup">백업</string>
-    <string name="button_restore">복원</string>
-    <string name="backup_restored">백업 복원 완료</string>
     <string name="timestamp_format_title">타임스탬프 키 형식</string>
     <string name="secondary_locale">다국어 입력</string>
     <string name="autospace_after_suggestion">제안 수락 후 자동 띄어쓰기</string>
@@ -325,11 +318,6 @@
     <string name="settings_screen_about">정보</string>
     <string name="version">버전</string>
     <string name="about_github_link">GitHub에서 보기</string>
-    <string name="about_wiki_link">위키로 이동</string>
-    <string name="about_wiki_link_description">GitHub 사용자 모두가 위키를 개선할 수 있습니다!</string>
-    <string name="about_community_links">커뮤니티 링크</string>
-    <string name="about_community_links_description">테마, 레이아웃 편집기, 토의, …</string>
-    <string name="save_log">로그 저장</string>
     <string name="license">오픈소스 라이선스</string>
     <string name="dialog_close">닫기</string>
     <string name="text_tap_languages">언어를 눌러 설정 열기</string>
@@ -408,9 +396,6 @@
     <string name="gesture_data_swipe_o_scope">제스처 데이터 시각화 도구: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="locales_with_dict">사전이 있는 언어</string>
     <string name="timestamp_description">사용자 지정 레이아웃에서 \'timestamp\' 문자열이나, 키 코드 -10043을 이용해 타임스탬프 키를 추가할 수 있습니다</string>
-    <string name="hidden_features_title">숨은 기능들 안내</string>
-    <string name="hidden_features_summary">미처 알아채지 못할 수 있는 기능 표시</string>
-    <string name="hidden_features_text">기기 암호화 저장소</string>
     <string name="toolbar_only_with_hw_keyboard">물리 키보드 사용 시에만 도구 모음 표시</string>
     <string name="toolbar_only_with_hw_keyboard_summary">여전히 시스템 설정에서 가상 키보드를 활성화해야 합니다</string>
     <string name="var_toolbar_direction_summary">우횡서(RTL) 키보드 서브타입 선택 시 방향 반전</string>
