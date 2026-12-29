@@ -33,7 +33,6 @@
     <string name="language_switch_key_switch_both">Skwychella an dhew</string>
     <string name="show_language_switch_key">Alhwedhen rag skwychella yeth</string>
     <string name="language_switch_key_behavior">Fara alhwedhen rag skwychella yeth</string>
-    <string name="show_emoji_key">Alhwedhen emoji</string>
     <string name="abbreviation_unit_milliseconds">%s me</string>
     <string name="abbreviation_unit_minutes">%s myn</string>
     <string name="settings_system_default">Defowt system</string>

@@ -102,8 +102,6 @@
     <string name="spell_checker_service_name">HeliBoards stavningskontroll</string>
     <string name="android_spell_checker_settings">Inställningar för HeliBoards stavningskontroll</string>
     <string name="number_row">Sifferrad</string>
-    <string name="number_row_summary">Visa alltid sifferraden</string>
-    <string name="show_emoji_key">Emoji-tangent</string>
     <string name="ime_settings">HeliBoard-inställningar</string>
     <string name="show_hints_summary">Visa tips för långtryckning</string>
     <string name="settings_category_additional_keys">Ytterligare tangenter</string>
@@ -204,8 +202,6 @@
     <string name="main_colors">Visa endast huvudfärger</string>
     <string name="theme_navbar">Färga navigeringsfält</string>
     <string name="internal_dictionary_summary">Intern huvudordlista</string>
-    <string name="popup_order">Välj ordning på popup-tangenter</string>
-    <string name="hint_source">Välj tipskälla</string>
     <string name="day_or_night_night">Natt</string>
     <string name="add_new_dictionary_title">Lägg till ordlista från fil</string>
     <string name="add_dictionary">Välj en ordlista att lägga till. Ordlistor i .dict-format kan laddas ner %s.</string>
@@ -217,15 +213,9 @@
     <string name="dictionary_settings_category">Ordlistor</string>
     <string name="left" tools:keep="@string/left">Vänster</string>
     <string name="right" tools:keep="@string/right">Höger</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Språk (prioriterat)</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Sifferrad</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symboler</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Layout</string>
     <string name="toolbar_keys">Välj verktygsfältstangenter</string>
     <string name="close_history" tools:keep="@string/close_history">Stäng urklippshistorik</string>
     <string name="clipboard_toolbar_keys">Välj verktygsfältstangenter för urklipp</string>
-    <string name="show_popup_hints_summary">Visa ett tips om långtryck på en funktionstangent öppnar en popup</string>
-    <string name="show_popup_hints">Visa funktionalitetstips</string>
     <string name="clipboard" tools:keep="@string/clipboard">Urklipp</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Rensa urklipp</string>
     <string name="voice" tools:keep="@string/voice">Röstinmatning</string>
@@ -365,9 +355,6 @@
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Visa/dölj verktygsfältet</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Nollbreddssammanfogare</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Nollbreddsicke-sammanfogare</string>
-    <string name="customize_toolbar_key_codes">Anpassa tangentkoder för verktygsfältet</string>
-    <string name="key_code">Tangentkod</string>
-    <string name="long_press_code">Kod för långt tryck</string>
     <string name="customize_icons">Anpassa ikoner</string>
     <string name="label_bin" tools:keep="@string/label_bin">Papperskorg</string>
     <string name="customize_icons_reset_message">Vill du verkligen återställa alla anpassade ikoner?</string>
@@ -379,11 +366,9 @@
     <string name="customize_background_image_landscape">Ange bakgrundsbild (liggande)</string>
     <string name="summary_customize_background_image_landscape">Om ingen anges används bilden för stående läge</string>
     <string name="custom_font">Ange eget teckensnitt från fil</string>
-    <string name="customize_toolbar_key_code_reset_message">Vill du verkligen rensa alla anpassade tangentkoder?</string>
     <string name="prefs_font_scale">Skala för tangentbordets teckensnitt</string>
     <string name="prefs_emoji_font_scale">Skala för emojivyns teckensnitt</string>
     <string name="prefs_side_padding_scale">Skala för sidutfyllnad</string>
-    <string name="number_row_hints">Visa tips på sifferraden</string>
     <string name="prefs_language_swipe_distance">Svepavstånd för språkbyte</string>
     <string name="split" tools:keep="@string/split">Delat tangentbord</string>
     <string name="delete_confirmation">Vill du verkligen ta bort %s?</string>
@@ -424,7 +409,6 @@
     <string name="toolbar_mode_suggestion_strip" tools:keep="@string/toolbar_mode_suggestion_strip">Endast förslag</string>
     <string name="toolbar_mode_hidden" tools:keep="@string/toolbar_mode_hidden">Dold</string>
     <string name="toolbar_hiding_global">Dölj även verktygsfält för urklipp och emoji</string>
-    <string name="popup_order_and_hint_source">Källa för popup-tangentordning och tips</string>
     <string name="landscape">Liggande</string>
     <string name="suggest_emojis_summary">Använd emojiordbok i vanliga förslag</string>
     <string name="space_swipe_hide_keyboard_entry">Dölj tangentbordet</string>
@@ -437,7 +421,6 @@
     <string name="subtype_mhr">Mari (östra)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Emojivyns nedre rad med åtgärdstangent</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Urklippsvyns nedre rad med åtgärdstangent</string>
-    <string name="number_row_in_symbols">Visa sifferraden i symbolvyn</string>
     <string name="custom_emoji_font">Ange eget emoji-teckensnitt från fil</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Funktionstangenter (Khipro)</string>
     <string name="gesture_data_screen">Insamling av gestdata</string>
@@ -534,7 +517,6 @@
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Styrkors</string>
     <string name="space_swipe_toggle_dpad_entry">Växla styrkors</string>
     <string name="recent_emojis_cleared">Senaste emoji rensade</string>
-    <string name="show_dpad_key">Styrkorstangent</string>
     <string name="gesture_data_description">&lt;b&gt;Välkommen till skärmen för insamling av gestdata!&lt;/b&gt;&lt;br/&gt;&lt;br/&gt; Detta ingår i ett &lt;a href=https://nlnet.nl/project/GestureTyping&gt;NLnet-finansierat projekt&lt;/a&gt; som strävar efter att skapa ett helt öppet bibliotek för gestinmatning som kan ersätta Googles slutna bibliotek.&lt;br/&gt; Resultatet är tänkt som en enkel ersättning för AOSP-baserade tangentbord, men kan även användas med andra tangentbord, till exempel FlorisBoard.&lt;br/&gt;&lt;br/&gt; För att utveckla biblioteket är det mycket värdefullt med detaljerad gestdata från olika språk och användare.&lt;br/&gt; Genom att samla in och skicka gestdata kan du bidra till en öppen datamängd som används för att utveckla biblioteket. Datamängden publiceras under licensen CC BY-SA 4.0 en tid efter att insamlingsfasen är klar den %s. När du har samlat data kan du skicka den med delningsikonen längst ned på skärmen.</string>
     <string name="gesture_data_description_modes">Det ”säkra” sättet att bidra är läget &lt;i&gt;aktiv insamling&lt;/i&gt;, där du får se ett visst ord och skriver det med gestinmatning.&lt;br&gt; Du kan även använda läget &lt;i&gt;insamling i bakgrunden&lt;/i&gt;, där du kan lämna exempel från din vanliga gestinmatning i andra appar. Eftersom detta är känsligt är funktionen frivillig, konfigurerbar och har en granskningsskärm för data som du tänker skicka.</string>
     <string name="gesture_data_description_privacy">Integritet\n\n Datan du skickar består av målord, tangentbordslayout och dimensioner, gest (tider och koordinater), förslag från det aktuella biblioteket, hashvärde för använda ordböcker, appversion, insamlingsläge, om biblioteket för gestinmatning är Googles standardbibliotek samt ett ID för varje gest.\n Inskickad data hämtas och raderas från ProtonMail-brevlådan där den lagras så snart som möjligt. När insamlingsfasen för gestdata har avslutats publiceras den samlade datamängden från alla användare under licensen Creative Commons BY-SA 4.0.\n\n För att skydda din integritet anges du inte uttryckligen som upphovsperson. Ditt erkännande blir ”The HeliBoard Gesture Data Project Contributors”. Det ska inte gå att koppla data som du skapar på den här skärmen till din identitet. Det kan dock gå att avgöra vilka gester som gjordes av samma person, exempelvis utifrån en egen tangentbordslayout, tangentbordets dimensioner, språk eller individuell geststil.</string>

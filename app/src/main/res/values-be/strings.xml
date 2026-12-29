@@ -100,7 +100,6 @@
     <string name="settings_no_limit">Без абмежаванняў</string>
     <string name="abbreviation_unit_minutes">%s хв.</string>
     <string name="android_spell_checker_settings">Налады праверкі правапісу HeliBoard</string>
-    <string name="show_emoji_key">Клавіша эмодзі</string>
     <string name="ime_settings">Налады HeliBoard</string>
     <string name="settings_category_input">Ўвод</string>
     <string name="settings_category_additional_keys">Дадатковыя клавішы</string>
@@ -145,7 +144,6 @@
     <string name="select_input_method">Выберыце метад ўводу</string>
     <string name="hidden_features_title">Апісанне схаваных функцый</string>
     <string name="hidden_features_summary">Паказаць функцыі, якія могуць застацца незаўважанымі</string>
-    <string name="number_row_summary">Заўсёды паказваць лічбавы радок</string>
     <string name="delete_swipe">Выдаліць свайпам</string>
     <string name="subtype_akkhor_bn_BD">%s (Акхор)</string>
     <string name="prefs_narrow_key_gaps">Павялічаныя клавішы</string>
@@ -200,9 +198,7 @@
     <string name="more_autocorrect_summary">Аўтавыпраўленне, нават калі гэта відавочна не запытана ў полі ўводу</string>
     <string name="language_switch_key_switch_both">Змена абодвух</string>
     <string name="up" tools:keep="@string/up">Ўверх</string>
-    <string name="show_popup_hints">Паказаць функцыянальныя падказкі</string>
     <string name="message_add_custom_layout">Выберыце файл ў сумяшчальным фармаце. Інфармацыя пра фарматы даступна %s.</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Мова (прыярытэт)</string>
     <string name="file_read_error">Немагчыма прачытаць файл</string>
     <string name="right" tools:keep="@string/right">Направа</string>
     <string name="clipboard" tools:keep="@string/clipboard">Буфер абмену</string>
@@ -212,22 +208,17 @@
     <string name="select_word" tools:keep="@string/select_word">Выберыце слова</string>
     <string name="left" tools:keep="@string/left">Налева</string>
     <string name="button_title_add_custom_layout">Дадаць карыстацкую раскладку</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Сімвалы</string>
     <string name="full_right" tools:keep="@string/full_right">Ў правы канец</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Ачысціць буфер абмену</string>
     <string name="button_load_custom">Загрузіць файл</string>
     <string name="prefs_bottom_padding_scale">Вышыня ніжняй водступу</string>
     <string name="one_handed" tools:keep="@string/one_handed">Рэжым адной рукой</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Раскладка</string>
     <string name="localized_number_row">Лакалізаваць лікавы радок</string>
     <string name="add_to_personal_dictionary_summary">Выкарыстоўваць асабісты слоўнік прылады для захоўвання вывучаных слоў</string>
     <string name="subtype_probhat_bn_BD">%s (Прабгат)</string>
     <string name="subtype_generic_sebeolsik_390">%s (Себяольсік 390)</string>
     <string name="subtype_generic_sebeolsik_final">%s (Себяольсік фінальная)</string>
     <string name="remove_dictionary_message">Выдаліць карыстальніцкі слоўнік «%s»?</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Шэраг з лічбамі</string>
-    <string name="popup_order">Выберыце парадак ўсплывальных клавіш</string>
-    <string name="hint_source">Выберыце крыніцу падказкі</string>
     <string name="var_toolbar_direction">Пераменны напрамак панэлі інструментаў</string>
     <string name="theme_name_chocolate" tools:keep="@string/theme_name_chocolate">Шакалад</string>
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Воблачна</string>
@@ -241,7 +232,6 @@
     <string name="action_none">Бяздзейнасць</string>
     <string name="show_horizontal_space_swipe">Гарызантальны свайп па прабелу</string>
     <string name="localized_number_row_summary">Аддаваць перавагу лакалізаваныя лацінскія лічбы</string>
-    <string name="show_popup_hints_summary">Паказваць падказкі, калі працяглы націск клавішы запускае дадатковыя функцыі</string>
     <string name="layout_error">Памылка раскладкі: %s</string>
     <string name="edit_layout">Націсніце, каб адрэдагаваць базавую раскладку</string>
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">Больш сімвалаў</string>
@@ -345,7 +335,6 @@
     <string name="auto_correct_shortcuts">Аўтакарэкцыя спалучэнняў клавіш</string>
     <string name="auto_correct_shortcuts_summary">Калі ўключана, спалучэнні клавіш могуць быць пашыраны з дапамогай аўтакарэкцыі</string>
     <string name="prefs_side_padding_scale">Маштаб бакавога водступу</string>
-    <string name="number_row_hints">Паказваць падказкі ў шэрагу з лічбамі</string>
     <string name="locales_with_dict">Мовы са слоўнікамі</string>
     <string name="custom_subtype">Карыстацкі падтып</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Радок эмодзі ўнізе</string>
@@ -357,12 +346,10 @@
     <string name="customize_background_image_landscape">Усталяваць фонавы малюнак (альбомная)</string>
     <string name="prefs_key_emoji_max_sdk">Перавызначыць версію эмодзі</string>
     <string name="subtype_dru">Даргінскі (Урахі)</string>
-    <string name="key_code">Код клавішы</string>
     <string name="delete_confirmation">Сапраўды выдаліць %s?</string>
     <string name="custom_font">Усталяваць карыстацкі шрыфт з файла</string>
     <string name="summary_customize_background_image_landscape">Калі не ўстаноўлена, будзе выкарыстоўвацца партрэтны малюнак</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Раз\'яднальнік нулявой шырыні</string>
-    <string name="customize_toolbar_key_code_reset_message">Вы сапраўды хочаце выдаліць усе настроеныя коды клавіш?</string>
     <string name="settings_screen_secondary_layouts">Дадатковыя раскладкі</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Функцыянальныя клавішы (вялікі экран)</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Злучальнік нулявой шырыні</string>
@@ -375,9 +362,7 @@
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">Shift (націснута)</string>
     <string name="prefs_font_scale">Маштаб шрыфта клавіятуры</string>
     <string name="prefs_emoji_font_scale">Маштаб шрыфта адлюстравання эмодзі</string>
-    <string name="long_press_code">Код доўгага націску</string>
     <string name="prefs_language_swipe_distance">Адлегласць змахвання для пераключэння мовы</string>
-    <string name="customize_toolbar_key_codes">Наладзіць коды клавіш панэлі інструментаў</string>
     <string name="prefs_space_bar_text">Карыстацкі тэкст на клавішы прабела</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Прабел (раскладка лічбаў)</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Пераключыць бок рэжыму адной рукой</string>

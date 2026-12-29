@@ -3,8 +3,6 @@ package helium314.keyboard.settings.screens
 
 import android.content.Context
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import helium314.keyboard.keyboard.KeyboardSwitcher
@@ -14,9 +12,7 @@ import helium314.keyboard.latin.settings.Settings
 import helium314.keyboard.latin.utils.ToolbarMode
 import helium314.keyboard.latin.utils.getStringResourceOrName
 import helium314.keyboard.settings.Setting
-import helium314.keyboard.settings.dialogs.ToolbarKeysCustomizer
 import helium314.keyboard.settings.preferences.ListPreference
-import helium314.keyboard.settings.preferences.Preference
 import helium314.keyboard.settings.preferences.SwitchPreference
 
 fun createToolbarSettings(context: Context) = listOf(
@@ -39,18 +35,6 @@ fun createToolbarSettings(context: Context) = listOf(
     },
     Setting(context, Settings.PREF_TOOLBAR_SWIPE_DOWN_TO_HIDE, R.string.toolbar_swipe_down_to_hide, R.string.toolbar_swipe_down_to_hide_summary) {
         SwitchPreference(it, Defaults.PREF_TOOLBAR_SWIPE_DOWN_TO_HIDE)
-    },
-    Setting(context, Settings.PREF_TOOLBAR_CUSTOM_KEY_CODES, R.string.customize_toolbar_key_codes) {
-        var showDialog by rememberSaveable { mutableStateOf(false) }
-        Preference(
-            name = it.title,
-            onClick = { showDialog = true },
-        )
-        if (showDialog)
-            ToolbarKeysCustomizer(
-                key = it.key,
-                onDismissRequest = { showDialog = false }
-            )
     },
     Setting(context, Settings.PREF_QUICK_PIN_TOOLBAR_KEYS,
         R.string.quick_pin_toolbar_keys, R.string.quick_pin_toolbar_keys_summary)

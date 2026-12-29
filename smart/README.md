@@ -55,7 +55,6 @@ Held-out results (same synthetic method, `smart/tools/revise_eval.py`, 3 words r
 * The arm64 language model library comes in three builds (baseline, dotprod, i8mm); `LlamaLm.libraryNames` picks the
   fastest the CPU supports. Until 1.0 (v8) only the i8mm build existed and crashed the keyboard (SIGILL) on phones
   without it, such as the Galaxy S21.
-* Settings → Keys → "Shift changes numbers to symbols" (off by default, shown with the number row on).
 
 ## Swipe typing
 HeliBoard's own swipe typing needs Google's closed library. Without it, the fork uses its own decoder (`latin/swipe/`):
@@ -109,9 +108,15 @@ section is per language.
   Only what Unicode has: no subscript b, c, d, f, g, q, w, y, z; upper case falls back to lower case. The characters are
   committed directly (`InputLogic.onScriptInput`), so autocorrect leaves m² alone.
 * More rows make the keyboard taller (`ResourceUtils.sWholeKeyboardRows`), as the number row does.
-* The number row is on by default (off in HeliBoard), and its setting works with designs: `LayoutDesign.NumberRowInfo` says whether the row is added, replaced or removed
-  when a design is loaded, the file stays as it is. Adding or removing the row in the designer changes the setting. A page that
-  is meant to be different is marked with `// number row: own`.
+* The number row is there by default (off in HeliBoard) and is a row like any other: removing or changing it is only for that keyboard,
+  "Add row on top" brings it back. The setting `show_number_row` has no switch any more. It's only read for keyboards without a design and for
+  old designs, which are marked with `// number row: standard` or `custom` (`LayoutDesign.NumberRowMode`).
+* There are no settings for extra keys any more (number row, also on the symbols page, emoji key, arrow keys):
+  they are changed in the designer. Choices made before are still used.
+* There are no settings for the order of the long press characters and for which one is shown in the corner, also not for a language:
+  in the designer the first "When held" character is shown. Choices made before are still used.
+* Settings → Keyboard setup → "Shift changes numbers to symbols" (off by default) is not a part of the design, but used for all digits
+  of the number row (`KeyboardParser.applyNumberRowSettings`), unless the key has something else for shift.
 * Forward delete (`FORWARD_DELETE`, -9) was added, it is not in HeliBoard.
 
 ## Remove space before punctuation
@@ -124,6 +129,9 @@ Settings → Autocorrect & suggestions, off by default: punctuation typed after 
 Settings → Look & size → Key style (`KeyStylePreference`): Material, Rounded, Pill, Square, Outline, Raised, Holo.
 * Pill, Square, Outline and Raised are in `values/themes-shapes.xml`. They only set a few attributes (`keyCornerRadius`,
   `keyEdgeHeight`, `borderedKeyBackground`...) that are used in the key drawables of Material and Rounded.
+* Holding a number types the symbol of a computer keyboard first (1 !, 2 @, ...), then the raised digit and fractions (`number_row.json`).
+* "Show long-press symbols on keys" is also for the number row. Keys that open a popup have no "…" mark.
+* There is no setting for the key codes of toolbar buttons. The designer changes what holding a button does; codes set before are still used.
 * There is no setting for the icon style. Every style uses one complete set in `KeyboardIconsSet` (square or round corners).
   The old icons, including the incomplete Holo set, can still be selected in "Change icons".
 * A drawable without `<solid>` gets filled when it has a color filter, that's why the outline has a transparent one.

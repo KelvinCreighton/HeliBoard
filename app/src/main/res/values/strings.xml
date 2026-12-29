@@ -78,10 +78,6 @@
     <string name="show_language_switch_key">Show language key</string>
     <!-- Option for setting whether language switch key should switch internal layouts only, or also to other keyboards -->
     <string name="language_switch_key_behavior">What the language button does</string>
-    <!-- Option to show shortcut key to emoji palettes -->
-    <string name="show_emoji_key">Show emoji key</string>
-    <!-- Option to show shortcut key to d-pad -->
-    <string name="show_dpad_key">Show arrow keys button</string>
     <!-- Units abbreviation for the duration (milliseconds) -->
     <string name="abbreviation_unit_milliseconds">%s ms</string>
     <!-- Units abbreviation for the duration (minutes) -->
@@ -319,16 +315,10 @@
     <string name="language_and_layouts_title">Languages &amp; Layouts</string>
     <!-- Title of the setting to enable number row -->
     <string name="number_row">Number row</string>
-    <!-- Description of the settings to enable number row -->
-    <string name="number_row_summary">Always show 1 to 0 above the letters</string>
-    <!-- Title of the setting to replace the top row in symbols layout with number row -->
-    <string name="number_row_in_symbols">Number row on the symbols page</string>
     <!-- Title of the setting to localize number row -->
     <string name="localized_number_row">Local digits in number row</string>
     <!-- Description of the settings to localize number row -->
     <string name="localized_number_row_summary">Use the digits of your language instead of 1 2 3</string>
-    <!-- Title of the setting to enable number row hints -->
-    <string name="number_row_hints">Show long-press symbols on the number row</string>
     <!-- Title of the setting to switch the number row to symbols when shift is pressed -->
     <string name="number_row_shift_symbols">Shift changes numbers to symbols</string>
     <!-- Description of the setting to switch the number row to symbols when shift is pressed -->
@@ -339,22 +329,10 @@
     <string name="show_hints">Show long-press symbols on keys</string>
     <!-- Description of the settings to show hints -->
     <string name="show_hints_summary">Small characters in the corner show what a long press types</string>
-    <!-- Preferences item to set popup key order and select hints source -->
-    <string name="popup_order_and_hint_source">Popup key order and hints source</string>
-    <!-- Title of the setting to select key hints source -->
-    <string name="hint_source">Which symbol to show in the corner</string>
-    <!-- Title of the setting to set popup key order -->
-    <string name="popup_order">Order of the long-press characters</string>
     <!-- Title of the setting to show TLD popup keys -->
     <string name="show_tld_popup_keys">.com and others on the period key</string>
     <!-- Description of the setting to show TLD popup keys -->
     <string name="show_tld_popup_keys_summary">When typing web or email addresses, hold the period key for endings like .com</string>
-    <!-- Names of the popup key classes -->
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Number row</string>
-    <string name="popup_keys_language" translatable="false" tools:keep="@string/popup_keys_language">@string/subtype_locale</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Language (priority)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Layout</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symbols</string>
     <!-- Title of the setting to set the toolbar mode -->
     <string name="toolbar_mode">What the toolbar shows</string>
     <!-- Option to set the toolbar mode to show an expandable toolbar -->
@@ -409,10 +387,6 @@
     <string name="quick_pin_toolbar_keys">Hold a button to keep it visible</string>
     <!-- Description of the setting to quick-pin toolbar keys -->
     <string name="quick_pin_toolbar_keys_summary">Buttons that aren’t always visible lose their other long-press action</string>
-    <!-- Title of the setting to show "..." as hints for more functionality on long-press -->
-    <string name="show_popup_hints">Mark special keys with a long press</string>
-    <!-- Description of the show_popup_hints setting -->
-    <string name="show_popup_hints_summary">Show a mark on keys like shift or symbols if holding them opens a popup</string>
     <!-- Option to remove popup keys that already exist on the base keyboard -->
     <string name="remove_redundant_popups">Hide duplicate long-press characters</string>
     <!-- Description of the remove_redundant_popups setting -->
@@ -981,14 +955,6 @@ New dictionary:
     <string name="toolbar_only_with_hw_keyboard_summary">While a physical keyboard is connected. The on-screen keyboard must also be allowed in your phone’s settings.</string>
     <!-- Title of the settings for adjusting the language swipe gesture distance -->
     <string name="prefs_language_swipe_distance">Swipe distance to switch language</string>
-    <!-- Title of the setting to customize toolbar key codes -->
-    <string name="customize_toolbar_key_codes">Change what the buttons do</string>
-    <!-- Confirmation message when resetting all custom toolbar key codes -->
-    <string name="customize_toolbar_key_code_reset_message">Really clear all customized key codes?</string>
-    <!-- Text for showing / setting key code -->
-    <string name="key_code">Key code</string>
-    <!-- Text for showing / setting long press code -->
-    <string name="long_press_code">Long press code</string>
     <!-- Title of the setting for showing the toolbar automatically -->
     <string name="auto_show_toolbar">Open automatically</string>
     <!-- Description of the setting for showing the toolbar automatically -->
@@ -1421,7 +1387,7 @@ New dictionary:
     <string name="settings_page_look">Look &amp; size</string>
     <string name="settings_page_look_summary">Theme, keyboard size, fonts, emoji</string>
     <string name="settings_page_keys">Keys</string>
-    <string name="settings_page_keys_summary">Number row, vibration, long press</string>
+    <string name="settings_page_keys_summary">Vibration, sound, long press</string>
     <string name="settings_page_correction">Autocorrect &amp; suggestions</string>
     <string name="settings_page_correction_summary">Typos, suggestions, spaces, capitals</string>
     <string name="settings_page_swiping">Swiping</string>
@@ -1434,7 +1400,6 @@ New dictionary:
     <string name="settings_group_switching">Switching language</string>
     <string name="settings_group_size">Size and shape</string>
     <string name="settings_group_text_emoji">Text and emoji</string>
-    <string name="settings_group_extra_keys">Extra keys</string>
     <string name="settings_group_key_press">When you press a key</string>
     <string name="settings_group_long_press">Long press</string>
     <string name="settings_group_back_to_letters">Going back to the letters</string>
@@ -1554,7 +1519,7 @@ New dictionary:
     <string name="designer_toolbar_held_repeat">Repeat</string>
     <string name="designer_toolbar_held_other">Something else</string>
     <string name="designer_toolbar_hidden">The toolbar is hidden. Change this</string>
-    <string name="designer_note">The number row can also be switched on and off in the settings for keys. Other settings that add keys, such as the emoji key, don’t change your design. More rows make the keyboard taller.</string>
+    <string name="designer_note">Without a number row, “Add row on top” brings it back. More rows make the keyboard taller.</string>
     <string name="designer_pages">Other pages</string>
     <string name="designer_page_numpad">Number pad</string>
     <string name="designer_page_numpad_about">Opens with the number pad key or button.</string>

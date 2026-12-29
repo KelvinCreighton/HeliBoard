@@ -161,19 +161,12 @@ Nouveau dictionnaire:
     <string name="prefs_force_incognito_mode_summary">Désactive l\'apprentissage de nouveaux mots</string>
     <string name="language_and_layouts_title">Langues &amp; Dispositions</string>
     <string name="more_keys_strip_description">Touches supplémentaires</string>
-    <string name="number_row_summary">Toujours afficher la ligne de chiffres</string>
     <string name="localized_number_row">Ligne de chiffres en language local</string>
     <string name="localized_number_row_summary">Privilégie les chiffres en language local à la place des chiffres latins</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Changer le mode de saisie avec la barre d\'espace</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Un appui long sur la barre d\'espace fera apparaître le menu de sélection des claviers</string>
     <string name="show_hints">Afficher les indices de touches</string>
     <string name="show_hints_summary">Affiche les caractères alternatifs lors d\'un appui long</string>
-    <string name="hint_source">Sélectionner la source des indices</string>
-    <string name="popup_order">Sélectionner l\'ordre des touches pop-up</string>
-    <string name="popup_keys_number">Nombre</string>
-    <string name="popup_keys_language_priority">Langue (prioritaire)</string>
-    <string name="popup_keys_layout">Disposition</string>
-    <string name="popup_keys_symbols">Symboles</string>
     <string name="toolbar_keys">Sélectionner les touches de la barre d\'outils</string>
     <string name="clipboard">Presse-papier</string>
     <string name="clear_clipboard">Effacer presse-papier</string>
@@ -189,8 +182,6 @@ Nouveau dictionnaire:
     <string name="down">Bas</string>
     <string name="undo">Annuler</string>
     <string name="redo">Restaurer</string>
-    <string name="show_popup_hints">Afficher les indices sur les touches fonctionnelles</string>
-    <string name="show_popup_hints_summary">Afficher l\'indice si un appui long sur une touche fonctionnelle ouvre une fenêtre contextuelle</string>
     <string name="prefs_keyboard_height_scale">Échelle de hauteur du clavier</string>
     <string name="prefs_bottom_padding_scale">Échelle d\'espacement en bas du clavier</string>
     <string name="day_night_mode_summary">L\'apparence suivra les paramètres système</string>
@@ -237,7 +228,6 @@ Nouveau dictionnaire:
     <string name="key_borders">Bordures des touches</string>
     <string name="day_night_mode">Mode jour/nuit automatique</string>
     <string name="prefs_narrow_key_gaps">Réduire l\'espace entre les touches</string>
-    <string name="show_emoji_key">Touche d\'accès aux émojis</string>
     <string name="settings_category_additional_keys">Touches supplémentaires</string>
     <string name="settings_category_clipboard_history">Historique du presse-papier</string>
     <string name="settings_no_limit">Sans limite</string>
@@ -360,9 +350,6 @@ Nouveau dictionnaire:
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Afficher / masquer la barre d\'outils</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Zero-width joiner</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Zero-width non-joiner</string>
-    <string name="customize_toolbar_key_codes">Personnaliser les codes des touches de la barre d\'outils</string>
-    <string name="key_code">Code de la touche</string>
-    <string name="long_press_code">Code de l\'appui-long</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Entrée</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Espace (disposition des chiffres)</string>
     <string name="customize_icons">Personnaliser les icônes</string>
@@ -377,11 +364,9 @@ Nouveau dictionnaire:
     <string name="custom_font">Définir une police personnalisée à partir d\'un fichier</string>
     <string name="summary_customize_background_image_landscape">Si non défini, l\'image portrait sera utilisée</string>
     <string name="customize_background_image_landscape">Définir l\'image d\'arrière-plan (paysage)</string>
-    <string name="customize_toolbar_key_code_reset_message">Effacer tous les codes clés personnalisés ?</string>
     <string name="prefs_font_scale">Échelle de police du clavier</string>
     <string name="prefs_emoji_font_scale">Échelle de police de la vue Emoji</string>
     <string name="prefs_side_padding_scale">Espacement latéral</string>
-    <string name="number_row_hints">Afficher les symboles sur la rangée numérique</string>
     <string name="prefs_language_swipe_distance">Distance de balayage pour changer de langue</string>
     <string name="split" tools:keep="@string/split">Clavier divisé</string>
     <string name="delete_confirmation">Voulez-vous vraiment supprimer %s ?</string>
@@ -425,7 +410,6 @@ Nouveau dictionnaire:
     <string name="toolbar_hiding_global">Masquer également le presse-papiers et les barres d\'outils émoji</string>
     <string name="toolbar_mode_expandable">Touches de la barre d\'outil et suggestions</string>
     <string name="landscape">Paysage</string>
-    <string name="popup_order_and_hint_source">Ordre des touches popup et source des symboles</string>
     <string name="show_emoji_descriptions">Afficher la description de l\'emoji en appuyant longuement</string>
     <string name="suggest_emojis_summary">Utiliser le dictionnaire d\'emojis dans les suggestions normales</string>
     <string name="suggest_emojis">Suggérer des émojis</string>
@@ -443,7 +427,6 @@ Nouveau dictionnaire:
     <string name="subtype_mhr">Mari (Eastern)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Rangée inférieure (emoji) avec touche d\'action</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Rangée inférieure du presse-papiers avec touche d\'action</string>
-    <string name="number_row_in_symbols">Afficher la ligne numérique en mode symboles</string>
     <string name="custom_emoji_font">Définir une police d\'emoji personnalisée à partir d\'un fichier</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Touches fonctionnelles (Khipro)</string>
     <string name="emoji_search_title">Rechercher des emojis</string>
@@ -550,7 +533,6 @@ Nouveau dictionnaire:
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Pavé directionnel</string>
     <string name="space_swipe_toggle_dpad_entry">Basculer vers le pavé directionnel</string>
-    <string name="show_dpad_key">Touche D-pad</string>
     <string name="recent_emojis_cleared">Émojis récents effacés</string>
     <string name="prefs_enable_hardware_keyboard">Prise en charge du clavier physique</string>
     <string name="accent_shifted_icon">Icône de majuscule accentuée</string>

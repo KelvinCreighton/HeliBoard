@@ -108,11 +108,9 @@
     <string name="spell_checker_service_name">HeliBoard yazım denetleyicisi</string>
     <string name="abbreviation_unit_minutes">%sdak.</string>
     <string name="settings_category_suggestions">Öneriler</string>
-    <string name="show_emoji_key">Emoji tuşu</string>
     <string name="enable_clipboard_history">Pano geçmişini etkinleştir</string>
     <string name="enable_clipboard_history_summary">Devre dışı bırakılırsa, pano tuşu varsa pano içeriğini yapıştıracaktır</string>
     <string name="clipboard_history_retention_time">Geçmiş saklama süresi</string>
-    <string name="number_row_summary">Her zaman sayı satırını göster</string>
     <string name="more_keys_strip_description">Diğer tuşlar</string>
     <string name="show_hints">Tuş ipuçlarını göster</string>
     <string name="show_hints_summary">Uzun basma ipuçlarını göster</string>
@@ -164,10 +162,6 @@
     <string name="gesture_floating_preview_dynamic_summary">Bir hareket sırasında önizlemeyi taşı</string>
     <string name="gesture_trail_fadeout_duration">Hareket izi ömrü</string>
     <string name="url_detection_summary">Bağlantı vb. tek kelime olarak tespit etmeye çalış</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Sayı satırı</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Dil (öncelikli)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Düzen</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Semboller</string>
     <string name="toolbar_keys">Araç çubuğu tuşlarını seç</string>
     <string name="clipboard" tools:keep="@string/clipboard">Pano</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Panoyu temizle</string>
@@ -232,7 +226,6 @@
     <string name="hidden_features_text">cihaz korumalı depolama</string>
     <string name="close_history" tools:keep="@string/close_history">Pano geçmişini kapat</string>
     <string name="clipboard_toolbar_keys">Pano araç çubuğu tuşlarını seç</string>
-    <string name="show_popup_hints_summary">Bir tuşa uzun süre basmak ek işlevleri tetikliyorsa ipuçlarını göster</string>
     <string name="button_title_add_custom_layout">Özel düzen ekle</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Semboller</string>
     <string name="button_select_language">Dil seç</string>
@@ -280,8 +273,6 @@
     <string name="load_gesture_library_message">\'%s\' için kütüphaneye ihtiyacın olacak. Hareketle yazma kullanılırken uyumsuz kitaplıklar çökebilir.
 \n
 \nUyarı: Harici kodun yüklenmesi güvenlik riski oluşturabilir. Yalnızca güvenilir bir kaynaktan gelen kitaplığı kullan.</string>
-    <string name="popup_order">Açılır tuş sırasını seç</string>
-    <string name="hint_source">İpucu kaynağını seç</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="replace_dictionary">Sözlüğü değiştir</string>
     <string name="version">Sürüm</string>
@@ -312,7 +303,6 @@
     <string name="full_right" tools:keep="@string/full_right">Tam sağ</string>
     <string name="page_down" tools:keep="@string/page_down">Sayfa aşağı</string>
     <string name="quick_pin_toolbar_keys_summary">Bu, sabitlenmemiş araç çubuğu tuşları için diğer uzun basma işlemlerini devre dışı bırakacaktır</string>
-    <string name="show_popup_hints">İşlevsel ipuçlarını göster</string>
     <string name="pinned_toolbar_keys">Sabitlenmiş araç çubuğu tuşlarını seç</string>
     <string name="quick_pin_toolbar_keys">Uzun basıldığında araç çubuğu tuşunu sabitle</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
@@ -369,7 +359,6 @@
     <string name="use_apps_dict">Uygulama adlarında ara</string>
     <string name="use_apps_dict_summary">Öneriler ve düzeltmeler için yüklü uygulamaların adlarını kullan</string>
     <string name="toolbar_mode">Araç çubuğu kipi</string>
-    <string name="number_row_hints">Sayı satırında ipuçlarını göster</string>
     <string name="split" tools:keep="@string/split">Bölünmüş klavye</string>
     <string name="prefs_emoji_skin_tone">Varsayılan emoji cilt tonu</string>
     <string name="prefs_emoji_skin_tone_neutral">Doğal</string>
@@ -400,7 +389,6 @@
     <string name="backup_restored">Yedekleme geri yüklendi</string>
     <string name="locales_with_dict">Sözlükleri olan diller</string>
     <string name="shift_removes_autospace_summary">Büyük harf tuşu, bekleyen otomatik boşluğu kaldırır</string>
-    <string name="popup_order_and_hint_source">Açılır pencere tuş sırası ve ipuçları kaynağı</string>
     <string name="show_tld_popup_keys_summary">URL\'leri ve e-posta adreslerini yazarken nokta tuşunun açılır pencerelerini üst düzey alan adlarıyla değiştirin</string>
     <string name="toolbar_mode_expandable">Araç çubuğu tuşları ve öneriler</string>
     <string name="prefs_side_padding_scale">Yan dolgu ölçeği</string>
@@ -422,10 +410,6 @@
     <string name="label_bin" tools:keep="@string/label_bin">Çöp kutusu</string>
     <string name="space_swipe_hide_keyboard_entry">Klavyeyi gizle</string>
     <string name="prefs_language_swipe_distance">Dil değiştirme kaydırma mesafesi</string>
-    <string name="customize_toolbar_key_codes">Araç çubuğu tuş kodlarını özelleştirin</string>
-    <string name="customize_toolbar_key_code_reset_message">Tüm özelleştirilmiş anahtar kodlarını gerçekten silmek istiyor musunuz?</string>
-    <string name="key_code">Anahtar kodu</string>
-    <string name="long_press_code">Uzun basma kodu</string>
     <string name="customize_icons">Simgeleri özelleştirin</string>
     <string name="customize_icons_reset_message">Tüm özelleştirilmiş simgeleri gerçekten sıfırlamak mı istiyorsunuz?</string>
     <string name="delete_confirmation">%s\'yi gerçekten silmek istiyor musunuz?</string>
@@ -456,7 +440,6 @@
     <string name="item_type">Tür: %s</string>
     <string name="abbreviation_unit_mb">%s MB</string>
     <string name="timestamp_description">Zaman damgası tuşunu, \'timestamp\' tuşu içeren özel bir düzenle veya -10043 tuş koduyla ekleyebilirsin</string>
-    <string name="number_row_in_symbols">Sembol görünümünde sayı satırını göster</string>
     <string name="floating" tools:keep="@string/floating">Kayan klavye</string>
     <string name="prefs_key_gap_scale">Tuş aralığı ölçeği</string>
     <string name="prefs_hint_font_scale">Tuş ipucu yazı tipi boyutu</string>

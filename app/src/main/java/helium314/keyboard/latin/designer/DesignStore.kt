@@ -160,10 +160,24 @@ object DesignStore {
         KeyboardSwitcher.getInstance().setThemeNeedsReload()
     }
 
+    /** for keyboards without a design and old designs, others have the rows that were saved */
     private fun isNumberRowOn(context: Context, page: DesignPage): Boolean {
         val prefs = context.prefs()
         return prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW, Defaults.PREF_SHOW_NUMBER_ROW) || page == DesignPage.SYMBOLS
                 && prefs.getBoolean(Settings.PREF_SHOW_NUMBER_ROW_IN_SYMBOLS, Defaults.PREF_SHOW_NUMBER_ROW_IN_SYMBOLS)
+    }
+
+    /** whether the letters have a number row, no matter whether it was changed */
+    fun hasNumberRow(context: Context, subtype: InputMethodSubtype): Boolean {
+        val page = DesignPage.LETTERS
+        val isOn = isNumberRowOn(context, page)
+        val content = readDesign(context, layoutName(context, subtype, page), page) ?: return isOn
+        val info = runCatching { LayoutDesign.numberRowInfo(content) }.getOrNull() ?: return isOn
+        return when (info.change(isOn)) {
+            is LayoutDesign.NumberRowChange.Add -> true
+            is LayoutDesign.NumberRowChange.Remove -> false
+            else -> info.row >= 0
+        }
     }
 
     /** the number row the keyboard has without a design */
@@ -186,6 +200,7 @@ object DesignStore {
         params.mId = KeyboardId(element, setParams)
         KeyboardBuilder(context, params).setupParams()
         val parser = KeyboardParser(params, context, page.type.takeIf { page.isOther })
+        parser.shiftNumberRow = false // not a part of the design, so the setting can be changed later
         val rows = getRows(parser).map { row ->
             row.map { key ->
                 val data = parser.sources[key] ?: return@map Captured(DesignKey(null, key.mWidth))
@@ -255,7 +270,6 @@ object DesignStore {
 
     /**
      *  Makes [rows] the layout for the language, and @return the language with the new layout.
-     *  If the number row of the letters was added or removed, the setting for it is changed too.
      */
     fun save(context: Context, subtype: InputMethodSubtype, page: DesignPage, rows: Rows): InputMethodSubtype {
         if (page.isOwn) {
@@ -267,23 +281,10 @@ object DesignStore {
         val name = if (currentDesign != null) current
             else LayoutUtilsCustom.getLayoutName(freeDisplayName(context, subtype, page), page.type, subtype.locale())
         val base = currentDesign?.let { LayoutDesign.readBase(it) } ?: if (currentDesign == null) current else page.type.default
-        val isOn = isNumberRowOn(context, page)
-        val hasNumberRow = LayoutDesign.numberRow(rows) >= 0
-        val wasSwitched = hasNumberRow != (LayoutDesign.numberRow(load(context, subtype, page)) >= 0)
-        val wasOwn = currentDesign?.let { LayoutDesign.numberRowInfo(it).mode } == LayoutDesign.NumberRowMode.OWN
-        val switchSetting = wasSwitched && page == DesignPage.LETTERS && hasNumberRow != isOn
-        val mode = when {
-            page.isOther -> LayoutDesign.NumberRowMode.OWN // there it's not switched by the setting
-            page == DesignPage.LETTERS && !wasSwitched && (wasOwn || hasNumberRow != isOn) -> LayoutDesign.NumberRowMode.OWN
-            page != DesignPage.LETTERS && (wasSwitched || wasOwn || hasNumberRow != isOn) -> LayoutDesign.NumberRowMode.OWN
-            hasNumberRow && rows[LayoutDesign.numberRow(rows)] == usualNumberRow(context, subtype, page) -> LayoutDesign.NumberRowMode.STANDARD
-            else -> LayoutDesign.NumberRowMode.CUSTOM
-        }
+        val numberRow = LayoutDesign.numberRow(rows)
+        val mode = if (!page.isOther && numberRow >= 0 && rows[numberRow] == usualNumberRow(context, subtype, page)) LayoutDesign.NumberRowMode.USUAL
+            else LayoutDesign.NumberRowMode.OWN
         LayoutUtilsCustom.getLayoutFile(name, page.type, context).writeText(LayoutDesign.write(rows, base, mode, page.type))
-        if (switchSetting) {
-            context.prefs().edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, hasNumberRow) }
-            Settings.getInstance().loadSettings(context)
-        }
         LayoutUtilsCustom.onLayoutFileChanged()
         LayoutParser.clearCache()
         val noShift = page == DesignPage.LETTERS && !ScriptUtils.scriptSupportsUppercase(subtype.locale()) && !LayoutDesign.hasShift(rows)

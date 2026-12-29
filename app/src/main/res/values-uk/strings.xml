@@ -109,7 +109,6 @@
     <string name="settings_category_experimental">Експериментальне</string>
     <string name="settings_category_clipboard_history">Історія буфера обміну</string>
     <string name="settings_category_miscellaneous">Різне</string>
-    <string name="show_emoji_key">Клавіша емоджі</string>
     <string name="settings_no_limit">Без обмежень</string>
     <string name="abbreviation_unit_minutes">%s хвилин</string>
     <string name="enable_clipboard_history">Увімкнути історію буфера обміну</string>
@@ -164,7 +163,6 @@
     <string name="more_keys_strip_description">Більше клавіш</string>
     <string name="prefs_keyboard_height_scale">Масштабування клавіатури по висоті</string>
     <string name="number_row">Рядок цифр</string>
-    <string name="number_row_summary">Завжди показувати рядок цифр</string>
     <string name="key_borders">Контури клавіш</string>
     <string name="settings_category_additional_keys">Додаткові клавіші</string>
     <string name="auto_correction_confidence">Конфіденційність автовиправлення</string>
@@ -204,8 +202,6 @@
     <string name="prefs_always_show_suggestions">Завжди показувати пропозиції</string>
     <string name="more_autocorrect_summary">Автокорекція, навіть якщо це явно не запрошено у полі введення</string>
     <string name="show_popup_keys_more">Додати розповсюджені варіанти</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Ряд з цифрами</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Мова (пріоритет)</string>
     <string name="toolbar_keys">Вибір клавіш панелі інструментів</string>
     <string name="load_gesture_library_message">Вам знадобиться бібліотека для «%s». Несумісні бібліотеки можуть призвести до несправності при використанні набору тексту за допомогою жестів.
 \n
@@ -218,10 +214,6 @@
     <string name="show_popup_keys_all">Додати усі доступні варіанти</string>
     <string name="localized_number_row">Локалізація ряду з цифрами</string>
     <string name="localized_number_row_summary">Віддавати перевагу локалізованим латинським цифрам</string>
-    <string name="hint_source">Виберіть джерело підказки</string>
-    <string name="popup_order">Виберіть порядок спливних клавіш</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Розкладка</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Символи</string>
     <string name="clipboard" tools:keep="@string/clipboard">Буфер обміну</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Очистити буфер обміну</string>
     <string name="voice" tools:keep="@string/voice">Голосове введення</string>
@@ -234,8 +226,6 @@
     <string name="right" tools:keep="@string/right">Праворуч</string>
     <string name="left" tools:keep="@string/left">Ліворуч</string>
     <string name="up" tools:keep="@string/up">Вгору</string>
-    <string name="show_popup_hints">Показати функціональні підказки</string>
-    <string name="show_popup_hints_summary">Показувати підказку, якщо тривале натискання функціональної клавіші запускає вспливаюче вікно</string>
     <string name="subtype_xdq">Кайтазька</string>
     <string name="add_to_personal_dictionary_summary">Використовувати особистий словник для зберігання вивчених слів</string>
     <string name="prefs_always_show_suggestions_summary">Ігнорувати запити інших застосунків про вимкнення пропозицій (може викликати проблеми)</string>
@@ -356,9 +346,6 @@
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Показати / приховати панель інструментів</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">З\'єднувач нульової ширини</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Роз\'єднувач нульової ширини</string>
-    <string name="customize_toolbar_key_codes">Налаштувати коди клавіш панелі інструментів</string>
-    <string name="key_code">Код клавіші</string>
-    <string name="long_press_code">Код довгого натискання</string>
     <string name="customize_icons">Персоналізувати значки</string>
     <string name="hidden_features_message">► Тривале натискання закріплених клавіш панелі інструментів призводить до додаткової функціональності: &lt;br&gt;\n\t• буфер обміну &amp;#65515; вставити&lt;br&gt;\n\t• рух вліво / вправо &amp;#65515; слово вліво / вправо &lt;br&gt;\n\t• рух вгору / вниз &amp;#65515; сторінка вгору / вниз &lt;br&gt;\n\t• слово вліво / вправо &amp;#65515; на початок / кінець рядка &lt;br&gt;\n\t• сторінка вгору / вниз &amp;#65515; на початок / кінець сторінки &lt;br&gt;\n\t• копіювати &amp;#65515; вирізати &lt;br&gt;\n\t• вибрати слово &amp;#8596; вибрати все &lt;br&gt;\n\t• скасувати &amp;#8596; повторити &lt;br&gt; &lt;br&gt;\n► Тривале натискання клавіш на панелі інструментів стрічки пропозицій закріплює їх на ній. &lt;br&gt; &lt;br&gt;\n► Тривале натискання клавіші коми відкриває доступ до перегляду буфера обміну, перегляду емоджі, режиму однією руки, налаштувань або перемикання мови: &lt;br&gt;\n\t• Перегляд емоджі та перемикач мови зникнуть, якщо у вас увімкнена відповідна клавіша; &lt;br&gt;\n\t• Для деяких розкладок це не клавіша кома, а клавіша на тій самій позиції (наприклад, це \\\'q\\\' для розкладки Dvorak). &lt;br&gt; &lt;br&gt;\n► Якщо режим інкогніто увімкнено, слова не запам\'ятовуватимуться, а смайлики не додаватимуться до нещодавніх. &lt;br&gt; &lt;br&gt;\n► Натисніть на значок інкогніто, щоб отримати доступ до панелі інструментів. &lt;br&gt; &lt;br&gt;\n► Введення клавіш ковзанням: проведіть пальцем від клавіші Shift до іншої клавіші, щоб ввести одну велику літеру: &lt;br&gt;\n\t• Це також працює для клавіш \\\'?123\\\' для введення одного символу з клавіатури символів, а також для пов\'язаних клавіш. &lt;br&gt; &lt;br&gt;\n► Утримуючи Shift або символьну клавішу, натисніть одну або кілька клавіш, а потім відпустіть Shift або символьну клавішу, щоб повернутися до попередньої клавіатури. &lt;br&gt; &lt;br&gt;\n► Тривале натискання на пропозицію в стрічці пропозицій покаже більше пропозицій, а кнопка видалення — видалить цю пропозицію. &lt;br&gt; &lt;br&gt;\n► Проведіть вгору від пропозиції, щоб відкрити більше пропозицій, і відпустіть її, щоб вибрати. &lt;br&gt; &lt;br&gt;\n► Тривале натискання на запис в історії буфера обміну, щоб закріпити його (запис зберігатиметься в буфері, доки ви не відкріпите його). &lt;br&gt; &lt;br&gt;\n► Проведіть вліво у вікні буфера обміну, щоби видалити запис (крім випадків, коли він закріплений) &lt;br&gt; &lt;br&gt;\n► Виділіть текст і натисніть Shift, щоб перемикатися між прописними, малими та великими літерами. &lt;br&gt; &lt;br&gt;\n► Ви можете додавати словники, відкривши їх у провіднику: &lt;br&gt;\n\t• Це працює тільки з &lt;i&gt;content-uris&lt;/i&gt; та не працює з &lt;i&gt;file-uris&lt;/i&gt;, а це означає, що він може не працювати з деякими файловими провідниками. &lt;br&gt; &lt;br&gt;\n► Для користувачів, які створюють резервні копії вручну з root-доступом: &lt;br&gt;\n\t• Починаючи з Android 7, файл спільних налаштувань знаходиться не в типовому розташуванні, оскільки застосунок використовує %s. Це необхідно для того, щоб налаштування можна було прочитати до того, як пристрій буде розблоковано, наприклад, під час завантаження; &lt;br&gt;\n\t• Файл розташовано у /data/user_de/0/package_id/shared_prefs/, хоча це може залежати від пристрою та версії Android. &lt;br&gt; &lt;br&gt;\n&lt;i&gt;&lt;b&gt;Режим налагодження або налагодження APK&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt;\n► Тривале натискання на пропозицію показує джерело словника. &lt;br&gt; &lt;br&gt;\n► Якщо ви використовуєте налагодження APK, ви можете знайти налаштування налагодження у розширених налаштуваннях, хоча корисність цих налаштувань обмежена, за винятком вивантаження словників до журналу. &lt;br&gt;\n\t• Щоб отримати релізну версію APK, вам потрібно натиснути версію в розділі &lt;i&gt;Про програму&lt;/i&gt; кілька разів, після чого ви можете знайти налаштування налагодження в &lt;i&gt;Розширені параметри&lt;/i&gt;. &lt;br&gt;\n\t•Після ввімкнення &lt;i&gt;Показати інформацію про пропозицію&lt;/i&gt;, пропозиції матимуть крихітні цифри зверху, що вказують на внутрішню оцінку та джерело словника. &lt;br&gt; &lt;br&gt;\n► У разі збою застосунку, коли ви відкриєте «Налаштування», вам буде запропоновано зберегти журнал збоїв. &lt;br&gt; &lt;br&gt;\n► При багатомовному введенні тексту пробіл показуватиме довірче значення, яке використовується для визначення мови, що наразі використовується. &lt;br&gt; &lt;br&gt;\n► Пропозиції матимуть крихітні цифри зверху, що показують внутрішню оцінку та джерело словника (можна вимкнути).</string>
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Shift</string>
@@ -376,11 +363,9 @@
     <string name="summary_customize_background_image_landscape">Якщо не встановлено, буде використано портретне зображення</string>
     <string name="prefs_key_emoji_max_sdk">Перевизначити версію емоджі</string>
     <string name="custom_font">Встановити власний шрифт з файлу</string>
-    <string name="customize_toolbar_key_code_reset_message">Ви дійсно хочете очистити всі налаштовані коди клавіш?</string>
     <string name="prefs_font_scale">Шкала шрифту клавіатури</string>
     <string name="prefs_emoji_font_scale">Шкала шрифту перегляду емоджі</string>
     <string name="prefs_side_padding_scale">Шкала бічного відступу</string>
-    <string name="number_row_hints">Показувати підказки в рядку з цифрами</string>
     <string name="prefs_language_swipe_distance">Відстань проведення для перемикання мови</string>
     <string name="suggest_emojis">Запропонувати емодзі</string>
     <string name="suggest_emojis_summary">Пропонувати емодзі зі словника у підказках в горі клавіатури</string>
@@ -401,7 +386,6 @@
     <string name="autospace_after_gesture_typing">Автопробіл після жестового введення слова</string>
     <string name="shift_removes_autospace">Не вставляти автопробіл коли натиснуто Shift</string>
     <string name="shift_removes_autospace_summary">Shift видаляє запланований автопробіл</string>
-    <string name="popup_order_and_hint_source">Порядок спливних клавіш та джерело підказок</string>
     <string name="show_tld_popup_keys">Показати спливні клавіші TLD</string>
     <string name="show_tld_popup_keys_summary">При утриманні крапки під час введення в полі адреси URL або Email будуть з\'являтися такі підказки як \".com, .ua, .net\". Замість символів які спливають при натисненні крапки зазвичай</string>
     <string name="toolbar_mode">Режим панелі інструментів</string>
@@ -444,7 +428,6 @@
     <string name="toolbar_swipe_down_to_hide">Сховати клавіатуру свайпом</string>
     <string name="toolbar_swipe_down_to_hide_summary">Проведіть вниз від панелі інструментів щоб закрити клавіатуру</string>
     <string name="timestamp_description">Ви можете додати ключ мітки часу за допомогою користувацького макета з ключем \'timestamp\', або кодом ключа -10043</string>
-    <string name="number_row_in_symbols">Відображати ряд цифр в перегляді символів</string>
     <string name="save_subtype_per_app">Запам\'ятовувати мову для додатка</string>
     <string name="prefs_bottom_row_scale">Масштаб нижнього рядка</string>
     <string name="custom_emoji_font">Встановити користувацький шрифт емодзі з файлу</string>
@@ -549,5 +532,4 @@
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Джойстик</string>
     <string name="space_swipe_toggle_dpad_entry">Перемикати D-pad</string>
     <string name="recent_emojis_cleared">Очищені недавні емодзі</string>
-    <string name="show_dpad_key">Клавіша D-Pad</string>
 </resources>

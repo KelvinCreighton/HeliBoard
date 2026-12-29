@@ -40,7 +40,6 @@
         <item name="keyHintLabelRatio">@fraction/config_key_hint_label_ratio_holo</item>
         <item name="keyHintLabelOffCenterRatio">200%</item>
         <!-- U+2026: "…" HORIZONTAL ELLIPSIS -->
-        <item name="keyPopupHintLetter">&#x2026;</item>
 
         <item name="android:background">@android:color/white</item>
         <item name="keyBackground">@drawable/btn_keyboard_key_holo_white</item>

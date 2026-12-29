@@ -727,12 +727,6 @@ public final class MainKeyboardView extends KeyboardView implements DrawingProxy
             if (mLanguageOnSpacebarFormatType != LanguageOnSpacebarUtils.FORMAT_TYPE_NONE) {
                 drawLanguageOnSpacebar(key, canvas, paint);
             }
-            // Whether space key needs to show the "..." popup hint for special purposes
-            if (key.isLongPressEnabled() && mHasMultipleEnabledIMEsOrSubtypes && Settings.getValues().mSpaceForLangChange) {
-                drawKeyPopupHint(key, canvas, paint, params);
-            }
-        } else if (code == KeyCode.LANGUAGE_SWITCH) {
-            drawKeyPopupHint(key, canvas, paint, params);
         }
     }
 

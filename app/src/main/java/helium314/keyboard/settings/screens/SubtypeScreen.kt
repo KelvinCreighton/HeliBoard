@@ -35,7 +35,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import helium314.keyboard.keyboard.internal.KeyboardIconsSet
 import helium314.keyboard.keyboard.internal.keyboard_parser.LocaleKeyboardInfos
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.designer.LayoutDesign
@@ -61,7 +60,6 @@ import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.SubtypeUtilsAdditional
 import helium314.keyboard.latin.utils.getActivity
 import helium314.keyboard.latin.utils.getSecondaryLocales
-import helium314.keyboard.latin.utils.getStringResourceOrName
 import helium314.keyboard.latin.utils.htmlToAnnotated
 import helium314.keyboard.latin.utils.mainLayoutName
 import helium314.keyboard.latin.utils.prefs
@@ -79,11 +77,9 @@ import helium314.keyboard.settings.dialogs.ConfirmationDialog
 import helium314.keyboard.settings.dialogs.LayoutEditDialog
 import helium314.keyboard.settings.dialogs.ListPickerDialog
 import helium314.keyboard.settings.dialogs.MultiListPickerDialog
-import helium314.keyboard.settings.dialogs.ReorderDialog
 import helium314.keyboard.settings.initPreview
 import helium314.keyboard.settings.layoutFilePicker
 import helium314.keyboard.settings.layoutIntent
-import helium314.keyboard.settings.GetIconOrEmpty
 import java.util.Locale
 
 @Composable
@@ -125,8 +121,6 @@ fun SubtypeScreen(
 
     val availableLocalesForScript = getAvailableSecondaryLocales(ctx, currentSubtype.locale).sortedBy { it.toLanguageTag() }
     var showSecondaryLocaleDialog by remember { mutableStateOf(false) }
-    var showKeyOrderDialog by remember { mutableStateOf(false) }
-    var showHintOrderDialog by remember { mutableStateOf(false) }
     var showMorePopupsDialog by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
     val customMainLayouts = LayoutUtilsCustom.getLayoutFiles(LayoutType.MAIN, ctx, currentSubtype.locale).map { it.name }
@@ -160,28 +154,6 @@ fun SubtypeScreen(
                                 .weight(1f)
                                 .padding(start = 10.dp)
                             )
-                        }
-                    }
-                }
-                WithSmallTitle(stringResource(R.string.popup_order_and_hint_source)) {
-                    ActionRow(onClick = { showKeyOrderDialog = true }) {
-                        Text(stringResource(R.string.popup_order),
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(start = 10.dp)
-                        )
-                        DefaultButton(currentSubtype.getExtraValueOf(ExtraValue.POPUP_ORDER) == null) {
-                            setCurrentSubtype(currentSubtype.without(ExtraValue.POPUP_ORDER))
-                        }
-                    }
-                    ActionRow(onClick = { showHintOrderDialog = true }) {
-                        Text(stringResource(R.string.hint_source),
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(start = 10.dp)
-                        )
-                        DefaultButton(currentSubtype.getExtraValueOf(ExtraValue.HINT_ORDER) == null) {
-                            setCurrentSubtype(currentSubtype.without(ExtraValue.HINT_ORDER))
                         }
                     }
                 }
@@ -246,42 +218,6 @@ fun SubtypeScreen(
                     ?.split(Separators.KV)?.map { it.constructLocale() }.orEmpty(),
                 getItemName = { SubtypeLocaleUtils.getSubtypeLocaleDisplayName(it) }
             )
-        if (showKeyOrderDialog) {
-            val setting = currentSubtype.getExtraValueOf(ExtraValue.POPUP_ORDER)
-            PopupOrderDialog(
-                onDismissRequest = { showKeyOrderDialog = false },
-                initialValue = setting ?: prefs.getString(
-                    Settings.PREF_POPUP_KEYS_ORDER,
-                    Defaults.PREF_POPUP_KEYS_ORDER
-                )!!,
-                title = stringResource(R.string.popup_order),
-                showDefault = setting != null,
-                onConfirmed = {
-                    setCurrentSubtype(
-                        if (it == null) currentSubtype.without(ExtraValue.POPUP_ORDER)
-                        else currentSubtype.with(ExtraValue.POPUP_ORDER, it)
-                    )
-                }
-            )
-        }
-        if (showHintOrderDialog) {
-            val setting = currentSubtype.getExtraValueOf(ExtraValue.HINT_ORDER)
-            PopupOrderDialog(
-                onDismissRequest = { showHintOrderDialog = false },
-                initialValue = setting ?: prefs.getString(
-                    Settings.PREF_POPUP_KEYS_HINT_ORDER,
-                    Defaults.PREF_POPUP_KEYS_HINT_ORDER
-                )!!,
-                title = stringResource(R.string.hint_source),
-                showDefault = setting != null,
-                onConfirmed = {
-                    setCurrentSubtype(
-                        if (it == null) currentSubtype.without(ExtraValue.HINT_ORDER)
-                        else currentSubtype.with(ExtraValue.HINT_ORDER, it)
-                    )
-                }
-            )
-        }
         if (showMorePopupsDialog) {
             val items = listOf(LocaleKeyboardInfos.POPUP_KEYS_NORMAL, LocaleKeyboardInfos.POPUP_KEYS_MAIN,
                 LocaleKeyboardInfos.POPUP_KEYS_MORE, LocaleKeyboardInfos.POPUP_KEYS_ALL)
@@ -296,47 +232,6 @@ fun SubtypeScreen(
             )
         }
     }
-}
-
-
-// from ReorderSwitchPreference
-@Composable
-private fun PopupOrderDialog(
-    onDismissRequest: () -> Unit,
-    initialValue: String,
-    onConfirmed: (String?) -> Unit,
-    title: String,
-    showDefault: Boolean
-) {
-    class KeyAndState(var name: String, var state: Boolean)
-    val items = initialValue.split(Separators.ENTRY).map {
-        KeyAndState(it.substringBefore(Separators.KV), it.substringAfter(Separators.KV).toBoolean())
-    }
-    val ctx = LocalContext.current
-    ReorderDialog(
-        onConfirmed = { reorderedItems ->
-            val value = reorderedItems.joinToString(Separators.ENTRY) { it.name + Separators.KV + it.state }
-            onConfirmed(value)
-        },
-        onDismissRequest = onDismissRequest,
-        onNeutral = { onDismissRequest(); onConfirmed(null) },
-        neutralButtonText = if (showDefault) stringResource(R.string.button_default) else null,
-        items = items,
-        title = { Text(title) },
-        displayItem = { item ->
-            var checked by rememberSaveable { mutableStateOf(item.state) }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                KeyboardIconsSet.instance.GetIconOrEmpty(item.name)
-                val text = item.name.lowercase().getStringResourceOrName("popup_keys_", ctx)
-                Text(text, Modifier.weight(1f))
-                Switch(
-                    checked = checked,
-                    onCheckedChange = { item.state = it; checked = it }
-                )
-            }
-        },
-        getKey = { it.name }
-    )
 }
 
 @Composable

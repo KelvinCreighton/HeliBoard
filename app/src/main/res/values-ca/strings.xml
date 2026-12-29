@@ -101,10 +101,8 @@
     <string name="spell_checker_service_name">Corrector ortogràfic de l\'HeliBoard</string>
     <string name="android_spell_checker_settings">Configuració del corrector ortogràfic de l\'HeliBoard</string>
     <string name="delete_swipe">Esborra amb lliscament</string>
-    <string name="show_emoji_key">Tecla d\'accés a emojis</string>
     <string name="prefs_force_incognito_mode_summary">Desactiva l\'aprenentatge de paraules noves</string>
     <string name="number_row">Fila de nombres</string>
-    <string name="number_row_summary">Mostra sempre la fila de nombres</string>
     <string name="ime_settings">Configuració de l\'HeliBoard</string>
     <string name="settings_category_input">Entrada</string>
     <string name="settings_category_miscellaneous">Miscel·lània</string>
@@ -174,11 +172,6 @@
     <string name="customize_currencies_detail">Estableix símbols de moneda principal i fins a 6 secundaris, separats per espai</string>
     <string name="localized_number_row_summary">Prefereix els localitzats als nombres llatins</string>
     <string name="quick_pin_toolbar_keys">Fixa la tecla de la barra d\'eines en prémer llargament</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Fila de nombres</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Idioma (prioritat)</string>
-    <string name="hint_source">Selecciona l\'origen del consell</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Disposició</string>
-    <string name="popup_order">Selecciona l\'ordre de les tecles ampliades</string>
     <string name="select_word" tools:keep="@string/select_word">Selecciona la paraula</string>
     <string name="layout_clip_bottom_row" tools:keep="@string/layout_clip_bottom_row">Fila inferior del porta-retalls</string>
     <string name="layout_emoji_bottom_row" tools:keep="@string/layout_emoji_bottom_row">Fila inferior d\'emojis</string>
@@ -240,7 +233,6 @@
     <string name="word_right" tools:keep="@string/word_right">Paraula a la dreta</string>
     <string name="page_up" tools:keep="@string/page_up">Pàgina amunt</string>
     <string name="page_down" tools:keep="@string/page_down">Pàgina avall</string>
-    <string name="show_popup_hints_summary">Mostra consells si la pressió llarga d\'una tecla activa una funcionalitat addicional</string>
     <string name="quick_pin_toolbar_keys_summary">Això desactivarà altres accions de pressió llarga per a les tecles de la barra d\'eines que no estiguin fixades</string>
     <string name="prefs_long_press_symbol_for_numpad">Pressió llarga a la tecla de símbols per al teclat numèric</string>
     <string name="prefs_bottom_padding_scale">Escala de farciment inferior</string>
@@ -249,7 +241,6 @@
     <string name="load_gesture_library_button_load">Carregar biblioteca</string>
     <string name="load_gesture_library_button_delete">Suprimir la biblioteca</string>
     <string name="checksum_mismatch_message">Fitxer de biblioteca desconegut. Segur que l\'heu obtingut d\'una font de confiança i que és per a «%s»?</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Símbols</string>
     <string name="toolbar_keys">Selecciona les tecles de la barra d\'eines</string>
     <string name="clipboard" tools:keep="@string/clipboard">Porta-retalls</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Esborra el porta-retalls</string>
@@ -263,7 +254,6 @@
     <string name="day_or_night_day">Dia</string>
     <string name="day_or_night_night">Nit</string>
     <string name="subtype_probhat_bn_BD">%s (Probhat)</string>
-    <string name="show_popup_hints">Mostra consells funcionals</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
     <string name="subtype_generic_sebeolsik_final">%s (Sebeolsik Final)</string>
     <string name="switch_keyboard_after">Canvia al teclat principal després de…</string>
@@ -319,7 +309,6 @@
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Unió d\'amplada zero</string>
     <string name="show_vertical_space_swipe">Gest de lliscar la barra espaiadora vertical</string>
     <string name="action_none">Cap</string>
-    <string name="key_code">Codi de tecla</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">Arrodonit</string>
     <string name="main_colors">Mostra només els colors principals</string>
     <string name="all_colors_warning">Aquesta configuració exposa tots els colors que s\'utilitzen internament. La llista de colors pot canviar en qualsevol moment. El color predeterminat és derivat dels colors normals i els noms no es traduiran.</string>
@@ -350,15 +339,12 @@
     <string name="hidden_features_text">emmagatzematge protegit del dispositiu</string>
     <string name="space_swipe_move_cursor_entry">Mou el cursor</string>
     <string name="space_swipe_toggle_numpad_entry">Commuta el teclat numèric</string>
-    <string name="customize_toolbar_key_codes">Personalitza els codis de tecles de la barra d\'eines</string>
     <string name="auto_hide_toolbar">Oculta automàticament la barra d\'eines</string>
-    <string name="long_press_code">Codi de pressió llarg</string>
     <string name="toast_msg_clipboard_copy">Contingut copiat</string>
     <string name="dictionary_file_error">Error: el fitxer seleccionat no és un fitxer de diccionari vàlid</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Oceà</string>
     <string name="theme_name_pink" tools:keep="@string/theme_name_pink">Rosa</string>
     <string name="theme_name_sand" tools:keep="@string/theme_name_sand">Sorra</string>
-    <string name="customize_toolbar_key_code_reset_message">Esborrar realment tots els codis de tecla personalitzats?</string>
     <string name="customize_icons">Personalitza les icones</string>
     <string name="theme_name_black" tools:keep="@string/theme_name_black">Negre</string>
     <string name="label_tab_key" tools:keep="@string/label_tab_key">Tab.</string>
@@ -376,7 +362,6 @@
     <string name="prefs_font_scale">Escala de lletra del teclat</string>
     <string name="prefs_emoji_font_scale">Escala de lletra de visualització d\'emoji</string>
     <string name="prefs_side_padding_scale">Escala de farciment lateral</string>
-    <string name="number_row_hints">Mostra suggeriments a la fila de nombres</string>
     <string name="prefs_language_swipe_distance">Canvia la distància de lliscament d\'idioma</string>
     <string name="split" tools:keep="@string/split">Teclat dividit</string>
     <string name="delete_confirmation">Voleu suprimir %s?</string>
@@ -419,7 +404,6 @@
     <string name="toolbar_mode_expandable">Tecles de la barra d\'eines i suggeriments</string>
     <string name="toolbar_mode_toolbar_keys">Només tecles de la barra d\'eines</string>
     <string name="toolbar_mode_hidden">Amagat</string>
-    <string name="popup_order_and_hint_source">Ordre de les tecles emergents i font de pistes</string>
     <string name="landscape">Apaïsat</string>
     <string name="show_emoji_descriptions">Mostra descripció d\'emoji en prémer llarg</string>
     <string name="suggest_emojis_summary">Utilitzar diccionari d\'emojis als suggeriments normals</string>
@@ -438,7 +422,6 @@
     <string name="subtype_mhr">Mari (Oriental)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Fila inferior d\'emojis amb tecla d\'acció</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Fila inferior del porta-retalls amb tecla d\'acció</string>
-    <string name="number_row_in_symbols">Mostra una línia de nombres a la vista de símbols</string>
     <string name="custom_emoji_font">Aplica una font d\'emoticones personalitzada des d\'un fitxer</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Tecles funcionals (Khipro)</string>
     <string name="timestamp_description">Podeu afegir la tecla de marca de temps mitjançant un disseny personalitzat amb la tecla «timestamp» o el codi de tecla -10043</string>

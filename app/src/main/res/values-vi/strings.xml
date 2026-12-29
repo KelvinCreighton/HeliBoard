@@ -133,8 +133,6 @@
     <string name="button_restore">Khôi phục</string>
     <string name="secondary_locale">Nhập đa ngôn ngữ</string>
     <string name="url_detection_title">Phát hiện ra đường dẫn URL</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Ngôn ngữ (ưu tiên)</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Ký hiệu</string>
     <string name="right" tools:keep="@string/right">Phải</string>
     <string name="up" tools:keep="@string/up">Trên</string>
     <string name="down" tools:keep="@string/down">Dưới</string>
@@ -174,7 +172,6 @@
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Thay đổi kích thước chế độ 1 tay</string>
     <string name="add_new_dictionary_title">Thêm từ điển từ file</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Màu tối hơn</string>
-    <string name="number_row_summary">Luôn hiển thị số hàng</string>
     <string name="center_suggestion_text_to_enter">Luôn hiển thị chữ được gợi ý ở giữa</string>
     <string name="layout_symbols_arabic" tools:keep="@string/layout_symbols_arabic">Ký hiệu (tiếng Ả Rập)</string>
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">Ký hiệu khác</string>

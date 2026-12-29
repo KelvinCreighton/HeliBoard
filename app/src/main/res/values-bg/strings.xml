@@ -114,12 +114,10 @@
     <string name="android_spell_checker_settings">Настройки за проверка на правописа</string>
     <string name="switch_language">Превключване на езика</string>
     <string name="settings_category_additional_keys">Допълнителни бутони</string>
-    <string name="show_emoji_key">Бутон за емотикони</string>
     <string name="settings_no_limit">Без ограничение</string>
     <string name="add_to_personal_dictionary">Добавяне на думи към личния речник</string>
     <string name="prefs_always_show_suggestions">Винаги показвайте предложения</string>
     <string name="add_to_personal_dictionary_summary">Използвайте личния речник на устройството, за да съхранявате научени думи</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Ред с числа</string>
     <string name="gesture_floating_preview_static">Плаващ преглед</string>
     <string name="gesture_floating_preview_static_summary">Вижте предложената дума, докато жестикулирате</string>
     <string name="gesture_floating_preview_dynamic_summary">Преместете визуализацията по време на жест</string>
@@ -162,7 +160,6 @@
     <string name="show_popup_keys_more">Добавяне на общи варианти</string>
     <string name="language_and_layouts_title">Езици и оформления</string>
     <string name="number_row">Ред с числа</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Език (приоритет)</string>
     <string name="load_gesture_library_button_load">Заредете библиотеката</string>
     <string name="autospace_after_punctuation">Автоматичен интервал след препинателни знаци</string>
     <string name="show_popup_keys_main">Добавете много често срещани варианти (по подразбиране)</string>
@@ -170,11 +167,6 @@
     <string name="show_hints">Показване на клавишни съвети</string>
     <string name="show_hints_summary">Показване на съвети при продължително натискане</string>
     <string name="localized_number_row">Локализиране на ред с числа</string>
-    <string name="number_row_summary">Винаги показвайте ред с числа</string>
-    <string name="hint_source">Изберете източник на съвети</string>
-    <string name="popup_order">Изберете ред на изскачащи клавиши</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Оформление</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Символи</string>
     <string name="delete_swipe_summary">Извършете плъзгане от клавиша за изтриване, за да изберете и премахнете по-големи части от текст наведнъж</string>
     <string name="backup_restore_message">Запазете или заредете от файл. Предупреждение: възстановяването ще презапише съществуващите данни</string>
     <string name="gesture_fast_typing_cooldown">Бързо изчакване при писане</string>
@@ -228,13 +220,11 @@
     <string name="prefs_narrow_key_gaps">Намаляване на ключовите пропуски</string>
     <string name="prefs_keyboard_height_scale">Скала за височина на клавиатурата</string>
     <string name="prefs_bottom_padding_scale">Скала за долна подложка</string>
-    <string name="show_popup_hints_summary">Показване на подсказка, ако продължителното натискане на функционален клавиш отвори изскачащ прозорец</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Продължителното натискане на клавиша за интервал ще изведе менюто за избор на метод на въвеждане</string>
     <string name="dictionary_settings_category">Речници</string>
     <string name="add_new_dictionary_title">Добавяне на речник от файл</string>
     <string name="one_handed" tools:keep="@string/one_handed">Режим с една ръка</string>
     <string name="select_word" tools:keep="@string/select_word">Изберете дума</string>
-    <string name="show_popup_hints">Показване на функционални съвети</string>
     <string name="replace_dictionary_message">Наистина ли да замените добавения от потребителя речник \"%1$s\"?\n\nТекущ речник:\n%2$s\n\nНов речник:\n%3$s</string>
     <string name="replace_dictionary">Замяна на речника</string>
     <string name="after_symbol_and_space">Натискане на еnter или сpace след други клавиши в изглед на символи</string>
@@ -340,9 +330,6 @@
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Превключете на режима с една ръка</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Показване / скриване на лентата с инструменти</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Съединител с нулева ширина</string>
-    <string name="customize_toolbar_key_codes">Персонализирайте кодовете на клавишите на лентата с инструменти</string>
-    <string name="key_code">Кодовете на клавишите</string>
-    <string name="long_press_code">Продължително натискане на код</string>
     <string name="toast_msg_clipboard_copy">Съдържанието е копирано</string>
     <string name="customize_icons">Персонализиране на икони</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Гласовото въвеждане е деактивирано</string>
@@ -374,11 +361,9 @@
     <string name="customize_background_image_landscape">Задаване на фоново изображение (пейзаж)</string>
     <string name="custom_font">Задайте персонализиран шрифт от файл</string>
     <string name="summary_customize_background_image_landscape">Ако не е зададено, ще се използва портретно изображение</string>
-    <string name="customize_toolbar_key_code_reset_message">Наистина ли изчиствате всички персонализирани ключови кодове?</string>
     <string name="prefs_font_scale">Мащаб на шрифта на клавиатурата</string>
     <string name="prefs_emoji_font_scale">Мащаб на шрифта за изглед на емотикони</string>
     <string name="prefs_side_padding_scale">Мащаб на страничната подложка</string>
-    <string name="number_row_hints">Показване на съвети в реда с числа</string>
     <string name="prefs_language_swipe_distance">Разстояние на плъзгане за превключване на езика</string>
     <string name="split" tools:keep="@string/split">Разделена клавиатура</string>
     <string name="delete_confirmation">Наистина ли изтривате %s?</string>
@@ -422,7 +407,6 @@
     <string name="toolbar_mode_expandable">Клавиши и предложения в лентата с инструменти</string>
     <string name="toolbar_hiding_global">Скриване и на лентите с инструменти за клипборда и емотиконите</string>
     <string name="landscape">Пейзаж</string>
-    <string name="popup_order_and_hint_source">Ред на изскачащите клавиши и източник на съвети</string>
     <string name="show_emoji_descriptions">Показване на описание на емотикони при продължително натискане</string>
     <string name="suggest_emojis">Предлагане на емотикони</string>
     <string name="suggest_emojis_summary">Използване на речник за емотикони в нормални предложения</string>
@@ -440,7 +424,6 @@
     <string name="subtype_mhr">Мари (Източен)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Долен ред емотикони с клавиш за действие</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Долен ред на клипборда с клавиш за действие</string>
-    <string name="number_row_in_symbols">Показване на числовия ред в изглед със символи</string>
     <string name="custom_emoji_font">Задаване на персонализиран шрифт за емтикони от файл</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Функционални клавиши (Khipro)</string>
     <string name="emoji_search_title">Търсене на емотикони</string>
@@ -547,7 +530,6 @@
     <string name="subtype_tok">Токи Пона</string>
     <string name="space_swipe_toggle_dpad_entry">Превключване на D-pad</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
-    <string name="show_dpad_key">D-pad клавиш</string>
     <string name="recent_emojis_cleared">Изчистени са скорошни емоджита</string>
     <string name="prefs_enable_hardware_keyboard">Поддръжка на хардуерна клавиатура</string>
     <string name="accent_shifted_icon">Икона за акцентирана смяна</string>

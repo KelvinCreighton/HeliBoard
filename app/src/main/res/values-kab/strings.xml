@@ -36,9 +36,7 @@
     <string name="settings_category_input">Anekcum</string>
     <string name="settings_category_suggestions">Isumar</string>
     <string name="switch_language">Abeddel n tutlayt</string>
-    <string name="show_emoji_key">Taqeffalt n yimujiyen</string>
     <string name="settings_system_default">Amezwer n unagraw</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Asettef</string>
     <string name="undo" tools:keep="@string/undo">Sefsex</string>
     <string name="button_default">Amezwer</string>
     <string name="dictionary_link_text">sya</string>
@@ -71,8 +69,6 @@
     <string name="button_save_file">Sekles ɣer ufaylu</string>
     <string name="copy_to_clipboard">Nɣel ɣer tecfawit</string>
     <string name="button_backup">Sekles</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Izamulen</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Tutlayt (tuzwirt)</string>
     <string name="theme_colors">Initen</string>
     <string name="action_none">Ula yiwen</string>
     <string name="toast_msg_clipboard_copy">Agbur yettwanɣel</string>
@@ -126,7 +122,6 @@
     <string name="toolbar_mode">Askar n tfeggagt n yifecka</string>
     <string name="subtype_baishakhi_bn_IN">%s (Baishakhi)</string>
     <string name="customize_icons">Sagen tignitin</string>
-    <string name="key_code">Angal n tqeffalt</string>
     <string name="space_swipe_hide_keyboard_entry">Ffer anasiw</string>
     <string name="subtype_khipro_bn">%s (Khipro)</string>
     <string name="gesture_data_info">D acu-t wa?</string>
@@ -163,7 +158,6 @@
     <string name="save_log">Sekles aɣmis</string>
     <string name="label_previous_key">Uzwir</string>
     <string name="hidden_features_title">Aglam n tmahilin yeffren</string>
-    <string name="customize_toolbar_key_codes">Sagen angalen n tqeffalin n tfeggagt n yifecka</string>
     <string name="emoji_search_title">Anadi n yimujiten</string>
     <string name="gesture_data_copy_mail">Nɣel tansa n yimayl</string>
     <string name="gesture_data_please_switch_keyboard">Ttxil beddel ɣer %s</string>

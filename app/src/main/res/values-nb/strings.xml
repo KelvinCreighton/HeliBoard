@@ -92,14 +92,12 @@
     <string name="user_dict_settings_all_languages">"For alle språk"</string>
     <string name="user_dict_settings_more_languages">Flere språk…</string>
     <string name="day_night_mode_summary">Utseendet følger systeminnstillingene</string>
-    <string name="number_row_summary">Alltid vis tallraden</string>
     <string name="day_night_mode">Automatisk dag-/nattmodus</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Langt trykk på mellomromstasten åpner meny for valg av inndatametode</string>
     <string name="ime_settings">HeliBoard-innstillinger</string>
     <string name="spell_checker_service_name">HeliBoard-stavekontroll</string>
     <string name="android_spell_checker_settings">Innstillinger for HeliBoard-stavekontroll</string>
     <string name="delete_swipe">Sveip for å slette</string>
-    <string name="show_emoji_key">Emoji-tast</string>
     <string name="delete_swipe_summary">Utfør en dragning fra Delete-tasten for å velge og fjerne større deler av tekst samtidig</string>
     <string name="settings_category_additional_keys">Ytterligere taster</string>
     <string name="settings_category_correction">Korrigeringer</string>
@@ -210,14 +208,6 @@
     <string name="url_detection_summary">Prøv å gjenkjenne URLer og lignende som ett ord</string>
     <string name="localized_number_row">Lokaliser tallrad</string>
     <string name="localized_number_row_summary">Foretrekke lokaliserte fremfor latinske tall</string>
-    <string name="hint_source">Velg hint-kilde</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Nummerrekke</string>
-    <string name="popup_keys_language" tools:keep="@string/popup_keys_language">Språk</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Språk (prioritering)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Oppsett</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symboler</string>
-    <string name="show_popup_hints">Vis funksjonshint</string>
-    <string name="show_popup_hints_summary">Vis hint hvis å holde knappen inne utløser tilleggsfunksjonalitet</string>
     <string name="prefs_narrow_key_gaps">Smale tastemellomrom</string>
     <string name="subtype_xdq">Kaitag</string>
     <string name="toolbar_keys">Velg verktøylinjetaster</string>
@@ -277,7 +267,6 @@
     <string name="space_swipe_move_cursor_entry">Flytt markøren</string>
     <string name="prefs_always_show_suggestions_summary">Ignorer forespørsel fra andre apper om å deaktivere forslag (kan føre til problemer)</string>
     <string name="language_and_layouts_title">Språk og oppsett</string>
-    <string name="popup_order">Velg sprettoppnøkkelrekkefølge</string>
     <string name="delete_layout">Virkelig slette tilpasset oppsett %s?</string>
     <string name="edit_layout">Trykk for å redigere råoppsett</string>
     <string name="show_popup_keys_title">Vis flere bokstaver med diakritiske tegn i sprettoppvinduet</string>
@@ -337,10 +326,7 @@
     <string name="shift_removes_autospace">Ingen automatisk mellomrom ved bruk av shift</string>
     <string name="shift_removes_autospace_summary">Shift fjerner ventende automatisk mellomrom</string>
     <string name="show_popup_keys_main">Legg til svært vanlige varianter (standard)</string>
-    <string name="number_row_in_symbols">Vis tallrad i symbolvisning</string>
-    <string name="number_row_hints">Vis hint på tallrad</string>
     <string name="save_subtype_per_app">Husk språk per app</string>
-    <string name="popup_order_and_hint_source">Rekkefølge for popup-taster og kilder for hint</string>
     <string name="show_tld_popup_keys">Vis TLD popup-taster</string>
     <string name="show_tld_popup_keys_summary">Erstatt punktum-popup med toppnivådomenene ved skriving av epost- og nettadresser</string>
     <string name="toolbar_mode">Verktøylinjemodus</string>
@@ -439,10 +425,6 @@
     <string name="space_swipe_touchpad_mode_entry">Styreplate-modus</string>
     <string name="touchpad_sensitivity">Følsomhet for styreplate</string>
     <string name="prefs_language_swipe_distance">Sveipeavstand for språkbytte</string>
-    <string name="customize_toolbar_key_codes">Tilpass verktøylinjens tastekoder</string>
-    <string name="customize_toolbar_key_code_reset_message">Vil du virkelig slette alle tilpassede tastekoder?</string>
-    <string name="key_code">Tastekode</string>
-    <string name="long_press_code">Langtrykk-kode</string>
     <string name="auto_show_toolbar">Vis verktøylinje automatisk</string>
     <string name="auto_show_toolbar_summary">Vis verktøylinjen når inntasting starter eller tekst er markert</string>
     <string name="auto_hide_toolbar">Skjul verktøylinje automatisk</string>

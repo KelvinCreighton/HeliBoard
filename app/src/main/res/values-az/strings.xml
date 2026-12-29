@@ -125,7 +125,6 @@
     <string name="switch_language">Dili dəyişdir</string>
     <string name="language_switch_key_switch_both">Hər ikisini dəyişdir</string>
     <string name="language_switch_key_behavior">Dil dəyişmə düyməsi davranışı</string>
-    <string name="show_emoji_key">Emoji düyməsi</string>
     <string name="use_apps_dict">Tətbiq adlarında axtar</string>
     <string name="use_apps_dict_summary">Təkliflər və düzəlişlər üçün quraşdırılmış tətbiqetmələrin adlarından istifadə et</string>
     <string name="disable_personalized_dicts_message">Diqqət: Bu seçimi söndürmək öyrənilmiş verilənləri siləcək</string>
@@ -170,22 +169,13 @@
     <string name="abbreviation_unit_minutes">%s dəq</string>
     <string name="settings_no_limit">Limitsiz</string>
     <string name="number_row">Rəqəm sətri</string>
-    <string name="number_row_summary">Həmişə rəqəm sətrini göstər</string>
-    <string name="number_row_in_symbols">Simvollar bölməsində rəqəm sətrini göstər</string>
     <string name="localized_number_row">Rəqəm sətrini yerliləşdir</string>
     <string name="localized_number_row_summary">Latın rəqəmləri əvəzinə yerli rəqəmlərə üstünlük ver</string>
-    <string name="number_row_hints">Rəqəm sətrində ipucularını göstər</string>
     <string name="save_subtype_per_app">Hər tətbiq üçün dili xatırla</string>
     <string name="show_hints">Düymə ipucularını göstər</string>
     <string name="show_hints_summary">Uzun basma ipucularını göstər</string>
-    <string name="popup_order_and_hint_source">Ani pəncərədə düymə sırası və ipucu mənbəyi</string>
-    <string name="hint_source">İpucu mənbəyini seç</string>
-    <string name="popup_order">Ani pəncərə düymə sırasını seç</string>
     <string name="show_tld_popup_keys">YSD ani pəncərə düymələrini göstər</string>
     <string name="show_tld_popup_keys_summary">URL və e-poçt ünvanları yazarkən nöqtə düyməsinin ani pəncərəsini yüksək səviyyəli domenlərlə əvəz et</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Rəqəm sətri</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Dil (prioritet)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Düzən</string>
     <string name="theme_colors">Rənglər</string>
     <string name="customize_currencies">Məzənnələri fərdiləşdir</string>
 </resources>

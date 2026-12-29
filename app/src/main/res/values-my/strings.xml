@@ -122,7 +122,6 @@
     <string name="switch_language">ဘာသာစကားပြောင်းလဲရန်</string>
     <string name="language_switch_key_switch_both">နှစ်မျိုးစလုံးပြောင်းလဲရန်</string>
     <string name="language_switch_key_behavior">ဘာသာစကားပြောင်းခလုတ် အလုပ်လုပ်ပုံ</string>
-    <string name="show_emoji_key">အီမိုဂျီခလုတ်</string>
     <string name="abbreviation_unit_minutes">%s မိနစ်</string>
     <string name="settings_no_limit">အကန့်သတ်မဲ့</string>
     <string name="use_apps_dict">ဖုန်းထဲရှိ အပလီကေးရှင်းအမည်များကို ရှာဖွေမည်</string>

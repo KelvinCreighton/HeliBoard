@@ -92,7 +92,6 @@
     <string name="user_dict_settings_all_languages">"Todos los idiomas"</string>
     <string name="user_dict_settings_more_languages">"Más idiomas…"</string>
     <string name="day_night_mode_summary">La apariencia seguirá los ajustes del sistema</string>
-    <string name="number_row_summary">Mostrar siempre la fila de números</string>
     <string name="settings_category_additional_keys">Teclas adicionales</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Cambiar método de entrada con la barra espaciadora</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Al presionar por mucho tiempo la barra espaciadora, aparecerá el menú de selección del método de entrada</string>
@@ -104,7 +103,6 @@
     <string name="prefs_force_incognito_mode_summary">Desactiva el aprendizaje de nuevas palabras</string>
     <string name="incognito">Forzar el modo incógnito</string>
     <string name="more_keys_strip_description">Más teclas</string>
-    <string name="show_emoji_key">Tecla de emoji</string>
     <string name="settings_category_correction">Correcciones</string>
     <string name="settings_category_experimental">Experimental</string>
     <string name="settings_category_input">Entrada</string>
@@ -159,11 +157,6 @@
     <string name="url_detection_title">Detección de URL</string>
     <string name="url_detection_summary">Intenta detectar las URL y similares como una sola palabra</string>
     <string name="localized_number_row">Adaptar la fila de números al idioma</string>
-    <string name="popup_order">Seleccionar orden de teclas emergentes</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Fila de números</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Idiomas (prioridad)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Diseño</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Símbolos</string>
     <string name="clipboard" tools:keep="@string/clipboard">Portapapeles</string>
     <string name="voice" tools:keep="@string/voice">Entrada de voz</string>
     <string name="select_word" tools:keep="@string/select_word">Seleccionar palabra</string>
@@ -255,7 +248,6 @@
     <string name="center_suggestion_text_to_enter">Usar siempre la sugerencia central</string>
     <string name="center_suggestion_text_to_enter_summary">Al pulsar espacio o un signo de puntuación, se insertará la sugerencia central</string>
     <string name="localized_number_row_summary">Utiliza los números del idioma en lugar de los latinos</string>
-    <string name="hint_source">Seleccionar origen de los símbolos</string>
     <string name="layout_symbols_arabic" tools:keep="@string/layout_symbols_arabic">Símbolos (Árabe)</string>
     <string name="layout_phone" tools:keep="@string/layout_phone">Teléfono</string>
     <string name="layout_phone_symbols" tools:keep="@string/layout_phone_symbols">Símbolos del teléfono</string>
@@ -267,8 +259,6 @@
     <string name="subtype_xdq">Kaitag</string>
     <string name="close_history" tools:keep="@string/close_history">Cerrar historial del portapapeles</string>
     <string name="clipboard_toolbar_keys">Seleccionar teclas de la barra de herramientas del portapapeles</string>
-    <string name="show_popup_hints">Mostrar símbolos funcionales</string>
-    <string name="show_popup_hints_summary">Mostrar una sugerencia si al mantener pulsada una tecla de función se abre una ventana emergente</string>
     <string name="var_toolbar_direction_summary">Invertir dirección cuando un subtipo de teclado Derecha-a-Izquierda está seleccionado</string>
     <string name="subtype_generic_student">%s (Estudiante)</string>
     <string name="subtype_generic_extended">%s (Extendido)</string>
@@ -355,9 +345,6 @@
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Mostrar / ocultar la barra de herramientas</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Unión con cero-ancho</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Sin unión de ancho cero</string>
-    <string name="customize_toolbar_key_codes">Personalizar las teclas de códigos de la barra de herramientas</string>
-    <string name="key_code">Código clave</string>
-    <string name="long_press_code">Código de presión prolongada</string>
     <string name="customize_icons">Personalizar iconos</string>
     <string name="show_popup_keys_main">Añadir variantes muy comunes (predeterminado)</string>
     <string name="label_bin" tools:keep="@string/label_bin">Papelera</string>
@@ -371,7 +358,6 @@
     <string name="custom_font">Establecer una fuente personalizada desde un archivo</string>
     <string name="customize_background_image_landscape">Establecer imagen de fondo (horizontal)</string>
     <string name="summary_customize_background_image_landscape">Si no se establece, se utilizará la imagen vertical</string>
-    <string name="customize_toolbar_key_code_reset_message">¿Realmente borrar todos los códigos clave personalizados?</string>
     <string name="prefs_font_scale">Tamaño de la fuente del teclado</string>
     <string name="prefs_emoji_font_scale">Tamaño de fuente de la vista Emoji</string>
     <string name="prefs_side_padding_scale">Escala de relleno lateral</string>
@@ -396,7 +382,6 @@
     <string name="delete_confirmation">¿Borrar %s realmente?</string>
     <string name="settings_screen_secondary_layouts">Diseños secundarios</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Teclas funcionales (pantalla grande)</string>
-    <string name="number_row_hints">Mostrar símbolos en la fila de números</string>
     <string name="prefs_language_swipe_distance">Distancia de deslizamiento para cambiar de idioma</string>
     <string name="locales_with_dict">Idiomas con diccionarios</string>
     <string name="split" tools:keep="@string/split">Teclado dividido</string>
@@ -433,11 +418,9 @@
     <string name="subtype_dag">Dagbani</string>
     <string name="subtype_st">Sesotho</string>
     <string name="subtype_mhr">Mari (Este)</string>
-    <string name="popup_order_and_hint_source">Orden y origen de los símbolos</string>
     <string name="toolbar_mode">Modo de la barra de herramientas</string>
     <string name="toolbar_mode_expandable" tools:keep="@string/toolbar_mode_expandable">Teclas y sugerencias de la barra de herramientas</string>
     <string name="toolbar_mode_toolbar_keys" tools:keep="@string/toolbar_mode_toolbar_keys">Solo teclas de la barra de herramientas</string>
-    <string name="number_row_in_symbols">Mostrar la fila de números en la vista de símbolos</string>
     <string name="custom_emoji_font">Aplica una fuente de emoticonos personalizada desde un fichero</string>
     <string name="gesture_data_description_privacy">Privacidad\n\n Los datos que envíes consisten en la palabra objetivo, el diseño y las dimensiones del teclado, el gesto realizado (tiempos y coordenadas), las sugerencias generadas por la biblioteca actual, el hash de los diccionarios utilizados, la versión de la aplicación, el modo de recopilación de datos, si la biblioteca de escritura gestual es la predeterminada de Google y un identificador asociado a cada gesto.\n Los datos enviados se descargarán y se eliminarán del buzón de ProtonMail donde se almacenan tan pronto como nos sea posible. Una vez finalizada la fase de recopilación de datos de gestos, el conjunto de datos acumulado de todos los usuarios se publicará bajo la licencia Creative Commons BY‑SA 4.0.\n\n Como parte de nuestros esfuerzos por proteger tu privacidad, no aparecerás mencionado explícitamente como autor. Tu contribución se acreditará como «Colaboradores del proyecto de datos de gestos de HeliBoard». No debería ser posible vincular los datos que generes en esta pantalla con tu identidad. Sin embargo, podría ser posible determinar qué gestos fueron realizados por la misma persona, por ejemplo, a partir de un diseño de teclado personalizado, las dimensiones del teclado, el idioma o el estilo individual de gesticulación.</string>
     <string name="gesture_data_active_start">Iniciar recopilación activa</string>
@@ -545,7 +528,6 @@
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Cruceta</string>
     <string name="space_swipe_toggle_dpad_entry">Alternar cruceta</string>
-    <string name="show_dpad_key">Botón de la cruceta</string>
     <string name="recent_emojis_cleared">Borrados los emojis recientes</string>
     <string name="prefs_enable_hardware_keyboard">Compatibilidad con teclado físico</string>
     <string name="accent_shifted_icon">Icono de mayúsculas resaltado</string>

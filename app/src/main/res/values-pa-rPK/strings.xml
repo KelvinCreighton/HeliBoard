@@ -16,7 +16,6 @@
     <string name="settings_screen_correction">لکھت نوں ٹھیک کرن</string>
     <string name="settings_category_additional_keys">ہور کنجیاں</string>
     <string name="settings_category_clipboard_history">کاپی پیسٹ تریخ</string>
-    <string name="show_emoji_key">ایموجی دی کنجی</string>
     <string name="settings_system_default">سِسٹم دا مول</string>
     <string name="settings_no_limit">کوئی حد نہیں</string>
     <string name="use_personalized_dicts">نجی بݨاۓ سجھا</string>
@@ -45,7 +44,6 @@
     <string name="edit_personal_dictionary">نجی لغت</string>
     <string name="layout_number" tools:keep="@string/layout_number">نمبر</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">ہلکا</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">اشارے</string>
     <string name="label_done_key">نبڑیا</string>
     <string name="action_none">کوئی نہیں</string>
     <string name="dictionary_settings_category">لغات</string>
@@ -74,7 +72,6 @@
     <string name="theme_style">طنز</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">بھورا</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">جامنی</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">وکھالا</string>
     <string name="subtype_sr_Latn">سربیائی (لاطینی)</string>
     <string name="dialog_close">بند کرو</string>
     <string name="clipboard" tools:keep="@string/clipboard">کلپ بورڈ</string>

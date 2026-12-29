@@ -96,7 +96,6 @@
     <string name="abbreviation_unit_minutes">%s分鐘</string>
     <string name="spell_checker_service_name">拼字檢查</string>
     <string name="android_spell_checker_settings">拼字檢查設定</string>
-    <string name="show_emoji_key">Emoji</string>
     <string name="incognito">強制無痕模式</string>
     <string name="settings_category_clipboard_history">剪貼板記錄</string>
     <string name="settings_category_suggestions">建議</string>

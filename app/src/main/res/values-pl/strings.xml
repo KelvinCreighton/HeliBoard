@@ -99,14 +99,12 @@
     <string name="prefs_force_incognito_mode_summary">Wyłącz naukę nowych słów</string>
     <string name="more_keys_strip_description">Więcej klawiszy</string>
     <string name="number_row">Rząd numeryczny</string>
-    <string name="show_emoji_key">Klawisz emotikonów</string>
     <string name="spell_checker_service_name">Sprawdzanie pisowni HeliBoard</string>
     <string name="android_spell_checker_settings">Ustawienia sprawdzania pisowni HeliBoard</string>
     <string name="settings_category_clipboard_history">Historia schowka</string>
     <string name="enable_clipboard_history">Włącz historię schowka</string>
     <string name="incognito">Wymuś tryb incognito</string>
     <string name="clipboard_history_retention_time">Czas przechowywania historii</string>
-    <string name="number_row_summary">Zawsze pokazuj rząd numeryczny</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Zmień metodę wprowadzania za pomocą spacji</string>
     <string name="show_hints_summary">Pokazuj wskazówki dotyczące długiego naciśnięcia przycisku</string>
     <string name="delete_swipe_summary">Przesuń palcem od klawisza usuwania, aby zaznaczyć i usunąć większe fragmenty tekstu za jednym razem</string>
@@ -146,7 +144,6 @@
     <string name="up" tools:keep="@string/up">W górę</string>
     <string name="voice" tools:keep="@string/voice">Pisanie głosowe</string>
     <string name="theme_name_dynamic" tools:keep="@string/theme_name_dynamic">Dynamiczne kolory</string>
-    <string name="show_popup_hints">Pokaż wskazówki na klawiszach funkcyjnych</string>
     <string name="message_add_custom_layout">Wybierz plik w kompatybilnym formacie. Informacje o formatach dostępne są %s.</string>
     <string name="select_color_key_background">Tło klawiszy</string>
     <string name="restore_error">Błąd podczas przywracania kopii zapasowej: %s</string>
@@ -166,7 +163,6 @@
     <string name="day_or_night_day">Dzienny</string>
     <string name="dictionary_file_wrong_script">Błąd: skrypt nie jest kompatybilny z tą klawiaturą</string>
     <string name="hidden_features_title">Opis ukrytych funkcji</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Język (dodatkowy)</string>
     <string name="add_to_personal_dictionary">Dodawaj słowa do słownika osobistego</string>
     <string name="customize_background_image">Ustaw obraz jako tło klawiatury</string>
     <string name="edit_layout">Dotknij, aby edytować układ</string>
@@ -202,11 +198,8 @@
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">Indygo</string>
     <string name="select_color_accent">Akcent</string>
     <string name="about_github_link">Zobacz na GitHubie</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Rząd numeryczny</string>
     <string name="button_restore">Przywracanie</string>
-    <string name="popup_order">Wybierz kolejność klawiszy w wyskakującym okienku</string>
     <string name="version">Wersja</string>
-    <string name="hint_source">Wybierz źródło wskazówek</string>
     <string name="load_gesture_library_summary">Dodaj natywną bibliotekę, aby umożliwić pisanie gestami</string>
     <string name="layout_symbols_shifted">Dodatkowe symbole</string>
     <string name="url_detection_summary">Próbuj wykrywać adresy URL i podobne jako pojedyncze słowo</string>
@@ -223,7 +216,6 @@
     <string name="license">Licencje open source</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Niebieskie</string>
     <string name="backup_error">Błąd podczas tworzenia kopii zapasowej: %s</string>
-    <string name="show_popup_hints_summary">Wyświetlaj wskazówki, jeśli długie naciśnięcie klawisza uruchamia dodatkową funkcję</string>
     <string name="theme_name_sand" tools:keep="@string/theme_name_sand">Piaskowe</string>
     <string name="backup_restore_title">Kopia i przywracanie</string>
     <string name="full_left" tools:keep="@string/full_left">Na początek</string>
@@ -238,7 +230,6 @@
     <string name="button_title_add_custom_layout">Dodaj własny układ</string>
     <string name="select_color_key_hint">Tekst wskazówek</string>
     <string name="setup_step3_action">Skonfiguruj klawiaturę</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symbole</string>
     <string name="add_new_dictionary_title">Dodaj słownik z pliku</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Brązowe</string>
     <string name="replace_dictionary_message">Na pewno zastąpić słownik \"%1$s\" dodany przez użytkownika?
@@ -277,7 +268,6 @@
     <string name="secondary_locale">Pisanie wielojęzyczne</string>
     <string name="backup_restore_message">Zapisz lub przywróć z pliku. Uwaga: przywrócenie spowoduje zastąpienie istniejących danych</string>
     <string name="save_log">Zapisz dziennik zdarzeń</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Układ</string>
     <string name="more_autocorrect_summary">Włącza autokorektę, nawet jeśli nie jest to wyraźnie wymagane przez pole wprowadzania</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">Białe Holo</string>
     <string name="language_switch_key_switch_both">Zmień oba</string>
@@ -363,9 +353,6 @@
     <string name="label_delete_key" tools:keep="@string/label_delete_key">Usuwanie</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Wprowadzanie głosowe wyłączone</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Pokaż/ukryj pasek narzędzi</string>
-    <string name="customize_toolbar_key_codes">Dostosuj kody klawiszy paska narzędzi</string>
-    <string name="key_code">Kod klawisza</string>
-    <string name="long_press_code">Kod długiego naciśnięcia</string>
     <string name="customize_icons">Dostosuj ikony</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Zmień stronę trybu jednej ręki</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Łącznik o zerowej szerokości</string>
@@ -379,13 +366,11 @@
     <string name="auto_correct_shortcuts">Autokorekta skrótów</string>
     <string name="auto_correct_shortcuts_summary">Po włączeniu skróty mogą być rozwijane przez autokorektę</string>
     <string name="custom_font">Dodaj niestandardową czcionkę z pliku</string>
-    <string name="customize_toolbar_key_code_reset_message">Na pewno usunąć wszystkie dostosowane kody klawiszy?</string>
     <string name="customize_background_image_landscape">Ustaw obraz jako tło klawiatury (poziomo)</string>
     <string name="summary_customize_background_image_landscape">Jeśli nie ustawiono, zostanie użyty obraz portretowy</string>
     <string name="prefs_font_scale">Rozmiar czcionki klawiatury</string>
     <string name="prefs_emoji_font_scale">Rozmiar czcionki w widoku emoji</string>
     <string name="prefs_side_padding_scale">Rozmiar bocznego odstępu</string>
-    <string name="number_row_hints">Pokaż wskazówki na wierszu numerycznym</string>
     <string name="prefs_language_swipe_distance">Zmień język - odległość przesunięcia</string>
     <string name="split" tools:keep="@string/split">Podziel klawiaturę</string>
     <string name="delete_confirmation">Na pewno usunąć %s?</string>
@@ -429,7 +414,6 @@
     <string name="toolbar_mode_hidden">Ukryty</string>
     <string name="toolbar_hiding_global">Ukryj także paski schowka i emotikonów</string>
     <string name="landscape">Poziomo</string>
-    <string name="popup_order_and_hint_source">Kolejność wyskakujących okienek i źródło wskazówek</string>
     <string name="show_emoji_descriptions">Pokaż opis emoji po długim naciśnięciu</string>
     <string name="suggest_emojis_summary">Używaj słownika emotikonów w normalnych sugestiach</string>
     <string name="suggest_emojis">Sugeruj emotikony</string>
@@ -445,7 +429,6 @@
     <string name="inline_emoji_search">Wbudowane wyszukiwanie emotikonów</string>
     <string name="inline_emoji_search_summary">Sugeruj emotikony tylko wtedy, gdy przed słowem znajduje się dwukropek</string>
     <string name="emoji_dictionary_required">Do działania tej funkcji potrzebny jest słownik emotikonów. Słowniki w formacie .dict można pobrać %s.</string>
-    <string name="number_row_in_symbols">Pokaż rząd numeryczny w widoku symboli</string>
     <string name="custom_emoji_font">Dodaj niestandardową czcionkę emotikonów z pliku</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Klawisze funkcyjne (Khipro)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Dolny rząd z klawiszem enter w widoku emotikonów</string>

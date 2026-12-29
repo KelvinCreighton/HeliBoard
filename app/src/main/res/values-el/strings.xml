@@ -101,7 +101,6 @@
     <string name="delete_swipe">Διαγραφή ολίσθησης</string>
     <string name="delete_swipe_summary">Πραγματοποιήστε μια σάρωση από το πλήκτρο διαγραφής για να επιλέξετε και να αφαιρέσετε μεγαλύτερα τμήματα κειμένου ταυτόχρονα</string>
     <string name="incognito">Αναγκαστική λειτουργία ανώνυμης περιήγησης</string>
-    <string name="show_emoji_key">Πλήκτρο emoji</string>
     <string name="settings_category_additional_keys">Πρόσθετα κλειδιά</string>
     <string name="settings_category_correction">Διορθώσεις</string>
     <string name="settings_category_suggestions">Προτάσεις</string>
@@ -115,7 +114,6 @@
     <string name="prefs_keyboard_height_scale">Κλίμακα ύψους πληκτρολογίου</string>
     <string name="autospace_after_punctuation_summary">Εισαγάγετε αυτόματα κενό διάστημα μετά τα σημεία στίξης όταν πληκτρολογείτε μια νέα λέξη</string>
     <string name="number_row">Αριθμητική σειρά</string>
-    <string name="number_row_summary">Να εμφανίζεται πάντα η αριθμητική σειρά</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Αλλάξτε τη μέθοδο εισαγωγής με το πλήκτρο διαστήματος</string>
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
     <string name="day_night_mode_summary">Η εμφάνιση θα ακολουθεί τις ρυθμίσεις του συστήματος</string>

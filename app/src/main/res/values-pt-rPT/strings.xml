@@ -95,7 +95,6 @@
     <string name="show_hints_summary">Mostrar dicas com toque longo</string>
     <string name="delete_swipe">Deslizar para eliminar</string>
     <string name="delete_swipe_summary">Deslize desde a tecla Apagar para selecionar e remover grandes porções de texto de uma vez</string>
-    <string name="show_emoji_key">Tecla de emoji</string>
     <string name="incognito">Impor modo incógnito</string>
     <string name="day_night_mode">Modo diurno/noturno automático</string>
     <string name="day_night_mode_summary">Aparência usa as definições do sistema</string>
@@ -110,7 +109,6 @@
     <string name="prefs_force_incognito_mode_summary">Desativar aprendizagem de palavras</string>
     <string name="more_keys_strip_description">Mais teclas</string>
     <string name="number_row">Linha de números</string>
-    <string name="number_row_summary">Mostrar sempre linha de números</string>
     <string name="show_hints">Mostrar dicas nas teclas</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Alterar método de entrada com a barra de Espaço</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Toque longo na barra de Espaço abre o menu de seleção do método de entrada</string>
@@ -184,14 +182,8 @@
     <string name="customize_background_image_landscape">Definir imagem de fundo (horizontal)</string>
     <string name="custom_font">Definir fonte a partir de ficheiro</string>
     <string name="summary_customize_background_image_landscape">Se não for definido, será usada a imagem vertical</string>
-    <string name="customize_toolbar_key_code_reset_message">Limpar mesmo todos os códigos de teclas personalizados?</string>
-    <string name="number_row_hints">Mostrar dicas na linha de números</string>
     <string name="prefs_language_swipe_distance">Mudar a distância de deslizamento do idioma</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Linha de números</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Esquema</string>
     <string name="show_popup_keys_more">Adicionar variantes comuns</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Símbolos</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Idioma (prioridade)</string>
     <string name="emoji" tools:keep="@string/emoji">Emoji</string>
     <string name="show_popup_keys_all">Adicionar todas as variantes disponíveis</string>
     <string name="up" tools:keep="@string/up">Cima</string>
@@ -240,7 +232,6 @@
     <string name="prefs_always_show_suggestions_except_web_text_summary">Os campos de edição na Web (encontrados principalmente nos navegadores) são uma causa muito comum de problemas com a configuração de mostrar sempre sugestões</string>
     <string name="url_detection_title">Deteção de URL</string>
     <string name="url_detection_summary">Tenta detetar URLs e similares como uma única palavra</string>
-    <string name="hint_source">Selecionar fonte de dicas</string>
     <string name="prefs_bottom_padding_scale">Escala do espaço inferior</string>
     <string name="delete_layout">Apagar mesmo o esquema personalizado %s?</string>
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Linha de números (básica)</string>
@@ -257,7 +248,6 @@
     <string name="var_toolbar_direction">Direção variável da barra de ferramentas</string>
     <string name="show_vertical_space_swipe">Deslizar vertical na barra de espaço</string>
     <string name="hidden_features_summary">Mostrar funções que podem ser desconhecidas</string>
-    <string name="popup_order">Selecionar ordem no menu da tecla</string>
     <string name="copy_to_clipboard">Copiar para a Área de Transferência</string>
     <string name="layout_in_use">Aviso: o esquema está agora em uso</string>
     <string name="layout_error">Erro de esquema: %s</string>
@@ -272,7 +262,6 @@
     <string name="user_dict_settings_add_weight_value">Peso:</string>
     <string name="select_color_spacebar_background">Fundo da barra de espaço</string>
     <string name="hidden_features_message">► Premir sem soltar teclas fixadas da barra de ferramentas resulta em funcionalidades adicionais: &lt;br&gt; \n\t• área de transferência &amp;#65515; colar &lt;br&gt; \n\t• mover para esquerda/direita &amp;#65515; palavra para esquerda/direita &lt;br&gt; \n\t• mover para cima/baixo &amp;#65515; página para cima/baixo &lt;br&gt; \n\t• palavra para esquerda/direita &amp;#65515; linha início/fim &lt;br&gt; \n\t• página para cima/baixo &amp;#65515; página início/fim &lt;br&gt; \n\t• copiar &amp;#65515; cortar &lt;br&gt; \n\t• selecionar palavra &amp;#8596; selecionar tudo &lt;br&gt; \n\t• desfazer &amp;#8596; refazer &lt;br&gt; &lt;br&gt; \n► Premir sem soltar as teclas da barra de sugestões fixam as mesmas. &lt;br&gt; &lt;br&gt; \n► Premir sem soltar a tecla da vírgula para aceder ao ecrã da área de transferência, ecrã de emojis, modo de uma mão, definições, ou mudar de idioma: &lt;br&gt; \n\t• Vista de emojis e Alterar idioma vão desaparecer se tiver a tecla correspondente ativada; &lt;br&gt; \n\t• Para alguns esquemas, não é a tecla de vírgula, mas a tecla que seria no mesmo sítio. (ex: \\\'q\'\\ para o esquema Dvorak). &lt;br&gt; &lt;br&gt; \n► Quando o modo privado está ativado, nenhuma palavra será aprendida, e nenhum emoji será adicionado aos recentes. &lt;br&gt; &lt;br&gt; \n► Prima o botão do modo privado para aceder à barra de ferramentas. &lt;br&gt; &lt;br&gt; \n► Entrada por gestos: Deslize do shift até outra tecla para escrevê-la em maiúscula: &lt;br&gt; \n\t• Funciona também para as tecla \\\'?123\\\' para escrever um único símbolo do teclado de símbolos, e para teclas relacionadas. &lt;br&gt; &lt;br&gt; \n► Mantenha premida a tecla shift ou de símbolos, prima uma ou mais teclas, e depois solte a tecla shift ou de símbolos para voltar ao teclado anterior. &lt;br&gt; &lt;br&gt; \n► Prima sem soltar uma sugestão na barra de sugestões para mostrar mais sugestões, e um botão para apagar essa sugestão. &lt;br&gt; &lt;br&gt; \n► Deslize para cima a partir de uma sugestão para abrir mais sugestões, e solte na sugestão que selecionar para usá-la. &lt;br&gt; &lt;br&gt; \n► Prima sem soltar um item no histórico da área de transferência para fixá-lo (mantem na área de transferência até o desafixar). &lt;br&gt; &lt;br&gt; \n► Deslize para a esquerda na visualização da área de transferência para remover um item (exceto quando estiver fixado). &lt;br&gt; &lt;br&gt; \n► Selecione texto e pressione shift para alternar entre maiúscula, minúscula, e escrever palavras com letra maiúscula. &lt;br&gt; &lt;br&gt; \n► Pode adicionar dicionários abrindo-os em um explorador de ficheiros: &lt;br&gt; \n\t• Suporta apenas &lt;i&gt;content-uri&lt;/i&gt;, não &lt;i&gt;file-uri&lt;/i&gt;: pode não funcionar com alguns exploradores de ficheiros. &lt;br&gt; &lt;br&gt; \n► Para utilizadores a fazer backups manuais com acesso root: &lt;br&gt; \n\t• A partir do Android 7, o ficheiro de preferências compartilhadas não está na localização padrão, porque a app usa o %s. Para que as definições sejam lidas antes do dispositivo ser desbloqueado, como por exemplo no boot; &lt;br&gt; \n\t• O ficheiros está localizado em /data/user_de/0/package_id/shared_prefs/ porém pode depender do dispositivo e versão do Android. &lt;br&gt; &lt;br&gt;\n&lt;i&gt;&lt;b&gt;Modo de depuração / APK de depuração&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Prima sem soltar uma sugestão para mostrar o dicionário de origem. &lt;br&gt; &lt;br&gt; \n► Ao usar o APK de depuração, pode encontrar definições de depuração dentro das opções avançadas, porém a utilidade é limitada exceto a exportar dicionários para o log. &lt;br&gt; \n\t• Para o APK de lançamento, é preciso tocar na versão em &lt;i&gt;Sobre&lt;/i&gt; várias vezes, assim irá encontrar as opções de depuração em &lt;i&gt;Preferências Avançadas&lt;/i&gt;. &lt;br&gt; \n\t• Ao ativar &lt;i&gt;Mostrar informações de sugestão&lt;/i&gt;, as sugestões terão pequenos números em cima a mostrar a sua pontuação interna e dicionário de origem. &lt;br&gt; &lt;br&gt; \n► Num eventual crash da aplicação, é perguntado caso queira o log do crash quando abrir as Definições. &lt;br&gt; &lt;br&gt; \n► Ao usar digitação multi-linguagem, a barra de espaço irá mostrar um número de confiança para determinar a linguagem atualmente em uso. &lt;br&gt; &lt;br&gt; \n► Sugestões terão pequenos números em cima a mostrar a sua pontuação interna e dicionário de origem (pode ser desativado).</string>
-    <string name="key_code">Código de tecla</string>
     <string name="dictionary_settings_category">Dicionários</string>
     <string name="word_left" tools:keep="@string/word_left">Palavra para a esquerda</string>
     <string name="page_start" tools:keep="@string/page_start">Início da página</string>
@@ -301,8 +290,6 @@
     <string name="page_down" tools:keep="@string/page_down">Página para baixo</string>
     <string name="clipboard_toolbar_keys">Selecionar teclas da barra de ferramentas de área de transferência</string>
     <string name="quick_pin_toolbar_keys_summary">Desativa outras ações de toque longo para teclas da barra de ferramentas desafixadas</string>
-    <string name="show_popup_hints">Mostrar dicas funcionais</string>
-    <string name="show_popup_hints_summary">Mostrar dicas se um toque longo numa tecla funcional abre um menu</string>
     <string name="after_numpad_and_space">Premir Enter ou Espaço após outras teclas no teclado númerico</string>
     <string name="all_colors_warning">Esta configuração expõe todas as cores que são usadas internamente. A lista de cores pode mudar a qualquer momento. A cor padrão é derivada das cores normais, e os nomes não são traduzidos.</string>
     <string name="select_color_gesture">Entrada de gesto</string>
@@ -352,14 +339,12 @@
     <string name="hidden_features_title">Descrição de funções escondidas</string>
     <string name="subtype_dag">Dagbani</string>
     <string name="subtype_st">Sesoto</string>
-    <string name="customize_toolbar_key_codes">Personalizar códigos de teclas da barra de ferramentas</string>
     <string name="hidden_features_text">armazenamento protegido pelo dispositivo</string>
     <string name="show_popup_keys_main">Adicionar variantes muito comuns (padrão)</string>
     <string name="remove_redundant_popups">Remover menus redundantes</string>
     <string name="remove_redundant_popups_summary">Remove menus das teclas já presentes no esquema padrão</string>
     <string name="customize_currencies_detail">Defina um símbolo principal e até 6 secundários para moedas, separados com espaço</string>
     <string name="customize_icons_reset_message">Repor mesmo todos os ícones personalizados?</string>
-    <string name="long_press_code">Código de pressão contínua</string>
     <string name="auto_show_toolbar">Mostrar barra de ferramentas automaticamente</string>
     <string name="settings_screen_secondary_layouts">Esquemas secundários</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">Teclas funcionais (ecrã grande)</string>
@@ -419,7 +404,6 @@
     <string name="suggest_emojis_summary">Usar o dicionário de emojis nas sugestões normais</string>
     <string name="show_emoji_descriptions">Mostrar descrição de emoji ao premir sem soltar</string>
     <string name="toolbar_mode">Modo da barra de ferramentas</string>
-    <string name="popup_order_and_hint_source">Ordem no menu da tecla e fonte de dicas</string>
     <string name="toolbar_mode_expandable">Teclas da barra de ferramentas e sugestões</string>
     <string name="toolbar_hiding_global">Ocultar também as barras de ferramentas da área de transferência e de emoji</string>
     <string name="subtype_with_layout_generic">%1$s (%2$s)</string>
@@ -439,7 +423,6 @@
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Fila inferior de emoji com tecla de ação</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Fila inferior da área de transferência com tecla de ação</string>
     <string name="custom_emoji_font">Definir fonte de emojis a partir de ficheiro</string>
-    <string name="number_row_in_symbols">Mostrar linha de números no ecrã de símbolos</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Teclas funcionais (Khipro)</string>
     <string name="emoji_search_title">Pesquisar emoji</string>
     <string name="search_field_placeholder">Pesquisar</string>
@@ -545,7 +528,6 @@
     <string name="about_community_links_description">Temas, editor de esquema, discussões…</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Teclas direcionais</string>
     <string name="space_swipe_toggle_dpad_entry">Mudar para teclas direcionais</string>
-    <string name="show_dpad_key">Tecla direcional</string>
     <string name="recent_emojis_cleared">Apagou emojis recentes</string>
     <string name="prefs_enable_hardware_keyboard">Suporte para teclado físico</string>
     <string name="accent_shifted_icon">Ícone de Maiús destacado</string>

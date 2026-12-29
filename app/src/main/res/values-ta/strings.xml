@@ -125,7 +125,6 @@
     <string name="switch_language">மொழியை மாற்றவும்</string>
     <string name="language_switch_key_switch_both">இரண்டையும் மாற்றவும்</string>
     <string name="language_switch_key_behavior">மொழி மாறுதல் முக்கிய நடத்தை</string>
-    <string name="show_emoji_key">ஈமோசி திறவுகோல்</string>
     <string name="abbreviation_unit_minutes">%s மணித்துளி</string>
     <string name="settings_no_limit">வரம்பு இல்லை</string>
     <string name="use_apps_dict">பயன்பாட்டின் பெயர்களைப் பார்க்கவும்</string>
@@ -196,22 +195,13 @@
     <string name="more_keys_strip_description">மேலும் விசைகள்</string>
     <string name="language_and_layouts_title">மொழிகள் &amp; தளவமைப்புகள்</string>
     <string name="number_row">எண் வரிசை</string>
-    <string name="number_row_summary">எப்போதும் எண் வரிசையைக் காட்டு</string>
     <string name="localized_number_row">எண் வரிசையை உள்ளூர்மயமாக்கு</string>
     <string name="localized_number_row_summary">லத்தீன் எண்களை விட உள்ளூர்மயமாக்கலை விரும்புங்கள்</string>
-    <string name="number_row_hints">எண் வரிசையில் குறிப்புகளைக் காட்டு</string>
     <string name="save_subtype_per_app">ஒவ்வொரு பயன்பாட்டிற்கும் மொழியை நினைவில் கொள்ளுங்கள்</string>
     <string name="show_hints">முக்கிய குறிப்புகளைக் காட்டு</string>
     <string name="show_hints_summary">நீண்ட அழுத்த குறிப்புகளைக் காட்டு</string>
-    <string name="popup_order_and_hint_source">மேல்தோன்றல் விசை வரிசை மற்றும் குறிப்புகள் சான்று</string>
-    <string name="hint_source">குறிப்பு மூலத்தைத் தேர்ந்தெடுக்கவும்</string>
-    <string name="popup_order">மேல்தோன்றல் விசை வரிசையைத் தேர்ந்தெடுக்கவும்</string>
     <string name="show_tld_popup_keys">TLD மேல்தோன்றல் விசைகளைக் காட்டு</string>
     <string name="show_tld_popup_keys_summary">URLகள் மற்றும் மின்னஞ்சல் முகவரிகளைத் தட்டச்சு செய்யும் போது, பீரியட் கீ பாப்அப்களை மேல் நிலை டொமைன்களுடன் மாற்றவும்</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">எண் வரிசை</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">மொழி (முன்னுரிமை)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">மனையமைவு</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">குறியிடுகள்</string>
     <string name="toolbar_mode">கருவிப்பட்டி முறை</string>
     <string name="toolbar_mode_expandable" tools:keep="@string/toolbar_mode_expandable">கருவிப்பட்டி விசைகள் மற்றும் பரிந்துரைகள்</string>
     <string name="toolbar_mode_toolbar_keys" tools:keep="@string/toolbar_mode_toolbar_keys">கருவிப்பட்டி விசைகள் மட்டுமே</string>
@@ -243,8 +233,6 @@
     <string name="pinned_toolbar_keys">பின் செய்யப்பட்ட கருவிப்பட்டி விசைகளைத் தேர்ந்தெடுக்கவும்</string>
     <string name="quick_pin_toolbar_keys">நீண்ட அழுத்தத்தில் கருவிப்பட்டி விசையை பின் செய்யவும்</string>
     <string name="quick_pin_toolbar_keys_summary">இது பின் செய்யப்படாத கருவிப்பட்டி விசைகளுக்கான பிற நீண்ட அழுத்த செயல்களை முடக்கும்</string>
-    <string name="show_popup_hints">செயல்பாட்டு குறிப்புகளைக் காட்டு</string>
-    <string name="show_popup_hints_summary">விசையை நீண்ட நேரம் அழுத்துவது கூடுதல் செயல்பாட்டைத் தூண்டினால், குறிப்புகளைக் காட்டு</string>
     <string name="remove_redundant_popups">தேவையற்ற பாப்அப்களை அகற்று</string>
     <string name="remove_redundant_popups_summary">அடிப்படை அமைப்பில் ஏற்கனவே இருக்கும் மேல்தோன்றல் விசைகளை அடக்கவும்</string>
     <string name="prefs_long_press_keyboard_to_change_lang">ச்பேச் கீ மூலம் உள்ளீட்டு முறையை மாற்றவும்</string>
@@ -423,10 +411,6 @@
     <string name="var_toolbar_direction">மாறி கருவிப்பட்டி திசை</string>
     <string name="var_toolbar_direction_summary">வலமிருந்து இடமாக விசைப்பலகை துணை வகை தேர்ந்தெடுக்கப்படும் போது தலைகீழ் திசை</string>
     <string name="prefs_language_swipe_distance">மொழி ச்வைப் தூரத்தை மாற்றவும்</string>
-    <string name="customize_toolbar_key_codes">கருவிப்பட்டி முக்கிய குறியீடுகளைத் தனிப்பயனாக்குங்கள்</string>
-    <string name="customize_toolbar_key_code_reset_message">அனைத்து தனிப்பயனாக்கப்பட்ட முக்கிய குறியீடுகளையும் அழிக்கவா?</string>
-    <string name="key_code">முக்கிய குறியீடு</string>
-    <string name="long_press_code">குறியீட்டை நீண்ட நேரம் அழுத்தவும்</string>
     <string name="auto_show_toolbar">ஆட்டோ சோ கருவிப்பட்டி</string>
     <string name="auto_show_toolbar_summary">உள்ளீடு தொடங்கினால் அல்லது உரை தேர்ந்தெடுக்கப்பட்டால் கருவிப்பட்டியைக் காட்டு</string>
     <string name="auto_hide_toolbar">தானாக மறை கருவிப்பட்டி</string>
@@ -438,7 +422,6 @@
     <string name="name_invalid">தவறான பெயர்</string>
     <string name="custom_subtype">தனிப்பயன் துணை வகை</string>
     <string name="landscape">நிலப்பரப்பு</string>
-    <string name="number_row_in_symbols">சின்னங்கள் பார்வையில் எண் வரிசையைக் காட்டு</string>
     <string name="custom_emoji_font">கோப்பிலிருந்து தனிப்பயன் சின்னம் எழுத்துருவை அமை</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">செயல்பாட்டு விசைகள் (கிப்ரோ)</string>
     <string name="toolbar_swipe_down_to_hide">ச்வைப் மூலம் விசைப்பலகையை மறைக்கவும்</string>

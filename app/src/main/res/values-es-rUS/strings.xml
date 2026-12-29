@@ -97,7 +97,6 @@
     <string name="spell_checker_service_name">Corrector ortográfico de HeliBoard</string>
     <string name="android_spell_checker_settings">Ajustes del corrector ortográfico de HeliBoard</string>
     <string name="prefs_keyboard_height_scale">Escala de altura del teclado</string>
-    <string name="show_emoji_key">Tecla de emoji</string>
     <string name="enable_clipboard_history_summary">Si está deshabilitada, la tecla del portapapeles pegará el contenido del portapapeles si lo hay</string>
     <string name="settings_category_clipboard_history">Historial de portapapeles</string>
     <string name="settings_category_experimental">Experimental</string>
@@ -106,7 +105,6 @@
     <string name="delete_swipe">Borrar deslizando</string>
     <string name="autospace_after_punctuation">Espacio después del punto</string>
     <string name="incognito">Forzar modo incógnito</string>
-    <string name="number_row_summary">Mostrar siempre la fila de números</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Mantener presionada la barra espaciadora nos mostrará los distintos métodos de entrada disponibles</string>
     <string name="delete_swipe_summary">Deslice el dedo desde la tecla eliminar para seleccionar y eliminar porciones más grandes de texto a la vez</string>
     <string name="autospace_after_punctuation_summary">Insertar automáticamente un espacio después del punto al escribir una palabra nueva</string>
@@ -186,12 +184,6 @@
     <string name="language_and_layouts_title">Idiomas y diseños</string>
     <string name="localized_number_row">Localizar fila de números</string>
     <string name="localized_number_row_summary">Preferir los números localizados a los latinos</string>
-    <string name="hint_source">Seleccionar fuente de pistas</string>
-    <string name="popup_order">Seleccionar el orden de las teclas emergentes</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Fila de números</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Lengua (prioridad)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Diseño</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Símbolos</string>
     <string name="toolbar_keys">Seleccionar teclas de la barra de herramientas</string>
     <string name="clipboard" tools:keep="@string/clipboard">Portapapeles</string>
     <string name="theme_name_user" tools:keep="@string/theme_name_user">Definido por el usuario</string>
@@ -209,7 +201,6 @@
     <string name="right" tools:keep="@string/right">Derecha</string>
     <string name="up" tools:keep="@string/up">Arriba</string>
     <string name="down" tools:keep="@string/down">Abajo</string>
-    <string name="show_popup_hints_summary">Mostrar pistas si al pulsar prolongadamente una tecla se activan funciones adicionales</string>
     <string name="prefs_long_press_symbol_for_numpad">Pulsación larga de la tecla de símbolos para cambiar al teclado numérico</string>
     <string name="prefs_narrow_key_gaps">Reducir la distancia de las teclas</string>
     <string name="subtype_xdq">Kaitag</string>
@@ -294,7 +285,6 @@
     <string name="subtype_generic_student">%s (Student)</string>
     <string name="add_to_personal_dictionary_summary">Utilizar el diccionario personal del dispositivo para almacenar las palabras aprendidas</string>
     <string name="prefs_always_show_suggestions_summary">Ignorar la petición de otras aplicaciones de desactivar las sugerencias (puede producir problemas)</string>
-    <string name="show_popup_hints">Mostrar pistas de funciones</string>
     <string name="prefs_bottom_padding_scale">Escala del borde inferior</string>
     <string name="no_dictionary_message">"Sin diccionario, sólo obtendrá sugerencias para el texto que haya introducido anteriormente.&lt;br&gt;
 \n        Puede descargar los diccionarios %1$s, o comprobar si se puede descargar directamente un diccionario para \"%2$s\" %3$s."</string>
@@ -362,9 +352,6 @@
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Cambiar lado del modo de una mano</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Entrada de voz desactivada</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Mostrar / ocultar barra de herramientas</string>
-    <string name="customize_toolbar_key_codes">Personalizar los códigos de la barra de herramientas</string>
-    <string name="key_code">Código de la tecla</string>
-    <string name="long_press_code">Código de pulsación prolongada</string>
     <string name="customize_icons">Personalizar iconos</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Intro</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Espacio (diseño numérico)</string>

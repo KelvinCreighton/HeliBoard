@@ -114,14 +114,12 @@
     <string name="show_hints_summary">დიდხანს-დაწოლის მინიშენების ჩვენება</string>
     <string name="spell_checker_service_name">HeliBoard-ის მართლწერის შემოწმება</string>
     <string name="android_spell_checker_settings">HeliBoard-ის მართლწერის შემოწმების მორგება</string>
-    <string name="show_emoji_key">ემოჯის ღილაკი</string>
     <string name="delete_swipe">ჟესტით წაშლა</string>
     <string name="ime_settings">HeliBoard-ის მორგება</string>
     <string name="settings_category_input">შეყვანა</string>
     <string name="settings_category_additional_keys">დამატებითი ღილაკები</string>
     <string name="settings_category_suggestions">მინიშნებები</string>
     <string name="settings_category_experimental">ექსპერიმენტალური</string>
-    <string name="number_row_summary">რიცხვებიანი მწკრივის ყოველთვის ჩვენება</string>
     <string name="abbreviation_unit_minutes">%sწთ.</string>
     <string name="clipboard_history_retention_time">ისტორიის შენახვის დრო</string>
     <string name="more_keys_strip_description">მეტი ღილაკი</string>

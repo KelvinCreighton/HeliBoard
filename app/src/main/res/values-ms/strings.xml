@@ -123,7 +123,6 @@
     <string name="switch_language">Tukar bahasa</string>
     <string name="language_switch_key_switch_both">Tukar kedua-duanya</string>
     <string name="language_switch_key_behavior">Fungsi kekunci tukar bahasa</string>
-    <string name="show_emoji_key">Kekunci emoji</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="settings_no_limit">Tiada had</string>
     <string name="use_apps_dict">Rujuk nama aplikasi</string>
@@ -166,21 +165,12 @@
     <string name="more_keys_strip_description">Kekunci lagi</string>
     <string name="language_and_layouts_title">Bahasa &amp; Susunatur</string>
     <string name="number_row">Baris nombor</string>
-    <string name="number_row_summary">Sentiasa tunjukkan baris nombor</string>
     <string name="localized_number_row">Setempatkan baris nombor</string>
     <string name="localized_number_row_summary">Pilih nombor setempat daripada nombor Latin</string>
-    <string name="number_row_hints">Tunjukkan pembayang pada baris nombor</string>
     <string name="show_hints">Tunjukkan pembayang kekunci</string>
     <string name="show_hints_summary">Tunjukkan pembayang jika ditekan lama</string>
-    <string name="popup_order_and_hint_source">Susunan kekunci popup dan sumber pembayang</string>
-    <string name="hint_source">Pilih sumber pembayang</string>
-    <string name="popup_order">Pilih susunan kekunci popup</string>
     <string name="show_tld_popup_keys">Tunjukkan popup kekunci TLD</string>
     <string name="show_tld_popup_keys_summary">Tukar popup kekunci noktah dengan domain peringkat teratas ketika menaip URL dan alamat emel</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Baris nombor</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Bahasa (keutamaan)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Susunatur</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Simbol</string>
     <string name="toolbar_mode">Mod bar alat</string>
     <string name="toolbar_mode_expandable">Kekunci bar alat dan cadangan</string>
     <string name="toolbar_mode_toolbar_keys">Kekunci bar alat sahaja</string>

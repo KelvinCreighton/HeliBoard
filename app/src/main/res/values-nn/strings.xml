@@ -35,7 +35,6 @@
     <string name="language_switch_key_switch_both">Byt båe</string>
     <string name="show_language_switch_key">Knapp for å byta språk</string>
     <string name="language_switch_key_behavior">Kva skal knappen for å byta språk gjera</string>
-    <string name="show_emoji_key">Emoji-knapp</string>
     <string name="abbreviation_unit_milliseconds">%s ms</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="settings_system_default">Systemstandard</string>
@@ -74,6 +73,4 @@
     <string name="more_keys_strip_description">Fleire knappar</string>
     <string name="language_and_layouts_title">Språk og utformingar</string>
     <string name="number_row">Talrekkje</string>
-    <string name="number_row_summary">Alltid vis talrekkja</string>
-    <string name="number_row_in_symbols">Vis talrekkja i symbolvisning</string>
 </resources>

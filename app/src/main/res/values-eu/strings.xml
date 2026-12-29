@@ -98,7 +98,6 @@
     <string name="settings_category_miscellaneous">Denetarikoa</string>
     <string name="settings_no_limit">Mugarik ez</string>
     <string name="abbreviation_unit_minutes">%sminutu</string>
-    <string name="number_row_summary">Erakutsi beti zenbakien errenkada</string>
     <string name="show_hints">Erakutsi teklen iradokizunak</string>
     <string name="show_hints_summary">Erakutsi sakatze luzeen iradokizunak</string>
     <string name="enable_clipboard_history">Gaitu arbelaren historia</string>
@@ -119,7 +118,6 @@
     <string name="ime_settings">HeliBoard ezarpenak</string>
     <string name="settings_category_additional_keys">Tekla gehigarriak</string>
     <string name="android_spell_checker_settings">HeliBoard ortografia zuzentzailearen ezarpenak</string>
-    <string name="show_emoji_key">Emoji tekla</string>
     <string name="delete_swipe">Desgaitu irristatzea</string>
     <string name="delete_swipe_summary">Ezabatu teklatik hatza irristatu, testuaren zati handiagoak hautatzeko eta ezabatzeko</string>
     <string name="autospace_after_punctuation_summary">Sartu automatikoki zuriunea puntuazioen ondoren hitz berri bat idaztean</string>
@@ -171,7 +169,6 @@
     <string name="url_detection_summary">Saiatu URLak eta antzekoak hitz bakar gisa antzematen</string>
     <string name="language_and_layouts_title">Hizkuntzak eta diseinuak</string>
     <string name="localized_number_row">Aurkitu zenbakien errenkada</string>
-    <string name="hint_source">Hautatu iradokizunen iturria</string>
     <string name="no_dictionary_message">Hiztegirik gabe, aurretik idatzitako testuko iradokizunak soilik jasoko dituzu.&lt;br&gt;
 \n
 \n .......... %1$s hiztegiak deskarga ditzakezu edo egiaztatu \"%2$s\" hiztegi bat zuzenean %3$s deskargatu daitekeen.</string>
@@ -197,11 +194,6 @@
     <string name="action_none">Bat ere ez</string>
     <string name="space_swipe_move_cursor_entry">Mugitu kurtsorea</string>
     <string name="localized_number_row_summary">Nahiago lokalizatutakoak zenbaki latindarren aldean</string>
-    <string name="popup_order">Teklen pop-upeko ordena hautatu</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Zenbakien errenkada</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Hizkuntza (lehenetsia)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Diseinua</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Ikurrak</string>
     <string name="toolbar_keys">Hautatu tresna barraren teklak</string>
     <string name="clipboard" tools:keep="@string/clipboard">Arbela</string>
     <string name="one_handed" tools:keep="@string/one_handed">Esku bakarreko modua</string>
@@ -211,8 +203,6 @@
     <string name="right" tools:keep="@string/right">Eskuinean</string>
     <string name="up" tools:keep="@string/up">Goian</string>
     <string name="down" tools:keep="@string/down">Behean</string>
-    <string name="show_popup_hints">Erakutsi aholku funtzionalak</string>
-    <string name="show_popup_hints_summary">Erakutsi argibidea tekla funtzional bat luze sakatuz gero popup bat irekitzen bada</string>
     <string name="theme_name_light" tools:keep="@string/theme_name_light">Argia</string>
     <string name="cut" tools:keep="@string/cut">Moztu</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Garbitu arbela</string>
@@ -367,9 +357,6 @@
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Aldatu esku bakarreko modua</string>
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">Maiuskula (aktibatuta)</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Aldatu esku bakarreko modura</string>
-    <string name="customize_toolbar_key_codes">Pertsonalizatu tresna-barrako tekla-kodeak</string>
-    <string name="key_code">Tekla-kodea</string>
-    <string name="long_press_code">Sakatze luzeko kodea</string>
     <string name="prefs_always_show_suggestions_except_web_text">Ez erakutsi beti iradokizunik web edizioko eremuetarako</string>
     <string name="settings_category_space">Zuriunea</string>
     <string name="use_apps_dict_summary">Erabili instalatutako aplikazioen izenak iradokizunak eta zuzenketak egiteko</string>
@@ -386,7 +373,6 @@
     <string name="autospace_before_gesture_typing">Txertatu zuriunea hitz bat idazteko keinuaren aurretik</string>
     <string name="autospace_after_gesture_typing">Txertatu zuriunea hitz bat idazteko keinuaren ondoren</string>
     <string name="shift_removes_autospace">Ez txertatu zuriunerik Mayus sakatzean</string>
-    <string name="number_row_hints">Erakutsi zenbaki-errenkadako argibideak</string>
     <string name="locales_with_dict">Hiztegiak dituzten hizkuntzak</string>
     <string name="show_tld_popup_keys">Erakutsi TLD popup teklak</string>
     <string name="custom_subtype">Azpimota pertsonalizatua</string>
@@ -429,7 +415,6 @@
     <string name="subtype_with_layout_generic">%1$s (%2$s)</string>
     <string name="landscape">Horizontala</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Zero zabalerako karakterea</string>
-    <string name="customize_toolbar_key_code_reset_message">Benetan garbitu nahi duzu pertsonalizatutako tekla kodeak?</string>
     <string name="prefs_language_swipe_distance">Aldatu hizkuntza lerratzeko distantzia</string>
     <string name="toolbar_mode">Tresna-barra modua</string>
     <string name="space_swipe_hide_keyboard_entry">Ezkutatu teklatua</string>
@@ -437,12 +422,10 @@
     <string name="suggest_punctuation_summary">Erakutsi puntuazioa beste iradokizunik ez dagoenean</string>
     <string name="about_wiki_link">Joan Wikira</string>
     <string name="about_wiki_link_description">Edozein erabiltzailek hobetu dezake Wikia!</string>
-    <string name="popup_order_and_hint_source">Popup teklen ordena eta iturria</string>
     <string name="inline_emoji_search">Sareko emojien bilaketa</string>
     <string name="inline_emoji_search_summary">Iradoki emojiak bakarrik hitz baten aurretik bi puntu daudenean</string>
     <string name="emoji_dictionary_required">Emoji hiztegia behar da funtzio honek funtziona dezan. .dict formatuan dauden hiztegiak %s deskargatu daitezke.</string>
     <string name="clipboard_history_pinned_first">Erakutsi ainguratutako elementuak goian</string>
-    <string name="number_row_in_symbols">Erakutsi zenbaki-lerroa sinboloen ikuspegian</string>
     <string name="save_subtype_per_app">Gororatu hizkuntza aplikazioan</string>
     <string name="custom_emoji_font">Ezarri emoji iturria fitxategitik</string>
     <string name="subtype_mhr">Mari (ekialdekoa)</string>

@@ -102,11 +102,9 @@
     <string name="delete_swipe_summary">从删除键滑动，一次选择并删除较大的文本部分</string>
     <string name="incognito">强制隐身模式</string>
     <string name="show_hints_summary">显示长按提示</string>
-    <string name="number_row_summary">始终显示数字行</string>
     <string name="show_hints">显示按键提示</string>
     <string name="abbreviation_unit_minutes">%s 分钟</string>
     <string name="delete_swipe">滑动删除</string>
-    <string name="show_emoji_key">表情符号键</string>
     <string name="enable_clipboard_history_summary">如果禁用，剪贴板键将粘贴剪贴板内容（如果有的话）</string>
     <string name="autospace_after_punctuation">标点后面自动插入空格</string>
     <string name="autospace_after_punctuation_summary">输入新字词时自动在标点后插入空格</string>
@@ -173,7 +171,6 @@
     <string name="load_gesture_library_button_load">加载库</string>
     <string name="right" tools:keep="@string/right">右</string>
     <string name="up" tools:keep="@string/up">上</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">数字行</string>
     <string name="down" tools:keep="@string/down">下</string>
     <string name="select_color_suggestion">建议条文本</string>
     <string name="split_spacer_scale">分离距离</string>
@@ -185,7 +182,6 @@
     <string name="prefs_always_show_suggestions_summary">忽略其他应用禁用建议的请求（可能会导致问题）</string>
     <string name="more_autocorrect_summary">即使输入字段没有明确要求，也会自动更正</string>
     <string name="more_autocorrect">更多自动更正</string>
-    <string name="hint_source">选择提示源</string>
     <string name="no_dictionary_dont_show_again_button">不再显示</string>
     <string name="center_suggestion_text_to_enter">始终使用中间建议</string>
     <string name="center_suggestion_text_to_enter_summary">按空格键或标点时，将输入中间的建议</string>
@@ -232,10 +228,7 @@
     <string name="language_and_layouts_title">语言和布局</string>
     <string name="localized_number_row">本地化数字行</string>
     <string name="localized_number_row_summary">更喜欢本地化数字而不是拉丁数字</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">语言（优先级）</string>
-    <string name="show_popup_hints_summary">如果长按功能键打开弹出窗口则显示提示</string>
     <string name="emoji" tools:keep="@string/emoji">表情符号</string>
-    <string name="show_popup_hints">显示功能提示</string>
     <string name="prefs_long_press_symbol_for_numpad">长按数字键盘符号键</string>
     <string name="prefs_bottom_padding_scale">底部边距比例</string>
     <string name="message_add_custom_layout">选择兼容格式的文件。有关格式的信息可用 %s。</string>
@@ -259,9 +252,6 @@
     <string name="left" tools:keep="@string/left">左</string>
     <string name="pinned_toolbar_keys">选择固定工具栏键</string>
     <string name="quick_pin_toolbar_keys">长按固定工具栏键</string>
-    <string name="popup_order">选择弹出键顺序</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">布局</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">符号</string>
     <string name="toolbar_keys">选择工具栏键</string>
     <string name="clipboard" tools:keep="@string/clipboard">剪贴板</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">清除剪贴板</string>
@@ -356,9 +346,6 @@
     <string name="label_language_switch_key" tools:keep="@string/label_language_switch_key">语言切换</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">零宽连字</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">零宽不连字</string>
-    <string name="customize_toolbar_key_codes">自定义工具栏键码</string>
-    <string name="key_code">键码</string>
-    <string name="long_press_code">长按代码</string>
     <string name="customize_icons">自定义图标</string>
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Shift</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">Enter</string>
@@ -373,13 +360,11 @@
     <string name="auto_correct_shortcuts">自动更正快捷方式</string>
     <string name="custom_font">从文件设置自定义字体</string>
     <string name="summary_customize_background_image_landscape">如果未设置，将使用纵向图片</string>
-    <string name="customize_toolbar_key_code_reset_message">确定要清除所有自定义键码？</string>
     <string name="auto_correct_shortcuts_summary">启用后，快捷方式可能会通过自动更正扩展</string>
     <string name="customize_background_image_landscape">设置背景图片（横屏）</string>
     <string name="prefs_font_scale">键盘字体比例</string>
     <string name="prefs_emoji_font_scale">表情符号视图字体比例</string>
     <string name="prefs_side_padding_scale">侧边距比例</string>
-    <string name="number_row_hints">在数字行显示提示</string>
     <string name="prefs_language_swipe_distance">切换语言滑动距离</string>
     <string name="split" tools:keep="@string/split">分离式键盘</string>
     <string name="delete_confirmation">确定要删除 %s？</string>
@@ -422,7 +407,6 @@
     <string name="toolbar_mode_suggestion_strip">仅建议</string>
     <string name="toolbar_mode_hidden">隐藏</string>
     <string name="toolbar_hiding_global">同时隐藏剪贴板和表情符号工具栏</string>
-    <string name="popup_order_and_hint_source">弹出键顺序和提示源</string>
     <string name="landscape">横屏</string>
     <string name="show_emoji_descriptions">长按时显示表情符号描述</string>
     <string name="suggest_emojis">建议表情符号</string>
@@ -441,7 +425,6 @@
     <string name="emoji_dictionary_required">此功能需要表情符号字典才能使用。可以在 %s 下载 .dict 格式的字典。</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">带操作键的表情符号底行</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">带操作键的剪贴板底行</string>
-    <string name="number_row_in_symbols">在符号视图中显示数字行</string>
     <string name="custom_emoji_font">从文件设置自定义表情符号字体</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">功能键（Khipro）</string>
     <string name="emoji_search_title">搜索表情符号</string>
@@ -548,6 +531,5 @@
     <string name="gesture_data_first_enable_dialog">欢迎使用后台数据收集！&lt;br&gt;是否要将&lt;i&gt;%1$s&lt;/i&gt;键添加到工具栏？您可以用它来控制数据收集，并可通过&lt;i&gt;%2$s&lt;/i&gt;按钮了解更多信息。&lt;br&gt;&lt;br&gt;默认情况下，所有应用的后台收集均已禁用。这意味着在您选择允许哪些应用之前，不会收集任何内容。您可以在%3$s更改此设置。</string>
     <string name="gesture_data_no_known_dict">后台收集只会收集来自内置字典或&lt;a href=%s&gt;字典仓库&lt;/a&gt;中可用字典的字词。您当前没有启用任何此类字典。</string>
     <string name="gesture_data_swipe_o_scope">滑行输入数据可视化工具：&lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
-    <string name="show_dpad_key">方向键</string>
     <string name="recent_emojis_cleared">已清除最近使用的表情符号</string>
 </resources>

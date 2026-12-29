@@ -342,7 +342,7 @@ object LayoutDesign {
 
     // ---------------------------------------- number row ----------------------------------------
 
-    /** the row that is switched on and off by the setting for the number row: any with at least 5 different digits. -1 if there is none */
+    /** any row with at least 5 different digits, -1 if there is none */
     fun numberRow(rows: Rows): Int = rows.indexOfFirst { digits(it).size >= 5 }
 
     /** in their order, as they are written on the keys */
@@ -355,12 +355,14 @@ object LayoutDesign {
     }
 
     enum class NumberRowMode {
-        /** not changed in the designer, so it also follows the settings for shift, long press and local digits */
-        STANDARD,
-        /** changed in the designer, can only be switched on and off */
-        CUSTOM,
-        /** this page was made to be different from the setting */
+        /** a row like any other, or there is none */
         OWN,
+        /** same, but it's still the one of the keyboard without a design, so it follows the setting for local digits */
+        USUAL,
+        /** only in old designs: like [USUAL], but switched on and off by the setting show_number_row */
+        STANDARD,
+        /** only in old designs: like [OWN], but switched on and off by the setting show_number_row */
+        CUSTOM,
     }
 
     sealed interface NumberRowChange {
@@ -374,6 +376,7 @@ object LayoutDesign {
     class NumberRowInfo(val rowCount: Int, val row: Int, val digits: List<String>, val mode: NumberRowMode) {
         fun change(show: Boolean): NumberRowChange = when {
             mode == NumberRowMode.OWN -> NumberRowChange.None
+            mode == NumberRowMode.USUAL -> if (row >= 0) NumberRowChange.Replace(row) else NumberRowChange.None
             show && row < 0 -> if (rowCount < MAX_ROWS) NumberRowChange.Add else NumberRowChange.None
             show && mode == NumberRowMode.STANDARD -> NumberRowChange.Replace(row)
             !show && row >= 0 && rowCount > 1 -> NumberRowChange.Remove(row)

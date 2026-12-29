@@ -97,7 +97,6 @@
     <string name="settings_category_clipboard_history">تاریخچه کلیپ‌بورد</string>
     <string name="spell_checker_service_name">غلط‌گیر املایی HeliBoard</string>
     <string name="android_spell_checker_settings">تنظیمات غلط‌گیر املایی HeliBoard</string>
-    <string name="show_emoji_key">کلید ایموجی</string>
     <string name="ime_settings">تنظیمات HeliBoard</string>
     <string name="settings_category_additional_keys">کلیدهای بیشتر</string>
     <string name="settings_category_experimental">آزمایشی</string>
@@ -112,7 +111,6 @@
     <string name="enable_clipboard_history_summary">در صورت غیرفعال بودن، دکمه کلیپ‌بورد فقط آخرین محتوای کپی‌شده را جای‌گذاری (Paste) می‌کند</string>
     <string name="abbreviation_unit_minutes">%s دقیقه</string>
     <string name="number_row">ردیف اعداد</string>
-    <string name="number_row_summary">نمایش همیشگی ردیف اعداد</string>
     <string name="prefs_long_press_keyboard_to_change_lang">تغییر روش ورودی با کلید فاصله</string>
     <string name="delete_swipe">حذف با کشیدن (Swipe)</string>
     <string name="delete_swipe_summary">کشیدن انگشت از سمت کلید حذف برای انتخاب و پاک کردن بخش‌های بزرگ‌تری از متن به صورت یکجا</string>
@@ -210,20 +208,11 @@
     <string name="url_detection_title">تشخیص لینک (URL)</string>
     <string name="url_detection_summary">تلاش برای تشخیص URLها و موارد مشابه به عنوان یک کلمه واحد</string>
     <string name="language_and_layouts_title">زبان‌ها و چیدمان‌ها</string>
-    <string name="number_row_in_symbols">نمایش ردیف اعداد در بخش علائم (Symbols)</string>
     <string name="localized_number_row">بومی‌سازی ردیف اعداد</string>
     <string name="localized_number_row_summary">اولویت دادن به اعداد بومی (فارسی) نسبت به لاتین</string>
-    <string name="number_row_hints">نمایش راهنما در ردیف اعداد</string>
     <string name="save_subtype_per_app">به‌خاطرسپاری زبان برای هر برنامه</string>
-    <string name="popup_order_and_hint_source">ترتیب کلیدهای بازشو و منبع راهنما</string>
-    <string name="hint_source">انتخاب منبع راهنما</string>
-    <string name="popup_order">انتخاب ترتیب کلیدهای بازشو</string>
     <string name="show_tld_popup_keys">نمایش دامنه‌های سطح بالا (TLD)</string>
     <string name="show_tld_popup_keys_summary">جایگزینی بازشوی کلیدِ نقطه (Period) با دامنه‌های اینترنتی در هنگام تایپ لینک و آدرس ایمیل</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">ردیف اعداد</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">زبان (اولویت)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">چیدمان</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">نمادها</string>
     <string name="toolbar_mode">حالت نوار ابزار</string>
     <string name="toolbar_mode_expandable" tools:keep="@string/toolbar_mode_expandable">کلیدهای نوار ابزار و پیشنهادها</string>
     <string name="toolbar_mode_toolbar_keys" tools:keep="@string/toolbar_mode_toolbar_keys">فقط کلیدهای نوار ابزار</string>
@@ -256,8 +245,6 @@
     <string name="pinned_toolbar_keys">انتخاب کلیدهای سنجاق‌شده نوار ابزار</string>
     <string name="quick_pin_toolbar_keys">سنجاق کردن کلید نوار ابزار با لمس طولانی</string>
     <string name="quick_pin_toolbar_keys_summary">این کار سایر عملکردهای لمس طولانی را برای کلیدهای سنجاق‌نشده نوار ابزار غیرفعال می‌کند</string>
-    <string name="show_popup_hints">نمایش راهنمای عملکردها</string>
-    <string name="show_popup_hints_summary">نمایش راهنما در صورتی که لمس طولانی کلید باعث اجرای عملکردی شود</string>
     <string name="remove_redundant_popups">حذف بازشوهای تکراری</string>
     <string name="remove_redundant_popups_summary">پنهان کردن کلیدهای بازشویی که از قبل در چیدمان اصلی وجود دارند</string>
     <string name="prefs_long_press_symbol_for_numpad">لمس طولانی کلید نمادها برای صفحه اعداد</string>
@@ -439,10 +426,6 @@
     <string name="toolbar_only_with_hw_keyboard">نمایش نوار ابزار فقط با صفحه‌کلید فیزیکی</string>
     <string name="toolbar_only_with_hw_keyboard_summary">همچنان باید نمایش صفحه‌کلید مجازی را در تنظیمات سیستم فعال کنید</string>
     <string name="prefs_language_swipe_distance">مسافت کشیدن برای تغییر زبان</string>
-    <string name="customize_toolbar_key_codes">سفارشی‌سازی کدهای کلید نوار ابزار</string>
-    <string name="customize_toolbar_key_code_reset_message">آیا از پاکسازی تمام کدهای سفارشی کلیدها اطمینان دارید؟</string>
-    <string name="key_code">کد کلید</string>
-    <string name="long_press_code">کد لمس طولانی</string>
     <string name="auto_show_toolbar">نمایش خودکار نوار ابزار</string>
     <string name="auto_show_toolbar_summary">در صورت شروع تایپ یا انتخاب متن، نوار ابزار نمایش داده شود</string>
     <string name="auto_hide_toolbar">پنهان‌سازی خودکار نوار ابزار</string>

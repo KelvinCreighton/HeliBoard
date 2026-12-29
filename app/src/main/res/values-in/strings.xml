@@ -99,14 +99,12 @@
     <string name="enable_clipboard_history">Aktifkan riwayat papan klip</string>
     <string name="clipboard_history_retention_time">Waktu simpan riwayat</string>
     <string name="show_hints">Tampilkan petunjuk tombol</string>
-    <string name="number_row_summary">Selalu tampilkan baris angka</string>
     <string name="abbreviation_unit_minutes">%s mnt</string>
     <string name="spell_checker_service_name">Pemeriksa Ejaan HeliBoard</string>
     <string name="android_spell_checker_settings">Pengaturan Pemeriksa Ejaan HeliBoard</string>
     <string name="number_row">Baris angka</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Ubah metode masukan dengan tombol spasi</string>
     <string name="incognito">Paksa mode privat</string>
-    <string name="show_emoji_key">Tombol emoji</string>
     <string name="ime_settings">Pengaturan HeliBoard</string>
     <string name="settings_category_input">Masukan</string>
     <string name="settings_category_additional_keys">Tombol tambahan</string>
@@ -163,11 +161,6 @@
     <string name="language_and_layouts_title">Bahasa &amp; Tata Letak</string>
     <string name="localized_number_row">Lokalisasi angka baris</string>
     <string name="localized_number_row_summary">Utamakan angka yang telah dilokalisasi dibandingkan angka latin</string>
-    <string name="popup_order">Pilih urutan kunci layar sembulan</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Jumlah baris</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Bahasa (prioritas)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Tata letak</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Simbol</string>
     <string name="toolbar_keys">Pilih tombol pada bilah perkakas</string>
     <string name="clipboard" tools:keep="@string/clipboard">Papan klip</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Hapus papan klip</string>
@@ -178,7 +171,6 @@
     <string name="left" tools:keep="@string/left">Kiri</string>
     <string name="right" tools:keep="@string/right">Kanan</string>
     <string name="up" tools:keep="@string/up">Atas</string>
-    <string name="show_popup_hints_summary">Tampilkan petunjuk jika menekan suatu tombol dengan lama memicu fungsi tambahan</string>
     <string name="prefs_narrow_key_gaps">Sempitkan jarak antara tombol</string>
     <string name="prefs_bottom_padding_scale">Skala bantalan bawah</string>
     <string name="subtype_generic_sebeolsik_final">%s (Sebeolsik Final)</string>
@@ -199,10 +191,8 @@
 \n
 \nPeringatan: memuat kode eksternal dapat menimbulkan resiko keamanan. Gunakan pustaka yang hanya Anda percaya.</string>
     <string name="url_detection_summary">Mencoba untuk mendeteksi URL dan sejenisnya sebagai kata tunggal</string>
-    <string name="show_popup_hints">Tampilkan petunjuk fungsional</string>
     <string name="message_add_custom_layout">Pilih file dalam format yang kompatibel. Informasi tentang format tersedia %s.</string>
     <string name="switch_language">Alihkan bahasa</string>
-    <string name="hint_source">Pilih sumber petunjuk</string>
     <string name="layout_symbols" tools:keep="@string/layout_symbols">Simbol</string>
     <string name="layout_symbols_arabic" tools:keep="@string/layout_symbols_arabic">Simbol (bahasa Arab)</string>
     <string name="layout_symbols_shifted" tools:keep="@string/layout_symbols_shifted">Lebih banyak simbol</string>
@@ -330,9 +320,7 @@
     <string name="prefs_long_press_symbol_for_numpad">Tekan lama tombol simbol untuk papan nomor</string>
     <string name="subtype_generic_phonetic">%s (Fonetik)</string>
     <string name="prefs_key_emoji_max_sdk">Ganti versi Emoji</string>
-    <string name="long_press_code">Kode tekan lama</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="key_code">Kode kunci</string>
     <string name="label_shift_key_locked" tools:keep="@string/label_shift_key_locked">Kunci huruf kapital</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Spasi (tata letak angka)</string>
     <string name="label_stop_onehanded_mode_key" tools:keep="@string/label_stop_onehanded_mode_key">Akhiri mode satu tangan</string>
@@ -366,7 +354,6 @@
     <string name="language_switch_key_behavior">Perilaku tombol alih bahasa</string>
     <string name="suggest_clipboard_content">Sarankan konten papan klip</string>
     <string name="suggest_clipboard_content_summary">Tampilkan konten papan klip yang baru saja disalin sebagai saran</string>
-    <string name="customize_toolbar_key_code_reset_message">Benarkah semua kode kunci yang disesuaikan terhapus?</string>
     <string name="hidden_features_message">► Menekan lama tombol bilah alat yang disematkan menghasilkan fungsi tambahan: &lt;br&gt; \n• clipboard &amp;#65515; tempel &lt;br&gt; \n• pindahkan ke kiri dan kanan &amp;#65515; kata ke kiri dan kanan &lt;br&gt; \n• pindahkan ke atas dan bawah &amp;#65515; halaman ke atas dan bawah &lt;br&gt; \n• kata ke kiri dan kanan &amp;#65515; awal baris &lt;br&gt; \n• halaman ke atas dan bawah &amp;#65515; awal halaman &lt;br&gt; \n• salin &amp;#65515; potong &lt;br&gt; \n• pilih kata &amp;#8596; pilih semua &lt;br&gt; \n• batalkan &amp;#8596; ulangi &lt;br&gt; &lt;br&gt; \n► Menekan lama tombol pada bilah alat strip saran akan menyematkannya ke strip saran. &lt;br&gt; &lt;br&gt; \n► Tekan lama tombol Koma untuk mengakses Tampilan Clipboard, Tampilan Emoji, Mode Satu Tangan, Pengaturan, atau Ganti Bahasa: &lt;br&gt; \n• Tampilan Emoji dan Ganti Bahasa akan menghilang jika Anda mengaktifkan tombol terkait; &lt;br&gt; \n• Untuk beberapa tata letak, yang aktif bukanlah tombol Koma, tetapi tombol pada posisi yang sama (misalnya, \'q\' untuk tata letak Dvorak). &lt;br&gt; &lt;br&gt; \n► Saat mode penyamaran diaktifkan, tidak ada kata yang akan dipelajari, dan tidak ada emoji yang akan ditambahkan ke yang terbaru. &lt;br&gt; &lt;br&gt; \n► Tekan ikon Penyamaran untuk mengakses bilah alat. &lt;br&gt; &lt;br&gt; \n► Input tombol geser: Geser dari shift ke tombol lain untuk mengetik satu tombol huruf kapital: &lt;br&gt; \n• Ini juga berfungsi untuk tombol \'?123\' untuk mengetik satu simbol dari papan ketik simbol, dan untuk tombol terkait. &lt;br&gt; &lt;br&gt; \n► Tahan tombol shift atau simbol, tekan satu atau beberapa tombol, lalu lepaskan tombol shift atau simbol untuk kembali ke papan ketik sebelumnya. &lt;br&gt; &lt;br&gt; \n► Tekan lama saran di strip saran untuk menampilkan lebih banyak saran, dan tombol hapus untuk menghapus saran ini. &lt;br&gt; &lt;br&gt; \n► Geser ke atas dari saran untuk membuka lebih banyak saran, dan lepaskan pada saran untuk memilihnya. &lt;br&gt; &lt;br&gt; \n► Tekan lama entri dalam riwayat clipboard untuk menyematkannya (simpan di clipboard hingga Anda melepas sematannya). &lt;br&gt; &lt;br&gt; \n► Geser ke kiri dalam tampilan clipboard untuk menghapus entri (kecuali saat disematkan) &lt;br&gt; &lt;br&gt; \n► Pilih teks dan tekan shift untuk beralih antara kata-kata huruf besar, huruf kecil, dan huruf kapital. &lt;br&gt; &lt;br&gt; \n► Anda dapat menambahkan kamus dengan membukanya di file explorer: &lt;br&gt; \n• Ini hanya berfungsi dengan &lt;i&gt;content-uris&lt;i&gt; dan tidak dengan &lt;i&gt;file-uris&lt;i&gt;, yang berarti mungkin tidak berfungsi dengan beberapa file explorer. &lt;br&gt; &lt;br&gt; \n► Untuk pengguna yang melakukan pencadangan manual dengan akses root: &lt;br&gt; \n• Dimulai pada Android 7, file preferensi bersama tidak berada di lokasi default, karena aplikasi menggunakan %s. Ini diperlukan agar pengaturan dapat dibaca sebelum perangkat dibuka kuncinya, misalnya saat boot; &lt;br&gt; \n• File terletak di datauser_de0package_idshared_prefs meskipun ini mungkin bergantung pada perangkat dan versi Android. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Debug mode debug APK&lt;b&gt;&lt;i&gt; &lt;br&gt; &lt;br&gt; \n► Tekan lama saran untuk menampilkan kamus sumber. &lt;br&gt; &lt;br&gt; \n► Saat menggunakan APK debug, Anda dapat menemukan Setelan Debug di Preferensi Lanjutan, meskipun kegunaannya terbatas kecuali untuk membuang kamus ke dalam log. &lt;br&gt; \n• Untuk APK rilis, Anda perlu mengetuk versi di &lt;i&gt;Tentang&lt;i&gt; beberapa kali, lalu Anda dapat menemukan setelan debug di &lt;i&gt;Preferensi Lanjutan&lt;i&gt;. &lt;br&gt; \n• Saat mengaktifkan &lt;i&gt;Tampilkan info saran&lt;i&gt;, saran akan memiliki beberapa angka kecil di atas yang menunjukkan beberapa skor internal dan kamus sumber. &lt;br&gt; &lt;br&gt; \n► Jika terjadi kerusakan aplikasi, Anda akan diminta apakah Anda menginginkan log kerusakan saat membuka Setelan. &lt;br&gt; &lt;br&gt; \n► Saat menggunakan pengetikan multibahasa, bilah spasi akan menunjukkan nilai keyakinan yang digunakan untuk menentukan bahasa yang saat ini digunakan. &lt;br&gt; &lt;br&gt; \n► Saran akan memiliki beberapa angka kecil di bagian atas yang menunjukkan beberapa skor internal dan kamus sumber (dapat dinonaktifkan).</string>
     <string name="all_colors_warning">Pengaturan ini menampilkan semua warna yang digunakan secara internal. Daftar warna dapat berubah sewaktu-waktu. Warna default bersifat acak, dan nama-namanya tidak akan diterjemahkan.</string>
     <string name="layout_functional_keys" tools:keep="@string/layout_functional_keys">Tombol fungsi</string>
@@ -378,7 +365,6 @@
     <string name="label_tab_key" tools:keep="@string/label_tab_key">tab</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Masukan suara dinonaktifkan</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Tampilkan sembunyikan bilah alat</string>
-    <string name="customize_toolbar_key_codes">Sesuaikan kode tombol bilah alat</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Beralih ke sisi mode satu tangan</string>
     <string name="label_bin" tools:keep="@string/label_bin">bin</string>
     <string name="custom_subtype">Subtipe khusus</string>
@@ -393,7 +379,6 @@
     <string name="prefs_font_scale">Skala font keyboard</string>
     <string name="prefs_emoji_font_scale">Skala font tampilan emoji</string>
     <string name="prefs_side_padding_scale">Skala bantalan samping</string>
-    <string name="number_row_hints">Tampilkan petunjuk pada baris nomor</string>
     <string name="prefs_language_swipe_distance">Beralih Jarak Gesek Bahasa</string>
     <string name="locales_with_dict">Bahasa dengan kamus</string>
     <string name="split" tools:keep="@string/split">Keyboard terpisah</string>
@@ -430,7 +415,6 @@
     <string name="item_description">Deskripsi: %s</string>
     <string name="abbreviation_unit_mb">%s MB</string>
     <string name="clipboard_history_pinned_first">Tampilkan butir yang disematkan di atas</string>
-    <string name="number_row_in_symbols">Tampilkan baris angka dalam tampilan simbol</string>
     <string name="save_subtype_per_app">Ingat bahasa untuk setiap aplikasi</string>
     <string name="toolbar_mode">Ragam bilah alat</string>
     <string name="toolbar_mode_expandable" tools:keep="@string/toolbar_mode_expandable">Tombol bilah alat dan saran</string>

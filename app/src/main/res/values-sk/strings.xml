@@ -100,7 +100,6 @@
     <string name="more_keys_strip_description">Viac kláves</string>
     <string name="spell_checker_service_name">Kontrola pravopisu v HeliBoard</string>
     <string name="android_spell_checker_settings">Nastavenia kontroly pravopisu v HeliBoard</string>
-    <string name="show_emoji_key">Emoji klávesa</string>
     <string name="incognito">Vynútiť režim inkognito</string>
     <string name="settings_category_input">Vstup</string>
     <string name="ime_settings">Nastavenia HeliBoardu</string>
@@ -207,23 +206,13 @@
     <string name="url_detection_summary">Skúsiť rozpoznávať URL adresy a podobné výrazy ako jedno slovo</string>
     <string name="language_and_layouts_title">Jazyky a rozloženia</string>
     <string name="number_row">Číselný riadok</string>
-    <string name="number_row_summary">Vždy zobraziť riadok s číslami</string>
-    <string name="number_row_in_symbols">Zobraziť riadok s číslami v zobrazení symbolov</string>
     <string name="localized_number_row">Lokalizovať riadok s číslami</string>
     <string name="localized_number_row_summary">Uprednostňujte lokalizované číslice pred latinskými</string>
-    <string name="number_row_hints">Zobraziť nápovedu v riadku s číslami</string>
     <string name="save_subtype_per_app">Zapamätať si jazyk pre každú aplikáciu</string>
     <string name="show_hints">Zobraziť tipy k klávesám</string>
     <string name="show_hints_summary">Zobraziť tipy pri dlhom stlačení</string>
-    <string name="popup_order_and_hint_source">Zdroj poradia klávesov a tipov pre vyskakovacie okná</string>
-    <string name="hint_source">Vyberte zdroj nápovedy</string>
-    <string name="popup_order">Vyberte poradie klávesov v kontextovom menu</string>
     <string name="show_tld_popup_keys">Zobraziť klávesy pre vyskakovacie okienko TLD</string>
     <string name="show_tld_popup_keys_summary">Pri zadávaní URL adries a e-mailových adries nahradiť vyskakovacie okienka s bodkami doménami najvyššej úrovne</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Číselný riadok</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Jazyk (priorita)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Rozloženie</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symboly</string>
     <string name="toolbar_mode">Režim panela nástrojov</string>
     <string name="toolbar_mode_expandable" tools:keep="@string/toolbar_mode_expandable">Klávesové skratky a návrhy na paneli nástrojov</string>
     <string name="toolbar_mode_toolbar_keys" tools:keep="@string/toolbar_mode_toolbar_keys">Iba klávesy na paneli nástrojov</string>
@@ -256,8 +245,6 @@
     <string name="pinned_toolbar_keys">Vyberte tlačidlá na pripnutom paneli nástrojov</string>
     <string name="quick_pin_toolbar_keys">Pri dlhom stlačení priradiť klávesu na panel nástrojov</string>
     <string name="quick_pin_toolbar_keys_summary">Týmto sa deaktivujú ostatné akcie pri dlhom stlačení klávesov na paneli nástrojov, ktoré nie sú pripnuté</string>
-    <string name="show_popup_hints">Zobraziť funkčné tipy</string>
-    <string name="show_popup_hints_summary">Zobraziť nápovedu, ak dlhým stlačením funkčnej klávesy otvoríte kontextové menu</string>
     <string name="remove_redundant_popups">Odstráňte nepotrebné vyskakovacie okná</string>
     <string name="remove_redundant_popups_summary">Potlačiť klávesy s vyskakujúcimi okienkami, ktoré sa už nachádzajú v základnej rozložení klávesnice</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Zmena spôsobu zadávania pomocou klávesy medzerník</string>
@@ -451,10 +438,6 @@
     <string name="toolbar_only_with_hw_keyboard">Zobraziť len panel nástrojov s fyzickou klávesnicou</string>
     <string name="toolbar_only_with_hw_keyboard_summary">V systémových nastaveniach ešte musíte povoliť zobrazenie virtuálnej klávesnice</string>
     <string name="prefs_language_swipe_distance">Zmeniť vzdialenosť potiahnutia pri zmene jazyka</string>
-    <string name="customize_toolbar_key_codes">Prispôsobenie kódov klávesov na paneli nástrojov</string>
-    <string name="customize_toolbar_key_code_reset_message">Naozaj chcete vymazať všetky vlastné kódy klávesov?</string>
-    <string name="key_code">Kód klávesy</string>
-    <string name="long_press_code">Kód pre dlhé stlačenie</string>
     <string name="auto_show_toolbar">Automaticky zobraziť panel nástrojov</string>
     <string name="auto_show_toolbar_summary">Zobraziť panel nástrojov, ak sa začne zadávať text alebo ak je text označený</string>
     <string name="auto_hide_toolbar">Automatické skrytie panela nástrojov</string>
@@ -545,7 +528,6 @@
     <string name="gesture_data_swipe_o_scope">Nástroj na vizualizáciu údajov o gestách: &lt;a href=%s&gt;Swipe-O-Scope&lt;/a&gt;</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="space_swipe_toggle_dpad_entry">Prepnúť D-pad</string>
-    <string name="show_dpad_key">klávesa D-pad</string>
     <string name="recent_emojis_cleared">Vyčistené nedávne emodži</string>
     <string name="prefs_enable_hardware_keyboard">Podpora hardvérovej klávesnice</string>
     <string name="accent_shifted_icon">Ikona klávesy Shift s zvýraznením</string>

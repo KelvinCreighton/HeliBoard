@@ -10,6 +10,7 @@ import helium314.keyboard.keyboard.KeyboardActionListener.SwipeAction
 import helium314.keyboard.latin.AudioAndHapticFeedbackManager
 import helium314.keyboard.latin.BuildConfig
 import helium314.keyboard.latin.R
+import helium314.keyboard.latin.designer.DesignStore
 import helium314.keyboard.latin.settings.DebugSettings
 import helium314.keyboard.latin.settings.Defaults
 import helium314.keyboard.latin.settings.Settings
@@ -81,8 +82,6 @@ object SettingsMap {
 
     private fun on(key: String, default: Boolean) = Need(key) { it.getBoolean(key, default) }
 
-    private val numberRow = on(Settings.PREF_SHOW_NUMBER_ROW, Defaults.PREF_SHOW_NUMBER_ROW)
-    private val noNumberRow = Need(Settings.PREF_SHOW_NUMBER_ROW, isSwitch = false, isPart = false) { !numberRow.isMet(it) }
     private val hints = on(Settings.PREF_SHOW_HINTS, Defaults.PREF_SHOW_HINTS)
     private val vibration = on(Settings.PREF_VIBRATE_ON, Defaults.PREF_VIBRATE_ON)
     private val sound = on(Settings.PREF_SOUND_ON, Defaults.PREF_SOUND_ON)
@@ -117,9 +116,6 @@ object SettingsMap {
     private fun toolbar(vararg modes: ToolbarMode) = Need(Settings.PREF_TOOLBAR_MODE, false) { Settings.readToolbarMode(it) in modes }
     private val anyToolbar = Need(Settings.PREF_TOOLBAR_MODE, false) { Settings.readToolbarMode(it) != ToolbarMode.HIDDEN }
     private val expandable = toolbar(ToolbarMode.EXPANDABLE)
-    private val clipboardToolbar = Need(Settings.PREF_TOOLBAR_MODE, false) {
-        anyToolbar.isMet(it) || !it.getBoolean(Settings.PREF_TOOLBAR_HIDING_GLOBAL, Defaults.PREF_TOOLBAR_HIDING_GLOBAL)
-    }
     private val clipboardHistory = on(Settings.PREF_ENABLE_CLIPBOARD_HISTORY, Defaults.PREF_ENABLE_CLIPBOARD_HISTORY)
     private val clipboardFiles = on(Settings.PREF_CLIPBOARD_USE_FILES, Defaults.PREF_CLIPBOARD_USE_FILES)
 
@@ -145,7 +141,10 @@ object SettingsMap {
             groups = listOf(
                 group(R.string.settings_group_languages,
                     item(SettingsWithoutKey.LANGUAGES, "accents diacritics umlaut foreign add keyboard qwerty azerty dvorak multilingual"),
-                    item(SettingsWithoutKey.DESIGNER, "show language key globe symbols layout functional keys custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order toolbar bar buttons pinned always visible profile character search button in the toolbar clipboard view numbers number pad numpad phone dpad emoji clipboard bottom row pages"),
+                    item(SettingsWithoutKey.DESIGNER, "show language key globe number row digits top show emoji key smiley arrow keys extra keys symbols layout functional keys custom layout customize editor create own keys move add remove remap letters copy paste esc arrows order toolbar bar buttons pinned always visible profile character search button in the toolbar clipboard view numbers number pad numpad phone dpad emoji clipboard bottom row pages"),
+                    item(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, "digits caps", available = { ctx ->
+                        SubtypeSettings.getEnabledSubtypes(true).any { DesignStore.hasNumberRow(ctx, it) }
+                    }),
                     item(Settings.PREF_LOCALIZED_NUMBER_ROW, "digits arabic hindi numerals", available = {
                         SubtypeSettings.getEnabledSubtypes(true).any { it.locale().language in localesWithLocalizedNumberRow }
                     }),
@@ -219,13 +218,6 @@ object SettingsMap {
         ),
         page(KEYS, R.string.settings_page_keys, R.string.settings_page_keys_summary, R.drawable.ic_settings_layout,
             groups = listOf(
-                group(R.string.settings_group_extra_keys,
-                    item(Settings.PREF_SHOW_NUMBER_ROW, "digits top"),
-                    item(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, "digits caps", numberRow),
-                    item(Settings.PREF_SHOW_NUMBER_ROW_IN_SYMBOLS, "digits", noNumberRow),
-                    item(Settings.PREF_SHOW_EMOJI_KEY, "smiley button"),
-                    item(Settings.PREF_SHOW_DPAD_KEY, "arrows cursor directions"),
-                ),
                 group(R.string.settings_group_key_press,
                     item(Settings.PREF_VIBRATE_ON, "buzz haptic feedback", available = hasVibrator),
                     item(Settings.PREF_VIBRATION_DURATION_SETTINGS, "buzz haptic strength length", vibration, available = hasVibrator),
@@ -236,15 +228,11 @@ object SettingsMap {
                 ),
                 group(R.string.settings_group_long_press,
                     item(Settings.PREF_KEY_LONGPRESS_TIMEOUT, "hold time duration speed"),
-                    item(Settings.PREF_SHOW_HINTS, "small letters corner symbols"),
+                    item(Settings.PREF_SHOW_HINTS, "small letters corner symbols number row digits"),
                 ),
             ),
             more = listOf(
                 group(R.string.settings_group_long_press,
-                    item(Settings.PREF_SHOW_NUMBER_ROW_HINTS, "small symbols digits", hints, numberRow),
-                    item(Settings.PREF_POPUP_KEYS_HINT_ORDER, "small letters corner", hints),
-                    item(Settings.PREF_POPUP_KEYS_ORDER, "hold sort"),
-                    item(Settings.PREF_SHOW_POPUP_HINTS, "dots corner special"),
                     item(Settings.PREF_REMOVE_REDUNDANT_POPUPS, "duplicate"),
                     item(Settings.PREF_SHOW_TLD_POPUP_KEYS, "web address tld com org email domain"),
                     item(Settings.PREFS_LONG_PRESS_SYMBOLS_FOR_NUMPAD, "hold number pad digits"),
@@ -257,7 +245,6 @@ object SettingsMap {
                     item(Settings.PREF_ABC_AFTER_CLIP, "abc return main switch close paste"),
                 ),
                 group(R.string.settings_group_special_keys,
-                    item(Settings.PREF_TOOLBAR_CUSTOM_KEY_CODES, "buttons action code", clipboardToolbar),
                     item(Settings.PREF_TIMESTAMP_FORMAT, "date time clock"),
                 ),
             )

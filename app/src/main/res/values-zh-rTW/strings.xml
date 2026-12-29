@@ -116,8 +116,6 @@
     <string name="layout_numpad" tools:keep="@string/layout_numpad">數字鍵盤</string>
     <string name="load">載入</string>
     <string name="button_backup">備份</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">版面</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">符號</string>
     <string name="label_shift_key" tools:keep="@string/label_shift_key">Shift</string>
     <string name="settings_category_input">輸入</string>
     <string name="settings_category_correction">更正</string>

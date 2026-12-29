@@ -91,7 +91,6 @@
     <string name="user_dict_settings_edit_dialog_title">"تعديل كلمة"</string>
     <string name="user_dict_settings_all_languages">"لجميع اللغات"</string>
     <string name="user_dict_settings_more_languages">"مزيد من اللغات…"</string>
-    <string name="show_emoji_key">مفتاح الرموز التعبيرية</string>
     <string name="settings_no_limit">بلا حدود</string>
     <string name="ime_settings">إعدادات HeliBoard</string>
     <string name="settings_category_input">الإدخال</string>
@@ -106,7 +105,6 @@
     <string name="spell_checker_service_name">المدقق الإملائي لـ HeliBoard</string>
     <string name="android_spell_checker_settings">إعدادات المدقق الإملائي لـ HeliBoard</string>
     <string name="number_row">صف الأرقام</string>
-    <string name="number_row_summary">أظهِر صف الأرقام دائما</string>
     <string name="day_night_mode_summary">سيتبع المظهر إعدادات النظام</string>
     <string name="prefs_long_press_keyboard_to_change_lang">تغيير طريقة الإدخال باستخدام مفتاح المسافة</string>
     <string name="settings_category_additional_keys">مفاتيح إضافية</string>
@@ -139,7 +137,6 @@
     <string name="label_pause_key">"توقف"</string>
     <string name="label_wait_key">"انتظر"</string>
     <string name="theme_colors">الألوان</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">صف الأرقام</string>
     <string name="available_dictionary_experimental">%s (تجريبي)</string>
     <string name="theme_style">النمط</string>
     <string name="style_name_Rounded" tools:keep="@string/style_name_Rounded">دائري</string>
@@ -178,13 +175,11 @@
     <string name="load_gesture_library_button_load">حمّل المكتبة</string>
     <string name="load_gesture_library_button_delete">احذف المكتبة</string>
     <string name="load_gesture_library">حمّل مكتبة الإيماءة</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">الرموز</string>
     <string name="clipboard" tools:keep="@string/clipboard">الحافظة</string>
     <string name="left" tools:keep="@string/left">يسار</string>
     <string name="right" tools:keep="@string/right">يمين</string>
     <string name="up" tools:keep="@string/up">أعلى</string>
     <string name="down" tools:keep="@string/down">أسفل</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">اللغة (أولوية)</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">امحُ الحافظة</string>
     <string name="voice" tools:keep="@string/voice">الإدخال الصوتي</string>
     <string name="select_word" tools:keep="@string/select_word">اختر كلمة</string>
@@ -246,12 +241,9 @@
     <string name="url_detection_title">كشف عنوان URL</string>
     <string name="url_detection_summary">حاول اكتشاف عناوين URL وما شابه ذلك من كلمة واحدة</string>
     <string name="language_and_layouts_title">اللغات والتخطيطات</string>
-    <string name="hint_source">حدد مصدر التلميح</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">تخطيط</string>
     <string name="toolbar_keys">حدد مفاتيح شريط الأدوات</string>
     <string name="full_left" tools:keep="@string/full_left">اليسار الكامل</string>
     <string name="full_right" tools:keep="@string/full_right">اليمين الكامل</string>
-    <string name="show_popup_hints_summary">أظهر تلميح إذا أدى الضغط المطول على مفتاح وظيفي إلى فتح نافذة منبثقة</string>
     <string name="day_or_night_image">تعيين الصورة لوضع النهار أو الليل؟</string>
     <string name="day_or_night_day">صباح</string>
     <string name="subtype_generic_sebeolsik_final">%s (سيبولسيك النهائي)</string>
@@ -284,7 +276,6 @@
     <string name="text_tap_languages">اضغط على اللغة لفتح الإعدادات</string>
     <string name="language_switch_key_switch_both">التبديل بينهما</string>
     <string name="prefs_always_show_suggestions_summary">تجاهل طلب التطبيقات الأخرى لتعطيل الاقتراحات (قد يسبب مشاكل)</string>
-    <string name="show_popup_hints">أظهِر التلميحات الوظيفية</string>
     <string name="dictionary_file_wrong_script">خطأ: البرنامج النصي غير متوافق مع لوحة المفاتيح هذه</string>
     <string name="show_popup_keys_normal">أظهِر المتغيرات المحددة بلغات لوحة المفاتيح</string>
     <string name="prefs_bottom_padding_scale">مقياس الحشو السفلي</string>
@@ -295,7 +286,6 @@
     <string name="no_dictionary_message">"بدون قاموس، ستحصل فقط على اقتراحات للنص الذي أدخلته من قبل.&lt;br&gt;\n         يمكنك تنزيل القواميس %1$s، أو التحقق مما إذا كان يمكن تنزيل قاموس لـ \"%2$s\" مباشرةً %3$s."</string>
     <string name="subtype_probhat_bn_BD">%s (بروبهات)</string>
     <string name="subtype_generic_sebeolsik_390">%s (سيبولسيك 390)</string>
-    <string name="popup_order">اختر ترتيب المفاتيح المنبثقه</string>
     <string name="prefs_long_press_symbol_for_numpad">اضغط لفترة طويلة على مفتاح الرموز للوحة الرقمية</string>
     <string name="cut" tools:keep="@string/cut">قصّ</string>
     <string name="subtype_generic_student">%s (طالب)</string>
@@ -363,9 +353,6 @@
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">الإدخال الصوتي معطل</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">أظهِر / أخفِ شريط الأدوات</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">واصل العرض الصفري</string>
-    <string name="customize_toolbar_key_codes">تخصيص رموز مفاتيح شريط الأدوات</string>
-    <string name="key_code">رمز المفتاح</string>
-    <string name="long_press_code">رمز الضغطة المطولة</string>
     <string name="customize_icons">تخصيص الأيقونات</string>
     <string name="label_enter_key" tools:keep="@string/label_enter_key">إدخال</string>
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">مسافة (تخطيط الأرقام)</string>
@@ -380,14 +367,12 @@
     <string name="prefs_key_emoji_max_sdk">تجاوز إصدار الرموز التعبيرية</string>
     <string name="customize_background_image_landscape">عيّن صورة الخلفية (أفقي)</string>
     <string name="summary_customize_background_image_landscape">إذا لم يتم تعيينها، سيتم استخدام الصورة العمودية</string>
-    <string name="customize_toolbar_key_code_reset_message">أتريد محُ جميع رموز المفاتيح المخصّصة؟</string>
     <string name="label_bin" tools:keep="@string/label_bin">سلة</string>
     <string name="prefs_font_scale">مقياس الخط في لوحة المفاتيح</string>
     <string name="prefs_emoji_font_scale">مقياس الخط لعرض الرموز التعبيرية</string>
     <string name="prefs_side_padding_scale">مقياس الحشو الجانبي</string>
     <string name="delete_confirmation">هل تريد حذف %s حقًا؟</string>
     <string name="split" tools:keep="@string/split">تقسيم لوحة المفاتيح</string>
-    <string name="number_row_hints">أظهِر التلميحات على صف الأرقام</string>
     <string name="prefs_language_swipe_distance">بدّل مسافة التمرير للغة</string>
     <string name="layout_functional_keys_tablet" tools:keep="@string/layout_functional_keys_tablet">المفاتيح الوظيفية (شاشة كبيرة)</string>
     <string name="name_invalid">اسم غير صالح</string>
@@ -428,7 +413,6 @@
     <string name="toolbar_mode_suggestion_strip">اقتراحات فقط</string>
     <string name="toolbar_mode_hidden">مخفي</string>
     <string name="toolbar_hiding_global">أخفِ أشرطة أدوات الحافظة والرموز التعبيرية أيضًا</string>
-    <string name="popup_order_and_hint_source">ترتيب مفاتيح النوافذ المنبثقة ومصدر التلميحات</string>
     <string name="landscape">أفقي</string>
     <string name="show_emoji_descriptions">أظهر وصف الرموز التعبيرية عند الضغط مطولاً</string>
     <string name="suggest_emojis">اقترح رموز التعبيرية</string>
@@ -448,7 +432,6 @@
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">الصف السفلي للحافظة مع مفتاح الإجراء</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">صف الرموز التعبيرية السفلي مع مفتاح الإجراء</string>
     <string name="custom_emoji_font">عيِّن خط رموز التعبيرية مخصّص من ملف</string>
-    <string name="number_row_in_symbols">أظهر صف الأرقام في عرض الرموز</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">المفاتيح الوظيفية (خِيبرو)</string>
     <string name="gesture_data_info">ما هذا؟</string>
     <string name="gesture_data_screen">جمع بيانات الإيماءات</string>
@@ -554,7 +537,6 @@
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">لوحة الاتجاهات</string>
     <string name="space_swipe_toggle_dpad_entry">بدّل لوحة الاتجاهات</string>
-    <string name="show_dpad_key">مفتاح D-pad</string>
     <string name="recent_emojis_cleared">مُحت الرموز التعبيرية الحديثة</string>
     <string name="prefs_enable_hardware_keyboard">دعم لوحات المفاتيح المادية</string>
     <string name="accent_shifted_icon">رمز «shift» مع علامة التشديد</string>

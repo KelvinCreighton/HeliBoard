@@ -112,7 +112,6 @@
     <string name="settings_category_miscellaneous">Diverse</string>
     <string name="split_spacer_scale">Distanță divizare</string>
     <string name="language_switch_key_switch_both">Comută ambele</string>
-    <string name="show_emoji_key">Tasta Emoji</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="settings_no_limit">Fără limită</string>
     <string name="add_to_personal_dictionary">Adaugă cuvinte în dicționarul personal</string>
@@ -138,9 +137,7 @@
     <string name="delete_swipe">Ștergere prin glisare</string>
     <string name="delete_swipe_summary">Efectuează o glisare de la tasta de ștergere pentru a selecta și a elimina simultan porțiuni mai mari de text</string>
     <string name="backup_restore_title">Copie de rezervă și restaurare</string>
-    <string name="popup_order">Selectează ordinea tastelor pop-up</string>
     <string name="number_row">Rând de numere</string>
-    <string name="number_row_summary">Se afișează întotdeauna rândul de numere</string>
     <string name="localized_number_row">Localizează rândul de numere</string>
     <string name="localized_number_row_summary">Preferă numerele localizate în detrimentul celor latine</string>
     <string name="show_hints">Se afișează indicii tastelor</string>
@@ -157,10 +154,6 @@
     <string name="prefs_force_incognito_mode_summary">Dezactivează învățarea cuvintelor noi</string>
     <string name="more_keys_strip_description">Mai multe taste</string>
     <string name="language_and_layouts_title">Limbi și aspecte</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Rând de numere</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Limbă (prioritate)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Aspect</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Simboluri</string>
     <string name="clipboard" tools:keep="@string/clipboard">Clipboard</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Șterge clipboardul</string>
     <string name="voice" tools:keep="@string/voice">Introducere vocală</string>
@@ -170,15 +163,12 @@
     <string name="right" tools:keep="@string/right">Dreapta</string>
     <string name="up" tools:keep="@string/up">Sus</string>
     <string name="down" tools:keep="@string/down">Jos</string>
-    <string name="show_popup_hints_summary">Afișează o sugestie dacă apăsarea lungă a unei taste funcționale deschide o fereastră pop-up</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Schimbă metoda de introducere cu tasta spațiu</string>
     <string name="prefs_narrow_key_gaps">Goluri înguste ale tastelor</string>
     <string name="load_gesture_library_message">Vei avea nevoie de biblioteca pentru „%s”. Bibliotecile incompatibile se pot bloca atunci când utilizezi tastarea prin gesturi.
 \n
 \nAtenție: încărcarea codului extern poate reprezenta un risc de securitate. Utilizează doar o bibliotecă dintr-o sursă în care ai încredere.</string>
     <string name="toolbar_keys">Selectează tastele barei de instrumente</string>
-    <string name="show_popup_hints">Afișează sugestii funcționale</string>
-    <string name="hint_source">Selectează sursa indicilor</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">Apăsarea lungă a tastei spațiu va solicita meniul de selectare a metodei de introducere</string>
     <string name="var_toolbar_direction_summary">Inversează direcția când este selectat un subtip de tastatură de la dreapta la stânga</string>
     <string name="var_toolbar_direction">Direcție variabilă a barei de instrumente</string>
@@ -320,13 +310,10 @@
     <string name="layout_number_row" tools:keep="@string/layout_number_row">Rând de numere</string>
     <string name="subtype_generic_phonetic">%s (Fonetic)</string>
     <string name="subtype_dru">Dargwa (Urakhi)</string>
-    <string name="key_code">Cod tastă</string>
-    <string name="long_press_code">Cod apăsare lungă</string>
     <string name="toast_msg_clipboard_copy">Conținut copiat</string>
     <string name="customize_icons">Personalizează pictogramele</string>
     <string name="prefs_key_emoji_max_sdk">Suprascrie versiunea Emoji</string>
     <string name="gesture_floating_preview_static">Previzualizare plutitoare</string>
-    <string name="customize_toolbar_key_codes">Personalizează codurile tastelor din bara de instrumente</string>
     <string name="suggest_clipboard_content">Sugerează conținut din clipboard</string>
     <string name="suggest_clipboard_content_summary">Afișează conținutul clipboardului copiat recent ca sugestie</string>
     <string name="page_end" tools:keep="@string/page_end">Sfârșitul paginii</string>
@@ -373,7 +360,6 @@
     <string name="summary_customize_background_image_landscape">Dacă nu este setat, se va folosi imaginea portret</string>
     <string name="get_layouts_message">Poți găsi și împărtăși aspecte în %s.</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Îmbinare fără spațiu</string>
-    <string name="customize_toolbar_key_code_reset_message">Ștergi cu adevărat toate codurile cheie personalizate?</string>
     <string name="gesture_fast_typing_cooldown">Timp de restabilire a tastării rapide</string>
     <string name="auto_correct_shortcuts">Comenzi rapide corectare automată</string>
     <string name="auto_correct_shortcuts_summary">Dacă este activat, comenzile rapide pot fi extinse prin corecție automată</string>
@@ -386,7 +372,6 @@
     <string name="prefs_emoji_font_scale">Scală font vizualizare emoji</string>
     <string name="label_bin" tools:keep="@string/label_bin">Coș</string>
     <string name="prefs_side_padding_scale">Scală umplutură laterală</string>
-    <string name="number_row_hints">Afișează indicii pe rândul cu numere</string>
     <string name="prefs_language_swipe_distance">Distanța de deplasare pentru comutarea limbii</string>
     <string name="get_colors_message">Poți găsi și împărtăși culori în %s.</string>
     <string name="discussion_section_link">secțiunea de discuții</string>
@@ -416,7 +401,6 @@
     <string name="suggest_emojis_summary">Utilizează dicționarul de emoji-uri în sugestiile normale</string>
     <string name="suggest_punctuation">Sugestii de punctuație</string>
     <string name="suggest_punctuation_summary">Afișează semnele de punctuație când nu sunt disponibile alte sugestii</string>
-    <string name="popup_order_and_hint_source">Ordinea tastelor pop-up și sursa de indicii</string>
     <string name="toolbar_mode">Mod bară de instrumente</string>
     <string name="toolbar_mode_expandable">Taste bară de instrumente și sugestii</string>
     <string name="toolbar_mode_toolbar_keys">Doar tastele barei de instrumente</string>

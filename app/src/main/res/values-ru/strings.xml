@@ -95,7 +95,6 @@
     <string name="user_dict_settings_all_languages">Для всех языков</string>
     <string name="user_dict_settings_more_languages">Другие языки…</string>
     <string name="number_row">Ряд с цифрами</string>
-    <string name="number_row_summary">Всегда показывать ряд с цифрами</string>
     <string name="show_hints">Показывать дополнительные символы</string>
     <string name="show_hints_summary">Показывать дополнительные символы для ввода долгим нажатием</string>
     <string name="prefs_narrow_key_gaps">Увеличенные клавиши</string>
@@ -116,7 +115,6 @@
     <string name="more_keys_strip_description">Больше клавиш</string>
     <string name="incognito">Режим инкогнито</string>
     <string name="prefs_force_incognito_mode_summary">Отключить запоминание новых слов</string>
-    <string name="show_emoji_key">Клавиша эмодзи</string>
     <string name="settings_category_clipboard_history">История буфера обмена</string>
     <string name="enable_clipboard_history">Включить журнал буфера обмена</string>
     <string name="spell_checker_service_name">Проверка правописания HeliBoard</string>
@@ -187,7 +185,6 @@
     <string name="main_colors">Показывать только основные цвета</string>
     <string name="voice" tools:keep="@string/voice">Голосовой ввод</string>
     <string name="theme_name_dynamic" tools:keep="@string/theme_name_dynamic">Динамические цвета</string>
-    <string name="show_popup_hints">Показать функциональные подсказки</string>
     <string name="message_add_custom_layout">Выберите файл в поддерживаемом формате. Информация о форматах доступна %s.</string>
     <string name="subtype_generic_sebeolsik_390">%s (Себольсик 390)</string>
     <string name="add_to_personal_dictionary_summary">Использовать личный словарь устройства для хранения изученных слов</string>
@@ -195,7 +192,6 @@
     <string name="theme_name_chocolate" tools:keep="@string/theme_name_chocolate">Шоколад</string>
     <string name="theme_name_cloudy" tools:keep="@string/theme_name_cloudy">Облачная</string>
     <string name="day_or_night_day">День</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Язык (приоритет)</string>
     <string name="add_to_personal_dictionary">Добавить слова в личный словарь</string>
     <string name="customize_background_image">Установить фоновое изображение</string>
     <string name="edit_layout">Нажмите, чтобы отредактировать базовую раскладку</string>
@@ -215,14 +211,10 @@
     <string name="replace_dictionary">Заменить словарь</string>
     <string name="clipboard" tools:keep="@string/clipboard">Буфер обмена</string>
     <string name="theme_name_indigo" tools:keep="@string/theme_name_indigo">Индиго</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Ряд с цифрами</string>
-    <string name="popup_order">Выберите порядок всплывающих клавиш</string>
-    <string name="hint_source">Выберите источник подсказки</string>
     <string name="button_select_language">Выберите язык</string>
     <string name="day_or_night_image">Установить изображение для дневного или ночного режима?</string>
     <string name="toolbar_keys">Выбрать клавиши панели инструментов</string>
     <string name="theme_name_ocean" tools:keep="@string/theme_name_ocean">Океан</string>
-    <string name="show_popup_hints_summary">Показывать подсказку, если долгое нажатие на функциональную клавишу открывает всплывающее окно</string>
     <string name="theme_name_sand" tools:keep="@string/theme_name_sand">Песок</string>
     <string name="select_word" tools:keep="@string/select_word">Выбрать слово</string>
     <string name="all_colors">Показывать все цвета</string>
@@ -230,7 +222,6 @@
     <string name="dictionary_settings_category">Словари</string>
     <string name="button_title_add_custom_layout">Добавить собственную раскладку</string>
     <string name="setup_step3_action">Настройка клавиатуры</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Символы</string>
     <string name="add_new_dictionary_title">Добавить словарь из файла</string>
     <string name="theme_name_brown" tools:keep="@string/theme_name_brown">Коричневый</string>
     <string name="theme_name_violette" tools:keep="@string/theme_name_violette">Фиалка</string>
@@ -250,7 +241,6 @@
     <string name="show_popup_keys_title">Показывать больше символов с диакритическими знаками в всплывающем окне</string>
     <string name="one_handed" tools:keep="@string/one_handed">Режим одной руки</string>
     <string name="save_log">Сохранить журнал</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Раскладка</string>
     <string name="more_autocorrect_summary">Автоматически исправлять даже если поле ввода не требует этого</string>
     <string name="theme_name_holo_white" tools:keep="@string/theme_name_holo_white">Holo (белая)</string>
     <string name="language_switch_key_switch_both">Смена обоих</string>
@@ -356,9 +346,6 @@
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Голосовой ввод отключён</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Показать / скрыть панель инструментов</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Соединитель нулевой ширины</string>
-    <string name="customize_toolbar_key_codes">Настроить коды клавиш панели инструментов</string>
-    <string name="key_code">Код клавиши</string>
-    <string name="long_press_code">Код долгого нажатия</string>
     <string name="customize_icons">Настроить значки</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Разъединитель нулевой ширины</string>
     <string name="label_stop_onehanded_mode_key" tools:keep="@string/label_stop_onehanded_mode_key">Выход из режима работы одной рукой</string>
@@ -372,11 +359,9 @@
     <string name="prefs_emoji_font_scale">Масштаб шрифта отображения эмодзи</string>
     <string name="prefs_side_padding_scale">Масштаб боковых отступов</string>
     <string name="auto_correct_shortcuts_summary">Если включено, автоисправление заменит сокращения на полные слова</string>
-    <string name="customize_toolbar_key_code_reset_message">Вы действительно хотите удалить все настроенные коды клавиш?</string>
     <string name="prefs_key_emoji_max_sdk">Переопределить версию эмодзи</string>
     <string name="summary_customize_background_image_landscape">Если не установлено, будет использоваться портретное изображение</string>
     <string name="customize_background_image_landscape">Установить фоновое изображение (альбомный режим)</string>
-    <string name="number_row_hints">Показывать подсказки в ряду с цифрами</string>
     <string name="prefs_language_swipe_distance">Дистанция смахивания для смены языка</string>
     <string name="split" tools:keep="@string/split">Разделение клавиатуры</string>
     <string name="custom_subtype">Пользовательский подтип</string>
@@ -419,7 +404,6 @@
     <string name="toolbar_mode_suggestion_strip">Только подсказки</string>
     <string name="toolbar_mode_hidden">Скрыть</string>
     <string name="toolbar_hiding_global">Скрыть панели инструментов буфера обмена и эмодзи</string>
-    <string name="popup_order_and_hint_source">Порядок всплывающих клавиш и источник подсказок</string>
     <string name="landscape">Альбомный режим</string>
     <string name="show_emoji_descriptions">Показывать описание эмодзи при долгом нажатии</string>
     <string name="suggest_emojis">Предлагать эмодзи</string>
@@ -438,7 +422,6 @@
     <string name="subtype_mhr">Луговомарийский (Лугововосточный марийский)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Строка эмодзи внизу с клавишей действия</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Строка буфера обмена внизу с клавишей действия</string>
-    <string name="number_row_in_symbols">Показывать ряд с цифрами в режиме символов</string>
     <string name="custom_emoji_font">Установить пользовательский шрифт для эмодзи из файла</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Функциональные клавиши (Кипро)</string>
     <string name="emoji_search_title">Поиск эмодзи</string>
@@ -545,7 +528,6 @@
     <string name="subtype_tok">Токи пона</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="space_swipe_toggle_dpad_entry">Переключить D-pad</string>
-    <string name="show_dpad_key">Клавиша D-pad</string>
     <string name="recent_emojis_cleared">Недавние эмодзи очищены</string>
     <string name="prefs_enable_hardware_keyboard">Поддержка аппаратной клавиатуры</string>
     <string name="accent_shifted_icon">Акцентный цвет значка Shift</string>

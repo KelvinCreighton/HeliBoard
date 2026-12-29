@@ -118,9 +118,7 @@ class KeyboardParser(
     }
 
     private fun getNumberRowKeys(numberRow: List<KeyData>): MutableList<KeyData> {
-        val newLabelFlags = defaultLabelFlags or
-                if (Settings.getValues().mShowNumberRowHints) 0 else Key.LABEL_FLAGS_DISABLE_HINT_LABEL
-        return numberRow.mapTo(mutableListOf()) { it.copy(newLabelFlags = newLabelFlags) }
+        return numberRow.mapTo(mutableListOf()) { it.copy(newLabelFlags = defaultLabelFlags) }
     }
 
     /** same as [LayoutDesign.withNumberRow], but for the keys of the current shift state */
@@ -143,6 +141,22 @@ class KeyboardParser(
         }
     }
 
+    /** The settings for the number row are for all its digits, also if the row was changed. A key that has something else for shift isn't a digit here. */
+    private fun applyNumberRowSettings(baseKeys: MutableList<MutableList<KeyData>>) {
+        if (!params.mId.element.isAlphaOrSymbol) return
+        fun digit(key: KeyData) = key.label.takeIf { it.isNotEmpty() && it.codePointCount(0, it.length) == 1 }
+            ?.let { Character.digit(it.codePointAt(0), 10) } ?: -1
+        val row = baseKeys.firstOrNull { row -> row.map { digit(it) }.filter { it >= 0 }.distinct().size >= 5 } ?: return
+        val shifted = if (!shiftNumberRow || !params.mId.element.isAlphabetShiftedManually) emptyMap()
+            else parseNumberRow(false).map { digit(it) }.zip(parseNumberRow(true)).toMap()
+        row.indices.forEach { i ->
+            val digit = digit(row[i])
+            if (digit < 0) return@forEach
+            val key = shifted[digit]?.let { row[i].copy(newLabel = it.label, newCode = it.code, newPopup = it.popup) } ?: row[i]
+            row[i] = getNumberRowKeys(listOf(key)).single()
+        }
+    }
+
     /** the layout has all keys at their place, so nothing is added or moved, except the number row */
     private fun createWholeKeyboardRows(baseKeys: MutableList<MutableList<KeyData>>, design: LayoutDesign.NumberRowInfo): ArrayList<ArrayList<KeyParams>> {
         // The long press keys of the layout are those the user chose, so they are always used. They stand for the numbers
@@ -154,7 +168,10 @@ class KeyboardParser(
             else if (order === params.mPopupKeyOrder) order.add(POPUP_KEYS_LAYOUT)
         }
         baseKeys.removeAll { it.isEmpty() }
-        if (baseKeys.size == design.rowCount) changeNumberRow(baseKeys, design)
+        if (baseKeys.size == design.rowCount) {
+            changeNumberRow(baseKeys, design)
+            applyNumberRowSettings(baseKeys)
+        }
         if (!params.mAllowRedundantPopupKeys)
             params.baseKeys = baseKeys.flatMap { row -> row.map { it.toKeyParams(params) } }
         val keys = baseKeys.map { row -> row.map { 
@@ -385,9 +402,13 @@ class KeyboardParser(
         }
     }
 
-    private fun parseNumberRow(): MutableList<KeyData> {
+    /** whether numbers change to symbols with shift */
+    var shiftNumberRow = Settings.getValues().mNumberRowShiftSymbols
+
+    /** without a number row its keys are only used as long press keys, they stay numbers */
+    private fun parseNumberRow(withShift: Boolean = shiftNumberRow && params.mId.numberRowEnabled): MutableList<KeyData> {
         val id = params.mId
-        if (!id.element.isAlphabetShiftedManually || Settings.getValues().mNumberRowShiftSymbols)
+        if (!id.element.isAlphabetShiftedManually || withShift)
             return LayoutParser.parseLayout(LayoutType.NUMBER_ROW, params, context).first()
         // shift should not affect the number row, so parse it as if the keyboard was not shifted
         params.mId = id.copy(element = KeyboardElement.ALPHABET).apply { editorInfo = id.editorInfo }

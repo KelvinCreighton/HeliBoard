@@ -103,13 +103,11 @@
     <string name="delete_swipe">Verwijderen met veegbeweging</string>
     <string name="enable_clipboard_history">Klembordgeschiedenis inschakelen</string>
     <string name="more_keys_strip_description">Meer toetsen</string>
-    <string name="number_row_summary">Cijferregel altijd weergeven</string>
     <string name="delete_swipe_summary">Veeg vanaf de delete-toets om grotere stukken tekst in één keer te selecteren en verwijderen</string>
     <string name="spell_checker_service_name">HeliBoard-spellingcontrole</string>
     <string name="android_spell_checker_settings">HeliBoard-spellingcontrole-instellingen</string>
     <string name="number_row">Cijferregel</string>
     <string name="incognito">Incognito-modus afdwingen</string>
-    <string name="show_emoji_key">Emojitoets</string>
     <string name="settings_category_correction">Correcties</string>
     <string name="settings_category_suggestions">Suggesties</string>
     <string name="abbreviation_unit_minutes">%s min</string>
@@ -182,10 +180,6 @@
     <string name="language_and_layouts_title">Talen &amp; lay-outs</string>
     <string name="localized_number_row">Aangepaste Cijferregel</string>
     <string name="localized_number_row_summary">Voorkeur voor regionale cijfers i.p.v. latijns</string>
-    <string name="hint_source">Bron voor hints kiezen</string>
-    <string name="show_popup_hints_summary">Toon hint als het lang indrukken van een functionele toets een pop-up opent</string>
-    <string name="popup_order">Volgorde pop-up toets kiezen</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Cijferregel</string>
     <string name="prefs_bottom_padding_scale">Bodemafstand schaal</string>
     <string name="delete_layout">Aangepaste lay-out %s verwijderen?</string>
     <string name="layout_symbols_arabic" tools:keep="@string/layout_symbols_arabic">Symbolen (Arabisch)</string>
@@ -208,9 +202,6 @@
     <string name="user_dict_word_already_present">Dit woord is al aanwezig in het gebruikerswoordenboek van %s. Typ er nog een.</string>
     <string name="user_dict_add_word_button">Woord toevoegen</string>
     <string name="switch_language">Taal wisselen</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Taal (prioriteit)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Lay-out</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symbolen</string>
     <string name="clipboard" tools:keep="@string/clipboard">Klembord</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Klembord wissen</string>
     <string name="select_word" tools:keep="@string/select_word">Woord selecteren</string>
@@ -299,7 +290,6 @@
     <string name="no_dictionary_message">Zonder woordenboek krijg je alleen suggesties voor tekst die eerder is ingevoerd.&lt;br&gt;
 \nJe kunt woordenboeken %1$s downloaden, of een woordenboek voor \"%2$s\" %3$s direct downloaden.</string>
     <string name="show_popup_keys_normal">Varianten gedefinieerd in toetsenbordtalen weergeven</string>
-    <string name="show_popup_hints">Functionele hints weergeven</string>
     <string name="restore_error">Fout bij terugzetten van de back-up: %s</string>
     <string name="add_dictionary">Selecteer een woordenboek om toe te voegen. Woordenboeken in .dict-indeling kunnen %s worden gedownload.</string>
     <string name="theme_colors_night">Kleuren (nacht)</string>
@@ -360,13 +350,10 @@
     <string name="label_space_key_for_number_layout" tools:keep="@string/label_space_key_for_number_layout">Space (nummer-lay-out)</string>
     <string name="label_stop_onehanded_mode_key" tools:keep="@string/label_stop_onehanded_mode_key">Bediening met één hand stoppen</string>
     <string name="label_resize_onehanded_key" tools:keep="@string/label_resize_onehanded_key">Bediening met één hand schalen</string>
-    <string name="key_code">Toetscode</string>
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Spraakinvoer uitgeschakeld</string>
     <string name="label_toolbar_key" tools:keep="@string/label_toolbar_key">Werkbalk weergeven/verbergen</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Verbindingsstuk met breedte nul</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Niet-verbindingsstuk met breedte nul</string>
-    <string name="customize_toolbar_key_codes">Werkbalktoetscodes aanpassen</string>
-    <string name="long_press_code">Code voor lang drukken</string>
     <string name="customize_icons">Pictogrammen aanpassen</string>
     <string name="label_shift_key_shifted" tools:keep="@string/label_shift_key_shifted">Shift (ingedrukt)</string>
     <string name="label_switch_onehanded_key" tools:keep="@string/label_switch_onehanded_key">Bediening met één hand wisselen</string>
@@ -381,11 +368,9 @@
     <string name="custom_font">Aangepast lettertype instellen vanuit bestand</string>
     <string name="customize_background_image_landscape">Achtergrondafbeelding instellen (liggend)</string>
     <string name="summary_customize_background_image_landscape">Als deze niet is ingesteld, wordt de staande afbeelding gebruikt</string>
-    <string name="customize_toolbar_key_code_reset_message">Alle aangepaste toetscodes wissen?</string>
     <string name="prefs_font_scale">Schaal van toetsenbordlettertype</string>
     <string name="prefs_emoji_font_scale">Schaal van Emoji-weergave</string>
     <string name="prefs_side_padding_scale">Schaal van vulling zijkanten</string>
-    <string name="number_row_hints">Hints weergeven bij cijferregel</string>
     <string name="prefs_language_swipe_distance">Veegafstand voor taal wisselen</string>
     <string name="split" tools:keep="@string/split">Gesplitst toetsenbord</string>
     <string name="delete_confirmation">%s echt verwijderen?</string>
@@ -428,7 +413,6 @@
     <string name="toolbar_mode_suggestion_strip">Alleen suggesties</string>
     <string name="toolbar_mode_hidden">Verborgen</string>
     <string name="toolbar_hiding_global">Klembord- en emoji-werkbalken ook verbergen</string>
-    <string name="popup_order_and_hint_source">Popup toetsvolgorde en bron van hints</string>
     <string name="landscape">Liggend</string>
     <string name="show_emoji_descriptions">Toon emoji-beschrijving bij lang indrukken</string>
     <string name="suggest_emojis">Emoji\'s voorstellen</string>
@@ -448,7 +432,6 @@
     <string name="emoji_dictionary_required">Voor deze functie is een emoji-woordenboek vereist. Download woordenboeken in .dict formaat %s.</string>
     <string name="clipboard_history_pinned_first">Vastgezette items bovenaan tonen</string>
     <string name="timestamp_description">Je kunt de tijdstempeltoets toevoegen met behulp van een aangepaste lay-out met toets \'tijdstempel\', of toetscode -10043</string>
-    <string name="number_row_in_symbols">Getallenrij tonen in symbolenweergave</string>
     <string name="save_subtype_per_app">Taal onthouden per app</string>
     <string name="prefs_bottom_row_scale">Schaal onderste regel</string>
     <string name="custom_emoji_font">Aangepast emoji-lettertype instellen vanuit bestand</string>
@@ -555,7 +538,6 @@
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="space_swipe_toggle_dpad_entry">D-pad omschakelen</string>
     <string name="recent_emojis_cleared">Recente emoji\'s gewist</string>
-    <string name="show_dpad_key">D-pad sneltoets</string>
     <string name="prefs_enable_hardware_keyboard">Ondersteuning voor fysiek toetsenbord</string>
     <string name="accent_shifted_icon">Geaccentueerd Shift-pictogram</string>
     <string name="delete_swipe_letters">Letters</string>

@@ -127,7 +127,6 @@
     <string name="switch_language">Perjungti kalbą</string>
     <string name="language_switch_key_switch_both">Perjungti abu</string>
     <string name="language_switch_key_behavior">Kalbos perjungimo elgsena</string>
-    <string name="show_emoji_key">Jaustukų mygtukas</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="settings_no_limit">Be limito</string>
     <string name="use_apps_dict">Ieškoti pavadinimų</string>
@@ -198,21 +197,12 @@
     <string name="more_keys_strip_description">Daugiau klavišų</string>
     <string name="language_and_layouts_title">Kalbos ir išdėstymai</string>
     <string name="number_row">Skaičių eilė</string>
-    <string name="number_row_summary">Visada rodyti skaičių eilę</string>
     <string name="localized_number_row">Pritaikyti skaičių eilę</string>
     <string name="localized_number_row_summary">Pirmenybę teikti pritaikytiem skaičiam</string>
-    <string name="number_row_hints">Skaičių eilėje rodyti patarimus</string>
     <string name="save_subtype_per_app">Prisiminti kalbą programoje</string>
     <string name="show_hints">Rodyti klavišų patarimus</string>
     <string name="show_hints_summary">Rodyti ilgo paspaudimo patarimus</string>
-    <string name="popup_order_and_hint_source">Iššokančio lango klavišų eilė ir patarimų šaltinis</string>
-    <string name="hint_source">Pasirinkti patarimų šaltinį</string>
-    <string name="popup_order">Pasirinkti iššokančio lango klavišų eilę</string>
     <string name="show_tld_popup_keys">Rodyti TLD iššokančius klavišus</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Skaičių eilė</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Kalba (eiliškumas)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Išdėstymas</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Simboliai</string>
     <string name="toolbar_mode">Įrankių juostos režimas</string>
     <string name="toolbar_mode_expandable">Įrankių juostos klavišai ir pasiūlymai</string>
     <string name="toolbar_mode_toolbar_keys">Tik įrankių juostos mygtukai</string>
@@ -298,8 +288,6 @@
     <string name="layout_number_row_basic" tools:keep="@string/layout_number_row_basic">Skaičių eilė (pagrindinis) \\</string>
     <string name="show_tld_popup_keys_summary">Rašant URL arba el. paštą pakeisti kablelio klavišo iššokantį langą su aukščiausio lygio domenu</string>
     <string name="quick_pin_toolbar_keys_summary">Bus išjungti kiti(neprisegti) įrankių juostos mygtukai ilgo paspaudimo veiksmai</string>
-    <string name="show_popup_hints">Rodyti funkcinius patarimus</string>
-    <string name="show_popup_hints_summary">Rodyti patarimus jei ilgas paspaudimas iškviečia kitus veiksmus</string>
     <string name="remove_redundant_popups">Pašalinti pasikartojančius iššokančius langus</string>
     <string name="remove_redundant_popups_summary">Paslėpti iššokančius mygtukus kurie jau yra</string>
     <string name="prefs_long_press_symbol_for_numpad">Skaičių įvesčiai ilgai paspausti simbolių mygtuką</string>
@@ -420,12 +408,8 @@
     <string name="space_swipe_toggle_numpad_entry">Perjungti skaičių įvedimą</string>
     <string name="space_swipe_hide_keyboard_entry">Slėpti klaviatūrą</string>
     <string name="var_toolbar_direction">Pasirinktinė įrankių juostos kryptis</string>
-    <string name="customize_toolbar_key_codes">Derinti įrankių juostos kodus</string>
     <string name="var_toolbar_direction_summary">Pakeisti kryptį kai pasirenkama klaviatūra iš dešinės į kairę</string>
     <string name="prefs_language_swipe_distance">Kalbos perjungimo perbraukimo ilgis</string>
-    <string name="customize_toolbar_key_code_reset_message">Tikrai pašalinti visus pasirinktinius klavišų kodus?</string>
-    <string name="key_code">Klavišų kodai</string>
-    <string name="long_press_code">Ilgo paspaudimo kodas</string>
     <string name="auto_show_toolbar">Automatiškai rodyti įrankių juostą</string>
     <string name="auto_show_toolbar_summary">Rodyti įrankių juostą jei pradedamas rašyti tekstas ar tekstas pasirenkamas</string>
     <string name="auto_hide_toolbar">Automatiškai slėpti įrankių juostą</string>

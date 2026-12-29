@@ -33,6 +33,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -78,6 +79,11 @@ private val alphabet = listOf(KeyboardElement.ALPHABET, KeyboardElement.ALPHABET
 @RunWith(RobolectricTestRunner::class)
 @Config(shadows = [ShadowInputMethodManager2::class, ShadowProximityInfo::class])
 class DesignerCaptureTest : DesignerTestBase() {
+    @AfterTest fun resetSettings() = prefs.edit {
+        listOf(Settings.PREF_SHOW_NUMBER_ROW, Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS,
+            Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY, Settings.PREF_SHOW_EMOJI_KEY).forEach { remove(it) }
+    }
+
     private fun compare(tag: String, layout: String) {
         val original = subtype(tag, layout)
         var current = original
@@ -114,6 +120,11 @@ class DesignerCaptureTest : DesignerTestBase() {
     @Test fun englishNoNumberRow() { prefs.edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, false) }; compare("en-US", "qwerty") }
     @Test fun englishLanguageAndEmojiKey() {
         prefs.edit { putBoolean(Settings.PREF_SHOW_LANGUAGE_SWITCH_KEY, true); putBoolean(Settings.PREF_SHOW_EMOJI_KEY, true) }
+        compare("en-US", "qwerty")
+    }
+    @Test fun englishShiftSymbols() { prefs.edit { putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, true) }; compare("en-US", "qwerty") }
+    @Test fun englishNoNumberRowShiftSymbols() {
+        prefs.edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, false); putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, true) }
         compare("en-US", "qwerty")
     }
     @Test fun german() = compare("de", "qwertz+")
@@ -389,55 +400,117 @@ class DesignerEditTest : DesignerTestBase() {
         assertEquals(rows.size, build(s, page.element).real().map { it.y }.distinct().size)
     }
 
-    @Test fun numberRowSettingWorksWithDesign() {
+    private fun shiftSymbols(on: Boolean) = prefs.edit { putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, on) }
+    private fun saveAsIs(s: InputMethodSubtype, page: DesignPage) = DesignStore.save(ime, s, page, DesignStore.load(ime, s, page))
+
+    @Test fun numberRowIsARowLikeOthers() {
+        val german = subtype("de", "qwertz+")
+        var s = subtype("en-US", "qwerty")
+        build(s, KeyboardElement.ALPHABET)
+        val all = DesignStore.load(ime, s, DesignPage.LETTERS)
+        assertEquals(digits, all.first().map { it.action?.text })
+        // removing it changes only this keyboard
+        s = DesignStore.save(ime, s, DesignPage.LETTERS, LayoutDesign.removeRow(all, 0))
+        assertTrue(isShown())
+        checkNumberRow(s, DesignPage.LETTERS, false)
+        assertTrue(!DesignStore.hasNumberRow(ime, s))
+        assertTrue(DesignStore.hasNumberRow(ime, german))
+        checkNumberRow(german, DesignPage.LETTERS, true)
+        checkNumberRow(s, DesignPage.SYMBOLS, true)
+        checkNumberRow(s, DesignPage.MORE_SYMBOLS, true)
+        // and back, also at another place
+        val usual = DesignStore.usualNumberRow(ime, s, DesignPage.LETTERS)
+        s = DesignStore.save(ime, s, DesignPage.LETTERS, listOf(usual) + DesignStore.load(ime, s, DesignPage.LETTERS))
+        checkNumberRow(s, DesignPage.LETTERS, true)
+        s = DesignStore.save(ime, s, DesignPage.LETTERS, all.drop(1).toMutableList().apply { add(1, all.first()) })
+        assertEquals("q", s.labels().first())
+        assertEquals(digits, s.labels().drop(10).take(10))
+        assertTrue(DesignStore.hasNumberRow(ime, s))
+    }
+
+    @Test fun designsDontFollowTheOldSetting() {
         listOf(false, true).forEach { atStart ->
             showNumberRow(atStart)
             var s = subtype("en-US", "qwerty")
-            DesignPage.standard.forEach { page ->
-                build(s, page.element) // loads the settings
-                val rows = DesignStore.load(ime, s, page)
-                s = DesignStore.save(ime, s, page, LayoutDesign.change(rows, Position(rows.lastIndex, 0)) { it.copy(width = 0.12f) })
-            }
-            assertEquals(atStart, isShown())
-            listOf(!atStart, atStart, !atStart).forEach { show ->
-                showNumberRow(show)
-                checkNumberRow(s, DesignPage.LETTERS, show)
-                checkNumberRow(s, DesignPage.SYMBOLS, true) // there is a setting to always have it there
-                checkNumberRow(s, DesignPage.MORE_SYMBOLS, show)
-                val q = build(s, KeyboardElement.ALPHABET).real().first { it.label == "q" }
-                if (!show) assertTrue(q.popupKeys!!.any { it.mLabel == "1" } && q.hintLabel == "1", q.describe())
-            }
+            DesignPage.standard.forEach { page -> build(s, page.element); s = saveAsIs(s, page) }
+            val before = DesignPage.standard.map { s.labels(it.element) }
+            showNumberRow(!atStart)
+            assertEquals(before, DesignPage.standard.map { s.labels(it.element) })
+            assertEquals(!atStart, isShown())
+            DesignPage.standard.forEach { s = DesignStore.reset(ime, s, it) }
         }
     }
 
-    @Test fun numberRowInDesignerChangesSetting() {
+    @Test fun shiftSymbolsWorkWithDesign() {
+        val symbols = "!@#$%^&*()".map { it.toString() }
+        val shifted = listOf(KeyboardElement.ALPHABET_MANUAL_SHIFTED, KeyboardElement.ALPHABET_SHIFT_LOCKED)
+        val original = subtype("en-US", "qwerty")
+        listOf(false, true).forEach { atStart ->
+            shiftSymbols(atStart)
+            build(original, KeyboardElement.ALPHABET)
+            var s = saveAsIs(original, DesignPage.LETTERS)
+            listOf(!atStart, atStart).forEach { on ->
+                shiftSymbols(on)
+                shifted.forEach { assertEquals(if (on) symbols else digits, s.labels(it).take(10), "$it") }
+                assertEquals(digits, s.labels(KeyboardElement.ALPHABET_AUTOMATIC_SHIFTED).take(10))
+            }
+            // the row was changed: 1 has something else for shift, 2 and 3 are swapped, 0 is another key
+            val rows = DesignStore.load(ime, s, DesignPage.LETTERS)
+            val top = rows.first().toMutableList()
+            top[0] = top[0].copy(shifted = KeyAction("¡"))
+            top[1] = rows.first()[2]; top[2] = rows.first()[1]
+            top[9] = top[9].withAction(KeyAction("€"))
+            s = DesignStore.save(ime, s, DesignPage.LETTERS, listOf<List<DesignKey>>(top) + rows.drop(1))
+            shiftSymbols(true)
+            shifted.forEach { assertEquals(listOf("¡", "#", "@", "$"), s.labels(it).take(4)); assertEquals("€", s.labels(it)[9]) }
+            shiftSymbols(false)
+            shifted.forEach { assertEquals(listOf("¡", "3", "2", "4"), s.labels(it).take(4)) }
+            DesignStore.reset(ime, s, DesignPage.LETTERS)
+        }
+        shiftSymbols(false)
+    }
+
+    /** hold 1 for !, also in designs where the number row was not changed */
+    @Test fun holdNumbersForSymbols() {
+        val symbols = "!@#$%^&*()".map { it.toString() }
+        val original = subtype("en-US", "qwerty")
+        fun check(s: InputMethodSubtype) = build(s, KeyboardElement.ALPHABET).real().take(10).let { keys ->
+            assertEquals(digits, keys.map { it.label })
+            assertEquals(symbols, keys.map { it.hintLabel })
+            assertEquals(symbols, keys.map { it.popupKeys!!.first().mLabel })
+            assertTrue(keys.first().popupKeys!!.map { it.mLabel }.containsAll(listOf("¹", "½")))
+        }
+        check(original)
+        assertEquals(symbols, DesignStore.load(ime, original, DesignPage.LETTERS).first().map { it.popups.first() })
+        // saved before the symbols were there
+        val s = saveAsIs(original, DesignPage.LETTERS)
+        val old = DesignStore.load(ime, s, DesignPage.LETTERS).mapIndexed { i, row -> if (i > 0) row else row.map { it.copy(popups = it.popups.drop(1)) } }
+        val file = LayoutUtilsCustom.getLayoutFiles(LayoutType.MAIN, ime).single()
+        file.writeText(LayoutDesign.write(old, "qwerty", LayoutDesign.NumberRowMode.USUAL))
+        check(s)
+        // changed by the user: stays
+        file.writeText(LayoutDesign.write(old, "qwerty", LayoutDesign.NumberRowMode.OWN))
+        assertEquals("¹", build(s, KeyboardElement.ALPHABET).real().first().popupKeys!!.first().mLabel)
+    }
+
+    /** made by versions where the number row was switched by a setting: nothing changes for them */
+    @Test fun numberRowOfMarkedDesigns() {
+        val s = DesignStore.save(ime, subtype("en-US", "qwerty"), DesignPage.LETTERS, DesignStore.load(ime, subtype("en-US", "qwerty"), DesignPage.LETTERS))
+        val rows = DesignStore.load(ime, s, DesignPage.LETTERS)
+        val file = LayoutUtilsCustom.getLayoutFiles(LayoutType.MAIN, ime).single()
+        listOf(LayoutDesign.NumberRowMode.STANDARD, LayoutDesign.NumberRowMode.CUSTOM).forEach { mode ->
+            listOf(rows, rows.drop(1)).forEach { saved ->
+                file.writeText(LayoutDesign.write(saved, "qwerty", mode))
+                listOf(false, true).forEach { show ->
+                    showNumberRow(show)
+                    checkNumberRow(s, DesignPage.LETTERS, show)
+                    assertEquals(show, DesignStore.hasNumberRow(ime, s))
+                }
+            }
+        }
+        // after saving it's a row like others
+        assertEquals(s, saveAsIs(s, DesignPage.LETTERS))
         showNumberRow(false)
-        var s = subtype("en-US", "qwerty")
-        build(s, KeyboardElement.ALPHABET)
-        val without = DesignStore.load(ime, s, DesignPage.LETTERS)
-        val with = LayoutDesign.withNumberRow(without, LayoutDesign.NumberRowChange.Add, { DesignStore.usualNumberRow(ime, s, DesignPage.LETTERS) }, true)
-        s = DesignStore.save(ime, s, DesignPage.LETTERS, with)
-        assertTrue(isShown())
-        checkNumberRow(s, DesignPage.LETTERS, true)
-        assertEquals(with, DesignStore.load(ime, s, DesignPage.LETTERS))
-        // the settings for the number row are used too
-        prefs.edit { putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, true) }
-        assertEquals("!", s.labels(KeyboardElement.ALPHABET_MANUAL_SHIFTED).first())
-        prefs.edit { putBoolean(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS, false) }
-        assertEquals("1", s.labels(KeyboardElement.ALPHABET_MANUAL_SHIFTED).first())
-        // changed by the user: stays like that when switched off and on
-        val changed = LayoutDesign.change(DesignStore.load(ime, s, DesignPage.LETTERS), Position(0, 0)) { it.withAction(KeyAction("€")) }
-        s = DesignStore.save(ime, s, DesignPage.LETTERS, changed)
-        assertTrue(isShown())
-        showNumberRow(false)
-        assertEquals("q", s.labels().first())
-        showNumberRow(true)
-        assertEquals("€", s.labels().first())
-        // removed in the designer
-        s = DesignStore.save(ime, s, DesignPage.LETTERS, LayoutDesign.removeRow(changed, 0))
-        assertTrue(!isShown())
-        assertEquals("q", s.labels().first())
-        showNumberRow(true)
         checkNumberRow(s, DesignPage.LETTERS, true)
     }
 

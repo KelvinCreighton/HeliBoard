@@ -106,7 +106,6 @@
     <string name="enable_clipboard_history_summary">Ha le van tiltva, a vágólapbillentyű beilleszti a vágólap tartalmát, ha van</string>
     <string name="clipboard_history_retention_time">Előzmények megőrzésének ideje</string>
     <string name="prefs_keyboard_height_scale">Billentyűzet magassága</string>
-    <string name="number_row_summary">A számsor mindig jelenjen meg</string>
     <string name="show_hints">Billentyűtippek megjelenítése</string>
     <string name="show_hints_summary">Nyomva tartási tippek megjelenítése</string>
     <string name="prefs_long_press_keyboard_to_change_lang_summary">A szóközbillentyű nyomva tartásával a beviteli mód kiválasztási menüje jelenik meg</string>
@@ -114,7 +113,6 @@
     <string name="day_night_mode">Automatikus nappali/éjszakai mód</string>
     <string name="spell_checker_service_name">HeliBoard helyesírás-ellenőrző</string>
     <string name="delete_swipe">Törlés csúsztatással</string>
-    <string name="show_emoji_key">Emodzsibillentyű</string>
     <string name="incognito">Inkognitómód kényszerítése</string>
     <string name="prefs_force_incognito_mode_summary">Új szavak tanulásának letiltása</string>
     <string name="more_keys_strip_description">Több billentyű</string>
@@ -153,11 +151,6 @@
     <string name="show_popup_keys_normal">Billentyűzetnyelvben megadott változatok megjelenítése</string>
     <string name="url_detection_title">Webcímfelismerés</string>
     <string name="show_popup_keys_all">Minden elérhető változat hozzáadása</string>
-    <string name="popup_order">Felugró billentyű sorrendjének kiválasztása</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Számsor</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Nyelv (elsőbbség)</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Elrendezés</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Szimbólumok</string>
     <string name="toolbar_keys">Eszköztárbillentyűk kiválasztása</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Vágólap ürítése</string>
     <string name="voice" tools:keep="@string/voice">Hangbevitel</string>
@@ -168,11 +161,9 @@
     <string name="prefs_bottom_padding_scale">Alsó margó mérete</string>
     <string name="full_left" tools:keep="@string/full_left">Teljesen balra</string>
     <string name="up" tools:keep="@string/up">Felfelé</string>
-    <string name="show_popup_hints_summary">Tippek megjelenítése, ha egy funkcióbillentyű hosszan tartó megnyomása felugró ablakot nyit meg</string>
     <string name="prefs_narrow_key_gaps">Keskeny billentyűhézagok</string>
     <string name="localized_number_row">Helyi számsor</string>
     <string name="localized_number_row_summary">A latin számok helyett a helyi számok előnyben részesítése</string>
-    <string name="hint_source">Tipp forrásának kiválasztása</string>
     <string name="one_handed" tools:keep="@string/one_handed">Egykezes mód</string>
     <string name="down" tools:keep="@string/down">Lefelé</string>
     <string name="theme_name_darker" tools:keep="@string/theme_name_darker">Sötétebb</string>
@@ -213,7 +204,6 @@
     <string name="select_word" tools:keep="@string/select_word">Szó kiválasztása</string>
     <string name="undo" tools:keep="@string/undo">Visszavonás</string>
     <string name="redo" tools:keep="@string/redo">Mégis</string>
-    <string name="show_popup_hints">Funkcióbillentyűk megjelenítése</string>
     <string name="subtype_akkhor_bn_BD">%s (Akkhor)</string>
     <string name="subtype_generic_sebeolsik_390">%s (Sebeolsik 390)</string>
     <string name="subtype_generic_sebeolsik_final">%s (Sebeolsik Végleges)</string>
@@ -285,7 +275,6 @@
     <string name="hidden_features_text">eszköz által védett tároló</string>
     <string name="action_none">Semmi</string>
     <string name="space_swipe_move_cursor_entry">Kurzor mozgatása</string>
-    <string name="popup_order_and_hint_source">Felugró billentyűk sorrendjének és tippek forrása</string>
     <string name="layout_functional_keys_symbols" tools:keep="@string/layout_functional_keys_symbols">Funkcióbillentyűk (Szimbólumok)</string>
     <string name="auto_show_toolbar">Eszköztár automatikus megjelenítése</string>
     <string name="landscape">Fekvő</string>
@@ -327,7 +316,6 @@
     <string name="auto_correct_shortcuts_summary">Ha engedélyezve van, a gyorsbillentyűk kibővíthetők az automatikus javítással</string>
     <string name="center_suggestion_text_to_enter">Mindig a középső javaslat használata</string>
     <string name="center_suggestion_text_to_enter_summary">Szóköz vagy írásjel leütésével a középső javaslat beírása</string>
-    <string name="number_row_hints">Tippek megjelenítése a számsorban</string>
     <string name="show_tld_popup_keys_summary">Webcímek és e-mail-címek beírásakor a pont billentyű leütésére megjelenő felugró ablakokat cserélje ki felső szintű tartománynevekre</string>
     <string name="toolbar_mode_expandable">Eszköztárbillentyűk és javaslatok</string>
     <string name="toolbar_mode_toolbar_keys">Csak eszköztárbillentyűk</string>
@@ -407,9 +395,6 @@
     <string name="space_swipe_hide_keyboard_entry">Billentyűzet elrejtése</string>
     <string name="var_toolbar_direction">Változtatható eszköztárirány</string>
     <string name="var_toolbar_direction_summary">Fordított irány, ha jobbról balra író billentyűzet-altípus van kiválasztva</string>
-    <string name="customize_toolbar_key_codes">Eszköztár billentyűkódjainak testreszabása</string>
-    <string name="customize_toolbar_key_code_reset_message">Biztosan törölni szeretné az összes egyéni billentyűkódot?</string>
-    <string name="key_code">Billentyűkód</string>
     <string name="auto_show_toolbar_summary">Eszköztár megjelenítése a gépelés megkezdésekor vagy szöveg kijelölésekor</string>
     <string name="auto_hide_toolbar">Eszköztár automatikus elrejtése</string>
     <string name="auto_hide_toolbar_summary">Eszköztár elrejtése, amikor javaslatok állnak rendelkezésre</string>
@@ -419,7 +404,6 @@
     <string name="delete_confirmation">Biztosan törli a következőt: %s?</string>
     <string name="name_invalid">Érvénytelen név</string>
     <string name="subtype_mns">Mansi</string>
-    <string name="long_press_code">Nyomva tartott kód</string>
     <string name="gesture_fast_typing_cooldown">Gyorsgépelési szünet</string>
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Nulla szélességű összekötő</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Nulla szélességű nem-összekötő</string>
@@ -438,7 +422,6 @@
     <string name="subtype_mhr">Mari (keleti)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Emodzsik alsó sora akciógombbal</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Vágólap alsó sora akciógombbal</string>
-    <string name="number_row_in_symbols">Számsor megjelenítése a szimbólumnézetben</string>
     <string name="custom_emoji_font">Egyéni emodzsi-betűtípus beállítása fájlból</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Funkcióbillentyűk (Khipro)</string>
     <string name="emoji_search_title">Emodzsi keresése</string>
@@ -545,7 +528,6 @@
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">D-pad</string>
     <string name="space_swipe_toggle_dpad_entry">D-pad be/ki</string>
-    <string name="show_dpad_key">D-pad-gomb</string>
     <string name="recent_emojis_cleared">Legutóbbi emodzsik törlése</string>
     <string name="prefs_enable_hardware_keyboard">Hardveres billentyűzet-támogatás</string>
     <string name="accent_shifted_icon">Kiemelt Shift billentyűikon</string>

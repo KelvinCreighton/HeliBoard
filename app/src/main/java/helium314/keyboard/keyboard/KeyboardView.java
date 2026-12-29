@@ -20,7 +20,6 @@ import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.NinePatchDrawable;
-import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -53,8 +52,6 @@ public class KeyboardView extends View {
     // Currently only "alignHintLabelToBottom" is supported.
     private final int mDefaultKeyLabelFlags;
     private final float mKeyHintLetterPadding;
-    private final String mKeyPopupHintLetter;
-    private final float mKeyPopupHintLetterPadding;
     private final float mKeyShiftedLetterHintPadding;
     private final float mKeyTextShadowRadius;
     private final float mVerticalCorrection;
@@ -128,11 +125,6 @@ public class KeyboardView extends View {
                 R.styleable.KeyboardView_spacebarIconWidthRatio, 1.0f);
         mKeyHintLetterPadding = keyboardViewAttr.getDimension(
                 R.styleable.KeyboardView_keyHintLetterPadding, 0.0f);
-        mKeyPopupHintLetter = Settings.getValues().mShowsPopupHints
-                ? keyboardViewAttr.getString(R.styleable.KeyboardView_keyPopupHintLetter)
-                : "";
-        mKeyPopupHintLetterPadding = keyboardViewAttr.getDimension(
-                R.styleable.KeyboardView_keyPopupHintLetterPadding, 0.0f);
         mKeyShiftedLetterHintPadding = keyboardViewAttr.getDimension(
                 R.styleable.KeyboardView_keyShiftedLetterHintPadding, 0.0f);
         mKeyTextShadowRadius = keyboardViewAttr.getFloat(
@@ -533,9 +525,6 @@ public class KeyboardView extends View {
                                       : params.mHintLabelVerticalAdjustment * iconSize;
             hintIcon.setColorFilter(key.selectHintTextColor(params), PorterDuff.Mode.MULTIPLY);
             drawIcon(canvas, hintIcon, (int)hintX, (int)(hintBaseline + adjustmentY), iconSize, iconSize);
-        } else if (key.getPopupKeys() != null && ! key.hasNoPanelAutoPopupKey()
-                        && (key.hasActionKeyBackground() || key.getBackgroundType() == Key.BACKGROUND_TYPE_FUNCTIONAL)) {
-            drawKeyPopupHint(key, canvas, paint, params);
         }
 
         // Draw key icon.
@@ -551,33 +540,6 @@ public class KeyboardView extends View {
             setKeyIconColor(key, icon, keyboard);
             drawIcon(canvas, icon, iconX, iconY, iconWidth, iconHeight);
         }
-    }
-
-    // Draw popup hint "..." at the center or bottom right corner of the key, depending on style.
-    protected void drawKeyPopupHint(@NonNull final Key key, @NonNull final Canvas canvas,
-            @NonNull final Paint paint, @NonNull final KeyDrawParams params) {
-        if (TextUtils.isEmpty(mKeyPopupHintLetter)) {
-            return;
-        }
-        final int keyWidth = key.getDrawWidth();
-        final int keyHeight = key.getHeight();
-        final float labelCharWidth = TypefaceUtils.getReferenceCharWidth(paint);
-        final float hintX;
-        final float hintBaseline = paint.ascent();
-        paint.setTypeface(params.mTypeface);
-        paint.setTextSize(params.mHintLetterSize);
-        paint.setColor(params.mHintLabelColor);
-        paint.setTextAlign(Align.CENTER);
-        if (mColors.getThemeStyle().equals(STYLE_PILL)) {
-            if (key.getBackgroundType() == Key.BACKGROUND_TYPE_SPACEBAR)
-                hintX = keyWidth + hintBaseline + labelCharWidth * 0.1f;
-            else
-                hintX = key.hasFunctionalBackground() || key.hasActionKeyBackground() ? keyWidth / 2.0f : keyWidth - mKeyHintLetterPadding - labelCharWidth / 2.0f;
-        } else {
-            hintX = keyWidth - mKeyHintLetterPadding - TypefaceUtils.getReferenceCharWidth(paint) / 2.0f;
-        }
-        final float hintY = keyHeight - mKeyPopupHintLetterPadding;
-        canvas.drawText(mKeyPopupHintLetter, hintX, hintY, paint);
     }
 
     protected static void drawIcon(@NonNull final Canvas canvas,@NonNull final Drawable icon,

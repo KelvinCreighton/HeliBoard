@@ -94,10 +94,8 @@
     <string name="spell_checker_service_name">Verificação ortográfica HeliBoard</string>
     <string name="android_spell_checker_settings">Definições de verificação ortográfica HeliBoard</string>
     <string name="number_row">Número de linha</string>
-    <string name="number_row_summary">Mostrar sempre n.º de linha</string>
     <string name="prefs_force_incognito_mode_summary">Desativar aprendizagem de palavras</string>
     <string name="incognito">Impor modo incógnito</string>
-    <string name="show_emoji_key">Tecla de emoji</string>
     <string name="settings_category_correction">Correções</string>
     <string name="settings_category_experimental">Experimental</string>
     <string name="settings_category_input">Introdução</string>
@@ -199,10 +197,6 @@
     <string name="url_detection_title">Deteção de URL</string>
     <string name="language_and_layouts_title">Idiomas e Layouts</string>
     <string name="localized_number_row_summary">Preferir números localizados em vez de latim</string>
-    <string name="number_row_hints">Mostrar dicas na linha de números</string>
-    <string name="popup_order_and_hint_source">Ordem das teclas de pop-up e fonte de dicas</string>
-    <string name="hint_source">Selecionar fonte de dicas</string>
-    <string name="popup_order">Selecionar ordem do pop-up de teclas</string>
     <string name="show_tld_popup_keys">Mostrar teclas de pop-up de TLD</string>
     <string name="autospace_before_gesture_typing">Espaço automático antes de uma palavra escrita com gestos</string>
     <string name="show_tld_popup_keys_summary">Substituir os pop-ups da tecla de ponto com TLDs quando escrevendo URLs e endereços de email</string>
@@ -214,14 +208,11 @@
     <string name="load_gesture_library_message">Irás necessitar da biblioteca para \'%s\'. Bibliotecas incompatíveis podem crashar ao usar escrita por gestos. \n\nAviso: carregar código externo pode ser um risco de segurança. Use apenas uma biblioteca de uma fonte confiável.</string>
     <string name="toolbar_mode_expandable">Teclas de barra de ferramentas e sugestões</string>
     <string name="full_right" tools:keep="@string/full_right">Todo à direita</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Idioma (prioridade)</string>
     <string name="clipboard" tools:keep="@string/clipboard">Área de transferência</string>
     <string name="one_handed" tools:keep="@string/one_handed">Modo de uma mão</string>
     <string name="page_start" tools:keep="@string/page_start">Início da página</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Linha de números</string>
     <string name="left" tools:keep="@string/left">Esquerda</string>
     <string name="right" tools:keep="@string/right">Direita</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Layout</string>
     <string name="select_word" tools:keep="@string/select_word">Selecionar palavra</string>
     <string name="full_left" tools:keep="@string/full_left">Todo à esquerda</string>
     <string name="page_end" tools:keep="@string/page_end">Final da página</string>
@@ -235,7 +226,6 @@
     <string name="toolbar_mode_suggestion_strip">Só sugestões</string>
     <string name="clear_clipboard" tools:keep="@string/clear_clipboard">Limpar a área de transferência</string>
     <string name="up" tools:keep="@string/up">Cima</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Símbolos</string>
     <string name="split" tools:keep="@string/split">Teclado dividido</string>
     <string name="toolbar_mode">Modo de barra de ferramentas</string>
     <string name="word_right" tools:keep="@string/word_right">Palavra à direita</string>
@@ -310,7 +300,6 @@
     <string name="pinned_toolbar_keys">Selecionar teclas afixadas da barra de ferramentas</string>
     <string name="quick_pin_toolbar_keys">Fixar tecla da barra de ferramentas ao pressionar</string>
     <string name="quick_pin_toolbar_keys_summary">Isto irá desativar as outras ações ao pressionar para teclas da barra de ferramentas que não estão afixadas</string>
-    <string name="show_popup_hints">Mostrar dicas funcionais</string>
     <string name="remove_redundant_popups_summary">Suprimir teclas de pop-ups se presentes no layout de base</string>
     <string name="prefs_long_press_symbol_for_numpad">Pressionar tecla de símbolos de numpad</string>
     <string name="prefs_narrow_key_gaps">Teclas com espaços estreitos</string>
@@ -328,7 +317,6 @@
     <string name="dictionary_file_wrong_script">Erro: script não compatível com este teclado</string>
     <string name="dictionary_load_error">Erro ao carregar o ficheiro do dicionário</string>
     <string name="day_or_night_day">Dia</string>
-    <string name="show_popup_hints_summary">Mostra dicas se pressionar uma tecla ativa funcionalidade extra</string>
     <string name="day_or_night_night">Noite</string>
     <string name="dictionary_settings_category">Dicionários</string>
     <string name="no_dictionary_message">"Sem um dicionário, apenas obterá sugestões de texto digitado anteriormente.&lt;br&gt; \n        Pode descarregar dicionários %1$s, ou verificar se um dicionário para \"%2$s\" pode ser descarregado diretamente %3$s."</string>
@@ -384,7 +372,6 @@
     <string name="license">Licença de open-source</string>
     <string name="space_swipe_move_cursor_entry">Mover cursor</string>
     <string name="save_log">Salvar registos</string>
-    <string name="key_code">Código de tecla</string>
     <string name="dialog_close">Fechar</string>
     <string name="delete_confirmation">Apagar mesmo %s?</string>
     <string name="hidden_features_title">Descrição de funcionalidades ocultas</string>
@@ -415,8 +402,6 @@
     <string name="action_none">Nenhum</string>
     <string name="var_toolbar_direction_summary">Inverter a direção quando um teclado do subtipo direita para a esquerda é selecionado</string>
     <string name="prefs_language_swipe_distance">Distância de deslizar para alterar idioma</string>
-    <string name="customize_toolbar_key_code_reset_message">Apagar mesmo todos os códigos de teclas personalizados?</string>
-    <string name="long_press_code">Pressionar código</string>
     <string name="toast_msg_clipboard_copy">Conteúdo copiado</string>
     <string name="customize_icons">Personalizar ícones</string>
     <string name="custom_subtype">Subtipo personalizado</string>
@@ -426,7 +411,6 @@
     <string name="label_shortcut_key_disabled" tools:keep="@string/label_shortcut_key_disabled">Input de voz desativado</string>
     <string name="settings_screen_toolbar">Barra de Ferramentas</string>
     <string name="customize_icons_reset_message">Redefinir mesmo todos os ícones personalizados?</string>
-    <string name="customize_toolbar_key_codes">Personalizar teclas de códigos da barra de ferramentas</string>
     <string name="auto_hide_toolbar">Esconder barra de ferramentas automaticamente</string>
     <string name="hidden_features_message">► Pressionar teclas da barra de ferramentas resulta em funcionalidade adicional: &lt;br&gt; \n\t• área de transferência &amp;#65515; colar &lt;br&gt; \n\t• mover esquerda/direita &amp;#65515; palavra à esquerda/direita &lt;br&gt; \n\t• mover cima/baixo &amp;#65515; página para cima/baixo &lt;br&gt; \n\t• palavra à esquerda/direita &amp;#65515; início/fim da linha &lt;br&gt; \n\t• página para cima/baixo &amp;#65515; início/fim da página &lt;br&gt; \n\t• copiar &amp;#65515; cortar &lt;br&gt; \n\t• selecionar palavra &amp;#8596; selecionar tudo &lt;br&gt; \n\t• desfazer &amp;#8596; refazer &lt;br&gt; &lt;br&gt; \n► Pressionar as teclas na faixa de sugestões afixa-as na faixa de sugestões. &lt;br&gt; &lt;br&gt; \n► Pressiona a tecla de vírgula para aceder ao modo de Área de Transferência, modo de Emoji, modo de Uma Mão, Definições, ou mudar Idioma: &lt;br&gt; \n\t• Modo de Emoji e Mudar Idioma irá desaparecer se a tecla correspondente estiver ativa; &lt;br&gt; \n\t• Em alguns layouts não é a tecla de vírgula, mas a que está na mesma posição (e.g. é \\\'q\\\' para o layout Dvorak). &lt;br&gt; &lt;br&gt; \n► Quando o modo incógnito estiver ativo, nenhuma palavra nova será aprendida, e nenhum emoji será adicionado aos recentes. &lt;br&gt; &lt;br&gt; \n► Pressiona o ícone de Incógnito para aceder à barra de ferramentas. &lt;br&gt; &lt;br&gt; \n► Input por gestos: Desliza do shift para outra tecla para escrever uma única tecla maiúscula: &lt;br&gt; \n\t• Também funciona para as teclas \\\'?123\\\' para escrever um único símbolo do teclado, e para teclas relacionadas. &lt;br&gt; &lt;br&gt; \n► Pressiona shift ou a tecla de símbolos, pressiona uma ou mais teclas, e depois liberta para voltar ao teclado anterior. &lt;br&gt; &lt;br&gt; \n► Pressiona uma sugestão na faixa de sugestões para mostrar mais sugestões, e o botão de apagar para a apagar. &lt;br&gt; &lt;br&gt; \n► Desliza para cima para mostrar mais sugestões, e liberta na sugestão para selecionar. &lt;br&gt; &lt;br&gt; \n► Pressiona um artigo na área de transferência para o afixar (permanece lá até ser desafiado). &lt;br&gt; &lt;br&gt; \n► Deslize para a esquerda no Modo da Área de Transferência para remover um artigo (exceto quando está afixado) &lt;br&gt; &lt;br&gt; \n► Seleciona texto e pressiona shift para alternar entre maiúsculas, minúsculas e palavras capitalizadas. &lt;br&gt; &lt;br&gt; \n► Pode adicionar dicionários ao abri-los no gestor de ficheiros: &lt;br&gt; \n\t• Apenas funciona com &lt;i&gt;content-uris&lt;/i&gt; e não com &lt;i&gt;file-uris&lt;/i&gt;, ou seja, pode não funcionar com alguns gestores de ficheiros. &lt;br&gt; &lt;br&gt; \n► Para utilizadores a fazer backup manual com root: &lt;br&gt; \n\t• Começando no Android 7, o ficheiro de preferências partilhado não está no local padrão, pois a app está a usar %s. Isto é necessário para que as definições sejam acessíveis depois do dispositivo ser desbloqueado, e.g. no boot; &lt;br&gt; \n\t• O ficheiro está normalmente localizado em /data/user_de/0/package_id/shared_prefs/ mas pode variar dependendo da versão de Android. &lt;br&gt; &lt;br&gt; \n&lt;i&gt;&lt;b&gt;Modo de debug / APK de debug&lt;/b&gt;&lt;/i&gt; &lt;br&gt; &lt;br&gt; \n► Pressiona uma sugestão para ver o dicionário de origem. &lt;br&gt; &lt;br&gt; \n► Ao usar o APK de debug, pode encontrar as Definições de Debug nas Definições Avançadas, mas a utilidade é limitada exceto para exportar o dicionário nos logs. &lt;br&gt; \n\t• Para um APK de release, clique a versão no &lt;i&gt;Sobre&lt;/i&gt; várias vezes, e depois pode encontrar as definições de debug nas &lt;i&gt;Definições Avançadas&lt;/i&gt;. &lt;br&gt; \n\t• Ao ativar &lt;i&gt;Show suggestion infos&lt;/i&gt;, sugestões terão pequenos números no topo mostrando a pontuação interna e o dicionário proveniente. &lt;br&gt; &lt;br&gt; \n► No evento de um crash da aplicação, ser-lhe-á perguntado se quer os logs do crash quando abre as Definições. &lt;br&gt; &lt;br&gt; \n► Em escrita multi-idioma, a barra de espaço irá mostrar um valor de confiança usado para determinar o idioma atual. &lt;br&gt; &lt;br&gt; \n► Sugestões terão um pequeno número no topo mostrando a pontuação interna e o dicionário proveniente (pode ser desativado).</string>
     <string name="inline_emoji_search">Pesquisa por emojis embutida</string>
@@ -438,7 +422,6 @@
     <string name="subtype_khipro_bn">%s (Khipro)</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Fila inferior de emojis com tecla de ação</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Fila inferior da área de transferência com tecla de ação</string>
-    <string name="number_row_in_symbols">Mostrar fila de números no modo de símbolos</string>
     <string name="custom_emoji_font">Definir fonte de emojis personalizada de ficheiro</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Teclas funcionais (Khipro)</string>
     <string name="toolbar_swipe_down_to_hide">Esconder teclado ao deslizar</string>

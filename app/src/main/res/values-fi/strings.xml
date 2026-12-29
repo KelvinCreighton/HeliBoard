@@ -115,7 +115,6 @@
     <string name="language_and_layouts_title">Kielet ja asettelut</string>
     <string name="incognito">Pakota yksityinen tila</string>
     <string name="number_row">Numerorivi</string>
-    <string name="number_row_summary">Näytä numerorivi aina</string>
     <string name="one_handed" tools:keep="@string/one_handed">Yksikätinen tila</string>
     <string name="close_history" tools:keep="@string/close_history">Tyhjennä leikepöydän historia</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Vaihda syötemenetelmää välilyönnillä</string>
@@ -140,7 +139,6 @@
     <string name="add_to_personal_dictionary">Lisää sanat henkilökohtaiseen sanakirjaan</string>
     <string name="prefs_always_show_suggestions">Näytä ehdotukset aina</string>
     <string name="more_autocorrect">Enemmän autom. korjausta</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Numerorivi</string>
     <string name="day_or_night_day">Päivä</string>
     <string name="settings_category_input">Syöte</string>
     <string name="settings_category_clipboard_history">Leikepöydän historia</string>
@@ -150,7 +148,6 @@
     <string name="settings_category_miscellaneous">Sekalaiset</string>
     <string name="settings_category_additional_keys">Lisänäppäimet</string>
     <string name="language_switch_key_switch_both">Vaihda molemmat</string>
-    <string name="show_emoji_key">Emoji-näppäin</string>
     <string name="enable_clipboard_history">Ota leikepöydän historia käyttöön</string>
     <string name="backup_restore_title">Varmuuskopioi ja palauta</string>
     <string name="backup_restore_message">Tallenna tai lataa tiedosto. Varoitus: palauttaminen ylikirjoittaa olemassa olevan datan</string>
@@ -194,8 +191,6 @@
     <string name="secondary_locale">Kirjoitus useilla kielillä</string>
     <string name="load_gesture_library">Lataa elekirjoittamisen kirjasto</string>
     <string name="load_gesture_library_summary">Tarjoa natiivi kirjasto ottaaksesi elekirjoittamisen käyttöön</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Asettelu</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Symbolit</string>
     <string name="dictionary_load_error">Virhe ladatessa sanakirjatiedostoa</string>
     <string name="clipboard" tools:keep="@string/clipboard">Leikepöytä</string>
     <string name="voice" tools:keep="@string/voice">Äänisyöte</string>
@@ -258,7 +253,6 @@
     <string name="autospace_after_punctuation_summary">Lisää automaattisesti välilyönti välimerkkien jälkeen, kun kirjoitat uutta sanaa</string>
     <string name="show_popup_keys_title">Näytä lisää diakriittisiä kirjaimia ponnahdusikkunassa</string>
     <string name="url_detection_summary">Yritä havaita URL-osoitteet ja vastaavat yhdeksi sanaksi</string>
-    <string name="hint_source">Valitse vihjeiden lähde</string>
     <string name="full_right" tools:keep="@string/full_right">Täysi oikea</string>
     <string name="full_left" tools:keep="@string/full_left">Täysi vasen</string>
     <string name="left" tools:keep="@string/left">Vasen</string>
@@ -269,14 +263,12 @@
     <string name="show_hints_summary">Näytä pitkän painalluksen vinkit</string>
     <string name="delete_swipe_summary">Pyyhkäise poistonäppäimestä valitaksesi ja poistaaksesi suurempia tekstiosia kerralla</string>
     <string name="show_popup_keys_more">Lisää yleiset muunnelmat</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Kieli (ensisijaisuus)</string>
     <string name="prefs_always_show_suggestions_summary">Ohita muiden sovellusten pyyntö poistaa ehdotukset käytöstä (saattaa aiheuttaa ongelmia)</string>
     <string name="page_start" tools:keep="@string/page_start">Sivun alku</string>
     <string name="vibrate_in_dnd_mode">Värinä Älä häiritse -tilassa</string>
     <string name="disable_personalized_dicts_message">Varoitus: Tämän asetuksen poistaminen käytöstä poistaa opitut tiedot</string>
     <string name="gesture_floating_preview_static">Kelluva esikatselu</string>
     <string name="gesture_floating_preview_static_summary">Katso ehdotettu sana elehtimisen aikana</string>
-    <string name="show_popup_hints">Näytä toiminnalliset vihjeet</string>
     <string name="auto_correct_shortcuts_summary">Kun käytössä, pikanäppäimet voidaan laajentaa autocorrectilla</string>
     <string name="gesture_trail_fadeout_duration">Elepolun elinkaari</string>
     <string name="enable_clipboard_history_summary">Jos se ei ole käytössä, leikepöydän näppäin liittää leikepöydän sisällön, jos sellaista on</string>
@@ -287,7 +279,6 @@
     <string name="checksum_mismatch_message">Tuntematon kirjastotiedosto. Oletko varma, että sait sen luotettavasta lähteestä ja se on \'%s\':lle?</string>
     <string name="show_popup_keys_main">Lisää hyvin yleiset muunnelmat (oletus)</string>
     <string name="remove_redundant_popups">Poista ylimääräiset ponnahdusikkunat</string>
-    <string name="number_row_hints">Näytä vihjeet numerorivillä</string>
     <string name="suggest_emojis">Ehdota emojeja</string>
     <string name="suggest_emojis_summary">Käytä emojisanastoa normaaleissa ehdotuksissa</string>
     <string name="backup_restored">Varmuuskopio palautettu</string>

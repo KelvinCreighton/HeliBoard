@@ -38,7 +38,7 @@ class SettingsMapTest {
 
     @Test fun `pages stay short`() {
         SettingsMap.pages.forEach { page ->
-            val common = page.groups.sumOf { it.items.size }
+            val common = page.groups.sumOf { group -> group.items.count { it.available(context) } }
             assertTrue(common <= 18, "page ${page.id} has $common settings: move rarely needed ones to 'more', or make a new page")
             page.allGroups.forEach { assertTrue(it.items.isNotEmpty(), "empty group in ${page.id}") }
         }
@@ -77,6 +77,21 @@ class SettingsMapTest {
         assertTrue(SettingsWithoutKey.DESIGNER in container.filter("show language key").take(3).map { it.key })
     }
 
+    @Test fun `extra keys are added in the designer`() {
+        listOf(Settings.PREF_SHOW_NUMBER_ROW, Settings.PREF_SHOW_NUMBER_ROW_IN_SYMBOLS,
+            Settings.PREF_SHOW_EMOJI_KEY, Settings.PREF_SHOW_DPAD_KEY).forEach { assertNull(container[it]) }
+        listOf("number row", "emoji key", "arrow keys").forEach { term ->
+            assertTrue(SettingsWithoutKey.DESIGNER in container.filter(term).take(3).map { it.key }, "$term: ${container.filter(term).map { it.key }}")
+        }
+    }
+
+    @Test fun `symbols with shift are only offered with a number row`() {
+        val item = SettingsMap.place(Settings.PREF_NUMBER_ROW_SHIFT_SYMBOLS)!!.item
+        assertTrue(item.available(context))
+        context.prefs().edit { putBoolean(Settings.PREF_SHOW_NUMBER_ROW, false) }
+        assertTrue(!item.available(context))
+    }
+
     @Test fun `sub pages have a parent page`() =
         SettingsMap.pages.forEach { page -> page.parent?.let { assertNotNull(SettingsMap.page(it)) } }
 
@@ -93,7 +108,6 @@ class SettingsMapTest {
         fun top(query: String, n: Int = 3) = container.filter(query).take(n).map { it.key }
         fun check(query: String, key: String, n: Int = 3) = assertTrue(key in top(query, n), "$query: ${top(query, 8)}")
         listOf("autocorrect", "auto-correct", "Auto correct").forEach { check(it, Settings.PREF_AUTO_CORRECTION, 1) }
-        check("number row", Settings.PREF_SHOW_NUMBER_ROW, 1)
         check("click", Settings.PREF_SOUND_ON)
         check("dark", Settings.PREF_THEME_DAY_NIGHT)
         check("glide", Settings.PREF_GESTURE_INPUT)

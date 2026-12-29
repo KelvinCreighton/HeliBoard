@@ -119,7 +119,6 @@
     <string name="settings_category_space">スペース</string>
     <string name="language_switch_key_switch_both">両方を切り替える</string>
     <string name="switch_language">言語を切り替える</string>
-    <string name="show_emoji_key">絵文字キー</string>
     <string name="gesture_fast_typing_cooldown_instant">必ずすぐに始まる</string>
     <string name="button_backup">バックアップ</string>
     <string name="restore_error">バックアップをレストアする中エラー：%s</string>

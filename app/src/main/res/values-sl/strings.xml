@@ -95,7 +95,6 @@
     <string name="auto_correction_confidence">Interval zaupanja samodejnih popravkov</string>
     <string name="delete_swipe_summary">Podrsaj z vračalke, da izbereš in izbrišeš večje dele besedila naenkrat</string>
     <string name="incognito">Vsiljen prikriti način</string>
-    <string name="number_row_summary">Vedno pokaži vrstico s številkami</string>
     <string name="show_hints">Prikaži namige tipk</string>
     <string name="prefs_long_press_keyboard_to_change_lang">Spremeni način vnosa s preslednico</string>
     <string name="key_borders">Robovi tipk</string>
@@ -121,7 +120,6 @@
     <string name="autospace_after_punctuation_summary">Samodejno vstavi presledek za ločilom ob pisanju nove besede</string>
     <string name="prefs_force_incognito_mode_summary">Onemogoči učenje novih besed</string>
     <string name="number_row">Vrstica s številkami</string>
-    <string name="show_emoji_key">Tipka za emotikone</string>
     <string name="delete_swipe">Podrsaj za izbris</string>
     <string name="show_hints_summary">Prikaži namige z dolgim pritiskom</string>
     <string name="day_night_mode_summary">Izgled bo sledil sistemskim nastavitvam</string>

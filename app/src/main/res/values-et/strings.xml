@@ -123,7 +123,6 @@
     <string name="gesture_fast_typing_cooldown">Ooteaeg kiirel kirjutamisel</string>
     <string name="gesture_trail_fadeout_duration">Viipe kestus</string>
     <string name="localized_number_row">Lokaliseeri numbririda</string>
-    <string name="show_emoji_key">Emoji klahv</string>
     <string name="abbreviation_unit_minutes">%s min</string>
     <string name="language_switch_key_behavior">Keelevahetuse nupu käitumine</string>
     <string name="add_to_personal_dictionary">Lisa sõnad isiklikku sõnastikku</string>
@@ -140,7 +139,6 @@
     <string name="prefs_force_incognito_mode_summary">Keela uute sõnade õppimine</string>
     <string name="more_keys_strip_description">Rohkem klahve</string>
     <string name="language_and_layouts_title">Keeled ja paigutused</string>
-    <string name="number_row_summary">Alati näita numbririda</string>
     <string name="localized_number_row_summary">Eelista lokaliseeritud numbreid araabia numbritele</string>
     <string name="show_popup_keys_all">Kuva kõik variandid</string>
     <string name="url_detection_title">URLi tuvastus</string>
@@ -174,7 +172,6 @@
     <string name="settings_no_limit">Piirangut pole</string>
     <string name="more_autocorrect_summary">Käivata automaatne korrektuur ka siis, kui sisendväli seda otseselt ei eelda</string>
     <string name="show_popup_keys_main">Kuva vaid väga levinud variante (vaikimisi väärtus)</string>
-    <string name="hint_source">Vali vihjete allikas</string>
     <string name="toolbar_keys">Vali tööriistariba klahvid</string>
     <string name="one_handed" tools:keep="@string/one_handed">Režiim kasutamiseks ühe käega</string>
     <string name="full_left" tools:keep="@string/full_left">Täis vasak</string>
@@ -182,7 +179,6 @@
     <string name="left" tools:keep="@string/left">Vasakule</string>
     <string name="load_gesture_library_summary">Kasuta oma teeki, mis kirjeldab sisestamisel kasutatavaid viipamisi</string>
     <string name="delete_swipe_summary">Alustades viipamist kustutamise nupust luba suurema kustutatava teksti valimine</string>
-    <string name="popup_order">Vali hüpikakna klahvide järjekord</string>
     <string name="show_hints_summary">Näita klahvide pika vajutuse vihjeid</string>
     <string name="delete_swipe">Kustutamine viipamisega</string>
     <string name="checksum_mismatch_message">Tundmatu teegifail. Kas sa oled kindel, et said ta usaldusväärsest allikast ja ta on mõeldud „%s“ jaoks?</string>
@@ -195,10 +191,6 @@
     <string name="word_left" tools:keep="@string/word_left">Sõna vasakule</string>
     <string name="right" tools:keep="@string/right">Paremale</string>
     <string name="page_down" tools:keep="@string/page_down">Lehekülg alla</string>
-    <string name="popup_keys_language_priority" tools:keep="@string/popup_keys_language_priority">Keel (prioriteetne)</string>
-    <string name="popup_keys_number" tools:keep="@string/popup_keys_number">Numbrite rida</string>
-    <string name="popup_keys_layout" tools:keep="@string/popup_keys_layout">Paigutus</string>
-    <string name="popup_keys_symbols" tools:keep="@string/popup_keys_symbols">Sümbolid</string>
     <string name="up" tools:keep="@string/up">Üles</string>
     <string name="down" tools:keep="@string/down">Alla</string>
     <string name="clipboard" tools:keep="@string/clipboard">Lõikelaud</string>
@@ -227,8 +219,6 @@
     <string name="prefs_narrow_key_gaps">Kitsaste klahvide vahed</string>
     <string name="prefs_bottom_padding_scale">Alumiste veeriste mõõtkava</string>
     <string name="prefs_long_press_symbol_for_numpad">Sümbolklahvi pika vajutusega avaneb numbriline klahvistik</string>
-    <string name="show_popup_hints">Näita funktsionaalseid vihjeid</string>
-    <string name="show_popup_hints_summary">Näita vihjet, kui funktsiooniklahvi pika vajutusega avaneb hüpikaken</string>
     <string name="remove_redundant_popups">Eemalda mittevajalikud hüpikvalikud</string>
     <string name="remove_redundant_popups_summary">Ära käivita hüpikvalikuid, mis on juba olemas klaviatuuri tavapaigutuses</string>
     <string name="internal_dictionary_summary">Sisemine põhisõnastik</string>
@@ -346,9 +336,6 @@
     <string name="label_zwj_key" tools:keep="@string/label_zwj_key">Laiuseta ühendusklahv</string>
     <string name="label_zwnj_key" tools:keep="@string/label_zwnj_key">Laiuseta mitteühendav tühik</string>
     <string name="var_toolbar_direction">Tööriistariba muutuv suund</string>
-    <string name="customize_toolbar_key_codes">Kohanda tööriistariba klahvide koode</string>
-    <string name="key_code">Klahvi kood</string>
-    <string name="long_press_code">Pika vajutuse kood</string>
     <string name="customize_icons">Kohanada ikoone</string>
     <string name="select_color_key">Klahvi tekst</string>
     <string name="select_color_key_hint">Klahvi vihje tekst</string>
@@ -371,12 +358,10 @@
     <string name="auto_correct_shortcuts_summary">Selle valikuga luuakse lühendist või sõnaosast terve sõna</string>
     <string name="customize_background_image_landscape">Vali taustapilt (rõhtvormingus)</string>
     <string name="summary_customize_background_image_landscape">Kui see valik pole sisselülitatud, siis kasutatakse püstvormingus taustapilti</string>
-    <string name="customize_toolbar_key_code_reset_message">Kas tõesti eemaldame kõik sinu loodud klahvide koodid?</string>
     <string name="custom_font">Vali oma kirjatüübi fail</string>
     <string name="prefs_font_scale">Klahvistiku kirjatüüpide mõõtkava</string>
     <string name="prefs_emoji_font_scale">Emojide vaate kirjatüüpide mõõtkava</string>
     <string name="prefs_side_padding_scale">Külgmiste veeriste mõõtkava</string>
-    <string name="number_row_hints">Näita numbrireas vihjeid</string>
     <string name="prefs_language_swipe_distance">Vaheta keele viipamiskaugust</string>
     <string name="split" tools:keep="@string/split">Poolitatud klahvistik</string>
     <string name="delete_confirmation">Kas kindlasti kustutame „%s“?</string>
@@ -419,7 +404,6 @@
     <string name="toolbar_mode_toolbar_keys">Ainult tööriistariba nupud</string>
     <string name="toolbar_mode_hidden">Peidetud</string>
     <string name="toolbar_hiding_global">Peida ka lõikelaud ja emojide rida</string>
-    <string name="popup_order_and_hint_source">Klahvide järjestus hüpikaknas ja vihjete allikas</string>
     <string name="landscape">Rõhtvaade</string>
     <string name="show_emoji_descriptions">Näita emojide kirjeldusi pika vajutusega</string>
     <string name="suggest_emojis">Soovita emojisid</string>
@@ -438,7 +422,6 @@
     <string name="emoji_dictionary_required">Et see funktsionaalsus toimiks, vajada emojide sõnastikku. Nõutavas .dict vormingus sõnastikke saad alla laadida siit: %s.</string>
     <string name="layout_emoji_bottom_row_with_action" tools:keep="@string/layout_emoji_bottom_row_with_action">Alumine emojide rida tegevusnupu vajutamisel</string>
     <string name="layout_clip_bottom_row_with_action" tools:keep="@string/layout_clip_bottom_row_with_action">Lõikelaua kirjete alumine rida tegevusnupu vajutamisel</string>
-    <string name="number_row_in_symbols">Näita sümbolite vaates numbririda</string>
     <string name="custom_emoji_font">Lisa failist endavalitud emojid</string>
     <string name="layout_functional_keys_khipro" tools:keep="@string/layout_functional_keys">Funktsiooniklahvid (khipro)</string>
     <string name="toolbar_swipe_down_to_hide">Peida klahvistik viipamisega</string>
@@ -545,7 +528,6 @@
     <string name="subtype_tok">Toki Pona</string>
     <string name="layout_dpad" tools:keep="@string/layout_dpad">Suunaklahvistik</string>
     <string name="space_swipe_toggle_dpad_entry">Lülita suunaklahvistik sisse/välja</string>
-    <string name="show_dpad_key">D-klahvistiku klahv</string>
     <string name="recent_emojis_cleared">Hiljutikasutatud emojid on eemaldatud</string>
     <string name="prefs_enable_hardware_keyboard">Raudvaralise klahvistiku tugi</string>
     <string name="accent_shifted_icon">Rõhutatud Shift-ikoon</string>
