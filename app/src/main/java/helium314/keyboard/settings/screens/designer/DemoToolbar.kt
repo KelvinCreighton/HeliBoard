@@ -75,7 +75,8 @@ fun DemoToolbar(
     showPinned: Boolean,
     onSelect: (Int?) -> Unit,
     onMove: (from: Int, gap: Int) -> Unit,
-    onAdd: () -> Unit,
+    /** null: only a picture, without a button to add more */
+    onAdd: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val ctx = LocalContext.current
@@ -135,7 +136,7 @@ fun DemoToolbar(
                         if (pinned.isNotEmpty()) Box(Modifier.align(Alignment.TopEnd).padding(4.dp).size(6.dp).background(colors.primary, CircleShape))
                     }
                 }
-                Box(place(buttons.size).padding(2.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onAdd), Alignment.Center) {
+                if (onAdd != null) Box(place(buttons.size).padding(2.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onAdd), Alignment.Center) {
                     Icon(painterResource(R.drawable.ic_plus), stringResource(R.string.designer_toolbar_add), Modifier.size(20.dp), colors.primary)
                 }
                 dragged?.let { from ->

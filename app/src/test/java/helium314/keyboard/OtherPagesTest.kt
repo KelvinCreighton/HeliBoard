@@ -167,9 +167,11 @@ class OtherPagesTest : DesignerTestBase() {
         assertNull(LayoutDesign.dropAt(rows, space, 0.5f, 1.5f, emoji.maxRows))
         assertEquals(listOf(KeyLabel.ALPHA), LayoutDesign.missingKeys(listOf(rows[0].filter { it.action?.label != KeyLabel.ALPHA }), emoji))
         assertTrue(model.canBeOpened(ime))
-        // the toolbar can't be seen here, so undo is only for the page
+        // undo is only for what is shown
         model.selectButton(0)
         model.changeToolbar(model.toolbar.buttons.drop(1), null)
+        assertTrue(model.canUndo)
+        model.showToolbars(false)
         assertFalse(model.canUndo)
         model.change(LayoutDesign.remove(rows, space), null)
         model.undo()

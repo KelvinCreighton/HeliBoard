@@ -14,6 +14,7 @@ import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyType
 import helium314.keyboard.latin.designer.DesignKey
 import helium314.keyboard.latin.designer.DesignPage
 import helium314.keyboard.latin.designer.DesignStore
+import helium314.keyboard.latin.designer.DesignVersion
 import helium314.keyboard.latin.designer.KeyAction
 import helium314.keyboard.latin.designer.LayoutDesign
 import helium314.keyboard.latin.designer.LayoutDesign.Position
@@ -23,6 +24,7 @@ import helium314.keyboard.latin.designer.Sections
 import helium314.keyboard.latin.designer.ToolbarButton
 import helium314.keyboard.latin.designer.ToolbarDesign
 import helium314.keyboard.latin.designer.Toolbars
+import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.settings.SettingsSubtype.Companion.toSettingsSubtype
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.prefs
@@ -31,6 +33,8 @@ import helium314.keyboard.latin.utils.prefs
 data class PageEdit(
     val saved: Rows,
     val rows: Rows = saved,
+    /** when the designer was opened */
+    val atStart: Rows = saved,
     val selected: Position? = null,
     val undo: List<Rows> = emptyList(),
     val redo: List<Rows> = emptyList(),
@@ -61,7 +65,7 @@ data class ToolbarEdit(
     )
 }
 
-/** The unsaved state of the keyboard designer, survives rotating the phone */
+/** What the keyboard designer shows, survives rotating the phone. The screen calls [save] shortly after each change. */
 class DesignerModel : ViewModel() {
     var languages: List<InputMethodSubtype> by mutableStateOf(emptyList())
         private set
@@ -73,10 +77,13 @@ class DesignerModel : ViewModel() {
 
     var toolbar by mutableStateOf(ToolbarEdit(Toolbars(emptyList(), emptyList())))
         private set
-    /** whether undo and redo are for the toolbar: what was used last */
-    private var isToolbarUsed by mutableStateOf(false)
+    /** whether the toolbars are shown instead of the keys. Undo and redo are for what is shown. */
+    var isToolbarShown by mutableStateOf(false)
+        private set
+    private var profile = ""
 
     fun start(context: Context) {
+        profile = Profiles.currentId
         // can be changed by other settings while this is not shown
         if (!toolbar.isChanged) toolbar = ToolbarEdit(ToolbarDesign.load(context.prefs()), isClipboard = toolbar.isClipboard)
         if (languages.isNotEmpty()) return
@@ -104,15 +111,18 @@ class DesignerModel : ViewModel() {
         edits[key(page)]?.let { edits[key(page)] = change(it) }
     }
 
+    /** switches between the keys and the toolbars, with nothing selected */
+    fun showToolbars(show: Boolean) = if (show) selectButton(null) else select(null)
+
     fun select(position: Position?) {
-        isToolbarUsed = false
+        isToolbarShown = false
         toolbar = toolbar.copy(selected = null)
         update { it.copy(selected = position, lastChange = null) }
     }
 
     fun selectButton(index: Int?) {
         update { it.copy(selected = null, lastChange = null) }
-        isToolbarUsed = true
+        isToolbarShown = true
         toolbar = toolbar.copy(selected = index)
     }
 
@@ -129,17 +139,20 @@ class DesignerModel : ViewModel() {
     fun resetToolbar(context: Context) {
         selectButton(null)
         val new = toolbar.toolbars.reset(context.prefs(), toolbar.isClipboard)
-        if (new != toolbar.toolbars) changeToolbars(new)
+        if (new == toolbar.toolbars) return
+        ToolbarDesign.keepVersion(context, toolbar.isClipboard, toolbar.buttons)
+        changeToolbars(new)
     }
 
     fun canResetToolbar(context: Context) = toolbar.toolbars.reset(context.prefs(), toolbar.isClipboard) != toolbar.toolbars
 
     fun showToolbar(isClipboard: Boolean) {
+        isToolbarShown = true
         toolbar = toolbar.copy(isClipboard = isClipboard, selected = null)
     }
 
     fun change(rows: Rows, selected: Position? = edits[key(page)]?.selected, name: String? = null) {
-        isToolbarUsed = false
+        isToolbarShown = false
         toolbar = toolbar.copy(selected = null)
         changeRows(rows, selected, name)
     }
@@ -227,22 +240,38 @@ class DesignerModel : ViewModel() {
         return true
     }
 
-    /** the last change of what was used last, or else of the other */
-    private fun isForToolbar(ofToolbar: List<*>, ofPage: List<*>) = ofToolbar.isNotEmpty() && (isToolbarUsed || ofPage.isEmpty())
+    // ---------------------------- earlier versions of the page or toolbar that is shown ----------------------------
+
+    fun versions(context: Context): List<DesignVersion> =
+        if (isToolbarShown) ToolbarDesign.versions(context, toolbar.isClipboard) else DesignStore.versions(context, subtype, page)
+
+    /** What is there now becomes an earlier version too, and this can be undone. False if it can't be used. */
+    fun useVersion(context: Context, version: DesignVersion): Boolean {
+        if (isToolbarShown) {
+            val buttons = ToolbarDesign.readVersion(context.prefs(), version, toolbar.isClipboard)
+            ToolbarDesign.keepVersion(context, toolbar.isClipboard, toolbar.buttons)
+            changeToolbar(buttons, null)
+            return true
+        }
+        val rows = DesignStore.readVersion(version, page) ?: return false
+        DesignStore.keepVersion(context, subtype, page, edit(context).rows)
+        change(rows, null)
+        return true
+    }
+
     private val pageEdit get() = edits[key(page)]
-    // the toolbar is not shown on the other pages, so it must not change there
-    private val toolbarUndo get() = if (page.isOther) emptyList() else toolbar.undo
-    private val toolbarRedo get() = if (page.isOther) emptyList() else toolbar.redo
-    val canUndo get() = toolbarUndo.isNotEmpty() || pageEdit?.undo?.isNotEmpty() == true
-    val canRedo get() = toolbarRedo.isNotEmpty() || pageEdit?.redo?.isNotEmpty() == true
+    val canUndo get() = if (isToolbarShown) toolbar.undo.isNotEmpty() else pageEdit?.undo?.isNotEmpty() == true
+    val canRedo get() = if (isToolbarShown) toolbar.redo.isNotEmpty() else pageEdit?.redo?.isNotEmpty() == true
 
     fun undo() {
-        if (!isForToolbar(toolbarUndo, pageEdit?.undo.orEmpty())) return undoPage()
+        if (!canUndo) return
+        if (!isToolbarShown) return undoPage()
         toolbar = toolbar.run { goTo(undo.last(), undo.dropLast(1), redo + toolbars) }
     }
 
     fun redo() {
-        if (!isForToolbar(toolbarRedo, pageEdit?.redo.orEmpty())) return redoPage()
+        if (!canRedo) return
+        if (!isToolbarShown) return redoPage()
         toolbar = toolbar.run { goTo(redo.last(), undo + toolbars, redo.dropLast(1)) }
     }
 
@@ -258,9 +287,11 @@ class DesignerModel : ViewModel() {
 
     val hasChanges get() = toolbar.isChanged || edits.values.any { it.isChanged }
 
-    /** saves all changed pages and the toolbars */
+    /** saves all changed pages and the toolbars. What is selected and what can be undone stays. */
     fun save(context: Context) {
+        if (profile != Profiles.currentId) return // was just switched, the changes are not for the new one
         if (toolbar.isChanged) {
+            ToolbarDesign.onChanged(context, toolbar.saved, toolbar.toolbars)
             ToolbarDesign.save(context.prefs(), toolbar.toolbars)
             toolbar = toolbar.copy(saved = toolbar.toolbars)
             KeyboardSwitcher.getInstance().setThemeNeedsReload()
@@ -270,19 +301,21 @@ class DesignerModel : ViewModel() {
             // the letters last: they can change the setting for the number row, which the other pages follow
             edits.filterValues { it.isChanged }.toList().sortedByDescending { it.first.second.section }.forEach { (key, edit) ->
                 if (key.first.isNotEmpty()) language = key.first.toInt()
-                setSubtype(DesignStore.save(context, subtype, key.second, edit.rows))
-                edits[key] = edit.copy(saved = edit.rows, isDesigned = true, canReset = !key.second.isOwn, lastChange = null)
+                setSubtype(DesignStore.save(context, subtype, key.second, edit.rows, edit.saved))
+                edits[key] = edit.copy(saved = edit.rows, isDesigned = true, canReset = !key.second.isOwn)
+                forgetOtherLanguages(key)
             }
         } finally {
             language = shownLanguage
         }
-        forgetUnchanged()
     }
 
     fun reset(context: Context) {
+        DesignStore.keepVersion(context, subtype, page, edit(context).rows)
+        val old = key(page)
         setSubtype(DesignStore.reset(context, subtype, page))
-        edits.remove(key(page))
-        forgetUnchanged()
+        edits.remove(old)
+        forgetOtherLanguages(old)
     }
 
     private fun setSubtype(new: InputMethodSubtype) {
@@ -290,8 +323,7 @@ class DesignerModel : ViewModel() {
     }
 
     // languages can use the same layout
-    private fun forgetUnchanged() {
-        val current = key(page)
-        edits.keys.toList().forEach { if (it != current && edits[it]?.isChanged == false) edits.remove(it) }
+    private fun forgetOtherLanguages(changed: Pair<String, DesignPage>) {
+        edits.keys.toList().forEach { if (it != changed && it.second == changed.second && edits[it]?.isChanged == false) edits.remove(it) }
     }
 }

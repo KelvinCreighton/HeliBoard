@@ -1382,7 +1382,7 @@ New dictionary:
     <string name="designer_section_remove">Remove section</string>
     <string name="designer_section_remove_title">Remove “%s”?</string>
     <string name="designer_section_remove_message">The section and its keys are deleted. Keys that open it disappear.</string>
-    <string name="designer_section_remove_message_standard">Keys that open it disappear. You can bring the section back with +.</string>
+    <string name="designer_section_remove_message_standard">Keys that open it disappear. You can bring the section back with “Add section”.</string>
     <string name="designer_section_no_key">No key opens this section yet.</string>
     <string name="designer_section_add_key">Add a key to Main</string>
     <string name="designer_section_no_space">There is no space for another key on Main.</string>
@@ -1394,13 +1394,20 @@ New dictionary:
     <string name="designer_try">Try your keyboard here</string>
     <string name="designer_save_error">This couldn’t be saved: %s</string>
     <string name="designer_unsaved_title">Save your changes?</string>
-    <string name="designer_unsaved">You changed the keyboard, but didn’t save it yet.</string>
+    <string name="designer_unsaved">Your last changes couldn’t be saved. Try again?</string>
     <string name="designer_discard">Don’t save</string>
     <string name="designer_reset">Back to the standard keyboard</string>
-    <string name="designer_reset_message">The section “%s” will look like before you designed it. Your design of it is deleted.</string>
+    <string name="designer_reset_message">The section “%s” will look like before you designed it. Your design stays in “Earlier versions”.</string>
     <string name="designer_missing">Missing: %s. The keyboard still works, but is harder to use without.</string>
     <!-- the toolbar that is shown in the clipboard view -->
-    <string name="designer_toolbar_clipboard">Clipboard toolbar</string>
+    <string name="designer_toolbar_clipboard">Above the clipboard</string>
+    <string name="designer_toolbar_main">Above the keyboard</string>
+    <!-- designs from before the last changes -->
+    <string name="designer_versions">Earlier versions</string>
+    <string name="designer_versions_about">What it looked like before. You can always switch back.</string>
+    <!-- %s is a date and time -->
+    <string name="designer_versions_before">Before your changes on %s</string>
+    <string name="designer_versions_use">Use this</string>
     <string name="designer_toolbar_reset">Reset toolbar</string>
     <string name="designer_toolbar_clipboard_reset">Reset clipboard toolbar</string>
     <string name="designer_toolbar_add">Add a button to the toolbar</string>
@@ -1414,7 +1421,7 @@ New dictionary:
     <string name="designer_toolbar_held_repeat">Repeat</string>
     <string name="designer_toolbar_held_other">Something else</string>
     <string name="designer_toolbar_hidden">The toolbar is hidden. Change this</string>
-    <string name="designer_note">Without a number row, “Add row on top” brings it back. More rows make the keyboard taller.</string>
+    <string name="designer_note">Changes are saved by themselves. “Earlier versions” in the menu at the top brings back an old design. Without a number row, “Add row on top” brings it back. More rows make the keyboard taller.</string>
     <string name="designer_pages">Other pages</string>
     <string name="designer_page_numpad">Number pad</string>
     <string name="designer_page_numpad_about">Opens with the number pad key or button.</string>
@@ -1433,11 +1440,11 @@ New dictionary:
     <string name="designer_page_clipboard">Row below copied texts</string>
     <string name="designer_page_clipboard_about">Shown when the clipboard history is open.</string>
     <string name="designer_note_page">All languages use this page.</string>
-    <string name="designer_reset_message_page">“%s” will look like it did at first. Your design of it is deleted.</string>
+    <string name="designer_reset_message_page">“%s” will look like it did at first. Your design stays in “Earlier versions”.</string>
     <string name="designer_note_symbols">All languages use this section.</string>
     <string name="designer_add_row_top">Add row on top</string>
     <string name="designer_add_row_bottom">Add row at the bottom</string>
-    <string name="designer_remove_row">Remove row %d</string>
+    <string name="designer_remove_row">Remove this row</string>
     <string name="designer_change">Change key</string>
     <string name="designer_choose">Choose a key</string>
     <string name="designer_choose_long_press">Choose a key for holding</string>

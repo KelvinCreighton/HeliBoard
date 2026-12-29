@@ -14,6 +14,7 @@ import helium314.keyboard.latin.common.Constants.Subtype.ExtraValue
 import helium314.keyboard.latin.common.LocaleUtils.constructLocale
 import helium314.keyboard.latin.common.LocaleUtils.localizedDisplayName
 import helium314.keyboard.latin.common.StringUtils
+import helium314.keyboard.latin.designer.DesignStore
 import helium314.keyboard.latin.utils.LayoutType.Companion.getMainLayoutFromExtraValue
 import java.util.Locale
 import kotlin.concurrent.Volatile
@@ -130,6 +131,15 @@ object SubtypeLocaleUtils {
     /** [displayName] in the language of the subtype, like "Deutsch" */
     fun InputMethodSubtype.ownDisplayName(): String =
         ownNameCache.getOrPut(this) { displayName(getDisplayLocaleOfSubtypeLocale(locale())) }
+
+    /** [ownDisplayName] of each, but without the layout if that was made in the designer and the language is there only once */
+    fun List<InputMethodSubtype>.ownDisplayNames(): List<String> {
+        val short = map {
+            if (!DesignStore.isDesignName(it.mainLayoutName().orEmpty())) it.ownDisplayName()
+            else getSubtypeLocaleDisplayNameInternal(it.locale(), getDisplayLocaleOfSubtypeLocale(it.locale()))
+        }
+        return mapIndexed { i, subtype -> if (short.count { it == short[i] } > 1) subtype.ownDisplayName() else short[i] }
+    }
 
     /**
      *  Subtype display name is <Locale> when using the default layout, or <Locale> (<Layout>) otherwise

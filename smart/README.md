@@ -82,13 +82,17 @@ On the emulator: `smart/tools/swipe_e2e.py test.jsonl 10` replays recorded sente
 
 ## Design your keyboard
 Settings → Design your keyboard. A picture of the keyboard on which every key can be changed, moved
-(hold and drag), resized, added or deleted. Rows are added above and below, and removed with the − next to them. The main
+(hold and drag), resized, added or deleted. Rows are added above and below, and removed with a button of their keys. The main
 section is per language.
-* The toolbar is above the keyboard in the designer and works the same way (`ToolbarDesign`, `DemoToolbar`, `ToolbarPanel`): the toolbar and the
+* Changes are saved by themselves (`KeyboardDesignerScreen`: half a second after the last one, on leaving, and before the real keyboard opens).
+  Undo and redo work until the designer is closed, and only for what is shown (keys or toolbar).
+* Earlier versions (`DesignHistory`, `design_history.json`, in backups): up to 10 for each page and language, and each toolbar. What a page was like is
+  kept when it's changed for the first time in 30 minutes, reset, or replaced by an earlier version.
+* The toolbars have their own part of the designer and work the same way (`ToolbarDesign`, `DemoToolbar`, `ToolbarPanel`): the toolbar and the
   one of the clipboard view, each as one list of buttons. They are stored in the settings for toolbar keys, pinned keys, clipboard
   toolbar keys and custom codes. The codes are shared by both (`Toolbars.with`).
 * Sections (`latin/designer/Sections`, setting `keyboard_sections`): main is always there, symbols and more symbols can be
-  removed and brought back, any number of others can be added. Adding and removing is used immediately, changed keys when saved.
+  removed and brought back, any number of others can be added. Adding and removing them can't be undone, and removing one deletes its earlier versions.
   * Own sections are `KeyboardElement.SECTION` with `KeyboardId.section`, stored in `layouts/section`, shared by all languages.
   * They are opened by a key with the label `section_<id>` (code -12000 - id). Ids are not used again.
   * Keys that would open nothing are not shown (`Sections.isDead`, in `TextKeyData.compute`). Without symbols, ?123 opens the next section.

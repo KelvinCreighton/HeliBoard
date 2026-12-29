@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.annotation.MainThread
 import androidx.core.content.edit
 import helium314.keyboard.latin.database.Database
+import helium314.keyboard.latin.designer.DesignHistory
 import helium314.keyboard.latin.utils.LayoutUtilsCustom
 import helium314.keyboard.latin.utils.prefs
 import kotlinx.coroutines.Dispatchers
@@ -203,6 +204,7 @@ object Backup {
         "custom_font".toRegex(),
         "custom_emoji_font".toRegex(),
         "clipboard/.*".toRegex(),
+        DesignHistory.FILE_NAME.replace(".", "\\.").toRegex(),
         "smartcorrect/(ngram|corrections)\\.tsv".toRegex(), // smart autocorrect: learned data
     ) }
 

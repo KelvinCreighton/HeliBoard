@@ -35,6 +35,7 @@ class SectionsTest : DesignerTestBase() {
     @kotlin.test.BeforeTest fun clean() {
         LayoutUtilsCustom.getLayoutFiles(LayoutType.SECTION, ime).forEach { it.delete() }
         LayoutUtilsCustom.onLayoutFileChanged()
+        java.io.File(DeviceProtectedUtils.getFilesDir(ime), DesignHistory.FILE_NAME).delete()
         prefs.edit { remove(Settings.PREF_SECTIONS); remove(Settings.PREF_SHOW_NUMBER_ROW) }
         build(english, KeyboardElement.ALPHABET) // loads the settings
     }
@@ -295,10 +296,13 @@ class SectionsTest : DesignerTestBase() {
         assertEquals(null, model.edit(ime).selected) // one selection for both
         model.addRow(ime, false)
         assertEquals(null, model.toolbar.selected)
-        assertTrue(model.hasChanges && model.canUndo && !model.canRedo)
-        model.undo() // what was used last comes first
+        assertTrue(model.hasChanges && model.canUndo && !model.canRedo && !model.isToolbarShown)
+        model.undo() // only what is shown
         assertEquals(rows, model.edit(ime).rows)
         assertEquals(buttons.drop(1), model.toolbar.buttons)
+        assertFalse(model.canUndo)
+        model.showToolbars(true)
+        assertTrue(model.canUndo)
         model.undo()
         assertEquals(buttons, model.toolbar.buttons)
         assertTrue(!model.hasChanges && !model.canUndo && model.canRedo)
@@ -358,6 +362,92 @@ class SectionsTest : DesignerTestBase() {
         assertEquals(Sections.standard, model.sections)
         model.page = DesignPage.MORE_SYMBOLS
         assertTrue(model.edit(ime).rows.flatten().any { it.action?.label == "shift" })
+    }
+
+    @Test fun savingKeepsWhatCanBeUndone() {
+        val model = DesignerModel().apply { start(ime) }
+        val before = model.edit(ime).rows
+        val at = LayoutDesign.Position(1, 0)
+        listOf("é", "ü").forEach { new ->
+            model.change(LayoutDesign.change(model.edit(ime).rows, at) { it.withAction(KeyAction(new)) }, at)
+            model.save(ime)
+        }
+        assertFalse(model.hasChanges)
+        assertEquals(at, model.edit(ime).selected)
+        assertEquals(before, model.edit(ime).atStart)
+        assertEquals(2, model.edit(ime).undo.size)
+        repeat(2) { model.undo() }
+        assertEquals(before, model.edit(ime).rows)
+        model.save(ime)
+        assertEquals(before, DesignStore.load(ime, model.subtype, DesignPage.LETTERS))
+        model.reset(ime)
+    }
+
+    @Test fun earlierVersions() {
+        val model = DesignerModel().apply { start(ime) }
+        val first = model.edit(ime).rows
+        fun change(new: String) {
+            model.change(LayoutDesign.change(model.edit(ime).rows, LayoutDesign.Position(1, 0)) { it.withAction(KeyAction(new)) }, null)
+            model.save(ime)
+        }
+        fun versions() = model.versions(ime).map { DesignStore.readVersion(it, model.page) }
+        assertEquals(emptyList(), versions())
+        change("é")
+        change("ü") // right after the other, so it's no version
+        assertEquals(listOf<Rows?>(first), versions())
+        val second = model.edit(ime).rows
+        val file = LayoutUtilsCustom.getLayoutFile(DesignStore.layoutName(ime, model.subtype, model.page), LayoutType.MAIN, ime)
+        file.setLastModified(System.currentTimeMillis() - 60 * 60 * 1000)
+        change("ö")
+        assertEquals(listOf<Rows?>(second, first), versions())
+        val third = model.edit(ime).rows
+        // going back keeps what was there, and can be undone
+        assertTrue(model.useVersion(ime, model.versions(ime).last()))
+        model.save(ime)
+        assertEquals(first, DesignStore.load(ime, model.subtype, DesignPage.LETTERS))
+        assertEquals(setOf<Rows?>(first, second, third), versions().toSet())
+        model.undo()
+        assertEquals(third, model.edit(ime).rows)
+        model.save(ime)
+        // also after a reset, and other pages have their own
+        model.reset(ime)
+        assertEquals(setOf<Rows?>(first, second, third), versions().toSet())
+        model.page = DesignPage.SYMBOLS
+        assertEquals(emptyList(), versions())
+        repeat(15) { DesignHistory.add(ime, "x", "$it", it + 1L) }
+        assertEquals((14 downTo 5).map { "$it" }, DesignHistory.read(ime, "x").map { it.text })
+        assertTrue(DesignHistory.isAfterBreak(0) && !DesignHistory.isAfterBreak(System.currentTimeMillis()))
+    }
+
+    @Test fun earlierToolbars() {
+        val keys = listOf(Settings.PREF_TOOLBAR_KEYS, Settings.PREF_PINNED_TOOLBAR_KEYS, Settings.PREF_CLIPBOARD_TOOLBAR_KEYS, "toolbar_last_change")
+        prefs.edit(true) { keys.forEach { remove(it) } }
+        val model = DesignerModel().apply { start(ime); edit(ime); showToolbars(true) }
+        val first = model.toolbar.buttons
+        val second = listOf(ToolbarButton(ToolbarKey.VOICE, true, KeyCode.UNSPECIFIED), ToolbarButton(ToolbarKey.CUT))
+        model.changeToolbar(second, 0)
+        model.save(ime)
+        assertEquals(0, model.toolbar.selected)
+        assertTrue(model.useVersion(ime, model.versions(ime).single()))
+        assertEquals(first.map { it.key }, model.toolbar.buttons.map { it.key })
+        assertEquals(second, ToolbarDesign.readVersion(prefs, model.versions(ime).first(), false))
+        model.undo()
+        assertEquals(second, model.toolbar.buttons)
+        model.showToolbar(true)
+        assertEquals(emptyList(), model.versions(ime))
+        prefs.edit(true) { keys.forEach { remove(it) } }
+        clearCustomToolbarKeyCodes()
+    }
+
+    @Test fun shortLanguageNames() {
+        val designed = DesignStore.save(ime, english, DesignPage.LETTERS, DesignStore.load(ime, english, DesignPage.LETTERS))
+        with(SubtypeLocaleUtils) {
+            assertTrue("My keyboard" in designed.ownDisplayName())
+            assertEquals(listOf("English (US)", "Deutsch"), listOf(designed, subtype("de", "qwertz")).ownDisplayNames())
+            // both have to be told apart
+            assertEquals(listOf(designed.ownDisplayName(), "English (US)"), listOf(designed, english).ownDisplayNames())
+        }
+        DesignStore.reset(ime, designed, DesignPage.LETTERS)
     }
 
     @Test fun rows() {

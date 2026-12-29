@@ -54,7 +54,7 @@ import androidx.compose.ui.unit.dp
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.profiles.Profiles
 import helium314.keyboard.latin.utils.NextScreenIcon
-import helium314.keyboard.latin.utils.SubtypeLocaleUtils.ownDisplayName
+import helium314.keyboard.latin.utils.SubtypeLocaleUtils.ownDisplayNames
 import helium314.keyboard.latin.utils.SubtypeSettings
 import helium314.keyboard.latin.utils.Theme
 import helium314.keyboard.latin.utils.getActivity
@@ -231,7 +231,7 @@ fun createLinkSettings(context: Context) = listOf(
     Setting(context, SettingsWithoutKey.LANGUAGES, R.string.settings_languages, R.string.settings_languages_summary) { setting ->
         Preference(
             name = setting.title,
-            description = SubtypeSettings.getEnabledSubtypes(true).joinToString(", ") { it.ownDisplayName() },
+            description = SubtypeSettings.getEnabledSubtypes(true).ownDisplayNames().joinToString(", "),
             onClick = { SettingsDestination.navigateTo(SettingsDestination.Languages) }
         ) { NextScreenIcon() }
     },

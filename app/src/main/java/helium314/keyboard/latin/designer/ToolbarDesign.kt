@@ -19,6 +19,7 @@ import helium314.keyboard.latin.utils.getEnabledClipboardToolbarKeys
 import helium314.keyboard.latin.utils.getEnabledToolbarKeys
 import helium314.keyboard.latin.utils.getPinnedToolbarKeys
 import helium314.keyboard.latin.utils.getStringResourceOrName
+import helium314.keyboard.latin.utils.prefs
 import helium314.keyboard.latin.utils.readCustomKeyCodes
 import helium314.keyboard.latin.utils.writeCustomKeyCodes
 
@@ -85,6 +86,37 @@ object ToolbarDesign {
             putString(Settings.PREF_PINNED_TOOLBAR_KEYS, toPref(toolbars.main.filter { it.isPinned }.map { it.key }, false))
             putString(Settings.PREF_CLIPBOARD_TOOLBAR_KEYS, toPref(toolbars.clipboard.map { it.key }, true))
         }
+    }
+
+    // ------------------------------------ earlier versions, see DesignHistory ------------------------------------
+
+    private fun historyKey(isClipboard: Boolean) = if (isClipboard) "clipboard toolbar" else "toolbar"
+    // not in Settings, as it's no setting
+    private fun lastChangeKey(isClipboard: Boolean) = if (isClipboard) "clipboard_toolbar_last_change" else "toolbar_last_change"
+
+    fun versions(context: Context, isClipboard: Boolean) = DesignHistory.read(context, historyKey(isClipboard))
+
+    fun keepVersion(context: Context, isClipboard: Boolean, buttons: List<ToolbarButton>) =
+        DesignHistory.add(context, historyKey(isClipboard), toText(buttons))
+
+    /** to be called when [new] is saved: keeps [old] if the last change is a while ago */
+    fun onChanged(context: Context, old: Toolbars, new: Toolbars) = listOf(false, true).forEach { isClipboard ->
+        if (old.get(isClipboard) == new.get(isClipboard)) return@forEach
+        val prefs = context.prefs()
+        if (DesignHistory.isAfterBreak(prefs.getLong(lastChangeKey(isClipboard), 0))) keepVersion(context, isClipboard, old.get(isClipboard))
+        prefs.edit { putLong(lastChangeKey(isClipboard), System.currentTimeMillis()) }
+    }
+
+    fun toText(buttons: List<ToolbarButton>) = buttons.joinToString(";") { "${it.key.name},${it.isPinned},${it.held ?: ""}" }
+
+    /** without buttons that don't exist any more */
+    fun readVersion(prefs: SharedPreferences, version: DesignVersion, isClipboard: Boolean): List<ToolbarButton> {
+        val available = available(prefs, isClipboard)
+        return version.text.split(";").mapNotNull { text ->
+            val parts = text.split(",")
+            val key = available.firstOrNull { it.name == parts[0] } ?: return@mapNotNull null
+            ToolbarButton(key, parts.getOrNull(1) == "true", parts.getOrNull(2)?.toIntOrNull())
+        }.distinctBy { it.key }
     }
 
     private fun toPref(shown: List<ToolbarKey>, isClipboard: Boolean) =

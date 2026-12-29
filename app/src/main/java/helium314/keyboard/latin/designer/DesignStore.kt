@@ -99,6 +99,28 @@ object DesignStore {
     fun canReset(context: Context, subtype: InputMethodSubtype, page: DesignPage) = !page.isOwn && (isDesigned(context, subtype, page)
             || page.isOther && layoutName(context, subtype, page) != page.type.default)
 
+    /** By language and not by layout: that one is not the same before and after a page is designed, and can be deleted. */
+    private fun historyKey(subtype: InputMethodSubtype, page: DesignPage): String = when {
+        page.isOwn -> Sections.layoutName(page.section)
+        page != DesignPage.LETTERS && subtype.toSettingsSubtype().layoutName(page.type) == null -> page.type.name
+        else -> page.type.name + " " + subtype.locale().toLanguageTag()
+    }
+
+    fun versions(context: Context, subtype: InputMethodSubtype, page: DesignPage) = DesignHistory.read(context, historyKey(subtype, page))
+
+    /** null if it can't be read */
+    fun readVersion(version: DesignVersion, page: DesignPage): Rows? = runCatching { LayoutDesign.read(version.text) }.getOrNull()
+        ?.let { Sections.withoutDeadKeys(it, page.sectionId) }?.takeIf { it.isNotEmpty() }
+
+    /** keeps [rows] as an earlier version of the page */
+    fun keepVersion(context: Context, subtype: InputMethodSubtype, page: DesignPage, rows: Rows) =
+        DesignHistory.add(context, historyKey(subtype, page), LayoutDesign.write(rows, page.type.default, LayoutDesign.NumberRowMode.OWN, page.type))
+
+    private fun lastChange(context: Context, subtype: InputMethodSubtype, page: DesignPage): Long {
+        val name = layoutName(context, subtype, page)
+        return if (readDesign(context, name, page) == null) 0 else LayoutUtilsCustom.getLayoutFile(name, page.type, context).lastModified()
+    }
+
     private fun readDesign(context: Context, name: String, page: DesignPage): String? {
         if (!LayoutUtilsCustom.isCustomLayout(name)) return null
         val file = LayoutUtilsCustom.getLayoutFile(name, page.type, context)
@@ -134,7 +156,10 @@ object DesignStore {
     /** the design of a section that was not made by the user is kept for [restoreSection] */
     fun removeSection(context: Context, page: DesignPage) {
         Sections.remove(context.prefs(), page.section)
-        if (page.isOwn) LayoutUtilsCustom.getLayoutFile(Sections.layoutName(page.section), page.type, context).delete()
+        if (page.isOwn) {
+            LayoutUtilsCustom.getLayoutFile(Sections.layoutName(page.section), page.type, context).delete()
+            DesignHistory.remove(context, Sections.layoutName(page.section))
+        }
         onSectionsChanged()
     }
 
@@ -270,8 +295,10 @@ object DesignStore {
 
     /**
      *  Makes [rows] the layout for the language, and @return the language with the new layout.
+     *  [old] is what it was until now, to be kept as an earlier version if the last change is a while ago.
      */
-    fun save(context: Context, subtype: InputMethodSubtype, page: DesignPage, rows: Rows): InputMethodSubtype {
+    fun save(context: Context, subtype: InputMethodSubtype, page: DesignPage, rows: Rows, old: Rows? = null): InputMethodSubtype {
+        if (old != null && DesignHistory.isAfterBreak(lastChange(context, subtype, page))) keepVersion(context, subtype, page, old)
         if (page.isOwn) {
             writeSection(context, page, rows)
             return subtype
@@ -316,9 +343,14 @@ object DesignStore {
         return new
     }
 
+    private const val DESIGN_NAME = "My keyboard"
+
+    /** whether the layout was made by [save], so that its name says nothing to the user */
+    fun isDesignName(layoutName: String) = LayoutUtilsCustom.isCustomLayout(layoutName) && LayoutUtilsCustom.getDisplayName(layoutName).startsWith(DESIGN_NAME)
+
     private fun freeDisplayName(context: Context, subtype: InputMethodSubtype, page: DesignPage): String {
         // all languages with latin letters share their custom layouts, so the name has to tell them apart
-        val name = if (page == DesignPage.LETTERS) "My keyboard ${subtype.locale().toLanguageTag()}" else "My keyboard"
+        val name = if (page == DesignPage.LETTERS) "$DESIGN_NAME ${subtype.locale().toLanguageTag()}" else DESIGN_NAME
         return generateSequence(1) { it + 1 }.map { if (it == 1) name else "$name $it" }.first {
             !LayoutUtilsCustom.getLayoutFile(LayoutUtilsCustom.getLayoutName(it, page.type, subtype.locale()), page.type, context).exists()
         }
