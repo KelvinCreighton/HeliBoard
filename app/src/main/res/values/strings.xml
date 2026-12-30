@@ -801,6 +801,10 @@ New dictionary:
     <string name="toast_msg_clipboard_copy">Content copied</string>
     <!-- Title of the setting to customize icons for keyboard and toolbar keys -->
     <string name="customize_icons">Change icons</string>
+    <!-- Title above the icon designs that were made for the selected button -->
+    <string name="customize_icons_designs">Designs for this button</string>
+    <!-- Title above the icons that were made for other buttons, but can be used too -->
+    <string name="customize_icons_other">Icons from other buttons</string>
     <!-- Confirmation message when resetting all custom icons -->
     <string name="customize_icons_reset_message">Really reset all customized icons?</string>
     <!-- Confirmation message when deleting a something (currently used for custom colors) -->

@@ -322,13 +322,79 @@ class KeyboardIconsSet private constructor() {
             ).forEach { put(it.key.name.lowercase(Locale.US), it.value) }
         } }
 
+        /** clearly different designs, so there are at least 4 to choose from for every icon */
+        private val alternativeIcons by lazy { hashMapOf(
+            NAME_SHIFT_KEY to listOf(R.drawable.ic_alt_arrow_up_bold_box_outline, R.drawable.ic_alt_format_letter_case),
+            NAME_SHIFT_KEY_SHIFTED to listOf(R.drawable.ic_alt_arrow_up_bold_box, R.drawable.ic_alt_format_letter_case_upper),
+            NAME_SHIFT_KEY_LOCKED to listOf(R.drawable.ic_alt_lock, R.drawable.ic_alt_caps_lock),
+            NAME_DELETE_KEY to listOf(R.drawable.ic_alt_keyboard_backspace, R.drawable.ic_alt_eraser, R.drawable.ic_alt_arrow_left_thick),
+            NAME_ENTER_KEY to listOf(R.drawable.ic_alt_arrow_left_bottom_bold, R.drawable.ic_alt_arrow_u_down_left_bold, R.drawable.ic_alt_format_pilcrow),
+            NAME_GO_KEY to listOf(R.drawable.ic_alt_arrow_right_bold, R.drawable.ic_alt_arrow_right_circle_outline, R.drawable.ic_alt_open_in_new),
+            NAME_SEARCH_KEY to listOf(R.drawable.ic_alt_text_search, R.drawable.ic_alt_magnify_scan, R.drawable.ic_alt_binoculars),
+            NAME_SEND_KEY to listOf(R.drawable.ic_alt_send_circle_outline, R.drawable.ic_alt_email_fast_outline),
+            NAME_DONE_KEY to listOf(R.drawable.ic_alt_check_circle_outline, R.drawable.ic_alt_check_all, R.drawable.ic_alt_check_decagram_outline),
+            NAME_NEXT_KEY to listOf(R.drawable.ic_alt_arrow_right_thick, R.drawable.ic_alt_skip_next, R.drawable.ic_alt_arrow_right_circle_outline),
+            NAME_PREVIOUS_KEY to listOf(R.drawable.ic_alt_arrow_left_thick, R.drawable.ic_alt_skip_previous, R.drawable.ic_alt_arrow_left_circle_outline),
+            NAME_TAB_KEY to listOf(R.drawable.ic_alt_arrow_expand_right, R.drawable.ic_alt_format_indent_increase, R.drawable.ic_alt_ray_start_arrow),
+            NAME_SPACE_KEY_FOR_NUMBER_LAYOUT to listOf(R.drawable.ic_alt_keyboard_space, R.drawable.ic_alt_arrow_left_right, R.drawable.ic_alt_format_letter_spacing),
+            NAME_SHORTCUT_KEY_DISABLED to listOf(R.drawable.ic_alt_microphone_variant_off, R.drawable.ic_alt_microphone_message_off),
+            NAME_LANGUAGE_SWITCH_KEY to listOf(R.drawable.ic_alt_translate, R.drawable.ic_alt_ideogram_cjk_variant, R.drawable.ic_alt_flag_outline),
+            NAME_ZWNJ_KEY to listOf(R.drawable.ic_alt_arrow_split_vertical, R.drawable.ic_alt_link_variant_off),
+            NAME_ZWJ_KEY to listOf(R.drawable.ic_alt_arrow_collapse_horizontal, R.drawable.ic_alt_link_variant),
+            NAME_STOP_ONEHANDED_KEY to listOf(R.drawable.ic_alt_arrow_expand_horizontal, R.drawable.ic_alt_fullscreen, R.drawable.ic_alt_keyboard_outline),
+            NAME_SWITCH_ONEHANDED_KEY to listOf(R.drawable.ic_alt_swap_horizontal, R.drawable.ic_alt_arrow_left_bold, R.drawable.ic_alt_dock_left),
+            NAME_RESIZE_ONEHANDED_KEY to listOf(R.drawable.ic_alt_arrow_expand_horizontal, R.drawable.ic_alt_resize_bottom_right, R.drawable.ic_alt_move_resize),
+            NAME_TOOLBAR_KEY to listOf(R.drawable.ic_alt_dots_horizontal, R.drawable.ic_alt_menu, R.drawable.ic_alt_arrow_right_drop_circle_outline),
+            NAME_BIN to listOf(R.drawable.ic_alt_delete_empty, R.drawable.ic_alt_delete_sweep),
+        ).apply {
+            mapOf(
+                ToolbarKey.VOICE to listOf(R.drawable.ic_alt_microphone_variant, R.drawable.ic_alt_microphone_message, R.drawable.ic_alt_account_voice),
+                ToolbarKey.CLIPBOARD to listOf(R.drawable.ic_alt_clipboard_text, R.drawable.ic_alt_clipboard_list_outline, R.drawable.ic_alt_clipboard_text_multiple_outline),
+                ToolbarKey.NUMPAD to listOf(R.drawable.ic_alt_dialpad, R.drawable.ic_alt_numeric, R.drawable.ic_alt_calculator_variant_outline),
+                ToolbarKey.DPAD to listOf(R.drawable.ic_alt_gamepad, R.drawable.ic_alt_arrow_all, R.drawable.ic_alt_gamepad_circle_outline),
+                ToolbarKey.UNDO to listOf(R.drawable.ic_alt_rotate_left, R.drawable.ic_alt_arrow_left_top_bold),
+                ToolbarKey.REDO to listOf(R.drawable.ic_alt_rotate_right, R.drawable.ic_alt_arrow_right_top_bold),
+                ToolbarKey.SETTINGS to listOf(R.drawable.ic_alt_tune_variant, R.drawable.ic_alt_wrench_outline, R.drawable.ic_alt_cogs),
+                ToolbarKey.SELECT_ALL to listOf(R.drawable.ic_alt_checkbox_multiple_marked_outline, R.drawable.ic_alt_check_all, R.drawable.ic_alt_select_group),
+                ToolbarKey.SELECT_WORD to listOf(R.drawable.ic_alt_cursor_text, R.drawable.ic_alt_form_textbox, R.drawable.ic_alt_select_drag),
+                ToolbarKey.COPY to listOf(R.drawable.ic_alt_copy_pages, R.drawable.ic_alt_copy_c, R.drawable.ic_alt_copy_c_filled, R.drawable.ic_alt_copy_plus),
+                ToolbarKey.CUT to listOf(R.drawable.ic_alt_scissors_cutting, R.drawable.ic_alt_selection_remove, R.drawable.ic_alt_text_box_remove_outline),
+                ToolbarKey.PASTE to listOf(R.drawable.ic_alt_paste_into, R.drawable.ic_alt_paste_p, R.drawable.ic_alt_paste_p_filled, R.drawable.ic_alt_paste_page),
+                ToolbarKey.ONE_HANDED to listOf(R.drawable.ic_alt_hand_pointing_up, R.drawable.ic_alt_cellphone, R.drawable.ic_alt_dock_right),
+                ToolbarKey.FLOATING to listOf(R.drawable.ic_alt_picture_in_picture_bottom_right_outline, R.drawable.ic_alt_cursor_move, R.drawable.ic_alt_dock_window),
+                ToolbarKey.SPLIT to listOf(R.drawable.ic_alt_arrow_split_vertical, R.drawable.ic_alt_view_split_vertical),
+                ToolbarKey.INCOGNITO to listOf(R.drawable.ic_alt_eye_off_outline, R.drawable.ic_alt_domino_mask),
+                ToolbarKey.AUTOCORRECT to listOf(R.drawable.ic_alt_spellcheck, R.drawable.ic_alt_auto_fix, R.drawable.ic_alt_check_decagram_outline),
+                ToolbarKey.CLEAR_CLIPBOARD to listOf(R.drawable.ic_alt_broom, R.drawable.ic_alt_clipboard_remove_outline),
+                ToolbarKey.CLOSE_HISTORY to listOf(R.drawable.ic_alt_close_circle_outline, R.drawable.ic_alt_close_box_outline, R.drawable.ic_alt_keyboard_outline),
+                ToolbarKey.EMOJI to listOf(R.drawable.ic_alt_emoticon_wink_outline, R.drawable.ic_alt_emoticon_cool_outline, R.drawable.ic_alt_sticker_emoji),
+                ToolbarKey.LEFT to listOf(R.drawable.ic_alt_arrow_left, R.drawable.ic_alt_menu_left, R.drawable.ic_alt_arrow_left_circle_outline),
+                ToolbarKey.RIGHT to listOf(R.drawable.ic_alt_arrow_right, R.drawable.ic_alt_menu_right, R.drawable.ic_alt_arrow_right_circle_outline),
+                ToolbarKey.UP to listOf(R.drawable.ic_alt_arrow_up, R.drawable.ic_alt_menu_up, R.drawable.ic_alt_arrow_up_circle_outline),
+                ToolbarKey.DOWN to listOf(R.drawable.ic_alt_arrow_down, R.drawable.ic_alt_menu_down, R.drawable.ic_alt_arrow_down_circle_outline),
+                ToolbarKey.WORD_LEFT to listOf(R.drawable.ic_alt_rewind, R.drawable.ic_alt_arrow_left_bold_outline, R.drawable.ic_alt_chevron_left_box_outline),
+                ToolbarKey.WORD_RIGHT to listOf(R.drawable.ic_alt_fast_forward, R.drawable.ic_alt_arrow_right_bold_outline, R.drawable.ic_alt_chevron_right_box_outline),
+                ToolbarKey.PAGE_UP to listOf(R.drawable.ic_alt_chevron_triple_up, R.drawable.ic_alt_arrow_up_bold_outline, R.drawable.ic_alt_arrow_up_bold_box_outline),
+                ToolbarKey.PAGE_DOWN to listOf(R.drawable.ic_alt_chevron_triple_down, R.drawable.ic_alt_arrow_down_bold_outline, R.drawable.ic_alt_arrow_down_bold_box_outline),
+                ToolbarKey.FULL_LEFT to listOf(R.drawable.ic_alt_skip_previous, R.drawable.ic_alt_arrow_collapse_left, R.drawable.ic_alt_format_horizontal_align_left),
+                ToolbarKey.FULL_RIGHT to listOf(R.drawable.ic_alt_skip_next, R.drawable.ic_alt_arrow_collapse_right, R.drawable.ic_alt_format_horizontal_align_right),
+                ToolbarKey.PAGE_START to listOf(R.drawable.ic_alt_arrow_collapse_up, R.drawable.ic_alt_format_vertical_align_top, R.drawable.ic_alt_arrow_up_box),
+                ToolbarKey.PAGE_END to listOf(R.drawable.ic_alt_arrow_collapse_down, R.drawable.ic_alt_format_vertical_align_bottom, R.drawable.ic_alt_arrow_down_box),
+                ToolbarKey.BACKGROUND_GATHERING to listOf(R.drawable.ic_alt_gesture_swipe, R.drawable.ic_alt_draw, R.drawable.ic_alt_database_plus_outline),
+                ToolbarKey.PROFILE to listOf(R.drawable.ic_alt_account, R.drawable.ic_alt_account_circle_outline, R.drawable.ic_alt_account_switch_outline),
+                ToolbarKey.CHARACTER_SEARCH to listOf(R.drawable.ic_alt_omega, R.drawable.ic_alt_text_search, R.drawable.ic_alt_format_letter_matches),
+                ToolbarKey.LANGUAGE_SWITCH to listOf(R.drawable.ic_alt_translate, R.drawable.ic_alt_ideogram_cjk_variant, R.drawable.ic_alt_flag_outline),
+            ).forEach { put(it.key.name.lowercase(Locale.US), it.value) }
+        } }
+
+        /** all designs made for an icon, by icon name */
         fun getAllIcons(context: Context): Map<String, List<Int>> {
             // currently active style first
             val prefs = context.prefs()
             val current = getIconsForStyle(prefs.getString(Settings.PREF_THEME_STYLE, Defaults.PREF_THEME_STYLE))
             val iconsMap = keyboardIconsMaterial.keys.associateWithTo(HashMap()) { name ->
                 (listOfNotNull(current[name], keyboardIconsMaterial[name], keyboardIconsRounded[name], keyboardIconsHolo[name])
-                    + otherIcons[name].orEmpty()).distinct()
+                    + otherIcons[name].orEmpty() + alternativeIcons[name].orEmpty()).distinct()
             }
 
             // add legacy shift icons

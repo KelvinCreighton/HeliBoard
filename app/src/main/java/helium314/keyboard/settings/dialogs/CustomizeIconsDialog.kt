@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.dialogs
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -115,17 +119,15 @@ fun CustomizeIconsDialog(
         val iconName = showIconDialog!!.iconName
         val allIcons = KeyboardIconsSet.getAllIcons(ctx)
         val iconsForName = allIcons[iconName].orEmpty()
-        val iconsSet = mutableSetOf<Int>()
-        iconsSet.addAll(iconsForName)
-        KeyboardIconsSet.getAllIcons(ctx).forEach { iconsSet.addAll(it.value) }
-        val icons = iconsSet.toList()
+        val otherIcons = (allIcons.values.flatten().distinct() - iconsForName.toSet())
         val initialIcon = KeyboardIconsSet.instance.iconIds[iconName]
         var selectedIcon by rememberSaveable { mutableStateOf(initialIcon) }
 
         val gridState = rememberLazyGridState()
         LaunchedEffect(initialIcon) {
-            val index = icons.indexOf(initialIcon)
-            if (index != -1) gridState.animateScrollToItem(index, -state.layoutInfo.viewportSize.height / 3)
+            // the designs for this icon are at the top, only scroll if one of the others is used (below 2 titles)
+            val index = otherIcons.indexOf(initialIcon)
+            if (index != -1) gridState.animateScrollToItem(index + iconsForName.size + 2, -state.layoutInfo.viewportSize.height / 3)
         }
         ThreeButtonAlertDialog(
             onDismissRequest = { showIconDialog = null },
@@ -149,20 +151,10 @@ fun CustomizeIconsDialog(
                     columns = GridCells.Adaptive(minSize = 64.dp),
                     state = gridState
                 ) {
-                    items(icons, key = { it }) { resId ->
-                        val color = if (resId == selectedIcon) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.onSurface
-                        CompositionLocalProvider(
-                            LocalContentColor provides color
-                        ) {
-                            Box(
-                                Modifier.size(40.dp).clickable { selectedIcon = resId },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(painterResourceCompat(resId), null, Modifier.fillMaxSize(0.8f))
-                            }
-                        }
-                    }
+                    item(span = { GridItemSpan(maxLineSpan) }) { IconsTitle(R.string.customize_icons_designs) }
+                    items(iconsForName, key = { it }) { IconChoice(it, it == selectedIcon) { selectedIcon = it } }
+                    item(span = { GridItemSpan(maxLineSpan) }) { IconsTitle(R.string.customize_icons_other) }
+                    items(otherIcons, key = { it }) { IconChoice(it, it == selectedIcon) { selectedIcon = it } }
                 }
             },
         )
@@ -178,6 +170,23 @@ fun CustomizeIconsDialog(
             },
             content = { Text(stringResource(R.string.customize_icons_reset_message)) }
         )
+    }
+}
+
+@Composable
+private fun IconsTitle(@StringRes title: Int) =
+    Text(stringResource(title), Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.titleSmall)
+
+@Composable
+private fun IconChoice(@DrawableRes resId: Int, selected: Boolean, onClick: () -> Unit) {
+    val color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+    CompositionLocalProvider(LocalContentColor provides color) {
+        Box(
+            Modifier.size(40.dp).clickable(onClick = onClick),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(painterResourceCompat(resId), null, Modifier.fillMaxSize(0.8f))
+        }
     }
 }
 

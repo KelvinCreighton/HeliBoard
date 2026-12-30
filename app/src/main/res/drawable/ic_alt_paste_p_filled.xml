@@ -1,0 +1,13 @@
+<!--
+    SPDX-License-Identifier: GPL-3.0-only
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFF"
+        android:fillType="evenOdd"
+        android:pathData="M8.2,3H6A3,3 0 0 0 3,6V20A3,3 0 0 0 6,23H18A3,3 0 0 0 21,20V6A3,3 0 0 0 18,3H15.8A4,4 0 0 0 8.2,3ZM10.8,3.6A1.2,1.2 0 1 0 13.2,3.6A1.2,1.2 0 1 0 10.8,3.6ZM8.4,20V8.5H12.7A3.8,3.8 0 0 1 12.7,16.1H10.8V20ZM10.8,10.7V13.9H12.6A1.6,1.6 0 0 0 12.6,10.7Z"/>
+</vector>
