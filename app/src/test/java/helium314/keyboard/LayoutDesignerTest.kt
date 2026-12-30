@@ -288,6 +288,47 @@ class DesignerKeysTest : DesignerTestBase() {
         }
     }
 
+    @Test fun tabs() {
+        val all = KeyCatalog.all(ime)
+        // every tab has something, and what the user doesn't need is only in the alphabets
+        KeyTab.entries.filter { it != KeyTab.COMMON }.forEach { tab -> assertTrue(all.any { it.tab == tab && !it.isMore }, "$tab") }
+        assertTrue(all.filter { it.isMore }.let { more -> more.size > 5 && more.all { it.tab == KeyTab.LETTERS } })
+        assertTrue(all.filter { g -> g.keys.any { it.action.text == "😀" } }.all { it.tab == KeyTab.EMOJIS })
+        assertEquals("a", KeyCatalog.forTab(all, KeyTab.LETTERS).first().keys.first().action.label)
+        assertTrue(KeyCatalog.forTab(all, KeyTab.LETTERS).none { g -> g.keys.any { it.action.text == "½" } })
+        assertEquals("1", KeyCatalog.forTab(all, KeyTab.SYMBOLS).first().keys.first().action.label)
+        // nothing is lost
+        val shown = KeyTab.entries.flatMap { KeyCatalog.forTab(all, it) }.flatMap { it.keys }.mapTo(HashSet()) { it.action }
+        assertEquals(emptyList(), all.flatMap { it.keys }.map { it.action }.filter { it !in shown })
+        assertEquals(12, KeyCatalog.common.keys.filter { it.name != null }.distinctBy { it.action }.size)
+        check(KeyCatalog.common.keys)
+    }
+
+    @Test fun recentKeys() {
+        prefs.edit { remove(RecentKeys.PREF) }
+        assertEquals(emptyList(), KeyCatalog.recent(prefs).keys)
+        val mail = KeyAction.ofText("a:b|c@example.com", "Mail")
+        val f5 = KeyCatalog.search(ime, "f5").first().action
+        listOf(mail, f5, KeyAction("€"), KeyAction("copy"), mail, KeyAction("section_3")).forEach { RecentKeys.add(prefs, it) }
+        assertEquals(listOf(mail, KeyAction("€"), f5), KeyCatalog.recent(prefs).keys.map { it.action })
+        assertTrue(KeyCatalog.recent(prefs).keys.last().isSmall)
+        repeat(30) { RecentKeys.add(prefs, KeyAction("$it")) }
+        assertEquals(8, KeyCatalog.recent(prefs).keys.size)
+        assertEquals(12, RecentKeys.get(prefs).size)
+        prefs.edit { putString(RecentKeys.PREF, "nonsense") }
+        assertEquals(emptyList(), RecentKeys.get(prefs))
+        prefs.edit { remove(RecentKeys.PREF) }
+    }
+
+    @Test fun fastSearch() {
+        fun found(term: String) = KeyCatalog.searchFunctions(ime, term).map { it.action.label }
+        assertEquals(setOf("left", "right", "up", "down"), found("arrow").take(4).toSet())
+        assertEquals("copy", found("copy").first())
+        // same order as in the full result, so nothing jumps
+        val full = KeyCatalog.search(ime, "arrow").map { it.action.label }
+        assertEquals(found("arrow"), full.take(found("arrow").size))
+    }
+
     @Test fun search() {
         fun first(term: String) = KeyCatalog.search(ime, term).firstOrNull()?.action
         assertEquals("copy", first("copy")?.label)

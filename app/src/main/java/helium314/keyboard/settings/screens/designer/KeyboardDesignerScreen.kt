@@ -427,13 +427,15 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
             }
             PickFor.ROW_ABOVE, PickFor.ROW_BELOW -> model.change(LayoutDesign.insertRow(rows, rowForNew, listOf(key)), Position(rowForNew, 0))
         }
+        val oldName = at?.let { LayoutDesign.key(rows, it) }?.action?.let { KeyCatalog.name(ctx, it) }
         KeyPicker(
             title = stringResource(when (purpose) {
                 PickFor.SHIFT -> R.string.designer_choose_shift
                 PickFor.HELD -> R.string.designer_choose_long_press
+                PickFor.CHANGE -> if (oldName != null) R.string.designer_choose_change else R.string.designer_choose
                 else -> R.string.designer_choose
-            }),
-            missing = missing, isLetters = isLetters, forLongPress = purpose == PickFor.HELD, section = model.page.sectionId,
+            }, oldName.orEmpty()),
+            missing = missing, present = remember(rows) { rows.flatten().mapNotNullTo(HashSet()) { it.action } }, isLetters = isLetters, forLongPress = purpose == PickFor.HELD, section = model.page.sectionId,
             onDismissRequest = { pickFor = null },
             onGap = if (purpose == PickFor.SHIFT || purpose == PickFor.HELD) null else { { add(DesignKey(null)) } },
             onPicked = { add(DesignKey(KeyAction("a"), type = if (model.page.isNumbers) KeyType.NUMERIC else null).withAction(it)) }

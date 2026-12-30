@@ -1480,9 +1480,23 @@ New dictionary:
     <string name="designer_copy_to_failed">Not possible for: %s</string>
     <string name="designer_change">Change key</string>
     <string name="designer_choose">Choose a key</string>
+    <!-- %s is the key that will be replaced -->
+    <string name="designer_choose_change">Change “%s” to…</string>
+    <string name="designer_present">Already on the keyboard</string>
+    <string name="designer_tab_common">Common</string>
+    <!-- keys that do something, like copy or undo -->
+    <string name="designer_tab_actions">Actions</string>
+    <string name="designer_tab_computer">Computer</string>
+    <string name="designer_group_often">Often added</string>
+    <string name="designer_group_recent">Picked last</string>
+    <string name="designer_more_alphabets">More alphabets</string>
+    <string name="designer_own_text">Type your own text</string>
+    <string name="designer_own_text_types">What the key types</string>
+    <string name="designer_own_text_example">For example your e-mail address</string>
+    <string name="designer_own_text_shown">Something short. Empty: the start of the text</string>
     <string name="designer_choose_long_press">Choose a key for holding</string>
     <string name="designer_choose_shift">Choose what shift types</string>
-    <string name="designer_search">Search, or type any text or character</string>
+    <string name="designer_search">Search all keys</string>
     <string name="designer_write">Type “%s”</string>
     <string name="designer_shown">Text on the key</string>
     <string name="designer_shown_explanation">The key still types “%s”.</string>
@@ -1543,8 +1557,8 @@ New dictionary:
     <string name="designer_key_shift_enter">Shift + Enter</string>
     <string name="designer_key_symbols">Symbols / letters</string>
     <string name="designer_key_tab">Tab</string>
-    <string name="designer_key_comma">Comma with options</string>
-    <string name="designer_key_period">Period with options</string>
+    <string name="designer_key_comma">Comma (hold for more)</string>
+    <string name="designer_key_period">Period (hold for more)</string>
     <string name="designer_key_com">Website ending</string>
     <string name="designer_key_repeat">Repeat the key</string>
     <string name="designer_key_copy">Copy</string>

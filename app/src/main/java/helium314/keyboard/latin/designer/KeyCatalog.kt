@@ -2,6 +2,7 @@
 package helium314.keyboard.latin.designer
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Paint
 import androidx.annotation.StringRes
 import androidx.core.graphics.PaintCompat
@@ -23,14 +24,29 @@ import helium314.keyboard.latin.utils.locale
 import helium314.keyboard.latin.utils.toolbarKeyStrings
 import java.util.Locale
 
+/** Parts of the page to choose a key */
+enum class KeyTab(@StringRes val title: Int) {
+    COMMON(R.string.designer_tab_common),
+    LETTERS(R.string.designer_group_letters),
+    SYMBOLS(R.string.designer_section_symbols),
+    ACTIONS(R.string.designer_tab_actions),
+    EMOJIS(R.string.designer_key_emoji),
+    COMPUTER(R.string.designer_tab_computer),
+}
+
 /** One key that can be chosen. Without [name] it's a character, and called by its Unicode name. [meaning] is shown next to it. */
 class CatalogKey(val action: KeyAction, @StringRes val name: Int? = null, val icon: String? = null, val words: String = "",
-    val onlyLongPress: Boolean = false, @StringRes val meaning: Int? = null, /** for names with a placeholder */ val nameArg: String = action.label)
+    val onlyLongPress: Boolean = false, @StringRes val meaning: Int? = null, /** for names with a placeholder */ val nameArg: String = action.label,
+    /** what it shows says enough, so it needs no name next to it */ val isSmall: Boolean = false)
 
-/** [ownTitle] is used for groups named after a language or script, Android has the translations for these */
-class CatalogGroup(@StringRes private val title: Int, val keys: List<CatalogKey>, private val ownTitle: ((Context) -> String)? = null) {
+/**
+ *  [ownTitle] is used for groups named after a language or script, Android has the translations for these.
+ *  Groups with [isMore] are shown only when asked for.
+ */
+class CatalogGroup(@StringRes private val title: Int, val keys: List<CatalogKey>, val tab: KeyTab = KeyTab.SYMBOLS, val isMore: Boolean = false,
+    private val ownTitle: ((Context) -> String)? = null) {
     fun title(context: Context) = ownTitle?.invoke(context) ?: context.getString(title)
-    fun withKeys(new: List<CatalogKey>) = CatalogGroup(title, new, ownTitle)
+    fun withKeys(new: List<CatalogKey>) = CatalogGroup(title, new, tab, isMore, ownTitle)
 }
 
 /**
@@ -73,7 +89,7 @@ object KeyCatalog {
     /** a whole script, called by its ISO 15924 [code] */
     private fun script(code: String, vararg ranges: IntRange) = CatalogGroup(0, ranges.flatMap { it }.filter {
         Character.isDefined(it) && !Character.isISOControl(it) && !Character.isWhitespace(it) && Character.getType(it) != Character.FORMAT.toInt()
-    }.map(::character)) { context ->
+    }.map(::character), KeyTab.LETTERS, isMore = true) { context ->
         val locale = ConfigurationCompat.getLocales(context.resources.configuration)[0] ?: Locale.getDefault()
         Locale.Builder().setScript(code).build().getDisplayScript(locale).ifEmpty { code }
     }
@@ -96,7 +112,7 @@ object KeyCatalog {
             label(KeyLabel.PERIOD, R.string.designer_key_period, words = ". dot full stop"),
             label(KeyLabel.COM, R.string.designer_key_com, words = "domain website .com"),
             CatalogKey(KeyAction("⟳", KeyCode.KEY_REPEAT), R.string.designer_key_repeat, null, "hold again", onlyLongPress = true),
-        )),
+        ), KeyTab.ACTIONS),
         CatalogGroup(R.string.designer_group_editing, listOf(
             toolbar(ToolbarKey.COPY, R.string.designer_key_copy),
             code("Copy all", KeyCode.CLIPBOARD_COPY_ALL, R.string.designer_key_copy_all, "everything"),
@@ -108,7 +124,7 @@ object KeyCatalog {
             toolbar(ToolbarKey.SELECT_WORD, R.string.select_word, "mark"),
             toolbar(ToolbarKey.UNDO, R.string.undo, "back"),
             toolbar(ToolbarKey.REDO, R.string.redo, "again"),
-        )),
+        ), KeyTab.ACTIONS),
         CatalogGroup(R.string.designer_group_cursor, listOf(
             toolbar(ToolbarKey.LEFT, R.string.designer_key_left, "arrow cursor"),
             toolbar(ToolbarKey.RIGHT, R.string.designer_key_right, "arrow cursor"),
@@ -123,7 +139,7 @@ object KeyCatalog {
             toolbar(ToolbarKey.PAGE_START, R.string.designer_key_text_start, "top beginning cursor"),
             toolbar(ToolbarKey.PAGE_END, R.string.designer_key_text_end, "bottom cursor"),
             toolbar(ToolbarKey.DPAD, R.string.designer_key_dpad, "arrows cursor"),
-        )),
+        ), KeyTab.ACTIONS),
         CatalogGroup(R.string.designer_group_computer, listOf(
             label(KeyLabel.ESCAPE, R.string.designer_key_esc, words = "escape cancel"),
             label(KeyLabel.CTRL, R.string.designer_key_ctrl, words = "control strg"),
@@ -143,7 +159,7 @@ object KeyCatalog {
             code("Ins", KeyCode.INSERT, R.string.designer_key_insert),
             code("Back", KeyCode.BACK, R.string.designer_key_back, "android return"),
             code("Sleep", KeyCode.SLEEP, R.string.designer_key_sleep, "power off screen"),
-        ) + (1..12).map { code("F$it", KeyCode.F1 - (it - 1), R.string.designer_key_f, "function f$it") }),
+        ) + (1..12).map { CatalogKey(KeyAction("F$it", KeyCode.F1 - (it - 1)), R.string.designer_key_f, words = "function f$it", isSmall = true) }, KeyTab.COMPUTER),
         CatalogGroup(R.string.designer_group_keyboard, listOf(
             toolbar(ToolbarKey.EMOJI, R.string.designer_key_emoji, "smiley"),
             label(KeyLabel.EMOJI_SEARCH, R.string.designer_key_emoji_search, KeyboardIconsSet.NAME_SEARCH_KEY, "smiley find"),
@@ -169,7 +185,7 @@ object KeyCatalog {
             code("App 1", KeyCode.SEND_INTENT_ONE, R.string.designer_key_intent, "intent automation tasker broadcast"),
             code("App 2", KeyCode.SEND_INTENT_TWO, R.string.designer_key_intent, "intent automation tasker broadcast"),
             code("App 3", KeyCode.SEND_INTENT_THREE, R.string.designer_key_intent, "intent automation tasker broadcast"),
-        )),
+        ), KeyTab.ACTIONS),
         CatalogGroup(R.string.designer_group_media, listOf(
             code("⏯", KeyCode.MEDIA_PLAY_PAUSE, R.string.designer_key_play_pause, "music video"),
             code("▶", KeyCode.MEDIA_PLAY, R.string.designer_key_play, "music video"),
@@ -179,7 +195,7 @@ object KeyCatalog {
             code("Vol+", KeyCode.VOL_UP, R.string.designer_key_volume_up, "sound louder"),
             code("Vol−", KeyCode.VOL_DOWN, R.string.designer_key_volume_down, "sound quieter"),
             code("🔇", KeyCode.MUTE, R.string.designer_key_mute, "sound volume silent"),
-        )),
+        ), KeyTab.ACTIONS),
         CatalogGroup(R.string.designer_group_spaces, listOf(
             invisible("NBSP", 0xA0, R.string.designer_key_nbsp, "no-break nonbreaking"),
             invisible("NNBSP", 0x202F, R.string.designer_key_nnbsp, "no-break nonbreaking"),
@@ -200,7 +216,7 @@ object KeyCatalog {
     ) }
 
     val characters: List<CatalogGroup> by lazy { listOf(
-        CatalogGroup(R.string.designer_group_letters, chars("a b c d e f g h i j k l m n o p q r s t u v w x y z")),
+        CatalogGroup(R.string.designer_group_letters, chars("a b c d e f g h i j k l m n o p q r s t u v w x y z"), KeyTab.LETTERS),
         CatalogGroup(R.string.designer_group_numbers, chars(
             "1 2 3 4 5 6 7 8 9 0 ½ ⅓ ⅔ ¼ ¾ ⅕ ⅖ ⅗ ⅘ ⅙ ⅚ ⅐ ⅛ ⅜ ⅝ ⅞ ⅑ ⅒ ⁰ ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ ⁺ ⁻ ⁼ ⁽ ⁾ ⁿ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ₊ ₋ ₌ ₍ ₎",
             "Ⅰ Ⅱ Ⅲ Ⅳ Ⅴ Ⅵ Ⅶ Ⅷ Ⅸ Ⅹ Ⅺ Ⅻ Ⅼ Ⅽ Ⅾ Ⅿ ① ② ③ ④ ⑤ ⑥ ⑦ ⑧ ⑨ ⑩")),
@@ -288,10 +304,10 @@ object KeyCatalog {
             "★ ☆ ✦ ✧ ✩ ✪ ✯ ✶ ✻ ❖ ✓ ✔ ✗ ✘ ☐ ☑ ☒ ♥ ♡ ❤ ❥ ♦ ♢ ♣ ♧ ♠ ♤ ♪ ♫ ♩ ♬ ♭ ♮ ♯ ● ○ ◉ ◎ ◌ ◆ ◇ ◈ ■ □ ▪ ▫ ▢ ▣ ◐ ◑ ◒ ◓",
             "☀ ☁ ☂ ☃ ☄ ☎ ☏ ✆ ✉ ✂ ✎ ✏ ✒ ☞ ☜ ☝ ☟ ☺ ☹ ☻ ☮ ☯ ☠ ☢ ☣ ⚠ ⚡ ⚙ ⚓ ⚔ ⚖ ♀ ♂ ⚥ ♲ ♻ ⚐ ⚑ ⌂ ⌚ ⌛ ⏰ ∎ ♔ ♕ ♖ ♗ ♘ ♙ ♚ ♛ ♜ ♝ ♞ ♟ ⚀ ⚁ ⚂ ⚃ ⚄ ⚅ ✝ ☪ ✡ ☸ ॐ",
             "─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼ ═ ║ ╔ ╗ ╚ ╝ ╠ ╣ ╦ ╩ ╬ ░ ▒ ▓ █ ▀ ▄ ▌ ▐")),
-        CatalogGroup(R.string.designer_group_accents, letters(0xDF..0xFF, 0x100..0x17F, 0x180..0x24F, 0x1E00..0x1EFF)),
-        CatalogGroup(R.string.designer_group_greek, letters(0x3AC..0x3CE) + chars("Γ Δ Θ Λ Ξ Π Σ Φ Ψ Ω")),
-        CatalogGroup(R.string.designer_group_cyrillic, letters(0x430..0x45F, 0x490..0x4FF)),
-        CatalogGroup(R.string.designer_group_phonetic, letters(0x250..0x2AF) + chars("ˈ ˌ ː ˑ ʰ ʲ ʷ ˠ ˤ")),
+        CatalogGroup(R.string.designer_group_accents, letters(0xDF..0xFF, 0x100..0x17F, 0x180..0x24F, 0x1E00..0x1EFF), KeyTab.LETTERS),
+        CatalogGroup(R.string.designer_group_greek, letters(0x3AC..0x3CE) + chars("Γ Δ Θ Λ Ξ Π Σ Φ Ψ Ω"), KeyTab.LETTERS, isMore = true),
+        CatalogGroup(R.string.designer_group_cyrillic, letters(0x430..0x45F, 0x490..0x4FF), KeyTab.LETTERS, isMore = true),
+        CatalogGroup(R.string.designer_group_phonetic, letters(0x250..0x2AF) + chars("ˈ ˌ ː ˑ ʰ ʲ ʷ ˠ ˤ"), KeyTab.LETTERS, isMore = true),
         script("Armn", 0x531..0x556, 0x55A..0x58A),
         script("Geor", 0x10D0..0x10FA),
         script("Hebr", 0x5B0..0x5C7, 0x5D0..0x5EA, 0x5F0..0x5F4),
@@ -345,7 +361,27 @@ object KeyCatalog {
 
     /** keys that open other sections. Main and symbols are not in here, they have keys in the group for keyboard functions */
     fun sections(context: Context): CatalogGroup = CatalogGroup(R.string.designer_group_sections,
-        Sections.current().filter { it.id >= Sections.MORE_SYMBOLS }.map { sectionKey(it.id, sectionName(context, it)) })
+        Sections.current().filter { it.id >= Sections.MORE_SYMBOLS }.map { sectionKey(it.id, sectionName(context, it)) }, KeyTab.ACTIONS)
+
+    /** The groups of a tab, the most useful first. What languages need is not shown again if it's one of the symbols. */
+    fun forTab(catalog: List<CatalogGroup>, tab: KeyTab): List<CatalogGroup> {
+        val groups = catalog.filter { it.tab == tab }
+        if (tab != KeyTab.LETTERS) return groups.sortedBy { it in functions } // special spaces are not the first symbols
+        val symbols = characters.filter { it.tab == KeyTab.SYMBOLS }.flatMap { it.keys }.mapTo(HashSet()) { it.action }
+        val (latin, others) = groups.partition { group -> group.keys.any { it.action.label == "a" } }
+        return latin + others.map { group -> group.withKeys(group.keys.filter { it.action !in symbols }) }.filter { it.keys.isNotEmpty() }
+    }
+
+    /** what is often added to a keyboard */
+    val common: CatalogGroup by lazy { CatalogGroup(R.string.designer_group_often, listOf(
+        ToolbarKey.LEFT, ToolbarKey.RIGHT, ToolbarKey.UP, ToolbarKey.DOWN, ToolbarKey.EMOJI, ToolbarKey.CLIPBOARD, ToolbarKey.COPY, ToolbarKey.PASTE,
+        ToolbarKey.UNDO, ToolbarKey.VOICE,
+    ).map { find(toolbarKeyStrings[it]!!)!! } + listOf(KeyLabel.LANGUAGE_SWITCH, KeyLabel.TAB).map { find(it)!! }, KeyTab.COMMON) }
+
+    /** the keys picked last, without those in [common] */
+    fun recent(prefs: SharedPreferences): CatalogGroup = CatalogGroup(R.string.designer_group_recent, RecentKeys.get(prefs)
+        .filter { action -> common.keys.none { it.action == action } && Sections.idOf(action.label) == null }
+        .map { find(it) ?: CatalogKey(it) }.take(8), KeyTab.COMMON)
 
     private fun sectionKey(id: Int, name: String) =
         CatalogKey(KeyAction(Sections.label(id)), R.string.designer_key_section, words = "page switch layout", nameArg = name)
@@ -394,7 +430,7 @@ object KeyCatalog {
             }
             LocaleKeyboardInfos.getOrCreate(context, locale).getAllKeys().filterNot { it.length > 1 && it.startsWith("!") }.forEach { actions.add(KeyAction(it)) }
             val texts = actions.mapNotNull { it.text }.filter { text -> text.any { it.code > 0x7F } }.distinct()
-            CatalogGroup(0, texts.map { if (it.codePointCount(0, it.length) == 1) character(it.codePointAt(0)) else CatalogKey(KeyAction.ofText(it)) }) {
+            CatalogGroup(0, texts.map { if (it.codePointCount(0, it.length) == 1) character(it.codePointAt(0)) else CatalogKey(KeyAction.ofText(it)) }, KeyTab.LETTERS) {
                 locale.localizedDisplayName(it.resources)
             }
         }
@@ -414,7 +450,7 @@ object KeyCatalog {
         CatalogGroup(title, context.assets.open("emoji/$file.txt").bufferedReader().useLines { lines ->
             // more in a line are the skin tones
             lines.map { it.substringBefore(' ').trim() }.filter { it.isNotEmpty() }.distinct().map { CatalogKey(KeyAction.ofText(it)) }.toList()
-        })
+        }, KeyTab.EMOJIS)
     }
 
     private val functionsByAction by lazy { functions.flatMap { it.keys }.plus(characters.flatMap { g -> g.keys.filter { it.name != null } }).associateBy { it.action } }
@@ -512,12 +548,15 @@ object KeyCatalog {
         return characterName(text)?.replace("latin ", "")?.replace("small letter ", "") ?: text
     }
 
-    /** by name, character or "U+20AC". Slow the first time */
-    fun search(context: Context, term: String): List<CatalogKey> {
+    /** only what has a name, which is fast. To be shown until [search] is done */
+    fun searchFunctions(context: Context, term: String): List<CatalogKey> = search(context, term, functions, withOthers = false)
+
+    /** by name, character or "U+20AC". Slow the first time. [withOthers] also finds characters that are not in the [catalog] */
+    fun search(context: Context, term: String, catalog: List<CatalogGroup> = all(context), withOthers: Boolean = true): List<CatalogKey> {
         val text = term.trim()
         if (text.isEmpty()) return emptyList()
         val words = text.lowercase(Locale.getDefault()).split(' ').filter { it.isNotEmpty() }
-        val known = sections(context).keys + all(context).flatMap { it.keys }
+        val known = sections(context).keys + catalog.flatMap { it.keys }
         val result = ArrayList<CatalogKey>()
         "(?:u\\+|0x|\\\\u)([0-9a-f]{2,6})".toRegex().matchEntire(words.first())?.let { match ->
             val char = match.groupValues[1].toInt(16)
@@ -534,12 +573,12 @@ object KeyCatalog {
                 ownName != null && words.all { word -> name.split(' ', '-', '“', '”').any { it.startsWith(word) } } -> 2
                 ownName != null && words.all { word -> "$name ${key.words}".split(' ', '-').any { it.startsWith(word) } } -> 3
                 words.all { word -> name.split(' ', '-').any { it.startsWith(word) } } -> 4
-                text.length > 2 && words.all { name.contains(it) } -> 5
+                withOthers && text.length > 2 && words.all { name.contains(it) } -> 5
                 else -> -1
             }
         }
         known.map { it to rank(it) }.filter { it.second >= 0 }.sortedBy { it.second }.mapTo(result) { it.first }
-        if (text.length > 2) {
+        if (withOthers && text.length > 2) {
             otherCharacters.filter { (_, name) -> words.all { word -> name.contains(word) } }.take(300)
                 .map { String(Character.toChars(it.first)) }.filter { hasGlyph(it) }
                 .mapTo(result) { CatalogKey(KeyAction.ofText(it)) }

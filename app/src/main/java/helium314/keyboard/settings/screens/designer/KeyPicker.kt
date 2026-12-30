@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package helium314.keyboard.settings.screens.designer
 
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.runtime.key
+import androidx.compose.material3.Tab
+import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -27,6 +35,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -56,6 +65,10 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import helium314.keyboard.settings.dialogs.ThreeButtonAlertDialog
+import helium314.keyboard.latin.utils.prefs
+import helium314.keyboard.latin.designer.RecentKeys
+import helium314.keyboard.latin.designer.KeyTab
 import helium314.keyboard.keyboard.internal.keyboard_parser.floris.KeyLabel
 import helium314.keyboard.latin.R
 import helium314.keyboard.latin.designer.CatalogGroup
@@ -69,11 +82,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Choose what a key does. [missing] are keys that were removed, shown first. [onGap] is null if a gap can't be chosen */
+/**
+ *  Choose what a key does. [missing] are keys that were removed, shown first, and [present] those on the keyboard.
+ *  [onGap] is null if a gap can't be chosen.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KeyPicker(
     title: String,
     missing: List<KeyAction>,
+    present: Set<KeyAction>,
     isLetters: Boolean,
     forLongPress: Boolean,
     /** id of the section the key is for, null for other pages */
@@ -84,30 +102,43 @@ fun KeyPicker(
 ) {
     val ctx = LocalContext.current
     var term by rememberSaveable { mutableStateOf("") }
+    var tab by rememberSaveable { mutableStateOf(KeyTab.COMMON) }
+    var showMore by rememberSaveable { mutableStateOf(false) }
+    var writeOwn by rememberSaveable { mutableStateOf(false) }
+    // functions are there immediately, all characters take a moment
     val catalog by produceState<List<CatalogGroup>?>(null) { value = withContext(Dispatchers.Default) { KeyCatalog.all(ctx) } }
     fun canUse(key: CatalogKey) = (forLongPress || !key.onlyLongPress) && !Sections.isDead(key.action.label, section)
         && (if (section == null) key.action.label != KeyLabel.SHIFT else key.action.label != Sections.label(section))
-    val groups = remember(catalog, missing) {
+    val isLoading = catalog == null && tab in listOf(KeyTab.LETTERS, KeyTab.SYMBOLS, KeyTab.EMOJIS)
+    val groups = remember(catalog, missing, tab) {
         val sections = KeyCatalog.sections(ctx)
-        val all = catalog?.let { listOf(sections) + it }?.map { group -> group.withKeys(group.keys.filter(::canUse)) }?.filter { it.keys.isNotEmpty() }
-            ?: return@remember null
-        if (missing.isEmpty()) all
-        else listOf(CatalogGroup(R.string.designer_group_missing, missing.map { action -> sections.keys.firstOrNull { it.action == action } ?: KeyCatalog.find(action) ?: CatalogKey(action) })) + all
+        val shown = if (tab != KeyTab.COMMON) listOf(sections).filter { it.tab == tab } + KeyCatalog.forTab(catalog ?: KeyCatalog.functions, tab)
+            else listOf(
+                CatalogGroup(R.string.designer_group_missing, missing.map { action -> sections.keys.firstOrNull { it.action == action } ?: KeyCatalog.find(action) ?: CatalogKey(action) }),
+                KeyCatalog.common, KeyCatalog.recent(ctx.prefs()), sections
+            )
+        shown.map { group -> group.withKeys(group.keys.filter(::canUse)) }.filter { it.keys.isNotEmpty() }
     }
-    var found: List<CatalogKey>? by remember { mutableStateOf(null) }
-    LaunchedEffect(term) {
-        if (term.isBlank()) { found = null; return@LaunchedEffect }
+    var found: List<CatalogKey> by remember { mutableStateOf(emptyList()) }
+    var isSearching by remember { mutableStateOf(false) }
+    LaunchedEffect(term, catalog) {
+        if (term.isBlank()) { found = emptyList(); isSearching = false; return@LaunchedEffect }
+        isSearching = true
+        found = withContext(Dispatchers.Default) { KeyCatalog.searchFunctions(ctx, term).filter(::canUse) }
+        val all = catalog ?: return@LaunchedEffect // starts again when it's there
         delay(150)
-        found = withContext(Dispatchers.Default) { KeyCatalog.search(ctx, term).filter(::canUse) }
+        found = withContext(Dispatchers.Default) { KeyCatalog.search(ctx, term, all).filter(::canUse) }
+        isSearching = false
     }
-    fun pick(action: KeyAction) { onDismissRequest(); onPicked(action) }
+    fun pick(action: KeyAction) { RecentKeys.add(ctx.prefs(), action); onDismissRequest(); onPicked(action) }
 
     BackHandler { onDismissRequest() }
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding()) {
             Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onDismissRequest) { Icon(painterResource(R.drawable.ic_close), stringResource(android.R.string.cancel)) }
-                Text(title, Modifier.weight(1f).padding(start = 4.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                Text(title, Modifier.weight(1f).padding(start = 4.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             OutlinedTextField(
                 value = term,
@@ -123,57 +154,103 @@ fun KeyPicker(
                 // what is typed can become the text of a key, so it must stay as it is
                 keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false),
             )
-            val state = rememberLazyGridState()
-            val scope = rememberCoroutineScope()
-            if (groups == null) {
+            if (term.isNotBlank()) {
+                if (isSearching) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp))
+                val text = term.trim()
+                // keys with a name come first, or a few characters if there are none
+                val first = found.takeWhile { it.name != null || it.meaning != null }.ifEmpty { found.take(8) }
+                KeyGrid(rememberLazyGridState()) {
+                    keys(first, isLetters, present, ::pick)
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        WideKey(null, stringResource(R.string.designer_write, text), isLetters) { pick(ownText(text, null)) }
+                    }
+                    keys(found.drop(first.size), isLetters, present, ::pick)
+                }
+                return@Column
+            }
+            PrimaryScrollableTabRow(tab.ordinal, edgePadding = 8.dp) {
+                KeyTab.entries.forEach { choice ->
+                    Tab(tab == choice, { tab = choice }, text = { Text(stringResource(choice.title), maxLines = 1) })
+                }
+            }
+            if (isLoading) {
                 Box(Modifier.fillMaxSize(), Alignment.Center) { CircularProgressIndicator() }
                 return@Column
             }
-            if (term.isBlank())
-                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    itemsIndexed(groups) { i, group ->
+            key(tab) {
+                val state = rememberLazyGridState()
+                val scope = rememberCoroutineScope()
+                val shown = groups.filter { showMore || !it.isMore }
+                // to jump to a group, only where there is a lot to scroll
+                val hasMore = shown.size < groups.size
+                if (shown.size > 5 || hasMore) LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    itemsIndexed(shown) { i, group ->
                         SuggestionChip(
-                            onClick = {
-                                val index = groups.take(i).sumOf { it.keys.size + 1 } + (if (onGap != null) 1 else 0)
-                                scope.launch { state.scrollToItem(index) }
-                            },
+                            onClick = { scope.launch { state.scrollToItem(shown.take(i).sumOf { it.keys.size + 1 }) } },
                             label = { Text(group.title(ctx)) }
                         )
                     }
+                    if (hasMore) item { SuggestionChip({ showMore = true }, { Text(stringResource(R.string.designer_more_alphabets)) }) }
                 }
-            LazyVerticalGrid(
-                columns = fourColumns,
-                state = state,
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                if (term.isNotBlank()) {
-                    val text = term.trim()
-                    item(span = { GridItemSpan(maxLineSpan) }) {
-                        WideKey(null, stringResource(R.string.designer_write, text), isLetters) {
-                            val shown = if (text.codePointCount(0, text.length) > 8) text.take(text.offsetByCodePoints(0, 8)) + "…" else null
-                            pick(KeyAction.ofText(text, shown))
+                KeyGrid(state) {
+                    if (tab == KeyTab.COMMON) {
+                        item(span = { GridItemSpan(maxLineSpan) }) { WideKey(null, stringResource(R.string.designer_own_text), isLetters) { writeOwn = true } }
+                        if (onGap != null) item(span = { GridItemSpan(maxLineSpan) }) {
+                            WideKey(null, stringResource(R.string.designer_gap), isLetters) { onDismissRequest(); onGap() }
                         }
                     }
-                    keys(found.orEmpty(), isLetters, ::pick)
-                } else {
-                    if (onGap != null) item(span = { GridItemSpan(maxLineSpan) }) {
-                        WideKey(null, stringResource(R.string.designer_gap), isLetters) { onDismissRequest(); onGap() }
-                    }
-                    groups.forEach { group ->
+                    shown.forEach { group ->
                         item(span = { GridItemSpan(maxLineSpan) }) {
                             Text(group.title(ctx), Modifier.padding(start = 4.dp, top = 12.dp).semantics { heading() },
                                 color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
                         }
-                        keys(group.keys, isLetters, ::pick)
+                        keys(group.keys, isLetters, present, ::pick)
+                    }
+                    if (hasMore) item(span = { GridItemSpan(maxLineSpan) }) {
+                        OutlinedButton({ showMore = true }, Modifier.padding(top = 12.dp)) { Text(stringResource(R.string.designer_more_alphabets)) }
                     }
                 }
             }
         }
     }
+    if (writeOwn) OwnTextDialog({ writeOwn = false }) { text, shown -> pick(ownText(text, shown)) }
 }
+
+/** a long text is shortened on the key, if there is nothing else to show */
+private fun ownText(text: String, shown: String?) =
+    KeyAction.ofText(text, shown ?: if (text.codePointCount(0, text.length) > 8) text.take(text.offsetByCodePoints(0, 8)) + "…" else null)
+
+@Composable
+private fun OwnTextDialog(onDismissRequest: () -> Unit, onDone: (String, String?) -> Unit) {
+    var text by rememberSaveable { mutableStateOf("") }
+    var shown by rememberSaveable { mutableStateOf("") }
+    val options = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false)
+    ThreeButtonAlertDialog(
+        onDismissRequest = onDismissRequest,
+        onConfirmed = { onDone(text.trim(), shown.trim().ifEmpty { null }) },
+        title = { Text(stringResource(R.string.designer_own_text)) },
+        content = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(text, { text = it.take(1000) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.designer_own_text_types)) },
+                    supportingText = { Text(stringResource(R.string.designer_own_text_example)) }, singleLine = true, keyboardOptions = options)
+                OutlinedTextField(shown, { shown = it.take(12) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.designer_shown)) },
+                    supportingText = { Text(stringResource(R.string.designer_own_text_shown)) }, singleLine = true, keyboardOptions = options)
+            }
+        },
+        checkOk = { text.isNotBlank() },
+    )
+}
+
+@Composable
+private fun KeyGrid(state: LazyGridState, content: LazyGridScope.() -> Unit) = LazyVerticalGrid(
+    columns = fourColumns,
+    state = state,
+    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+    horizontalArrangement = Arrangement.spacedBy(6.dp),
+    verticalArrangement = Arrangement.spacedBy(6.dp),
+    modifier = Modifier.fillMaxSize(),
+    content = content
+)
 
 /** functions are as wide as 4 characters, so the number of columns is a multiple of 4 */
 private val fourColumns = object : GridCells {
@@ -184,25 +261,39 @@ private val fourColumns = object : GridCells {
     }
 }
 
-private fun androidx.compose.foundation.lazy.grid.LazyGridScope.keys(keys: List<CatalogKey>, isLetters: Boolean, onPicked: (KeyAction) -> Unit) {
-    items(keys, span = { GridItemSpan(if (it.name == null && it.meaning == null) 1 else 4) }) { key ->
-        val name = key.name ?: key.meaning
-        if (name != null) WideKey(key.action, stringResource(name, key.nameArg), isLetters) { onPicked(key.action) }
+private fun LazyGridScope.keys(keys: List<CatalogKey>, isLetters: Boolean, present: Set<KeyAction>, onPicked: (KeyAction) -> Unit) {
+    // emojis can be long too, but show only one sign
+    fun isLongText(key: CatalogKey) = key.name == null && key.action.text.let { it != null && it.length > 4 && it[0] < '\u0080' }
+    fun isWide(key: CatalogKey) = !key.isSmall && (key.name != null || key.meaning != null) || isLongText(key)
+    items(keys, span = { GridItemSpan(if (isWide(it)) 4 else 1) }) { key ->
+        val isPresent = key.action in present
+        val name = (key.name ?: key.meaning)?.let { stringResource(it, key.nameArg) } ?: key.action.text.takeIf { isLongText(key) }
+        if (name != null && isWide(key)) WideKey(key.action, name, isLetters, isPresent) { onPicked(key.action) }
         else {
-            val description = remember(key) { KeyCatalog.characterName(key.action.text.orEmpty()) ?: key.action.text.orEmpty() }
+            val description = name ?: remember(key) { KeyCatalog.characterName(key.action.text.orEmpty()) ?: key.action.text.orEmpty() }
+            val state = stringResource(R.string.designer_present)
             Surface(
-                modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp)).clickable { onPicked(key.action) }.semantics { contentDescription = description },
+                modifier = Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(8.dp)).clickable { onPicked(key.action) }
+                    .semantics { contentDescription = description; if (isPresent) stateDescription = state },
                 shape = RoundedCornerShape(8.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
             ) {
-                Box(Modifier.heightIn(min = 48.dp), Alignment.Center) { KeyContent(key.action, isLetters, MaterialTheme.colorScheme.onSurface, 22.dp) }
+                Box(Modifier.heightIn(min = 48.dp), Alignment.Center) {
+                    KeyContent(key.action, isLetters, MaterialTheme.colorScheme.onSurface, 22.dp)
+                    if (isPresent) PresentMark(null, Modifier.align(Alignment.TopEnd).padding(3.dp))
+                }
             }
         }
     }
 }
 
+/** the key is on the keyboard already */
 @Composable
-private fun WideKey(action: KeyAction?, name: String, isLetters: Boolean, onClick: () -> Unit) {
+private fun PresentMark(description: String?, modifier: Modifier = Modifier) =
+    Icon(painterResource(R.drawable.ic_setup_check), description, modifier.size(12.dp), tint = MaterialTheme.colorScheme.primary)
+
+@Composable
+private fun WideKey(action: KeyAction?, name: String, isLetters: Boolean, isPresent: Boolean = false, onClick: () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
         shape = RoundedCornerShape(8.dp),
@@ -213,7 +304,8 @@ private fun WideKey(action: KeyAction?, name: String, isLetters: Boolean, onClic
                 Box(Modifier.widthIn(min = 32.dp), Alignment.Center) { KeyContent(action, isLetters, MaterialTheme.colorScheme.onSurface, 20.dp) }
                 Box(Modifier.width(8.dp).size(8.dp))
             }
-            Text(name, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (isPresent) PresentMark(stringResource(R.string.designer_present))
         }
     }
 }

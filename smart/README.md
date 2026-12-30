@@ -114,6 +114,8 @@ section is per language.
   `KeyboardParser.setReasonableWidths`.
 * `latin/designer/KeyCatalog`: the keys to choose from. One line adds a function. The search also finds other Unicode
   characters by name or `U+20AC`, and any text can be put on a key.
+  Each group belongs to a tab (`KeyTab`), alphabets of languages the user doesn't have are behind a button (`isMore`). The first tab has what is
+  often added and what was picked last (`RecentKeys`). While searching, keys with a name are shown before all characters are checked.
 * `KeyCatalog.languages`: a group for every enabled language (layout, held keys, digits), read each time, so a language
   added later is there by itself. Whole scripts are `script("Deva", 0x900..0x97F)`. Characters with a `meaning` (logic)
   are shown and found with it.
