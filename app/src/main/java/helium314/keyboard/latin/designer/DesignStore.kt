@@ -318,19 +318,34 @@ object DesignStore {
         return use(context, subtype, page, name, noShift)
     }
 
+    /** the layout that was used before the design [content] */
+    private fun baseLayout(context: Context, subtype: InputMethodSubtype, page: DesignPage, name: String, content: String): String =
+        LayoutDesign.readBase(content)?.takeIf {
+            !page.isOther && it != name && (!LayoutUtilsCustom.isCustomLayout(it) || LayoutUtilsCustom.getLayoutFile(it, page.type, context).isFile)
+        } ?: if (page == DesignPage.LETTERS) SubtypeSettings.getMatchingMainLayoutNameForLocale(subtype.locale()) else page.type.default
+
+    private fun hasNoShift(subtype: InputMethodSubtype, layout: String) = SubtypeSettings.getResourceSubtypesForLocale(subtype.locale())
+        .firstOrNull { RichInputMethodSubtype.get(it).mainLayoutName == layout }?.containsExtraValueKey(ExtraValue.NO_SHIFT_KEY) == true
+
+    /** the letters as they are without a design */
+    fun loadStandard(context: Context, subtype: InputMethodSubtype): Rows {
+        val page = DesignPage.LETTERS
+        val name = layoutName(context, subtype, page)
+        val content = readDesign(context, name, page) ?: return load(context, subtype, page)
+        val base = baseLayout(context, subtype, page, name, content)
+        val standard = subtype.toSettingsSubtype().withLayout(page.type, base).without(ExtraValue.NO_SHIFT_KEY)
+            .let { if (hasNoShift(subtype, base)) it.with(ExtraValue.NO_SHIFT_KEY) else it }
+        return Sections.withoutDeadKeys(capture(context, standard.toAdditionalSubtype(), page), page.sectionId)
+    }
+
     /** back to the layout that was used before, the design is deleted if no other language uses it */
     fun reset(context: Context, subtype: InputMethodSubtype, page: DesignPage): InputMethodSubtype {
         if (page.isOwn) return subtype // there is nothing to go back to
         val name = layoutName(context, subtype, page)
         val content = readDesign(context, name, page)
             ?: return if (canReset(context, subtype, page)) use(context, subtype, page, page.type.default, false) else subtype
-        val standard = if (page == DesignPage.LETTERS) SubtypeSettings.getMatchingMainLayoutNameForLocale(subtype.locale()) else page.type.default
-        val base = LayoutDesign.readBase(content)?.takeIf {
-            !page.isOther && it != name && (!LayoutUtilsCustom.isCustomLayout(it) || LayoutUtilsCustom.getLayoutFile(it, page.type, context).isFile)
-        } ?: standard
-        val noShift = page == DesignPage.LETTERS && SubtypeSettings.getResourceSubtypesForLocale(subtype.locale())
-            .firstOrNull { RichInputMethodSubtype.get(it).mainLayoutName == base }?.containsExtraValueKey(ExtraValue.NO_SHIFT_KEY) == true
-        val new = use(context, subtype, page, base, noShift)
+        val base = baseLayout(context, subtype, page, name, content)
+        val new = use(context, subtype, page, base, page == DesignPage.LETTERS && hasNoShift(subtype, base))
         val prefs = context.prefs()
         val isUsed = Settings.readDefaultLayoutName(page.type, prefs) == name || SubtypeSettings.createSettingsSubtypes(
             prefs.getString(Settings.PREF_ADDITIONAL_SUBTYPES, Defaults.PREF_ADDITIONAL_SUBTYPES)!!

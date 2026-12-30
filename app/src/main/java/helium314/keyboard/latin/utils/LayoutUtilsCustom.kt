@@ -99,9 +99,10 @@ object LayoutUtilsCustom {
     }
 
     fun getLayoutFiles(layoutType: LayoutType, context: Context, locale: Locale? = null): List<File> {
-        val layouts = customLayoutMap.getOrPut(layoutType) {
+        // locked, because a list read just before a change must not be stored after it
+        val layouts = synchronized(customLayoutMap) { customLayoutMap.getOrPut(layoutType) {
             File(DeviceProtectedUtils.getFilesDir(context), layoutType.folder).listFiles()?.toList() ?: emptyList()
-        }
+        } }
         if (layoutType != LayoutType.MAIN || locale == null)
             return layouts
         if (locale.script() == ScriptUtils.SCRIPT_LATIN)
@@ -110,7 +111,7 @@ object LayoutUtilsCustom {
     }
 
     fun onLayoutFileChanged() {
-        customLayoutMap.clear()
+        synchronized(customLayoutMap) { customLayoutMap.clear() }
     }
 
     fun deleteLayout(layoutName: String, layoutType: LayoutType, context: Context) {

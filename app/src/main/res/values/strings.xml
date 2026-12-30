@@ -1421,7 +1421,7 @@ New dictionary:
     <string name="designer_toolbar_held_repeat">Repeat</string>
     <string name="designer_toolbar_held_other">Something else</string>
     <string name="designer_toolbar_hidden">The toolbar is hidden. Change this</string>
-    <string name="designer_note">Changes are saved by themselves. “Earlier versions” in the menu at the top brings back an old design. Without a number row, “Add row on top” brings it back. More rows make the keyboard taller.</string>
+    <string name="designer_note">Changes are saved by themselves. “Earlier versions” in the menu at the top brings back an old design. More rows make the keyboard taller.</string>
     <string name="designer_pages">Other pages</string>
     <string name="designer_page_numpad">Number pad</string>
     <string name="designer_page_numpad_about">Opens with the number pad key or button.</string>
@@ -1445,6 +1445,39 @@ New dictionary:
     <string name="designer_add_row_top">Add row on top</string>
     <string name="designer_add_row_bottom">Add row at the bottom</string>
     <string name="designer_remove_row">Remove this row</string>
+    <!-- title for what can be done with all keys of a row -->
+    <string name="designer_row">Whole row</string>
+    <string name="designer_copy_row">Copy this row</string>
+    <string name="designer_row_up">Move row up</string>
+    <string name="designer_row_down">Move row down</string>
+    <string name="designer_drag_rows">Drag rows</string>
+    <string name="designer_hint_rows">Drag a row up or down</string>
+    <string name="designer_drag_rows_done">Done</string>
+    <!-- adds one of the things below with one tap -->
+    <string name="designer_quick">Quick add</string>
+    <string name="designer_quick_number_row">Number row</string>
+    <string name="designer_quick_arrows">Arrow keys</string>
+    <string name="designer_quick_editing">Copy and paste</string>
+    <string name="designer_quick_emoji">Emoji key</string>
+    <string name="designer_quick_language">Language key</string>
+    <string name="designer_quick_no_space">There is no space for it. Remove a row or key first.</string>
+    <string name="designer_ready">Ready-made keyboards</string>
+    <string name="designer_ready_about">Choose one to start from, then change what you like. What you have now stays in “Earlier versions”.</string>
+    <string name="designer_ready_standard">Standard</string>
+    <string name="designer_ready_standard_about">Like it was at first</string>
+    <string name="designer_ready_arrows">With arrow keys</string>
+    <string name="designer_ready_arrows_about">A row to move the cursor</string>
+    <string name="designer_ready_programming">For programming</string>
+    <string name="designer_ready_programming_about">Brackets, Esc, Tab, Ctrl, Alt and arrow keys</string>
+    <string name="designer_ready_simple">Simple</string>
+    <string name="designer_ready_simple_about">No number row, and no small symbols on the letters</string>
+    <string name="designer_copy_to">Copy to other languages</string>
+    <!-- %s is a language -->
+    <string name="designer_copy_to_about">Adds the rows and special keys of “%s” to these languages. They keep their own letters.</string>
+    <string name="designer_copy_to_done">Copied. Each language has its old design in “Earlier versions”.</string>
+    <string name="designer_copy_to_confirm">Copy</string>
+    <!-- %s is one or more languages -->
+    <string name="designer_copy_to_failed">Not possible for: %s</string>
     <string name="designer_change">Change key</string>
     <string name="designer_choose">Choose a key</string>
     <string name="designer_choose_long_press">Choose a key for holding</string>

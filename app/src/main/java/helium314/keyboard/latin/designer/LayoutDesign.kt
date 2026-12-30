@@ -210,6 +210,17 @@ object LayoutDesign {
     fun remove(rows: Rows, at: Position): Rows =
         rows.mapIndexed { r, row -> if (r != at.row) row else row.filterIndexed { i, _ -> i != at.index } }.filter { it.isNotEmpty() }
 
+    /** widths as they are after saving, to compare with a saved design */
+    fun rounded(rows: Rows): Rows = rows.map { row -> row.map { if (it.width == DesignKey.FILL) it else it.copy(width = rounded(it.width).toFloat()) } }
+
+    private fun rounded(width: Float) = (width * 100000).roundToInt() / 100000.0
+
+    /** moves a row to the gap above the row that is at [gap] now. @return the new layout and where the row is */
+    fun moveRow(rows: Rows, from: Int, gap: Int): Pair<Rows, Int> {
+        val to = (if (gap > from) gap - 1 else gap).coerceIn(rows.indices)
+        return rows.toMutableList().apply { add(to, removeAt(from)) } to to
+    }
+
     fun removeRow(rows: Rows, row: Int): Rows = rows.filterIndexed { r, _ -> r != row }
 
     fun swap(rows: Rows, a: Position, b: Position): Rows {
@@ -514,7 +525,7 @@ object LayoutDesign {
 
     private fun JsonObjectBuilder.putWidth(key: DesignKey) {
         if (key.width == DesignKey.FILL) put("width", -1)
-        else put("width", JsonPrimitive((key.width * 100000).roundToInt() / 100000.0))
+        else put("width", JsonPrimitive(rounded(key.width)))
     }
 
     private fun toDesignKey(data: AbstractKeyData?): DesignKey? = when (data) {

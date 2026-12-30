@@ -2,6 +2,9 @@
 package helium314.keyboard.settings.screens.designer
 
 import android.widget.Toast
+import androidx.compose.ui.semantics.Role
+import androidx.compose.material3.Checkbox
+import androidx.compose.foundation.selection.toggleable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -95,6 +98,7 @@ import helium314.keyboard.latin.designer.KeyCatalog
 import helium314.keyboard.latin.designer.LayoutDesign
 import helium314.keyboard.latin.designer.LayoutDesign.Direction
 import helium314.keyboard.latin.designer.LayoutDesign.Position
+import helium314.keyboard.latin.designer.QuickAdd
 import helium314.keyboard.latin.designer.Rows
 import helium314.keyboard.latin.designer.Section
 import helium314.keyboard.latin.designer.Sections
@@ -153,6 +157,11 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
     }
     val canPin = !toolbar.isClipboard && toolbarMode != ToolbarMode.TOOLBAR_KEYS
     var showVersions by rememberSaveable { mutableStateOf(false) }
+    var showReadyMade by rememberSaveable { mutableStateOf(false) }
+    var askCopyTo by rememberSaveable { mutableStateOf(false) }
+    // a finger moves whole rows, not keys
+    var isMovingRows by rememberSaveable { mutableStateOf(false) }
+    if (isMovingRows && (isToolbar || edit.selected != null || rows.size < 2)) isMovingRows = false
     // only if saving failed
     var askUnsaved by rememberSaveable { mutableStateOf(false) }
     var askReset by rememberSaveable { mutableStateOf(false) }
@@ -198,9 +207,9 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
         model.showToolbars(isToolbar)
         scope.launch { scroll.animateScrollTo(0) }
     }
-    BackHandler { if (isSelected) closePanel() else back() }
+    BackHandler { if (isMovingRows) isMovingRows = false else if (isSelected) closePanel() else back() }
 
-    if (pickFor == null && pickButton == null && !showVersions) Scaffold(
+    if (pickFor == null && pickButton == null && !showVersions && !showReadyMade) Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
@@ -286,7 +295,7 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
                 })
             }
             Text(
-                stringResource(if (isDragging) R.string.designer_hint_dragging else if (showSaved) R.string.designer_saved else R.string.designer_hint),
+                stringResource(if (isMovingRows) R.string.designer_hint_rows else if (isDragging) R.string.designer_hint_dragging else if (showSaved) R.string.designer_saved else R.string.designer_hint),
                 Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
@@ -310,6 +319,12 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
               return@Column
             }
             val canChangeRows = model.page.maxRows > 1
+            if (isMovingRows) {
+                RowMover(rows, isLetters, rowHeight, onMove = { row, gap -> model.moveRow(row, gap, select = false) },
+                    modifier = Modifier.padding(horizontal = 6.dp).widthIn(max = 720.dp))
+                FilledTonalButton({ isMovingRows = false }, Modifier.padding(12.dp)) { Text(stringResource(R.string.designer_drag_rows_done)) }
+                return@Column
+            }
             if (canChangeRows) AddRowButton(R.string.designer_add_row_top, rows) { model.addRow(ctx, true) }
             Row(Modifier.onPlaced { keyboardTop = it.positionInParent().y.roundToInt() }
                 .offset { IntOffset(0, if (keepVisible) (scroll.value - keyboardTop).coerceAtLeast(0) else 0) }
@@ -336,7 +351,8 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
                 val key = selected?.let { LayoutDesign.key(rows, it) }
                 if (key != null)
                     KeyPanel(rows, selected, key, isLetters, model.page.maxRows, onPick = { pickFor = it }, onChange = model::change,
-                        onRemoveRow = { model.removeRow(selected.row) }, onClose = ::closePanel)
+                        onRemoveRow = { model.removeRow(selected.row) }, onCopyRow = { model.copyRow(selected.row) },
+                        onMoveRow = { gap -> model.moveRow(selected.row, gap, select = true) }, onClose = ::closePanel)
                 else {
                     val canBeOpened = remember(model.page, model.language, model.sections) { model.canBeOpened(ctx) }
                     if (!canBeOpened) Panel {
@@ -351,6 +367,24 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
                     if (missing.isNotEmpty())
                         Text(stringResource(R.string.designer_missing, missing.joinToString(", ") { KeyCatalog.name(ctx, KeyAction(it)) }),
                             Modifier.padding(horizontal = 4.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    if (!isOther) {
+                        val missingExtras = remember(rows) { QuickAdd.entries.filterNot { it.isIn(rows) } }
+                        if (missingExtras.isNotEmpty()) Panel {
+                            Text(stringResource(R.string.designer_quick), style = MaterialTheme.typography.titleSmall)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                missingExtras.forEach { extra ->
+                                    FilterChip(false, {
+                                        if (!model.quickAdd(ctx, extra)) Toast.makeText(ctx, R.string.designer_quick_no_space, Toast.LENGTH_LONG).show()
+                                    }, { Text(stringResource(extra.title)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_plus), null, Modifier.size(18.dp)) })
+                                }
+                            }
+                        }
+                    }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (isLetters) OutlinedButton({ showReadyMade = true }) { Text(stringResource(R.string.designer_ready)) }
+                        if (canChangeRows && rows.size > 1) OutlinedButton({ isMovingRows = true }) { Text(stringResource(R.string.designer_drag_rows)) }
+                        if (isLetters && model.languages.size > 1) OutlinedButton({ askCopyTo = true }) { Text(stringResource(R.string.designer_copy_to)) }
+                    }
                     if (!isLetters && !isOther) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (model.page.isOwn) OutlinedButton({ askName = NameFor.RENAME }) { Text(stringResource(R.string.designer_section_rename)) }
                         TextButton({ askRemove = true }) {
@@ -451,6 +485,47 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
             }
         }
     }
+    if (showReadyMade) {
+        val standard = remember { DesignStore.loadStandard(ctx, model.subtype) }
+        ReadyMadeScreen({ showReadyMade = false }, onPicked = { showReadyMade = false; model.useReadyMade(ctx, it.make(standard)) }) { choice ->
+            DemoKeyboard(remember(choice) { choice.make(standard) }, null, isLetters, showHints = true, model.page.maxRows, rowHeight = 34.dp,
+                onSelect = { }, onMove = { _, _ -> }, onDragging = { })
+        }
+    }
+    if (askCopyTo) {
+        val names = remember(model.languages) { model.languages.ownDisplayNames() }
+        val others = names.indices.filter { it != model.language }
+        // with only one there is nothing to choose
+        var chosen by rememberSaveable { mutableStateOf(if (others.size == 1) others else emptyList()) }
+        ThreeButtonAlertDialog(
+            onDismissRequest = { askCopyTo = false },
+            onConfirmed = {
+                var failed = emptyList<Int>()
+                if (run { failed = model.copyToLanguages(ctx, chosen) }) {
+                    val message = if (failed.isEmpty()) ctx.getString(R.string.designer_copy_to_done)
+                        else ctx.getString(R.string.designer_copy_to_failed, failed.joinToString(", ") { names[it] })
+                    Toast.makeText(ctx, message, Toast.LENGTH_LONG).show()
+                }
+            },
+            title = { Text(stringResource(R.string.designer_copy_to)) },
+            content = {
+                Column {
+                    Text(stringResource(R.string.designer_copy_to_about, names[model.language]), Modifier.padding(bottom = 8.dp))
+                    others.forEach { i ->
+                        val isChosen = i in chosen
+                        Row(Modifier.fillMaxWidth().toggleable(isChosen, role = Role.Checkbox) { chosen = if (it) chosen + i else chosen - i }
+                            .padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(isChosen, null)
+                            Text(names[i], Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            scrollContent = true,
+            checkOk = { chosen.isNotEmpty() },
+            confirmButtonText = stringResource(R.string.designer_copy_to_confirm),
+        )
+    }
     if (askReset)
         ConfirmationDialog(
             onDismissRequest = { askReset = false },
@@ -489,7 +564,7 @@ fun KeyboardDesignerScreen(onClickBack: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolean, maxRows: Int, onPick: (PickFor) -> Unit,
-                     onChange: (Rows, Position?, String?) -> Unit, onRemoveRow: () -> Unit, onClose: () -> Unit) {
+                     onChange: (Rows, Position?, String?) -> Unit, onRemoveRow: () -> Unit, onCopyRow: () -> Unit, onMoveRow: (Int) -> Unit, onClose: () -> Unit) {
     val ctx = LocalContext.current
     val text = key.action?.text
     var editShown by rememberSaveable(at) { mutableStateOf(false) }
@@ -555,6 +630,24 @@ private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolea
                 Text(stringResource(R.string.designer_long_press_explanation), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+    if (maxRows > 1) Panel {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.designer_row), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            // the gap above the row before, or below the next one
+            listOf(Triple(at.row - 1, "up", R.string.designer_row_up), Triple(at.row + 2, "down", R.string.designer_row_down)).forEach { (gap, icon, name) ->
+                val description = stringResource(name)
+                IconButton({ onMoveRow(gap) }, Modifier.semantics { contentDescription = description }, enabled = gap in 0..rows.size) {
+                    KeyContent(KeyAction(icon), isLetters, LocalContentColor.current, 24.dp)
+                }
+            }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onCopyRow, enabled = rows.size < maxRows) { Text(stringResource(R.string.designer_copy_row)) }
+            TextButton(onRemoveRow, enabled = rows.size > 1) {
+                Text(stringResource(R.string.designer_remove_row), color = if (rows.size > 1) MaterialTheme.colorScheme.error else Color.Unspecified)
+            }
+        }
+    }
     Panel {
         val shownWidth = LayoutDesign.places(rows[at.row])[at.index].width
         val isFill = key.width == DesignKey.FILL
@@ -584,9 +677,6 @@ private fun KeyPanel(rows: Rows, at: Position, key: DesignKey, isLetters: Boolea
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton({ onChange(LayoutDesign.remove(rows, at), null, null) }, enabled = rows.sumOf { it.size } > 1) {
                 Text(stringResource(R.string.designer_delete_key), color = MaterialTheme.colorScheme.error)
-            }
-            if (maxRows > 1) TextButton(onRemoveRow, enabled = rows.size > 1) {
-                Text(stringResource(R.string.designer_remove_row), color = if (rows.size > 1) MaterialTheme.colorScheme.error else Color.Unspecified)
             }
         }
     }

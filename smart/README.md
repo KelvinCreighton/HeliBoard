@@ -88,6 +88,10 @@ section is per language.
   Undo and redo work until the designer is closed, and only for what is shown (keys or toolbar).
 * Earlier versions (`DesignHistory`, `design_history.json`, in backups): up to 10 for each page and language, and each toolbar. What a page was like is
   kept when it's changed for the first time in 30 minutes, reset, or replaced by an earlier version.
+* `latin/designer/DesignExtras`: `QuickAdd` (one tap adds a row or a key next to the space bar), `ReadyMade` (keyboards to start from, made from the
+  standard keyboard of the language) and `LanguageCopy` (brings rows without letters and added special keys to another language, which keeps its letters).
+  All of them can be undone or are kept as an earlier version.
+* Whole rows are moved by dragging (`RowMover`, "Drag rows") or with the buttons in the panel of a key, where they can also be copied and removed.
 * The toolbars have their own part of the designer and work the same way (`ToolbarDesign`, `DemoToolbar`, `ToolbarPanel`): the toolbar and the
   one of the clipboard view, each as one list of buttons. They are stored in the settings for toolbar keys, pinned keys, clipboard
   toolbar keys and custom codes. The codes are shared by both (`Toolbars.with`).
@@ -118,7 +122,7 @@ section is per language.
   committed directly (`InputLogic.onScriptInput`), so autocorrect leaves m² alone.
 * More rows make the keyboard taller (`ResourceUtils.sWholeKeyboardRows`), as the number row does.
 * The number row is there by default (off in HeliBoard) and is a row like any other: removing or changing it is only for that keyboard,
-  "Add row on top" brings it back. The setting `show_number_row` has no switch any more. It's only read for keyboards without a design and for
+  "Quick add" and "Add row on top" bring it back. The setting `show_number_row` has no switch any more. It's only read for keyboards without a design and for
   old designs, which are marked with `// number row: standard` or `custom` (`LayoutDesign.NumberRowMode`).
 * There are no settings for extra keys any more (number row, also on the symbols page, emoji key, arrow keys):
   they are changed in the designer. Choices made before are still used.

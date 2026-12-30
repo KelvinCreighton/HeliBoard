@@ -383,6 +383,89 @@ class SectionsTest : DesignerTestBase() {
         model.reset(ime)
     }
 
+    @Test fun movingRows() {
+        val rows: Rows = listOf("a", "b", "c").map { listOf(DesignKey(KeyAction(it))) }
+        fun order(from: Int, gap: Int) = LayoutDesign.moveRow(rows, from, gap).let { (new, at) -> new.joinToString("") { it[0].action!!.label } + at }
+        assertEquals(listOf("abc0", "abc0", "bac1", "bca2"), (0..3).map { order(0, it) })
+        assertEquals(listOf("cab0", "acb1", "abc2", "abc2"), (0..3).map { order(2, it) })
+        val model = DesignerModel().apply { start(ime) }
+        val before = model.edit(ime).rows
+        model.select(LayoutDesign.Position(1, 2))
+        model.moveRow(1, 0, select = true)
+        assertEquals(LayoutDesign.Position(0, 2), model.edit(ime).selected)
+        assertEquals(before[1], model.edit(ime).rows[0])
+        model.copyRow(0)
+        assertEquals(before[1], model.edit(ime).rows[1])
+        assertEquals(before.size + 1, model.edit(ime).rows.size)
+        repeat(10) { model.copyRow(0) }
+        assertEquals(LayoutDesign.MAX_ROWS, model.edit(ime).rows.size)
+    }
+
+    @Test fun quickAdd() {
+        val rows = DesignStore.load(ime, english, DesignPage.LETTERS)
+        val numberRow = { DesignStore.usualNumberRow(ime, english, DesignPage.LETTERS) }
+        assertTrue(QuickAdd.NUMBER_ROW.isIn(rows))
+        assertEquals(rows, QuickAdd.NUMBER_ROW.addTo(rows.drop(1), numberRow))
+        QuickAdd.entries.filterNot { it.isIn(rows) }.also { assertTrue(QuickAdd.ARROWS in it && QuickAdd.EDITING in it) }.forEach { extra ->
+            val new = extra.addTo(rows, numberRow)!!
+            assertTrue(extra.isIn(new), "$extra")
+            assertEquals(emptyList(), LayoutDesign.missingKeys(new, true))
+            new.forEach { row -> assertTrue(LayoutDesign.places(row).map { it.width }.sum() < 1.001f, "$extra") }
+            val s = DesignStore.save(ime, english, DesignPage.LETTERS, new)
+            assertEquals(LayoutDesign.rounded(new), DesignStore.load(ime, s, DesignPage.LETTERS), "$extra")
+            assertEquals(new.flatten().count { !it.isGap }, build(s, KeyboardElement.ALPHABET).real().size, "$extra")
+            DesignStore.reset(ime, s, DesignPage.LETTERS)
+        }
+        val full = List(LayoutDesign.MAX_ROWS) { rows[1] }
+        assertNull(QuickAdd.ARROWS.addTo(full, numberRow))
+    }
+
+    @Test fun readyMade() {
+        listOf(english, subtype("de", "qwertz"), subtype("ar", "arabic"), subtype("hi", "hindi")).forEach { language ->
+            val standard = DesignStore.loadStandard(ime, language)
+            assertEquals(DesignStore.load(ime, language, DesignPage.LETTERS), standard)
+            ReadyMade.entries.forEach { choice ->
+                val rows = choice.make(standard)
+                assertTrue(rows.size <= LayoutDesign.MAX_ROWS)
+                assertEquals(LayoutDesign.missingKeys(standard, true), LayoutDesign.missingKeys(rows, true), "$choice")
+                val s = DesignStore.save(ime, language, DesignPage.LETTERS, rows)
+                assertEquals(LayoutDesign.rounded(rows), DesignStore.load(ime, s, DesignPage.LETTERS), "$choice")
+                assertEquals(rows.flatten().count { !it.isGap }, build(s, KeyboardElement.ALPHABET).real().size, "$choice")
+                // no matter what was made of it
+                assertEquals(standard, DesignStore.loadStandard(ime, s), "$choice")
+                DesignStore.reset(ime, s, DesignPage.LETTERS)
+            }
+        }
+    }
+
+    @Test fun copyToOtherLanguage() {
+        val from = DesignStore.loadStandard(ime, english)
+        val esc = DesignKey(KeyAction("a")).withAction(KeyAction("esc"))
+        fun letters(rows: Rows) = rows.flatten().filter(LanguageCopy::isLetter).map { it.action }
+        listOf(subtype("de", "qwertz"), subtype("ru", "russian"), subtype("ar", "arabic"), subtype("hi", "hindi")).forEach { language ->
+            val name = language.locale().toString()
+            val to = DesignStore.loadStandard(ime, language)
+            assertEquals(to, LanguageCopy.copy(from, from, to, to), "$name without changes")
+            // an arrow row at the bottom, a special key before the second row of letters, and no number row
+            var mine = QuickAdd.ARROWS.addTo(from, { emptyList() })!!
+            mine = LayoutDesign.insert(mine, LayoutDesign.Position(2, 0), esc).drop(1)
+            val new = LanguageCopy.copy(mine, from, to, to)!!
+            assertEquals(letters(to), letters(new), name)
+            assertEquals(mine.last(), new.last(), name)
+            assertEquals(-1, LayoutDesign.numberRow(new), name)
+            assertEquals(1, new.flatten().count { it.action == esc.action }, name)
+            assertEquals(new, LanguageCopy.copy(mine, from, new, to), "$name twice")
+        }
+        // saved but untouched rows are still the standard: the space bar row and digits of the other language stay
+        val arabic = subtype("ar", "arabic")
+        val arabicRows = DesignStore.loadStandard(ime, arabic)
+        val saved = DesignStore.save(ime, arabic, DesignPage.LETTERS, arabicRows)
+        assertEquals(from, LanguageCopy.copy(DesignStore.load(ime, saved, DesignPage.LETTERS), arabicRows, from, from))
+        DesignStore.reset(ime, saved, DesignPage.LETTERS)
+        // only symbols: no letters to keep
+        assertNull(LanguageCopy.copy(from, from, listOf(listOf(esc)), from))
+    }
+
     @Test fun earlierVersions() {
         val model = DesignerModel().apply { start(ime) }
         val first = model.edit(ime).rows

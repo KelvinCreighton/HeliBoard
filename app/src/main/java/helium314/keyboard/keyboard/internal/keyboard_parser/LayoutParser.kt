@@ -39,20 +39,22 @@ object LayoutParser {
     private val designs = hashMapOf<String, LayoutDesign.NumberRowInfo?>()
 
     fun clearCache() {
-        layoutCache.clear()
-        designs.clear()
+        synchronized(layoutCache) { layoutCache.clear(); designs.clear() }
     }
 
     /** null if it's not a layout that has all keys (made with the keyboard designer). To those only the number row can be added. */
     fun getDesign(layoutType: LayoutType, layoutName: String, context: Context): LayoutDesign.NumberRowInfo? {
         if (!LayoutUtilsCustom.isCustomLayout(layoutName)) return null
         val name = layoutType.name + layoutName
-        if (name !in designs) {
-            val content = getLayoutFileContent(layoutType, layoutName, context)
-            designs[name] = if (!isWholeKeyboard(content)) null
-                else runCatching { LayoutDesign.numberRowInfo(content) }.getOrNull()?.takeIf { it.rowCount > 0 }
+        // locked, because what was read just before a change must not be stored after it
+        return synchronized(layoutCache) {
+            if (name !in designs) {
+                val content = getLayoutFileContent(layoutType, layoutName, context)
+                designs[name] = if (!isWholeKeyboard(content)) null
+                    else runCatching { LayoutDesign.numberRowInfo(content) }.getOrNull()?.takeIf { it.rowCount > 0 }
+            }
+            designs[name]
         }
-        return designs[name]
     }
 
     fun getLayoutName(layoutType: LayoutType, params: KeyboardParams, context: Context): String =
@@ -67,9 +69,10 @@ object LayoutParser {
     }
 
     fun parseLayout(layoutType: LayoutType, layoutName: String, params: KeyboardParams, context: Context): MutableList<MutableList<KeyData>> {
-        return layoutCache.getOrPut(layoutType.name + layoutName) {
-            createCacheLambda(layoutType, layoutName, context)
-        }(params).apply {
+        val layout = synchronized(layoutCache) {
+            layoutCache.getOrPut(layoutType.name + layoutName) { createCacheLambda(layoutType, layoutName, context) }
+        }
+        return layout(params).apply {
             // popup symbols and numberLabels are changed in KeyboardParser, but should be clean initially
             // todo: actually the symbols / numberLabels should be handled in a better way that doesn't change the popupSet
             forEach { row -> row.forEach { it.popup.symbol = null; it.popup.numberLabel = null } }

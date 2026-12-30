@@ -16,8 +16,10 @@ import helium314.keyboard.latin.designer.DesignPage
 import helium314.keyboard.latin.designer.DesignStore
 import helium314.keyboard.latin.designer.DesignVersion
 import helium314.keyboard.latin.designer.KeyAction
+import helium314.keyboard.latin.designer.LanguageCopy
 import helium314.keyboard.latin.designer.LayoutDesign
 import helium314.keyboard.latin.designer.LayoutDesign.Position
+import helium314.keyboard.latin.designer.QuickAdd
 import helium314.keyboard.latin.designer.Rows
 import helium314.keyboard.latin.designer.Section
 import helium314.keyboard.latin.designer.Sections
@@ -176,6 +178,57 @@ class DesignerModel : ViewModel() {
     fun removeRow(row: Int) {
         val rows = edits[key(page)]?.rows ?: return
         if (rows.size > 1) change(LayoutDesign.removeRow(rows, row), null)
+    }
+
+    /** [gap] is the row it's put above */
+    fun moveRow(row: Int, gap: Int, select: Boolean) {
+        val edit = edits[key(page)] ?: return
+        val (new, at) = LayoutDesign.moveRow(edit.rows, row, gap)
+        change(new, if (select) edit.selected?.copy(row = at) else null)
+    }
+
+    /** puts the same row below, and selects the key there */
+    fun copyRow(row: Int) {
+        val edit = edits[key(page)] ?: return
+        if (edit.rows.size < page.maxRows) change(LayoutDesign.insertRow(edit.rows, row + 1, edit.rows[row]), edit.selected?.copy(row = row + 1))
+    }
+
+    /** false if there is no space */
+    fun quickAdd(context: Context, what: QuickAdd): Boolean {
+        val rows = what.addTo(edit(context).rows) { DesignStore.usualNumberRow(context, subtype, page) } ?: return false
+        change(rows, null)
+        return true
+    }
+
+    /** What is there now becomes an earlier version, and this can be undone */
+    fun useReadyMade(context: Context, new: Rows) {
+        DesignStore.keepVersion(context, subtype, page, edit(context).rows)
+        change(new, null)
+    }
+
+    /** see [LanguageCopy]. @return the languages for which it's not possible */
+    fun copyToLanguages(context: Context, targets: List<Int>): List<Int> {
+        save(context)
+        val from = language
+        page = DesignPage.LETTERS
+        val rows = edit(context).rows
+        val standard = DesignStore.loadStandard(context, subtype)
+        val failed = mutableListOf<Int>()
+        try {
+            targets.filter { it != from }.forEach { target ->
+                language = target
+                val old = edit(context).rows
+                val new = LanguageCopy.copy(rows, standard, old, DesignStore.loadStandard(context, subtype))
+                if (new == null) { failed.add(target); return@forEach }
+                if (LayoutDesign.rounded(new) == LayoutDesign.rounded(old)) return@forEach
+                DesignStore.keepVersion(context, subtype, page, old)
+                change(new, null)
+            }
+        } finally {
+            language = from
+        }
+        save(context)
+        return failed
     }
 
     // ---------------------------- sections, these changes are used immediately ----------------------------
